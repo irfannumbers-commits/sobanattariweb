@@ -5168,20 +5168,13 @@ h1[lang="ur"], h4[lang="ur"] { font-weight: 700; line-height: 1.5; }
 .gws-row:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.1); border-color: rgba(245, 197, 24, 0.55); }
 .gws-row:active { transform: scale(0.985); }
 .gws-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.gws-home { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 14px 16px; border-radius: 14px; text-align: left; text-decoration: none;
-  color: rgba(255, 255, 255, 0.85); border: 1px dashed rgba(255, 255, 255, 0.22); font-size: 14px; transition: border-color 0.18s ease, color 0.18s ease; }
-.gws-home img { width: 28px; height: 28px; flex-shrink: 0; }
-.gws-home span:nth-child(2) { flex: 1; }
-.gws-home b { color: #ffffff; }
-.gws-home:hover { border-color: var(--accent); color: #ffffff; }
-.gws-home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .gws-tagline { margin: 26px 0 0; font-size: 13px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.45) !important; }
 .gws-col > * { animation: gwsIn 0.6s cubic-bezier(.2, .8, .2, 1) both; }
 .gws-col > :nth-child(2) { animation-delay: 0.06s; } .gws-col > :nth-child(3) { animation-delay: 0.12s; }
 .gws-list li { animation: gwsIn 0.55s cubic-bezier(.2, .8, .2, 1) both; }
 .gws-list li:nth-child(1) { animation-delay: 0.18s; } .gws-list li:nth-child(2) { animation-delay: 0.24s; } .gws-list li:nth-child(3) { animation-delay: 0.30s; }
 .gws-list li:nth-child(4) { animation-delay: 0.36s; } .gws-list li:nth-child(5) { animation-delay: 0.42s; } .gws-list li:nth-child(6) { animation-delay: 0.48s; }
-.gws-col > :nth-child(5), .gws-col > :nth-child(6) { animation-delay: 0.54s; }
+.gws-col > :nth-child(5) { animation-delay: 0.54s; }
 @keyframes gwsIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (max-width: 380px) { .gws-row { gap: 10px; } .gws-t b { font-size: 16px; } .gws-go { padding: 8px 12px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .gws-col > *, .gws-list li { animation: none; } .gws-live i { animation: none; } .gws-row { transition: none; } }
