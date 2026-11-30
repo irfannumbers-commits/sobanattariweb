@@ -5226,7 +5226,7 @@ h1[lang="ur"], h4[lang="ur"] { font-weight: 700; line-height: 1.5; }
 .gwb-go { flex-shrink: 0; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: #111111; font-size: 13px; font-weight: 800; white-space: nowrap; transition: background-color 0.2s ease; }
 .gwb-card:hover .gwb-go { background: #ffd84a; }
 .gwb-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.gwb-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); transform-origin: left; animation: gwbDrain 8s linear forwards; animation-play-state: paused; }
+.gwb-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); transform-origin: left; animation: gwbDrain 10s linear forwards; animation-play-state: paused; }
 @keyframes gwbDrain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 .gwb-close { position: absolute; top: 50%; right: 10px; width: 28px; height: 28px; margin-top: -14px; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
   background: rgba(255, 255, 255, 0.1); color: #ffffff; transition: background-color 0.2s ease; }
