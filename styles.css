@@ -488,8 +488,8 @@ body.menu-open { overflow: hidden; }
 .nav-mobile-header .site-logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .nav-mobile-header .logo-line-1 { color: var(--text-light); }
 .nav-mobile-close {
-  display: grid; place-items: center; width: 44px; height: 44px; margin-right: -4px;
-  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 50%;
+  display: grid; place-items: center; width: 40px; height: 40px; margin-right: -6px;
+  border: 0; border-radius: 50%;
   background: rgba(255, 255, 255, 0.04); color: var(--text-light); cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
@@ -499,21 +499,15 @@ body.menu-open { overflow: hidden; }
 .nav-mobile-close:focus-visible { border-color: var(--accent); background: var(--accent); color: #111111; transform: rotate(90deg); outline: none; }
 .nav-mobile-close:active { transform: rotate(90deg) scale(0.9); }
 
-/* Links — numbered rows with a trailing arrow */
-.nav-mobile-links { display: flex; flex-direction: column; padding: 8px 0 28px; }
+/* Links — simple rows; the current page gets a gold bar */
+.nav-mobile-links { display: flex; flex-direction: column; padding: 14px 0 18px; }
 .nav-mobile-links a {
-  position: relative; display: flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 4px;
-  font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 5.6vw, 24px);
-  letter-spacing: -0.01em; line-height: 1.2; color: rgba(255, 255, 255, 0.86);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  position: relative; display: flex; align-items: center; gap: 16px; min-height: 50px; padding: 0 4px 0 14px;
+  font-family: var(--font-display); font-weight: 500; font-size: 19px;
+  letter-spacing: -0.01em; line-height: 1.2; color: rgba(255, 255, 255, 0.82);
   opacity: 0; transform: translateX(28px);
   -webkit-tap-highlight-color: transparent;
   transition: color var(--transition), opacity 0.4s ease, transform 0.55s cubic-bezier(.22, 1, .36, 1);
-}
-.nm-index {
-  min-width: 20px; font-family: var(--font-body); font-size: 11px; font-weight: 600;
-  letter-spacing: 1px; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.32);
-  transition: color var(--transition);
 }
 .nm-label { flex: 1; display: inline-flex; align-items: center; gap: 10px; }
 .nm-arrow {
@@ -527,9 +521,8 @@ body.menu-open { overflow: hidden; }
 .nav-mobile-links a:active { background: rgba(255, 255, 255, 0.04); }
 .nav-mobile-links a:active .nm-arrow { transform: translate(4px, -4px); }
 .nav-mobile-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
-.nav-mobile-links a.active { color: var(--accent); }
-.nav-mobile-links a.active .nm-index { color: var(--accent); }
-.nav-mobile-links a.active .nm-arrow { opacity: 1; color: var(--accent); }
+.nav-mobile-links a.active { color: #ffffff; }
+.nav-mobile-links a.active::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 2px; background: var(--accent); }
 
 /* "Updates" live dot — same pulse as the desktop nav */
 .nm-live { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
@@ -553,27 +546,26 @@ body.menu-open { overflow: hidden; }
 
 /* Footer — pinned CTA, socials, email */
 .nav-mobile-footer {
-  margin-top: auto; display: flex; flex-direction: column; gap: 20px; padding-top: 8px;
+  margin-top: auto; display: flex; flex-direction: column; gap: 16px; padding-top: 20px;
   opacity: 0; transform: translateY(14px);
   transition: opacity 0.4s ease, transform 0.55s cubic-bezier(.22, 1, .36, 1);
 }
 .nav-mobile-menu.open .nav-mobile-footer { opacity: 1; transform: translateY(0); transition-delay: 0.36s; }
 .nav-mobile-cta {
-  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px;
-  border-radius: 2px; background: var(--accent); color: #111111;
-  font-family: var(--font-body); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
-  box-shadow: 0 14px 32px -14px rgba(245, 197, 24, 0.6), 0 2px 8px rgba(0, 0, 0, 0.25);
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px;
+  border-radius: 8px; background: transparent; color: var(--accent); border: 1px solid rgba(245, 197, 24, 0.55);
+  font-family: var(--font-body); font-weight: 600; font-size: 15px;
   -webkit-tap-highlight-color: transparent;
   transition: background var(--transition), transform 0.2s ease;
 }
 .nav-mobile-cta .nm-arrow { width: 16px; height: 16px; opacity: 1; }
-.nav-mobile-cta:hover { background: var(--accent-dark); }
+.nav-mobile-cta:hover { background: rgba(245, 197, 24, 0.1); }
 .nav-mobile-cta:hover .nm-arrow { transform: translate(2px, -2px); }
 .nav-mobile-cta:active { transform: scale(0.98); }
 .nav-mobile-cta:focus-visible { outline: 2px solid var(--text-light); outline-offset: 3px; }
-.nav-mobile-socials { display: flex; justify-content: space-between; gap: 8px; }
+.nav-mobile-socials { display: flex; justify-content: center; gap: 10px; }
 .nav-mobile-socials a {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
   border: 1px solid var(--border-dark); color: var(--text-light-muted);
   -webkit-tap-highlight-color: transparent;
   transition: background var(--transition), color var(--transition), border-color var(--transition), transform 0.2s ease;
@@ -589,6 +581,23 @@ body.menu-open { overflow: hidden; }
 .nav-mobile-email:hover,
 .nav-mobile-email:focus-visible { color: var(--accent); outline: none; }
 .mobile-events-title { margin-top: 16px; }
+
+/* Mobile menu: "Grow With Soban" card under the links */
+.nav-mobile-grow {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; text-decoration: none;
+  background: rgba(245, 197, 24, 0.08); border: 1px solid rgba(245, 197, 24, 0.3); color: #ffffff;
+  opacity: 0; transform: translateY(10px); -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.4s ease, transform 0.55s cubic-bezier(.22, 1, .36, 1), background-color var(--transition);
+}
+.nav-mobile-menu.open .nav-mobile-grow { opacity: 1; transform: none; transition-delay: 0.3s; }
+.nmg-icons { display: flex; flex-shrink: 0; padding-left: 6px; }
+.nmg-icons img { width: 24px; height: 24px; object-fit: contain; margin-left: -6px; padding: 2px; border-radius: 50%; background: #1b1b1b; box-shadow: 0 0 0 2px #151515; }
+.nmg-text { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+.nmg-text small { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.nmg-text b { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.nav-mobile-grow .nm-arrow { opacity: 0.8; color: var(--accent); }
+.nav-mobile-grow:hover, .nav-mobile-grow:focus-visible { background: rgba(245, 197, 24, 0.14); outline: none; }
+.nav-mobile-grow:active { transform: scale(0.98); }
 
 /* Dropdown — What We Offer */
 .nav-dropdown-wrapper { position: relative; }
@@ -624,12 +633,12 @@ body.menu-open { overflow: hidden; }
   .logo-mark { padding-left: 8px; }
   .logo-line-1, .logo-line-2 { font-size: 12px; letter-spacing: 4px; }
   .nav-mobile-header { height: 68px; }
-  .nav-mobile-links a { min-height: 54px; }
+  .nav-mobile-links a { min-height: 50px; }
 }
 /* short phones (landscape / small iPhones): keep everything on one screen */
 @media (max-height: 640px) {
   .nav-mobile-links { padding-bottom: 20px; }
-  .nav-mobile-links a { min-height: 46px; font-size: 19px; }
+  .nav-mobile-links a { min-height: 44px; font-size: 18px; }
   .nav-mobile-footer { gap: 14px; }
 }
 
@@ -638,6 +647,7 @@ body.menu-open { overflow: hidden; }
   .nav-mobile-backdrop,
   .nav-mobile-links a,
   .nav-mobile-footer,
+  .nav-mobile-grow,
   .nav-mobile-close,
   .nav-hamburger span { transition: none; }
   .nm-live::after { animation: none; opacity: 0.35; }

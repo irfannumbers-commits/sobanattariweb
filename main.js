@@ -543,14 +543,17 @@
       <nav class="nav-mobile-links" aria-label="Main menu">
         ${MOBILE_LINKS.map(function (l, i) {
           return `<a href="${l.href}" data-nav="${l.nav}" onclick="closeMenu()">
-            <span class="nm-index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
             <span class="nm-label">${l.label}${l.live ? '<span class="nm-live" aria-hidden="true"></span>' : ''}</span>
-            ${ARROW_ICON}
           </a>`;
         }).join('')}
       </nav>
+      <a href="/grow/" class="nav-mobile-grow" data-nav="grow" onclick="closeMenu()">
+        <span class="nmg-icons" aria-hidden="true">${['facebook', 'instagram', 'youtube'].map(function (n) { return '<img src="/brand_assets/grow/' + n + '.webp" alt="" width="24" height="24" />'; }).join('')}</span>
+        <span class="nmg-text"><small>New &middot; In English</small><b>Grow With Soban</b></span>
+        ${ARROW_ICON}
+      </a>
       <div class="nav-mobile-footer">
-        <a href="${home}#book-session" class="nav-mobile-cta" onclick="closeMenu()">Book a Session${ARROW_ICON}</a>
+        <a href="${home}#book-session" class="nav-mobile-cta" onclick="closeMenu()">Book a Session</a>
         <div class="nav-mobile-socials">
           ${MOBILE_SOCIALS.map(function (s) {
             return `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.path}"/></svg></a>`;
