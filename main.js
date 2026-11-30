@@ -1690,7 +1690,7 @@
     details: '/seerat-mustafa-modern-science/',
     appearMs: 1200,      // button pops in
     autoOpenMs: 2200,    // first opening
-    stayMs: 7000         // how long it stays open each time
+    stayMs: 4000         // how long it stays open each time
   };
   (function bookBubble() {
     const path = location.pathname;
@@ -1788,13 +1788,13 @@
 
   // ---- Home page: "Grow With Soban" card drops in from the top ----
   // Sits just under the navbar (the book card lives bottom-left, so they never
-  // overlap), stays 8 seconds with a draining bar, pauses while hovered or
+  // overlap), stays 10 seconds with a draining bar, pauses while hovered or
   // touched, then slides away. No button brings it back; it shows again on
   // the next Home page load. Tapping the card opens /grow/.
   (function growBanner() {
     const path = location.pathname;
     if (path !== '/' && path !== '/index.html') return;
-    const STAY = 8000;
+    const STAY = 10000;
     const icons = ['facebook', 'instagram', 'youtube', 'tiktok', 'whatsapp'];
     const el = document.createElement('div');
     el.className = 'gwb';
