@@ -1783,6 +1783,64 @@
   })();
 
 
+  // ---- Home page: "Grow With Soban" card drops in from the top ----
+  // Sits just under the navbar (the book card lives bottom-left, so they never
+  // overlap), stays 8 seconds with a draining bar, pauses while hovered or
+  // touched, then slides away. No button brings it back; it shows again on
+  // the next Home page load. Tapping the card opens /grow/.
+  (function growBanner() {
+    const path = location.pathname;
+    if (path !== '/' && path !== '/index.html') return;
+    const STAY = 8000;
+    const icons = ['facebook', 'instagram', 'youtube', 'tiktok', 'whatsapp'];
+    const el = document.createElement('div');
+    el.className = 'gwb';
+    el.setAttribute('role', 'status');
+    el.innerHTML =
+      '<a class="gwb-card" href="/grow/">' +
+        '<span class="gwb-icons" aria-hidden="true">' + icons.map(function (n) {
+          return '<img src="/brand_assets/grow/' + n + '.webp" alt="" width="28" height="28" />';
+        }).join('') + '</span>' +
+        '<span class="gwb-text"><span class="gwb-kicker"><i aria-hidden="true"></i>Now live</span>' +
+          '<strong>Grow With Soban <em>in English</em></strong></span>' +
+        '<span class="gwb-go">Follow<span aria-hidden="true"> &rarr;</span></span>' +
+        '<span class="gwb-bar" aria-hidden="true"></span>' +
+      '</a>' +
+      '<button type="button" class="gwb-close" aria-label="Close">' +
+        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+
+    const bar = el.querySelector('.gwb-bar');
+    let timer = 0, left = STAY, startedAt = 0, gone = false;
+    function hide() {
+      if (gone) return;
+      gone = true; clearTimeout(timer);
+      el.classList.remove('is-in');
+      setTimeout(function () { el.remove(); }, 600);
+    }
+    function run() {
+      startedAt = Date.now();
+      bar.style.animationPlayState = 'running';
+      timer = setTimeout(hide, left);
+    }
+    function pause() {
+      if (gone || !startedAt) return;
+      clearTimeout(timer);
+      left = Math.max(1200, left - (Date.now() - startedAt));
+      startedAt = 0;
+      bar.style.animationPlayState = 'paused';
+    }
+    el.querySelector('.gwb-close').addEventListener('click', hide);
+    el.addEventListener('mouseenter', pause);
+    el.addEventListener('mouseleave', function () { if (!gone && !startedAt) run(); });
+    el.addEventListener('touchstart', function () { pause(); setTimeout(function () { if (!gone && !startedAt) run(); }, 2500); }, { passive: true });
+
+    setTimeout(function () {
+      document.body.appendChild(el);
+      bar.style.animationDuration = STAY + 'ms';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); run(); }); });
+    }, 700);
+  })();
+
   // ---- Home page: small notifications (none active) ----
   const HOME_NOTES = [];
   (function homeNotes() {
