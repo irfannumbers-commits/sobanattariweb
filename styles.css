@@ -5195,7 +5195,7 @@ h1[lang="ur"], h4[lang="ur"] { font-weight: 700; line-height: 1.5; }
 .gwb-card:hover .gwb-go { background: #ffd84a; }
 .gwb-card:active .gwb-go { transform: scale(0.98); }
 .gwb-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.gwb-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); transform-origin: left; animation: gwbDrain 10s linear forwards; animation-play-state: paused; }
+.gwb-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); transform-origin: left; animation: gwbDrain 5s linear forwards; animation-play-state: paused; }
 @keyframes gwbDrain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 .gwb-close { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
   background: rgba(255, 255, 255, 0.12); color: #ffffff; transition: background-color 0.2s ease; }
@@ -5264,50 +5264,47 @@ h1[lang="ur"], h4[lang="ur"] { font-weight: 700; line-height: 1.5; }
 .gw-grid li:nth-child(4) .gw-logo { animation-delay: -1.5s; } .gw-grid li:nth-child(5) .gw-logo { animation-delay: -2s; } .gw-grid li:nth-child(6) .gw-logo { animation-delay: -2.5s; }
 @keyframes gwFloat { 50% { transform: translateY(-4px); } }
 .gw-logo img { width: 48px; height: 48px; object-fit: contain; }
-.gw-tick { position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #22c55e; color: #ffffff;
-  border: 3px solid #141414; transform: scale(0); transition: transform 0.35s cubic-bezier(.2, 1.6, .4, 1); }
 .gw-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
 .gw-btn { width: 100%; max-width: 160px; padding: 9px 10px; border-radius: 999px; background: var(--c); color: #ffffff; font-size: 14px; font-weight: 800;
   box-shadow: 0 8px 18px -10px var(--c); transition: background-color 0.2s ease; }
 .gw-tile[data-k="tiktok"] .gw-btn { background: #111111; box-shadow: inset 3px 0 0 #25F4EE, inset -3px 0 0 #FE2C55, 0 8px 18px -10px #FE2C55; }
 .gw-tile[data-k="instagram"] .gw-btn { background: linear-gradient(90deg, #F58529, #DD2A7B, #8134AF); }
-.gw-tile.is-done { border-color: rgba(34, 197, 94, 0.55); }
-.gw-tile.is-done .gw-tick { transform: scale(1); }
-.gw-tile.is-done .gw-btn { background: rgba(34, 197, 94, 0.15); color: #4ade80; box-shadow: inset 0 0 0 1.5px rgba(34, 197, 94, 0.6); }
-.gw-tile.is-done .gw-logo { animation: none; }
 
-.gw-done-row { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); }
-.gw-dots { display: flex; gap: 6px; }
-.gw-dot { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #ffffff; filter: grayscale(1); opacity: 0.25; transition: opacity 0.3s ease, filter 0.3s ease, transform 0.35s cubic-bezier(.2, 1.6, .4, 1); }
-.gw-dot img { width: 16px; height: 16px; object-fit: contain; }
-.gw-dot.on { filter: none; opacity: 1; transform: scale(1.12); }
-.gw-count { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--accent); min-width: 32px; }
 
-.gw-burst { position: fixed; z-index: 996; width: 0; height: 0; pointer-events: none; }
-.gw-burst i { position: absolute; width: 8px; height: 8px; border-radius: 2px; animation: gwPop 0.8s cubic-bezier(.2, .8, .3, 1) forwards; }
-@keyframes gwPop { from { transform: translate(0, 0) rotate(0); opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
 
-.gw-toast { position: fixed; z-index: 995; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100vw - 24px));
-  display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 16px; text-align: left; font-size: 15px; font-weight: 600; color: #ffffff;
-  background: #1c1c1c; border: 1px solid rgba(245, 197, 24, 0.5); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.8);
-  opacity: 0; pointer-events: none; transform: translate(-50%, 24px); transition: opacity 0.3s ease, transform 0.45s cubic-bezier(.2, 1.3, .35, 1); }
-.gw-toast.is-in { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
-.gw-toast > span { flex: 1; }
-.gw-toast-go { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: var(--accent); color: #111111; font-weight: 800; text-decoration: none; white-space: nowrap; }
-.gw-toast-go img { width: 24px; height: 24px; padding: 2px; border-radius: 50%; background: #ffffff; object-fit: contain; }
-.gw-toast-go:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 
 .gw-col > * { animation: gwsIn 0.6s cubic-bezier(.2, .8, .2, 1) both; }
 .gw-col > :nth-child(2) { animation-delay: 0.08s; } .gw-col > :nth-child(3) { animation-delay: 0.16s; } .gw-col > :nth-child(5) { animation-delay: 0.7s; }
-.gw-col > .gw-toast { animation: none; }
-.gw-grid li { animation: gwsIn 0.5s cubic-bezier(.2, 1.2, .35, 1) both; }
+.gw-col > .gw-grid li { animation: gwsIn 0.5s cubic-bezier(.2, 1.2, .35, 1) both; }
 .gw-grid li:nth-child(1) { animation-delay: 0.22s; } .gw-grid li:nth-child(2) { animation-delay: 0.3s; } .gw-grid li:nth-child(3) { animation-delay: 0.38s; }
 .gw-grid li:nth-child(4) { animation-delay: 0.46s; } .gw-grid li:nth-child(5) { animation-delay: 0.54s; } .gw-grid li:nth-child(6) { animation-delay: 0.62s; }
 @keyframes gwsIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
 @media (min-width: 700px) { .gw-col { max-width: 640px; } .gw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
-@media (max-width: 360px) { .gw-tile { padding: 14px 8px 12px; } .gw-logo { width: 62px; height: 62px; } .gw-logo img { width: 40px; height: 40px; } .gw-name { font-size: 15px; } .gw-dot { width: 22px; height: 22px; } .gw-dot img { width: 13px; height: 13px; } }
+@media (max-width: 360px) { .gw-tile { padding: 14px 8px 12px; } .gw-logo { width: 62px; height: 62px; } .gw-logo img { width: 40px; height: 40px; } .gw-name { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) {
   .gw-avatar::before, .gw-tap svg, .gw-logo, .gw-live i { animation: none; }
   .gw-col > *, .gw-grid li { animation: none; }
-  .gw-burst { display: none; }
-}
+  }
+
+/* /grow/: tap feedback, button shine, share */
+.gw-tile { overflow: hidden; }
+.gw-ripple { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none;
+  background: var(--c); opacity: 0.45; transform: scale(0); animation: gwRipple 0.65s ease-out forwards; }
+@keyframes gwRipple { to { transform: scale(18); opacity: 0; } }
+.gw-btn { position: relative; overflow: hidden; }
+.gw-btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg); animation: gwShine 4.5s ease-in-out infinite; }
+.gw-grid li:nth-child(2) .gw-btn::after { animation-delay: 0.6s; } .gw-grid li:nth-child(3) .gw-btn::after { animation-delay: 1.2s; }
+.gw-grid li:nth-child(4) .gw-btn::after { animation-delay: 1.8s; } .gw-grid li:nth-child(5) .gw-btn::after { animation-delay: 2.4s; } .gw-grid li:nth-child(6) .gw-btn::after { animation-delay: 3s; }
+@keyframes gwShine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+.gw-tile.is-opening .gw-logo { animation: gwPulse 0.5s ease; }
+@keyframes gwPulse { 40% { transform: scale(1.12); } }
+.gw-avatar img { box-shadow: 0 0 60px -10px rgba(245, 197, 24, 0.5); }
+.gw-share { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.gw-share p { margin: 0 0 12px; font-size: 15px; color: rgba(255, 255, 255, 0.7) !important; }
+.gw-share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--accent); border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--accent); font: 700 15px var(--font-body); transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+.gw-share-btn:hover { background: var(--accent); color: #111111; }
+.gw-share-btn:active { transform: scale(0.97); }
+.gw-share-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .gw-btn::after, .gw-ripple { animation: none; display: none; } .gw-tile.is-opening .gw-logo { animation: none; } }

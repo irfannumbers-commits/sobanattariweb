@@ -1688,9 +1688,7 @@
     text: 'Get your copy today. <b class="bkb-price">Rs. 500</b>',
     register: 'https://forms.gle/jwZgS352GqtLy6Gr8',
     details: '/seerat-mustafa-modern-science/',
-    appearMs: 1200,      // button pops in
-    autoOpenMs: 2200,    // first opening
-    stayMs: 4000         // how long it stays open each time
+    stayMs: 5000         // how long it stays open each time
   };
   (function bookBubble() {
     const path = location.pathname;
@@ -1777,17 +1775,24 @@
     panel.addEventListener('focusout', resume);
     panel.addEventListener('touchstart', function () { pause(); setTimeout(resume, 2500); }, { passive: true });
 
-    setTimeout(function () {
+    // The "Grow With Soban" card goes first; the book button and card appear
+    // once it has shrunk into its corner pill (it sends 'gwb:done'). The
+    // fallback covers the case where that card never runs.
+    let started = false;
+    function start() {
+      if (started) return;
+      started = true;
       document.body.appendChild(root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
-      // opens by itself every time the Home page loads, then folds back
-      setTimeout(open, BOOK_BUBBLE.autoOpenMs - BOOK_BUBBLE.appearMs);
-    }, BOOK_BUBBLE.appearMs);
+      setTimeout(open, 500);
+    }
+    document.addEventListener('gwb:done', function () { setTimeout(start, 350); }, { once: true });
+    setTimeout(start, 9000);
   })();
 
 
   // ---- Home page: "Grow With Soban" card ----
-  // Drops in under the navbar for 10 seconds (draining bar, pauses while
+  // Drops in under the navbar for 5 seconds (draining bar, pauses while
   // hovered or touched). When time runs out or ✕ is pressed it shrinks into a
   // small pill in the bottom-right corner (the book button is bottom-left),
   // which stays for the rest of the visit and opens /grow/. Shown on every
@@ -1795,7 +1800,7 @@
   (function growBanner() {
     const path = location.pathname;
     if (path !== '/' && path !== '/index.html') return;
-    const STAY = 10000;
+    const STAY = 5000;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const logos = ['facebook', 'instagram', 'whatsapp', 'youtube', 'tiktok', 'linkedin'];
     const img = function (n, size) { return '<img src="/brand_assets/grow/' + n + '.webp" alt="" width="' + size + '" height="' + size + '" />'; };
@@ -1827,6 +1832,7 @@
     let timer = 0, left = STAY, startedAt = 0, done = false;
 
     function showPill() {
+      document.dispatchEvent(new Event('gwb:done'));
       document.body.appendChild(pill);
       requestAnimationFrame(function () { requestAnimationFrame(function () { pill.classList.add('is-in'); }); });
     }
@@ -1861,79 +1867,39 @@
     }, 700);
   })();
 
-  // ---- /grow/: app tiles — tap the apps you use ----
-  // Each tile opens its app in a new tab. A tapped tile gets a green tick, a
-  // small confetti pop, and its logo lights up in the row of dots (kept in
-  // this browser). Coming back to the tab shows the next app to follow.
+  // ---- /grow/: app tiles — tap feedback and sharing ----
+  // Each tile opens its app in a new tab. Tapping gives a ripple and a short
+  // "Opening…" on the button; nothing is stored or counted. "Share with
+  // friends" uses the phone's share sheet, or WhatsApp where that isn't there.
   (function growTiles() {
     const grid = document.querySelector('.gw-grid');
     if (!grid) return;
-    const KEY = 'gws-followed';
-    const tiles = Array.prototype.slice.call(grid.querySelectorAll('.gw-tile'));
-    const total = tiles.length;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let saved = [];
-    try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
-    const done = new Set(saved.filter(function (k) { return tiles.some(function (t) { return t.dataset.k === k; }); }));
-    const count = document.querySelector('.gw-count');
-    const toast = document.querySelector('.gw-toast');
-    let away = false;
-
-    function render() {
-      tiles.forEach(function (t) {
-        const on = done.has(t.dataset.k);
-        t.classList.toggle('is-done', on);
-        t.querySelector('.gw-btn-label').textContent = on ? 'Done' : t.dataset.cta;
-        const dot = document.querySelector('.gw-dot[data-k="' + t.dataset.k + '"]');
-        if (dot) dot.classList.toggle('on', on);
+    try { localStorage.removeItem('gws-followed'); } catch (e) { /* ignore */ }
+    grid.querySelectorAll('.gw-tile').forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        const r = t.getBoundingClientRect();
+        const ring = document.createElement('span');
+        ring.className = 'gw-ripple';
+        ring.style.left = ((e.clientX || r.left + r.width / 2) - r.left) + 'px';
+        ring.style.top = ((e.clientY || r.top + r.height / 2) - r.top) + 'px';
+        t.appendChild(ring);
+        setTimeout(function () { ring.remove(); }, 700);
+        const label = t.querySelector('.gw-btn-label');
+        label.textContent = 'Opening…';
+        t.classList.add('is-opening');
+        setTimeout(function () { label.textContent = t.dataset.cta; t.classList.remove('is-opening'); }, 1600);
       });
-      count.textContent = done.size + '/' + total;
-    }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(Array.from(done))); } catch (e) { /* private mode */ } }
-    function burst(x, y, n) {
-      if (reduce) return;
-      const box = document.createElement('div');
-      box.className = 'gw-burst';
-      box.style.left = x + 'px'; box.style.top = y + 'px';
-      const colours = ['#F5C518', '#25D366', '#E1306C', '#1877F2', '#FF0000', '#ffffff'];
-      for (let i = 0; i < n; i++) {
-        const p = document.createElement('i');
-        const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 70;
-        p.style.background = colours[i % colours.length];
-        p.style.setProperty('--x', Math.cos(a) * d + 'px');
-        p.style.setProperty('--y', Math.sin(a) * d - 20 + 'px');
-        p.style.setProperty('--r', (Math.random() * 540 - 270) + 'deg');
-        box.appendChild(p);
-      }
-      document.body.appendChild(box);
-      setTimeout(function () { box.remove(); }, 900);
-    }
-    function nextTile() { return tiles.filter(function (t) { return !done.has(t.dataset.k); })[0] || null; }
-    function showToast() {
-      const next = nextTile();
-      if (next) {
-        toast.innerHTML = '<span>Next app</span><a class="gw-toast-go" href="' + next.href + '" target="_blank" rel="noopener">' +
-          '<img src="/brand_assets/grow/' + next.dataset.k + '.webp" alt="" width="24" height="24" />' +
-          next.querySelector('.gw-name').textContent + ' &rarr;</a>';
-        toast.querySelector('.gw-toast-go').addEventListener('click', function () { mark(next); toast.classList.remove('is-in'); });
+    });
+    const share = document.querySelector('.gw-share-btn');
+    if (share) share.addEventListener('click', function () {
+      const url = 'https://www.sobanattari.com/grow/';
+      const text = 'Grow With Soban, now in English. Follow on your favourite app:';
+      if (navigator.share) {
+        navigator.share({ title: 'Grow With Soban', text: text, url: url }).catch(function () { /* cancelled */ });
       } else {
-        toast.innerHTML = '<span>JazakAllah! Thank you for joining on every app.</span>';
-        const r = toast.getBoundingClientRect();
-        burst(r.left + r.width / 2, r.top, 26);
+        window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
       }
-      toast.classList.add('is-in');
-      clearTimeout(toast._t); toast._t = setTimeout(function () { toast.classList.remove('is-in'); }, 6000);
-    }
-    function mark(t) {
-      const fresh = !done.has(t.dataset.k);
-      done.add(t.dataset.k); save(); render(); away = true;
-      if (fresh) { const r = t.querySelector('.gw-logo').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 16); }
-    }
-    tiles.forEach(function (t) { t.addEventListener('click', function () { mark(t); }); });
-    function back() { if (away && !document.hidden) { away = false; showToast(); } }
-    document.addEventListener('visibilitychange', back);
-    window.addEventListener('focus', back);
-    render();
+    });
   })();
 
   // ---- Home page: small notifications (none active) ----
