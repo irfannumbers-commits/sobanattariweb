@@ -17,6 +17,18 @@
     { "source": "/brand_assets/deeni-tulba-and-ai-bg(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
   ],
   "redirects": [
+    { "source": "/ig", "destination": "https://www.instagram.com/grow.withsoban/", "permanent": false },
+    { "source": "/ig/", "destination": "https://www.instagram.com/grow.withsoban/", "permanent": false },
+    { "source": "/fb", "destination": "https://www.facebook.com/profile.php?id=61596654652304", "permanent": false },
+    { "source": "/fb/", "destination": "https://www.facebook.com/profile.php?id=61596654652304", "permanent": false },
+    { "source": "/yt", "destination": "https://www.youtube.com/@growwithsoban", "permanent": false },
+    { "source": "/yt/", "destination": "https://www.youtube.com/@growwithsoban", "permanent": false },
+    { "source": "/wa", "destination": "https://whatsapp.com/channel/0029VbE1uko7oQhbpzwqcD1Z", "permanent": false },
+    { "source": "/wa/", "destination": "https://whatsapp.com/channel/0029VbE1uko7oQhbpzwqcD1Z", "permanent": false },
+    { "source": "/tiktok", "destination": "https://www.tiktok.com/@grow.withsoban", "permanent": false },
+    { "source": "/tiktok/", "destination": "https://www.tiktok.com/@grow.withsoban", "permanent": false },
+    { "source": "/linkedin", "destination": "https://www.linkedin.com/in/sobanattari/", "permanent": false },
+    { "source": "/linkedin/", "destination": "https://www.linkedin.com/in/sobanattari/", "permanent": false },
     { "source": "/growwithsoban", "destination": "/grow/", "permanent": false },
     { "source": "/grow-qr", "destination": "/grow/?utm_source=qr&utm_medium=print&utm_campaign=growwithsoban", "permanent": false },
     { "source": "/english", "destination": "/grow/", "permanent": false },

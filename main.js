@@ -1894,14 +1894,28 @@
     // Phones that can share files send both; others share the caption, or
     // open WhatsApp with it. "Copy all links" copies the same caption.
     const CARD = '/brand_assets/grow/grow-with-soban-links-card.jpg';
-    const caption = (function () {
-      const lines = ['*Grow With Soban — in English*', 'Soban Attari’s talks, now in English. Follow on your favourite app:', ''];
-      grid.querySelectorAll('.gw-tile').forEach(function (t) {
-        lines.push(t.querySelector('.gw-name').textContent + ': ' + t.href);
-      });
-      lines.push('', 'All links in one place: https://www.sobanattari.com/grow/');
-      return lines.join('\n');
-    })();
+    const caption = [
+      '\u{1F31F} *Grow With Soban \u2014 in English* \u{1F31F}',
+      'Soban Attari\u2019s talks, now in English! \u{1F399}\uFE0F',
+      '',
+      '\u{1F447} *Follow on your favourite app:*',
+      '',
+      '\u{1F4F8} *Instagram*', 'sobanattari.com/ig',
+      '',
+      '\u{1F44D} *Facebook*', 'sobanattari.com/fb',
+      '',
+      '\u25B6\uFE0F *YouTube*', 'sobanattari.com/yt',
+      '',
+      '\u{1F4AC} *WhatsApp Channel*', 'sobanattari.com/wa',
+      '',
+      '\u{1F3B5} *TikTok*', 'sobanattari.com/tiktok',
+      '',
+      '\u{1F4BC} *LinkedIn*', 'sobanattari.com/linkedin',
+      '',
+      '\u2728 *All links in one place:*', 'sobanattari.com/grow',
+      '',
+      'Share with your friends \u{1F91D}'
+    ].join('\n');
     let cardFile = null;
     function loadCard() {
       if (cardFile || !window.fetch || !window.File) return Promise.resolve(cardFile);
