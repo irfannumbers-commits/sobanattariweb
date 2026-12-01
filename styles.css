@@ -5323,3 +5323,8 @@ h1[lang="ur"], h4[lang="ur"] { font-weight: 700; line-height: 1.5; }
   .gw-blob, .gw-avatar::before, .gw-tap svg, .gw-live i, .gw-tile::before, .gw-ripple, .gw-col > *, .gw-grid li, .gw-tile.is-opening .gw-logo { animation: none; }
   .gw-tile::before, .gw-ripple { display: none; }
 }
+.gw-share { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.gw-copy-btn { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer; background: transparent; color: rgba(255, 255, 255, 0.75); font: 600 14px var(--font-body); text-decoration: underline; text-underline-offset: 4px; transition: color 0.2s ease; }
+.gw-copy-btn:hover { color: #ffffff; }
+.gw-copy-btn.is-copied { color: #4ade80; text-decoration: none; }
+.gw-copy-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
