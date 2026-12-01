@@ -1890,15 +1890,46 @@
         setTimeout(function () { label.textContent = t.dataset.cta; t.classList.remove('is-opening'); }, 1600);
       });
     });
+    // Share: the links card image + a caption with every channel link.
+    // Phones that can share files send both; others share the caption, or
+    // open WhatsApp with it. "Copy all links" copies the same caption.
+    const CARD = '/brand_assets/grow/grow-with-soban-links-card.jpg';
+    const caption = (function () {
+      const lines = ['*Grow With Soban — in English*', 'Soban Attari’s talks, now in English. Follow on your favourite app:', ''];
+      grid.querySelectorAll('.gw-tile').forEach(function (t) {
+        lines.push(t.querySelector('.gw-name').textContent + ': ' + t.href);
+      });
+      lines.push('', 'All links in one place: https://www.sobanattari.com/grow/');
+      return lines.join('\n');
+    })();
+    let cardFile = null;
+    function loadCard() {
+      if (cardFile || !window.fetch || !window.File) return Promise.resolve(cardFile);
+      return fetch(CARD).then(function (r) { return r.blob(); }).then(function (b) {
+        cardFile = new File([b], 'grow-with-soban.jpg', { type: 'image/jpeg' }); return cardFile;
+      }).catch(function () { return null; });
+    }
     const share = document.querySelector('.gw-share-btn');
-    if (share) share.addEventListener('click', function () {
-      const url = 'https://www.sobanattari.com/grow/';
-      const text = 'Grow With Soban, now in English. Follow on your favourite app:';
-      if (navigator.share) {
-        navigator.share({ title: 'Grow With Soban', text: text, url: url }).catch(function () { /* cancelled */ });
-      } else {
-        window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
-      }
+    if (share) {
+      share.addEventListener('pointerenter', loadCard, { once: true });
+      share.addEventListener('touchstart', loadCard, { once: true, passive: true });
+      share.addEventListener('click', function () {
+        if (!navigator.share) { window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank', 'noopener'); return; }
+        loadCard().then(function (file) {
+          const data = { title: 'Grow With Soban', text: caption };
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
+          return navigator.share(data);
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank', 'noopener');
+        });
+      });
+    }
+    const copy = document.querySelector('.gw-copy-btn');
+    if (copy) copy.addEventListener('click', function () {
+      const done = function () { copy.textContent = 'Copied!'; copy.classList.add('is-copied'); setTimeout(function () { copy.textContent = 'Copy all links'; copy.classList.remove('is-copied'); }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(caption).then(done, function () {});
+      else { const ta = document.createElement('textarea'); ta.value = caption; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ } ta.remove(); }
     });
   })();
 
