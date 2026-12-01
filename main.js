@@ -1861,57 +1861,78 @@
     }, 700);
   })();
 
-  // ---- /grow/: track which channels were followed, welcome visitors back ----
-  // Each link opens in a new tab. Tapping one marks it "Opened" (kept in this
-  // browser), the counter updates and the next channel is highlighted. When the
-  // visitor comes back to this tab, a small note shows what's left.
-  (function growFollowFlow() {
-    const list = document.querySelector('.gws-list');
-    if (!list) return;
+  // ---- /grow/: app tiles — tap the apps you use ----
+  // Each tile opens its app in a new tab. A tapped tile gets a green tick, a
+  // small confetti pop, and its logo lights up in the row of dots (kept in
+  // this browser). Coming back to the tab shows the next app to follow.
+  (function growTiles() {
+    const grid = document.querySelector('.gw-grid');
+    if (!grid) return;
     const KEY = 'gws-followed';
-    const rows = Array.prototype.slice.call(list.querySelectorAll('.gws-row'));
-    const total = rows.length;
+    const tiles = Array.prototype.slice.call(grid.querySelectorAll('.gw-tile'));
+    const total = tiles.length;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
-    const done = new Set(saved.filter(function (h) { return rows.some(function (r) { return r.href === h; }); }));
-    const count = document.querySelector('.gws-count');
-    const fill = document.querySelector('.gws-progress i');
-    const toast = document.querySelector('.gws-toast');
-    let awayFrom = null;
+    const done = new Set(saved.filter(function (k) { return tiles.some(function (t) { return t.dataset.k === k; }); }));
+    const count = document.querySelector('.gw-count');
+    const toast = document.querySelector('.gw-toast');
+    let away = false;
 
     function render() {
-      let next = null;
-      rows.forEach(function (r) {
-        const on = done.has(r.href);
-        r.classList.toggle('is-done', on);
-        r.querySelector('.gws-go-label').textContent = on ? 'Opened' : r.dataset.cta;
-        if (!on && !next) next = r;
-        r.classList.remove('is-next');
+      tiles.forEach(function (t) {
+        const on = done.has(t.dataset.k);
+        t.classList.toggle('is-done', on);
+        t.querySelector('.gw-btn-label').textContent = on ? 'Done' : t.dataset.cta;
+        const dot = document.querySelector('.gw-dot[data-k="' + t.dataset.k + '"]');
+        if (dot) dot.classList.toggle('on', on);
       });
-      if (next && done.size) next.classList.add('is-next');
-      count.textContent = done.size + ' of ' + total;
-      fill.style.transform = 'scaleX(' + (done.size / total) + ')';
-      return next;
+      count.textContent = done.size + '/' + total;
     }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(Array.from(done))); } catch (e) { /* private mode */ } }
-
-    rows.forEach(function (r) {
-      r.addEventListener('click', function () { done.add(r.href); save(); awayFrom = r; render(); });
-    });
-    function welcomeBack() {
-      if (!awayFrom || document.hidden) return;
-      awayFrom = null;
-      const next = render();
-      toast.innerHTML = next
-        ? '<span>Welcome back! <b>' + done.size + ' of ' + total + '</b> done.</span><a href="' + next.href + '" target="_blank" rel="noopener" class="gws-toast-go">Next: ' + next.querySelector('.gws-t b').textContent + ' &rarr;</a>'
-        : '<span><b>JazakAllah!</b> You have opened all ' + total + ' channels.</span>';
-      const go = toast.querySelector('.gws-toast-go');
-      if (go) go.addEventListener('click', function () { done.add(next.href); save(); awayFrom = next; render(); toast.classList.remove('is-in'); });
-      toast.classList.add('is-in');
-      clearTimeout(toast._t); toast._t = setTimeout(function () { toast.classList.remove('is-in'); }, 7000);
+    function burst(x, y, n) {
+      if (reduce) return;
+      const box = document.createElement('div');
+      box.className = 'gw-burst';
+      box.style.left = x + 'px'; box.style.top = y + 'px';
+      const colours = ['#F5C518', '#25D366', '#E1306C', '#1877F2', '#FF0000', '#ffffff'];
+      for (let i = 0; i < n; i++) {
+        const p = document.createElement('i');
+        const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 70;
+        p.style.background = colours[i % colours.length];
+        p.style.setProperty('--x', Math.cos(a) * d + 'px');
+        p.style.setProperty('--y', Math.sin(a) * d - 20 + 'px');
+        p.style.setProperty('--r', (Math.random() * 540 - 270) + 'deg');
+        box.appendChild(p);
+      }
+      document.body.appendChild(box);
+      setTimeout(function () { box.remove(); }, 900);
     }
-    document.addEventListener('visibilitychange', welcomeBack);
-    window.addEventListener('focus', welcomeBack);
+    function nextTile() { return tiles.filter(function (t) { return !done.has(t.dataset.k); })[0] || null; }
+    function showToast() {
+      const next = nextTile();
+      if (next) {
+        toast.innerHTML = '<span>Next app</span><a class="gw-toast-go" href="' + next.href + '" target="_blank" rel="noopener">' +
+          '<img src="/brand_assets/grow/' + next.dataset.k + '.webp" alt="" width="24" height="24" />' +
+          next.querySelector('.gw-name').textContent + ' &rarr;</a>';
+        toast.querySelector('.gw-toast-go').addEventListener('click', function () { mark(next); toast.classList.remove('is-in'); });
+      } else {
+        toast.innerHTML = '<span>JazakAllah! Thank you for joining on every app.</span>';
+        const r = toast.getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top, 26);
+      }
+      toast.classList.add('is-in');
+      clearTimeout(toast._t); toast._t = setTimeout(function () { toast.classList.remove('is-in'); }, 6000);
+    }
+    function mark(t) {
+      const fresh = !done.has(t.dataset.k);
+      done.add(t.dataset.k); save(); render(); away = true;
+      if (fresh) { const r = t.querySelector('.gw-logo').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 16); }
+    }
+    tiles.forEach(function (t) { t.addEventListener('click', function () { mark(t); }); });
+    function back() { if (away && !document.hidden) { away = false; showToast(); } }
+    document.addEventListener('visibilitychange', back);
+    window.addEventListener('focus', back);
     render();
   })();
 
