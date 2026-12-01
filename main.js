@@ -1786,62 +1786,133 @@
   })();
 
 
-  // ---- Home page: "Grow With Soban" card drops in from the top ----
-  // Sits just under the navbar (the book card lives bottom-left, so they never
-  // overlap), stays 10 seconds with a draining bar, pauses while hovered or
-  // touched, then slides away. No button brings it back; it shows again on
-  // the next Home page load. Tapping the card opens /grow/.
+  // ---- Home page: "Grow With Soban" card ----
+  // Drops in under the navbar for 10 seconds (draining bar, pauses while
+  // hovered or touched). When time runs out or ✕ is pressed it shrinks into a
+  // small pill in the bottom-right corner (the book button is bottom-left),
+  // which stays for the rest of the visit and opens /grow/. Shown on every
+  // Home page load; nowhere else.
   (function growBanner() {
     const path = location.pathname;
     if (path !== '/' && path !== '/index.html') return;
     const STAY = 10000;
-    const icons = ['facebook', 'instagram', 'youtube', 'tiktok', 'whatsapp'];
-    const el = document.createElement('div');
-    el.className = 'gwb';
-    el.setAttribute('role', 'status');
-    el.innerHTML =
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const logos = ['facebook', 'instagram', 'whatsapp', 'youtube', 'tiktok', 'linkedin'];
+    const img = function (n, size) { return '<img src="/brand_assets/grow/' + n + '.webp" alt="" width="' + size + '" height="' + size + '" />'; };
+
+    const card = document.createElement('div');
+    card.className = 'gwb';
+    card.setAttribute('role', 'status');
+    card.innerHTML =
       '<a class="gwb-card" href="/grow/">' +
-        '<span class="gwb-icons" aria-hidden="true">' + icons.map(function (n) {
-          return '<img src="/brand_assets/grow/' + n + '.webp" alt="" width="28" height="28" />';
-        }).join('') + '</span>' +
-        '<span class="gwb-text"><span class="gwb-kicker"><i aria-hidden="true"></i>Now live</span>' +
-          '<strong>Grow With Soban <em>in English</em></strong></span>' +
-        '<span class="gwb-go">Follow<span aria-hidden="true"> &rarr;</span></span>' +
+        '<span class="gwb-kicker"><i aria-hidden="true"></i>Now live &middot; New channels</span>' +
+        '<strong class="gwb-title">Grow With Soban <em>in English</em></strong>' +
+        '<span class="gwb-sub">Soban Attari&rsquo;s talks, now in English. Follow on your favourite app.</span>' +
+        '<span class="gwb-logos" aria-hidden="true">' + logos.map(function (n) { return img(n, 34); }).join('') + '</span>' +
+        '<span class="gwb-go">Follow now<span aria-hidden="true"> &rarr;</span></span>' +
         '<span class="gwb-bar" aria-hidden="true"></span>' +
       '</a>' +
-      '<button type="button" class="gwb-close" aria-label="Close">' +
+      '<button type="button" class="gwb-close" aria-label="Minimise">' +
         '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 
-    const bar = el.querySelector('.gwb-bar');
-    let timer = 0, left = STAY, startedAt = 0, gone = false;
-    function hide() {
-      if (gone) return;
-      gone = true; clearTimeout(timer);
-      el.classList.remove('is-in');
-      setTimeout(function () { el.remove(); }, 600);
+    const pill = document.createElement('a');
+    pill.className = 'gwf';
+    pill.href = '/grow/';
+    pill.setAttribute('aria-label', 'Grow With Soban: English channels');
+    pill.innerHTML =
+      '<span class="gwf-logos" aria-hidden="true">' + ['instagram', 'youtube'].map(function (n) { return img(n, 22); }).join('') + '</span>' +
+      '<span class="gwf-text"><small><i aria-hidden="true"></i>In English</small><b>Grow With Soban</b></span>';
+
+    const bar = card.querySelector('.gwb-bar');
+    let timer = 0, left = STAY, startedAt = 0, done = false;
+
+    function showPill() {
+      document.body.appendChild(pill);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { pill.classList.add('is-in'); }); });
     }
-    function run() {
-      startedAt = Date.now();
-      bar.style.animationPlayState = 'running';
-      timer = setTimeout(hide, left);
+    function minimise() {
+      if (done) return;
+      done = true; clearTimeout(timer);
+      if (reduce) { card.remove(); showPill(); return; }
+      // shrink toward the bottom-right corner, where the pill appears
+      const r = card.getBoundingClientRect();
+      const dx = (window.innerWidth - 90) - (r.left + r.width / 2);
+      const dy = (window.innerHeight - 40) - (r.top + r.height / 2);
+      card.style.transition = 'transform 0.6s cubic-bezier(.5, 0, .2, 1), opacity 0.6s ease';
+      card.style.transform = 'translate(calc(-50% + ' + dx + 'px), ' + dy + 'px) scale(0.2)';
+      card.style.opacity = '0';
+      setTimeout(function () { card.remove(); showPill(); }, 520);
     }
+    function run() { startedAt = Date.now(); bar.style.animationPlayState = 'running'; timer = setTimeout(minimise, left); }
     function pause() {
-      if (gone || !startedAt) return;
-      clearTimeout(timer);
-      left = Math.max(1200, left - (Date.now() - startedAt));
-      startedAt = 0;
+      if (done || !startedAt) return;
+      clearTimeout(timer); left = Math.max(1500, left - (Date.now() - startedAt)); startedAt = 0;
       bar.style.animationPlayState = 'paused';
     }
-    el.querySelector('.gwb-close').addEventListener('click', hide);
-    el.addEventListener('mouseenter', pause);
-    el.addEventListener('mouseleave', function () { if (!gone && !startedAt) run(); });
-    el.addEventListener('touchstart', function () { pause(); setTimeout(function () { if (!gone && !startedAt) run(); }, 2500); }, { passive: true });
+    card.querySelector('.gwb-close').addEventListener('click', minimise);
+    card.addEventListener('mouseenter', pause);
+    card.addEventListener('mouseleave', function () { if (!done && !startedAt) run(); });
+    card.addEventListener('touchstart', function () { pause(); setTimeout(function () { if (!done && !startedAt) run(); }, 2500); }, { passive: true });
 
     setTimeout(function () {
-      document.body.appendChild(el);
+      document.body.appendChild(card);
       bar.style.animationDuration = STAY + 'ms';
-      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); run(); }); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { card.classList.add('is-in'); run(); }); });
     }, 700);
+  })();
+
+  // ---- /grow/: track which channels were followed, welcome visitors back ----
+  // Each link opens in a new tab. Tapping one marks it "Opened" (kept in this
+  // browser), the counter updates and the next channel is highlighted. When the
+  // visitor comes back to this tab, a small note shows what's left.
+  (function growFollowFlow() {
+    const list = document.querySelector('.gws-list');
+    if (!list) return;
+    const KEY = 'gws-followed';
+    const rows = Array.prototype.slice.call(list.querySelectorAll('.gws-row'));
+    const total = rows.length;
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
+    const done = new Set(saved.filter(function (h) { return rows.some(function (r) { return r.href === h; }); }));
+    const count = document.querySelector('.gws-count');
+    const fill = document.querySelector('.gws-progress i');
+    const toast = document.querySelector('.gws-toast');
+    let awayFrom = null;
+
+    function render() {
+      let next = null;
+      rows.forEach(function (r) {
+        const on = done.has(r.href);
+        r.classList.toggle('is-done', on);
+        r.querySelector('.gws-go-label').textContent = on ? 'Opened' : r.dataset.cta;
+        if (!on && !next) next = r;
+        r.classList.remove('is-next');
+      });
+      if (next && done.size) next.classList.add('is-next');
+      count.textContent = done.size + ' of ' + total;
+      fill.style.transform = 'scaleX(' + (done.size / total) + ')';
+      return next;
+    }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(Array.from(done))); } catch (e) { /* private mode */ } }
+
+    rows.forEach(function (r) {
+      r.addEventListener('click', function () { done.add(r.href); save(); awayFrom = r; render(); });
+    });
+    function welcomeBack() {
+      if (!awayFrom || document.hidden) return;
+      awayFrom = null;
+      const next = render();
+      toast.innerHTML = next
+        ? '<span>Welcome back! <b>' + done.size + ' of ' + total + '</b> done.</span><a href="' + next.href + '" target="_blank" rel="noopener" class="gws-toast-go">Next: ' + next.querySelector('.gws-t b').textContent + ' &rarr;</a>'
+        : '<span><b>JazakAllah!</b> You have opened all ' + total + ' channels.</span>';
+      const go = toast.querySelector('.gws-toast-go');
+      if (go) go.addEventListener('click', function () { done.add(next.href); save(); awayFrom = next; render(); toast.classList.remove('is-in'); });
+      toast.classList.add('is-in');
+      clearTimeout(toast._t); toast._t = setTimeout(function () { toast.classList.remove('is-in'); }, 7000);
+    }
+    document.addEventListener('visibilitychange', welcomeBack);
+    window.addEventListener('focus', welcomeBack);
+    render();
   })();
 
   // ---- Home page: small notifications (none active) ----
