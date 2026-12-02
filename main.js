@@ -325,7 +325,7 @@
         nextEl.innerHTML =
           '<article class="ued-hero-card" id="ev-' + ALL.indexOf(e.src) + '" style="' + tint(e) + '">' +
             (e.href ? '<a class="ued-poster" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' : '<div class="ued-poster">') +
-              '<img src="' + esc(pic) + '" alt="' + esc(e.title) + ' poster" width="1080" height="1350" />' +
+              '<img src="' + esc(pic) + '" alt="' + esc(e.title) + ' poster" width="1080" height="1350" fetchpriority="high" />' +
               '<span class="ued-badge"><i aria-hidden="true"></i>' + (live ? 'Live now' : today ? 'Today' : 'Next event') + '</span>' +
             (e.href ? '</a>' : '</div>') +
             '<div class="ued-hero-body">' +
@@ -437,7 +437,7 @@
     if (bk) {
       document.getElementById('ue-book-body').innerHTML =
         '<div class="ued-book">' +
-          '<a href="' + esc(bk.details) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(bk.cover) + '" alt="" loading="lazy" width="200" height="300" /></a>' +
+          '<a href="' + esc(bk.details) + '" tabindex="-1" aria-hidden="true"><img src="/brand_assets/thumbs/' + esc(bk.cover.split('/').pop()) + '" alt="" width="140" height="210" decoding="async" /></a>' +
           '<div class="ued-book-text">' +
             '<p class="ued-book-kicker">New book</p>' +
             '<p class="ued-book-title"><a href="' + esc(bk.details) + '">' + esc(bk.title).replace('\uFDFA', '<span class="bkp-saw" lang="ar">\uFDFA</span>') + '</a></p>' +
@@ -500,9 +500,14 @@
         return { id: 'ev-' + ALL.indexOf(e.src), img: e.image, label: e.mode === 'Online' ? 'Online' : (e.city || e.title), soon: false };
       }).concat(UPDATES.soon.map(function (e, i) { return { id: 'soon-' + i, img: e.image, label: e.title.replace(/^Youth /, ''), soon: true }; }));
       storiesEl.innerHTML = items.map(function (it) {
-        return '<a class="ued-story' + (it.soon ? ' is-soon' : '') + '" href="#' + it.id + '"><span class="ued-ring"><img src="' + esc(it.img) + '" alt="" width="72" height="72" /></span><span class="ued-story-label">' + esc(it.label) + '</span></a>';
+        const thumb = '/brand_assets/thumbs/' + it.img.split('/').pop().replace(/\.\w+$/, '.webp');
+        return '<a class="ued-story' + (it.soon ? ' is-soon' : '') + '" href="#' + it.id + '"><span class="ued-ring"><img src="' + esc(thumb) + '" data-full="' + esc(it.img) + '" alt="" width="72" height="72" decoding="async" /></span><span class="ued-story-label">' + esc(it.label) + '</span></a>';
       }).join('');
       storiesEl.hidden = !items.length;
+      // a new event may not have a thumbnail yet: fall back to its card image
+      storiesEl.querySelectorAll('img[data-full]').forEach(function (img) {
+        img.addEventListener('error', function () { if (img.src.indexOf(img.dataset.full) < 0) img.src = img.dataset.full; }, { once: true });
+      });
       storiesEl.addEventListener('click', function (ev) {
         const a = ev.target.closest('.ued-story');
         if (!a) return;
@@ -598,7 +603,7 @@
         }).join('')}
       </nav>
       <a href="/grow/" class="nav-mobile-grow" data-nav="grow" onclick="closeMenu()">
-        <span class="nmg-icons" aria-hidden="true">${['facebook', 'instagram', 'youtube'].map(function (n) { return '<img src="/brand_assets/grow/' + n + '.webp" alt="" width="24" height="24" />'; }).join('')}</span>
+        <span class="nmg-icons" aria-hidden="true">${['facebook', 'instagram', 'youtube'].map(function (n) { return '<img src="/brand_assets/grow/' + n + '.webp" alt="" width="24" height="24" loading="lazy" />'; }).join('')}</span>
         <span class="nmg-text"><small>New &middot; In English</small><b>Grow With Soban</b></span>
         ${ARROW_ICON}
       </a>

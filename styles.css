@@ -5329,7 +5329,7 @@ h1[lang="ur"], h4[lang="ur"] { font-weight: 700; line-height: 1.5; }
    full posters, ticket-style timeline (scoped to body.ued-page) */
 body.ued-page { background: #0c0b12; }
 .ued-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.ued-bg span { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.45; }
+.ued-bg span { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.45; will-change: transform; }
 .ued-bg span:nth-child(1) { width: 380px; height: 380px; top: -100px; left: -120px; background: #F5C518; animation: gwDrift1 16s ease-in-out infinite alternate; }
 .ued-bg span:nth-child(2) { width: 420px; height: 420px; top: 35%; right: -170px; background: #d62976; animation: gwDrift2 19s ease-in-out infinite alternate; }
 .ued-bg span:nth-child(3) { width: 380px; height: 380px; bottom: -120px; left: 5%; background: #4f5bd5; animation: gwDrift3 21s ease-in-out infinite alternate; }
