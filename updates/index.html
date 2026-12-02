@@ -48,7 +48,7 @@
     })(window, document, "clarity", "script", "zg9wbh7b33");
     </script>
 </head>
-<body>
+<body class="ued-page">
   <nav id="navbar">
     <div class="nav-inner">
       <a href="/" class="site-logo" aria-label="Soban Attari Home">
@@ -82,16 +82,18 @@
     <a href="/#book-session" onclick="closeMenu()">Book a Session</a>
   </div>
 
-  <header class="ue-hero">
+  <div class="ued-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="ue-hero ued-head">
     <div class="container">
       <nav class="hero-breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <svg class="crumb-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         <span class="current" aria-current="page">Updates</span>
       </nav>
-      <h1>Upcoming Events</h1>
-      <p class="ue-hero-sub">Talks, seminars and online sessions with Soban Attari.</p>
+      <h1>Events <em>Diary</em></h1>
+      <p class="ue-hero-sub">Upcoming talks, seminars and online sessions with Soban Attari.</p>
       <p class="ue-hero-sum" id="ue-summary"></p>
+      <div class="ued-stories" id="ue-stories" hidden></div>
     </div>
   </header>
 

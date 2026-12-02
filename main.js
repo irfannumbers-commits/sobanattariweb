@@ -231,6 +231,21 @@
         row(ICON.pin, 'Venue', '<strong>' + esc(e.mode === 'Online' ? 'Online' : (e.venue || e.place)) + '</strong>') +
       '</ul>' + (e.note ? '<p class="ue-note-line">' + esc(e.note) + '</p>' : '');
     }
+    const fDayNum = fmt({ day: '2-digit' });
+    const fMonShort = fmt({ month: 'short' });
+    const CITY_COLOURS = { Lahore: ['#22c55e', '#065f46'], Karachi: ['#fb923c', '#c2410c'], Faisalabad: ['#38bdf8', '#1d4ed8'], Online: ['#c084fc', '#6d28d9'] };
+    function cityKey(e) { return e.mode === 'Online' ? 'Online' : e.city; }
+    function tint(e) { const c = CITY_COLOURS[cityKey(e)] || ['#feda75', '#d4a000']; return '--c1:' + c[0] + ';--c2:' + c[1]; }
+    // Countdown as three rings: days/hours/minutes, or hours/minutes/seconds on the day
+    function cdHtml(e, now) {
+      if (now >= e.s) return '<p class="ued-now"><i aria-hidden="true"></i>Happening now</p>';
+      const t = Math.max(0, Math.floor((e.s - now) / 1000));
+      const d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+      const parts = d >= 1 ? [[d, 'days', Math.min(d / 30, 1)], [h, 'hrs', h / 24], [m, 'min', m / 60]] : [[h, 'hrs', h / 24], [m, 'min', m / 60], [sec, 'sec', sec / 60]];
+      return '<div class="ued-rings" role="timer" aria-label="' + esc(untilText(e, now)) + '">' + parts.map(function (p) {
+        return '<span style="--p:' + Math.round(p[2] * 100) + '%"><i><b>' + String(p[0]).padStart(2, '0') + '</b>' + p[1] + '</i></span>';
+      }).join('') + '</div>';
+    }
     function untilText(e, now) {
       if (now >= e.s) return 'Happening now';
       const m = Math.floor((e.s - now) / 60000);
@@ -305,15 +320,18 @@
       untilEl = null;
       if (spot) {
         const e = spot;
+        const today = pkDay(e.s) === pkDay(now);
+        const pic = e.poster || e.image;
         nextEl.innerHTML =
-          '<article class="ue-next">' +
-            '<div class="ue-next-media">' + (e.href ? '<a href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' : '') +
-              '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" width="1200" height="600" />' + (e.href ? '</a>' : '') + '</div>' +
-            '<div class="ue-next-body">' +
-              '<p class="ue-kicker">' + (live ? 'Happening now' : 'Next event') + '</p>' +
-              titleHtml(e, 'h3', 'ue-next-title') +
+          '<article class="ued-hero-card" id="ev-' + ALL.indexOf(e.src) + '" style="' + tint(e) + '">' +
+            (e.href ? '<a class="ued-poster" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' : '<div class="ued-poster">') +
+              '<img src="' + esc(pic) + '" alt="' + esc(e.title) + ' poster" width="1080" height="1350" />' +
+              '<span class="ued-badge"><i aria-hidden="true"></i>' + (live ? 'Live now' : today ? 'Today' : 'Next event') + '</span>' +
+            (e.href ? '</a>' : '</div>') +
+            '<div class="ued-hero-body">' +
+              titleHtml(e, 'h3', 'ued-hero-title') +
               factsHtml(e, now, true) +
-              '<p class="ue-until' + (live ? ' is-live' : '') + '" id="ue-until">' + untilText(e, now) + '</p>' +
+              '<div id="ue-until">' + cdHtml(e, now) + '</div>' +
               actionsHtml(e) +
             '</div>' +
           '</article>';
@@ -332,19 +350,27 @@
           if (!g || g.key !== key) { g = { key: key, items: [] }; groups.push(g); }
           g.items.push(e);
         });
-        listEl.innerHTML = groups.map(function (g) {
-          return '<h3 class="ue-month">' + esc(g.key) + '</h3>' +
-            '<ol class="ue-list">' + g.items.map(function (e) {
-              return '<li class="ue-item">' +
-                '<img class="ue-item-img" src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="600" height="300" />' +
-                '<div class="ue-item-body">' +
-                  titleHtml(e, 'h4', 'ue-item-title') +
-                  factsHtml(e, now, false) +
-                  actionsHtml(e) +
+        listEl.innerHTML = '<div class="ued-tl">' + groups.map(function (g) {
+          return '<h3 class="ued-month">' + esc(g.key) + '</h3>' +
+            '<ol class="ued-list">' + g.items.map(function (e) {
+              const d = new Date(e.s);
+              return '<li class="ued-ev" id="ev-' + ALL.indexOf(e.src) + '" style="' + tint(e) + '">' +
+                (e.href ? '<a class="ued-pic" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' : '<div class="ued-pic">') +
+                  '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="1000" height="500" />' +
+                (e.href ? '</a>' : '</div>') +
+                '<div class="ued-ticket">' +
+                  '<p class="ued-stub"><small>' + fWeekday.format(d) + '</small><b>' + fDayNum.format(d) + '</b><small>' + fMonShort.format(d) + '</small></p>' +
+                  '<div class="ued-ticket-body">' +
+                    titleHtml(e, 'h4', 'ued-ev-title') +
+                    '<p class="ued-ev-meta">' + timeText(e) + ' &middot; ' + esc(e.mode === 'Online' ? 'Online' : (e.venue || e.place)) + '</p>' +
+                    (e.note ? '<p class="ued-ev-note">' + esc(e.note) + '</p>' : '') +
+                    '<span class="ued-away">' + daysAway(e.s, now) + '</span>' +
+                    actionsHtml(e) +
+                  '</div>' +
                 '</div>' +
               '</li>';
             }).join('') + '</ol>';
-        }).join('');
+        }).join('') + '</div>';
       } else {
         listEl.innerHTML = '';
       }
@@ -357,20 +383,22 @@
           : 'No dated events ' + (city === 'Online' ? 'online' : 'in ' + city) + ' right now.';
       }
 
-      shown = { spot: spot, live: live, day: pkDay(now), text: untilEl ? untilEl.textContent : '' };
+      shown = { spot: spot, live: live, day: pkDay(now), text: untilEl ? untilEl.innerHTML : '' };
     }
 
     function renderSoon() {
       const items = UPDATES.soon.filter(function (e) { return city === 'All' || e.city === city; });
       document.getElementById('ue-soon-list').innerHTML = items.map(function (e) {
-        const img = '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="600" height="300" />';
-        return '<li class="ue-soon-item">' +
-          (e.href ? '<a href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' + img + '</a>' : img) +
-          '<div class="ue-soon-body">' + titleHtml(e, 'h3', 'ue-soon-title') +
-          '<p class="ue-soon-meta">' + esc([e.city, e.text].filter(Boolean).join(' · ') || 'Pakistan') + '</p>' +
-          '<div class="ue-soon-foot"><span class="ue-tba">Date soon</span>' +
-          (e.href ? '<a class="ue-act ue-act-main" href="' + esc(e.href) + '">Details<span class="evf-sr">: ' + esc(e.title) + '</span></a>' : '') +
-          '</div></div>' +
+        const img = '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="1000" height="500" />';
+        return '<li class="ued-ev is-soon" id="soon-' + UPDATES.soon.indexOf(e) + '" style="--c1:#feda75;--c2:#d4a000">' +
+          (e.href ? '<a class="ued-pic" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' + img + '</a>' : '<div class="ued-pic">' + img + '</div>') +
+          '<div class="ued-ticket">' +
+            '<p class="ued-stub"><small>Date</small><b>?</b><small>Soon</small></p>' +
+            '<div class="ued-ticket-body">' + titleHtml(e, 'h4', 'ued-ev-title') +
+              '<p class="ued-ev-meta">' + esc([e.city, e.text].filter(Boolean).join(' · ') || 'Pakistan') + '</p>' +
+              (e.href ? '<div class="ue-acts"><a class="ue-act ue-act-main" href="' + esc(e.href) + '">Details<span class="evf-sr">: ' + esc(e.title) + '</span></a></div>' : '') +
+            '</div>' +
+          '</div>' +
         '</li>';
       }).join('');
       document.getElementById('ue-soon').hidden = !items.length;
@@ -387,8 +415,8 @@
       if ((s && (now >= s.x || (!shown.live && now >= s.s))) || pkDay(now) !== shown.day) {
         render();
       } else if (untilEl && s) {
-        const t = untilText(s, now);
-        if (t !== shown.text) { untilEl.textContent = t; shown.text = t; }
+        const t = cdHtml(s, now);
+        if (t !== shown.text) { untilEl.innerHTML = t; shown.text = t; }
       }
       timer = setTimeout(tick, 1000 - (now % 1000) + 20);
     }
@@ -408,17 +436,14 @@
     const bk = UPDATES.book;
     if (bk) {
       document.getElementById('ue-book-body').innerHTML =
-        '<div class="ue-book">' +
-          '<img src="' + esc(bk.cover) + '" alt="Book cover: ' + esc(bk.title) + '" loading="lazy" width="200" height="300" />' +
-          '<div class="ue-book-text">' +
-            '<p class="ue-kicker">New book by Soban Attari</p>' +
-            '<p class="ue-book-title">' + esc(bk.title).replace('\uFDFA', '<span class="bkp-saw" lang="ar">\uFDFA</span>') + '</p>' +
-            '<p class="ue-line">Price: <strong>' + esc(bk.price) + '</strong></p>' +
-            '<div class="ue-acts">' +
-              '<a class="ue-act ue-act-main" href="' + esc(bk.register) + '" target="_blank" rel="noopener">Register to purchase<span class="evf-sr"> (opens in a new tab)</span></a>' +
-              '<a class="ue-act" href="' + esc(bk.details) + '">About the book</a>' +
-            '</div>' +
+        '<div class="ued-book">' +
+          '<a href="' + esc(bk.details) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(bk.cover) + '" alt="" loading="lazy" width="200" height="300" /></a>' +
+          '<div class="ued-book-text">' +
+            '<p class="ued-book-kicker">New book</p>' +
+            '<p class="ued-book-title"><a href="' + esc(bk.details) + '">' + esc(bk.title).replace('\uFDFA', '<span class="bkp-saw" lang="ar">\uFDFA</span>') + '</a></p>' +
+            '<p class="ued-book-price">' + esc(bk.price) + '</p>' +
           '</div>' +
+          '<a class="ued-book-go" href="' + esc(bk.register) + '" target="_blank" rel="noopener">Register<span class="evf-sr"> to purchase (opens in a new tab)</span></a>' +
         '</div>';
       document.getElementById('ue-book').hidden = false;
     }
@@ -467,6 +492,31 @@
 
     render();
     renderSoon();
+    // Story circles: one per upcoming event and announced event; tap to jump
+    const storiesEl = document.getElementById('ue-stories');
+    if (storiesEl) {
+      const now0 = nowMs();
+      const items = ALL.filter(function (e) { return e.x > now0; }).map(function (e) {
+        return { id: 'ev-' + ALL.indexOf(e.src), img: e.image, label: e.mode === 'Online' ? 'Online' : (e.city || e.title), soon: false };
+      }).concat(UPDATES.soon.map(function (e, i) { return { id: 'soon-' + i, img: e.image, label: e.title.replace(/^Youth /, ''), soon: true }; }));
+      storiesEl.innerHTML = items.map(function (it) {
+        return '<a class="ued-story' + (it.soon ? ' is-soon' : '') + '" href="#' + it.id + '"><span class="ued-ring"><img src="' + esc(it.img) + '" alt="" width="72" height="72" /></span><span class="ued-story-label">' + esc(it.label) + '</span></a>';
+      }).join('');
+      storiesEl.hidden = !items.length;
+      storiesEl.addEventListener('click', function (ev) {
+        const a = ev.target.closest('.ued-story');
+        if (!a) return;
+        ev.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        if (!document.getElementById(id) && city !== 'All') {
+          city = 'All';
+          filterEl.querySelectorAll('.ue-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.city === 'All')); });
+          render(); renderSoon();
+        }
+        const t = document.getElementById(id);
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
     tick();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
     window.addEventListener('pageshow', tick);

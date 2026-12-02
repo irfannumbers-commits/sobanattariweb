@@ -5324,3 +5324,133 @@ h1[lang="ur"], h4[lang="ur"] { font-weight: 700; line-height: 1.5; }
 .gw-copy-btn:hover { color: #ffffff; }
 .gw-copy-btn.is-copied { color: #4ade80; text-decoration: none; }
 .gw-copy-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+/* Updates page — "Events Diary": dark living background, story circles,
+   full posters, ticket-style timeline (scoped to body.ued-page) */
+body.ued-page { background: #0c0b12; }
+.ued-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.ued-bg span { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.45; }
+.ued-bg span:nth-child(1) { width: 380px; height: 380px; top: -100px; left: -120px; background: #F5C518; animation: gwDrift1 16s ease-in-out infinite alternate; }
+.ued-bg span:nth-child(2) { width: 420px; height: 420px; top: 35%; right: -170px; background: #d62976; animation: gwDrift2 19s ease-in-out infinite alternate; }
+.ued-bg span:nth-child(3) { width: 380px; height: 380px; bottom: -120px; left: 5%; background: #4f5bd5; animation: gwDrift3 21s ease-in-out infinite alternate; }
+.ued-page .ued-head, .ued-page main, .ued-page #footer { position: relative; z-index: 1; }
+.ued-page .ue-hero { background: transparent; padding: 108px 0 8px; }
+.ued-page .ue-hero h1 { font-size: clamp(38px, 9vw, 56px); letter-spacing: -0.03em; margin: 14px 0 6px; }
+.ued-page .ue-hero h1 em { font-family: 'Playfair Display', Georgia, serif; font-style: italic; background: linear-gradient(90deg, #feda75, #F5C518 40%, #fa7e1e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ued-page .ue-hero-sub { color: rgba(255, 255, 255, 0.75); font-size: 16px; }
+.ued-page .ue-hero-sum { color: rgba(255, 255, 255, 0.5); margin-top: 8px; }
+.ued-page .ue-section, .ued-page .ue-section-alt { background: transparent; padding: 20px 0; }
+.ued-page .ue-narrow { max-width: 760px; }
+.ued-page main .ue-h2, .ued-page .ued-month, .ued-page .ue-empty { color: #ffffff; }
+
+/* story circles */
+.ued-stories { display: flex; gap: 14px; margin: 22px -16px 0; padding: 0 16px 6px; overflow-x: auto; scrollbar-width: none; }
+.ued-stories::-webkit-scrollbar { display: none; }
+.ued-story { flex-shrink: 0; width: 78px; text-align: center; text-decoration: none; color: #ffffff; font-size: 12px; font-weight: 700; }
+.ued-ring { display: block; width: 76px; height: 76px; margin: 0 auto; padding: 3px; border-radius: 50%; background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); transition: transform 0.2s ease; }
+.ued-story.is-soon .ued-ring { background: rgba(255, 255, 255, 0.28); }
+.ued-ring img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #0c0b12; background: #1b1b1b; }
+.ued-story-label { display: block; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ued-story:hover .ued-ring { transform: scale(1.06); }
+.ued-story:active .ued-ring { transform: scale(0.95); }
+.ued-story:focus-visible { outline: 2px solid #F5C518; outline-offset: 3px; border-radius: 12px; }
+
+/* city filter as glass pills with colour dots */
+.ued-page .ue-filter { gap: 8px; border-bottom: 0; margin: 0 0 18px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.ued-page .ue-filter::-webkit-scrollbar { display: none; }
+.ued-page .ue-chip { flex-shrink: 0; min-height: 40px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; margin: 0;
+  background: rgba(255, 255, 255, 0.08); color: #ffffff; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; }
+.ued-page .ue-chip:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+.ued-page .ue-chip[aria-pressed="true"] { background: #ffffff; color: #111111; border-color: #ffffff; }
+.ued-page .ue-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #F5C518; }
+.ued-page .ue-chip[data-city="All"]::before { display: none; }
+.ued-page .ue-chip[data-city="Lahore"]::before { background: #22c55e; }
+.ued-page .ue-chip[data-city="Karachi"]::before { background: #fb923c; }
+.ued-page .ue-chip[data-city="Faisalabad"]::before { background: #38bdf8; }
+.ued-page .ue-chip[data-city="Online"]::before { background: #c084fc; }
+.ued-page .ue-chip-n { color: inherit; opacity: 0.6; }
+
+/* featured event: full poster + colour panel with ring countdown */
+.ued-hero-card { border-radius: 26px; overflow: hidden; background: linear-gradient(160deg, var(--c1), var(--c2)); box-shadow: 0 30px 60px -30px var(--c1); }
+.ued-poster { position: relative; display: block; background: #111; }
+.ued-poster img { display: block; width: 100%; height: auto; }
+.ued-badge { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+  background: #ff2d55; color: #ffffff; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.6); }
+.ued-badge i, .ued-now i { width: 7px; height: 7px; border-radius: 50%; background: #ffffff; animation: gwsBlink 1.2s ease-in-out infinite; }
+.ued-hero-body { padding: 18px 18px 20px; color: #ffffff; }
+.ued-hero-title { font-size: clamp(24px, 6.4vw, 30px); line-height: 1.1; margin: 0 0 12px; color: #ffffff; }
+.ued-hero-title a { color: inherit; text-decoration: none; }
+.ued-hero-card .ue-facts li { color: rgba(255, 255, 255, 0.88); font-size: 15px; }
+.ued-hero-card .ue-facts strong { color: #ffffff; }
+.ued-hero-card .ue-fact-ico { color: #ffffff; opacity: 0.85; }
+.ued-hero-card .ue-note-line { color: rgba(255, 255, 255, 0.75); }
+.ued-rings { display: flex; gap: 10px; margin: 16px 0 4px; }
+.ued-rings span { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#F5C518 var(--p), rgba(255, 255, 255, 0.25) 0); }
+.ued-rings i { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; align-content: center; font-style: normal; font-size: 11px; font-weight: 700; line-height: 1.1; background: rgba(0, 0, 0, 0.45); color: rgba(255, 255, 255, 0.85); }
+.ued-rings b { display: block; font: 700 19px/1 var(--font-display); color: #ffffff; }
+.ued-now { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 4px; padding: 8px 14px; border-radius: 999px; background: #ff2d55; color: #ffffff; font-weight: 800; }
+.ued-page .ued-hero-card .ue-acts { margin-top: 16px; gap: 8px; }
+.ued-page .ued-hero-card .ue-act { min-height: 44px; padding: 0 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+.ued-page .ued-hero-card .ue-act svg { color: #ffffff; }
+.ued-page .ued-hero-card .ue-act-main { background: #ffffff; color: #111111; }
+.ued-page .ued-hero-card .ue-act:hover { background: rgba(255, 255, 255, 0.28); color: #ffffff; text-decoration: none; }
+.ued-page .ued-hero-card .ue-act-main:hover { background: #F5C518; color: #111111; }
+
+/* timeline of ticket cards */
+.ued-tl, .ued-page .ue-soon { position: relative; padding-left: 26px; }
+.ued-tl::before, .ued-page .ue-soon::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: linear-gradient(#F5C518, #d62976, #4f5bd5); }
+.ued-month { margin: 26px 0 10px; font-family: var(--font-body); font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
+.ued-list, .ued-page .ue-soon { list-style: none; margin: 0; }
+.ued-page .ue-soon { display: block; margin-top: 4px; }
+.ued-ev { position: relative; margin-bottom: 18px; border-radius: 22px; overflow: visible; }
+.ued-ev::before { content: ""; position: absolute; left: -24px; top: 16px; width: 16px; height: 16px; border-radius: 50%; background: var(--c1); box-shadow: 0 0 0 4px #0c0b12, 0 0 16px var(--c1); }
+.ued-pic { display: block; border-radius: 22px 22px 0 0; overflow: hidden; background: #ffffff; }
+.ued-pic img { display: block; width: 100%; height: auto; }
+.ued-ticket { display: flex; border-radius: 0 0 22px 22px; overflow: hidden; background: #ffffff; color: #111111; box-shadow: 0 22px 40px -26px var(--c1); }
+.ued-stub { position: relative; flex-shrink: 0; width: 82px; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 0;
+  background: linear-gradient(160deg, var(--c1), var(--c2)); color: #ffffff; text-align: center; }
+.ued-stub::after { content: ""; position: absolute; right: -1px; top: 8px; bottom: 8px; border-right: 3px dotted rgba(255, 255, 255, 0.7); }
+.ued-stub b { font: 700 34px/1 var(--font-display); margin: 2px 0; }
+.ued-stub small { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.9; }
+.ued-ticket-body { flex: 1; min-width: 0; padding: 12px 14px 14px; }
+.ued-ev-title { font-size: 18px; line-height: 1.2; margin: 0 0 4px; color: #111111; }
+.ued-ev-title a { color: inherit; text-decoration: none; }
+.ued-ev-title a:hover { color: var(--c2); }
+.ued-ev-meta { margin: 0; font-size: 13.5px; line-height: 1.45; color: #555555; }
+.ued-ev-note { margin: 4px 0 0; font-size: 12.5px; color: #777777; }
+.ued-away { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: linear-gradient(90deg, var(--c1), var(--c2)); color: #ffffff; font-size: 12px; font-weight: 800; }
+.ued-ticket .ue-acts { margin-top: 10px; gap: 4px 14px; }
+.ued-ticket .ue-act-main { padding: 0 14px; min-height: 36px; border-radius: 10px; }
+
+/* coming soon section on the dark page */
+.ued-page #ue-soon .ue-head-row { margin-bottom: 8px; }
+.ued-page .ue-wa { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); color: #ffffff; }
+.ued-page .ue-wa:hover { border-color: #F5C518; color: #F5C518; }
+
+/* recent sessions as glass cards */
+.ued-page .ue-recent-item { padding: 8px 8px 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); }
+.ued-page .ue-recent-uni { color: rgba(255, 255, 255, 0.6); padding: 0 4px; }
+.ued-page .ue-recent-title { color: #ffffff; padding: 0 4px; }
+.ued-page .ue-more { color: #F5C518; }
+
+/* book card in gold */
+.ued-book { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 22px; color: #111111;
+  background: linear-gradient(135deg, #feda75, #F5C518 55%, #fa7e1e); box-shadow: 0 20px 40px -22px #fa7e1e; }
+.ued-book img { display: block; width: 62px; height: auto; border-radius: 4px; transform: rotate(-5deg); box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.5); }
+.ued-book-text { flex: 1; min-width: 0; }
+.ued-book-kicker { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.ued-book-title { margin: 2px 0; font: 700 17px/1.2 var(--font-display); }
+.ued-book-title a { color: inherit; text-decoration: none; }
+.ued-book-price { margin: 0; font-weight: 800; }
+.ued-book-go { flex-shrink: 0; padding: 11px 16px; border-radius: 12px; background: #111111; color: #F5C518; font-weight: 800; font-size: 14px; text-decoration: none; }
+.ued-book-go:hover { background: #2a2a2a; }
+.ued-book-go:focus-visible, .ued-book-title a:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+
+@media (min-width: 760px) {
+  .ued-ev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ued-pic { border-radius: 22px 0 0 22px; display: flex; align-items: center; }
+  .ued-ticket { border-radius: 0 22px 22px 0; }
+  .ued-hero-card { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); align-items: center; }
+  .ued-hero-body { padding: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .ued-bg span, .ued-badge i, .ued-now i { animation: none; } }
