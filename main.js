@@ -586,6 +586,34 @@
     ];
     const ARROW_ICON = '<svg class="nm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
+    const NM_TINTS = { home: '#F5C518', about: '#fa7e1e', projects: '#22c55e', videos: '#ff3b5c', books: '#38bdf8', contact: '#c084fc' };
+    MOBILE_LINKS.forEach(function (l) { l.tint = NM_TINTS[l.nav] || '#F5C518'; });
+    const svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+    const NM_ICONS = {
+      updates: svg('<rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18M8 14h3M8 17.5h6"/>'),
+      home: svg('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>'),
+      about: svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.3-4 4.3-6 7.5-6s6.2 2 7.5 6"/>'),
+      projects: svg('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'),
+      videos: svg('<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>'),
+      books: svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'),
+      contact: svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/>')
+    };
+    // Next upcoming event for the Updates card (same data as the Updates page)
+    let NEXT_LABEL = 'Events', NEXT_LINE = 'Upcoming talks and sessions';
+    try {
+      const nowT = Date.now();
+      const up = UPDATES.events.filter(function (e) { return Date.parse(e.end) > nowT; }).sort(function (x, y) { return Date.parse(x.start) - Date.parse(y.start); });
+      if (up.length) {
+        const n = up[0], st = Date.parse(n.start);
+        const dayFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', day: 'numeric', month: 'short' });
+        const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' });
+        const today = ymd.format(new Date(st)) === ymd.format(new Date(nowT));
+        NEXT_LABEL = nowT >= st ? 'Live now' : today ? 'Today' : up.length + ' upcoming';
+        const timeFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit' });
+        NEXT_LINE = n.title.replace(/[<>&"]/g, '').replace(/ \u00b7 .*$/, '') + ' \u00b7 ' + (today ? timeFmt.format(new Date(st)) : dayFmt.format(new Date(st)));
+      }
+    } catch (err) { /* keep defaults */ }
+
     mobileMenu.innerHTML = `
       <div class="nav-mobile-header">
         <a href="${home}" class="site-logo" onclick="closeMenu()" aria-label="Soban Attari Home">
@@ -595,18 +623,24 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
+      <a href="${updates}" class="nm-updates" data-nav="updates" onclick="closeMenu()">
+        <span class="nmu-shine" aria-hidden="true"></span>
+        <span class="nmu-ico" aria-hidden="true">${NM_ICONS.updates}</span>
+        <span class="nmu-text">
+          <small><i aria-hidden="true"></i>${NEXT_LABEL}</small>
+          <b>Updates</b>
+          <em>${NEXT_LINE}</em>
+        </span>
+        <span class="nmu-go" aria-hidden="true">${ARROW_ICON}</span>
+      </a>
       <nav class="nav-mobile-links" aria-label="Main menu">
-        ${MOBILE_LINKS.map(function (l, i) {
-          return `<a href="${l.href}" data-nav="${l.nav}" onclick="closeMenu()">
-            <span class="nm-label">${l.label}${l.live ? '<span class="nm-live" aria-hidden="true"></span>' : ''}</span>
+        ${MOBILE_LINKS.filter(function (l) { return l.nav !== 'updates'; }).map(function (l) {
+          return `<a href="${l.href}" data-nav="${l.nav}" onclick="closeMenu()" style="--t:${l.tint}">
+            <span class="nm-ico" aria-hidden="true">${NM_ICONS[l.nav]}</span>
+            <span class="nm-label">${l.label}</span>
           </a>`;
         }).join('')}
       </nav>
-      <a href="/grow/" class="nav-mobile-grow" data-nav="grow" onclick="closeMenu()">
-        <span class="nmg-icons" aria-hidden="true">${['facebook', 'instagram', 'youtube'].map(function (n) { return '<img src="/brand_assets/grow/' + n + '.webp" alt="" width="24" height="24" loading="lazy" />'; }).join('')}</span>
-        <span class="nmg-text"><small>New &middot; In English</small><b>Grow With Soban</b></span>
-        ${ARROW_ICON}
-      </a>
       <div class="nav-mobile-footer">
         <a href="${home}#book-session" class="nav-mobile-cta" onclick="closeMenu()">Book a Session</a>
         <div class="nav-mobile-socials">
