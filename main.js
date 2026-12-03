@@ -1830,9 +1830,8 @@
     panel.addEventListener('focusout', resume);
     panel.addEventListener('touchstart', function () { pause(); setTimeout(resume, 2500); }, { passive: true });
 
-    // The "Grow With Soban" card goes first; the book button and card appear
-    // once it has shrunk into its corner pill (it sends 'gwb:done'). The
-    // fallback covers the case where that card never runs.
+    // Starts once the Grow pill is in its corner (it sends 'gwb:done'); the
+    // fallback covers pages where that pill never runs.
     let started = false;
     function start() {
       if (started) return;
@@ -1846,80 +1845,26 @@
   })();
 
 
-  // ---- Home page: "Grow With Soban" card ----
-  // Drops in under the navbar for 5 seconds (draining bar, pauses while
-  // hovered or touched). When time runs out or ✕ is pressed it shrinks into a
-  // small pill in the bottom-right corner (the book button is bottom-left),
-  // which stays for the rest of the visit and opens /grow/. Shown on every
-  // Home page load; nowhere else.
-  (function growBanner() {
+  // ---- Home page: small "Grow With Soban" pill ----
+  // A pill in the bottom-right corner (the book button is bottom-left) that
+  // opens /grow/. It shows with the page, then the book card opens.
+  (function growPill() {
     const path = location.pathname;
     if (path !== '/' && path !== '/index.html') return;
-    const STAY = 5000;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const logos = ['facebook', 'instagram', 'whatsapp', 'youtube', 'tiktok', 'linkedin'];
-    const img = function (n, size) { return '<img src="/brand_assets/grow/' + n + '.webp" alt="" width="' + size + '" height="' + size + '" />'; };
-
-    const card = document.createElement('div');
-    card.className = 'gwb';
-    card.setAttribute('role', 'status');
-    card.innerHTML =
-      '<a class="gwb-card" href="/grow/">' +
-        '<span class="gwb-kicker"><i aria-hidden="true"></i>Now live &middot; New channels</span>' +
-        '<strong class="gwb-title">Grow With Soban <em>in English</em></strong>' +
-        '<span class="gwb-sub">Soban Attari&rsquo;s talks, now in English. Follow on your favourite app.</span>' +
-        '<span class="gwb-logos" aria-hidden="true">' + logos.map(function (n) { return img(n, 34); }).join('') + '</span>' +
-        '<span class="gwb-go">Follow now<span aria-hidden="true"> &rarr;</span></span>' +
-        '<span class="gwb-bar" aria-hidden="true"></span>' +
-      '</a>' +
-      '<button type="button" class="gwb-close" aria-label="Minimise">' +
-        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
-
     const pill = document.createElement('a');
     pill.className = 'gwf';
     pill.href = '/grow/';
     pill.setAttribute('aria-label', 'Grow With Soban: English channels');
     pill.innerHTML =
-      '<span class="gwf-logos" aria-hidden="true">' + ['instagram', 'youtube'].map(function (n) { return img(n, 22); }).join('') + '</span>' +
+      '<span class="gwf-logos" aria-hidden="true">' + ['instagram', 'youtube'].map(function (n) {
+        return '<img src="/brand_assets/grow/' + n + '.webp" alt="" width="22" height="22" />';
+      }).join('') + '</span>' +
       '<span class="gwf-text"><small><i aria-hidden="true"></i>In English</small><b>Grow With Soban</b></span>';
-
-    const bar = card.querySelector('.gwb-bar');
-    let timer = 0, left = STAY, startedAt = 0, done = false;
-
-    function showPill() {
-      document.dispatchEvent(new Event('gwb:done'));
+    setTimeout(function () {
       document.body.appendChild(pill);
       requestAnimationFrame(function () { requestAnimationFrame(function () { pill.classList.add('is-in'); }); });
-    }
-    function minimise() {
-      if (done) return;
-      done = true; clearTimeout(timer);
-      if (reduce) { card.remove(); showPill(); return; }
-      // shrink toward the bottom-right corner, where the pill appears
-      const r = card.getBoundingClientRect();
-      const dx = (window.innerWidth - 90) - (r.left + r.width / 2);
-      const dy = (window.innerHeight - 40) - (r.top + r.height / 2);
-      card.style.transition = 'transform 0.6s cubic-bezier(.5, 0, .2, 1), opacity 0.6s ease';
-      card.style.transform = 'translate(calc(-50% + ' + dx + 'px), ' + dy + 'px) scale(0.2)';
-      card.style.opacity = '0';
-      setTimeout(function () { card.remove(); showPill(); }, 520);
-    }
-    function run() { startedAt = Date.now(); bar.style.animationPlayState = 'running'; timer = setTimeout(minimise, left); }
-    function pause() {
-      if (done || !startedAt) return;
-      clearTimeout(timer); left = Math.max(1500, left - (Date.now() - startedAt)); startedAt = 0;
-      bar.style.animationPlayState = 'paused';
-    }
-    card.querySelector('.gwb-close').addEventListener('click', minimise);
-    card.addEventListener('mouseenter', pause);
-    card.addEventListener('mouseleave', function () { if (!done && !startedAt) run(); });
-    card.addEventListener('touchstart', function () { pause(); setTimeout(function () { if (!done && !startedAt) run(); }, 2500); }, { passive: true });
-
-    setTimeout(function () {
-      document.body.appendChild(card);
-      bar.style.animationDuration = STAY + 'ms';
-      requestAnimationFrame(function () { requestAnimationFrame(function () { card.classList.add('is-in'); run(); }); });
-    }, 700);
+      document.dispatchEvent(new Event('gwb:done'));
+    }, 600);
   })();
 
   // ---- /grow/: app tiles — tap feedback and sharing ----
