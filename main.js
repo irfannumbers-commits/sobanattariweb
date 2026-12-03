@@ -312,10 +312,6 @@
       const spot = events[0] || null;
       const live = !!spot && now >= spot.s;
 
-      const parts = [];
-      if (upcoming.length) parts.push(upcoming.length + (upcoming.length === 1 ? ' event' : ' events') + ' scheduled');
-      if (UPDATES.soon.length) parts.push(UPDATES.soon.length + ' more announced');
-      document.getElementById('ue-summary').textContent = parts.join(' · ');
 
       untilEl = null;
       if (spot) {
