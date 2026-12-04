@@ -5498,3 +5498,19 @@ body.ued-page { background: #0c0b12; }
   .ued-page .ued-hero-card .ue-acts { margin-top: 12px; }
   .ued-page .ued-hero-card .ue-act { min-height: 40px; padding: 0 14px; font-size: 14px; }
 }
+/* Light (pink) hero card: dark text for contrast */
+.ued-hero-card.is-light { box-shadow: 0 26px 50px -30px rgba(236, 72, 153, 0.55); }
+.ued-hero-card.is-light .ued-hero-body, .ued-hero-card.is-light .ued-hero-title { color: #3a0d24; }
+.ued-hero-card.is-light .ue-facts li { color: rgba(58, 13, 36, 0.85); }
+.ued-hero-card.is-light .ue-facts strong { color: #3a0d24; }
+.ued-hero-card.is-light .ue-fact-ico { color: #be185d; opacity: 1; }
+.ued-hero-card.is-light .ue-note-line { color: rgba(58, 13, 36, 0.65); }
+.ued-hero-card.is-light .ued-rings span { background: conic-gradient(#db2777 var(--p), rgba(190, 24, 93, 0.15) 0); }
+.ued-hero-card.is-light .ued-rings i { background: #ffffff; color: rgba(58, 13, 36, 0.7); }
+.ued-hero-card.is-light .ued-rings b { color: #3a0d24; }
+.ued-hero-card.is-light .ued-poster { background: rgba(190, 24, 93, 0.08); }
+.ued-page .ued-hero-card.is-light .ue-act { background: rgba(190, 24, 93, 0.12); color: #3a0d24; }
+.ued-page .ued-hero-card.is-light .ue-act svg { color: #be185d; }
+.ued-page .ued-hero-card.is-light .ue-act-main { background: #3a0d24; color: #ffffff; }
+.ued-page .ued-hero-card.is-light .ue-act:hover { background: rgba(190, 24, 93, 0.2); color: #3a0d24; }
+.ued-page .ued-hero-card.is-light .ue-act-main:hover { background: #be185d; color: #ffffff; }
