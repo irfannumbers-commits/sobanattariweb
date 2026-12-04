@@ -5526,3 +5526,13 @@ body.ued-page { background: #0c0b12; }
 .ued-page .ued-book-go { flex: 1; text-align: center; padding: 13px 14px; border-radius: 14px; font-size: 15px; white-space: nowrap; }
 @media (max-width: 340px) { .ued-page .ued-book-go { font-size: 13.5px; padding: 12px 10px; } .ued-book-cover img { width: 78px; } }
 @media (min-width: 760px) { .ued-page .ued-book-go { flex: 0 1 auto; margin-left: auto; padding: 13px 28px; } }
+/* Youth Qirat Competition page: prizes + Urdu rules note */
+.qc-prizes { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 18px; padding: 0; }
+.qc-prizes li { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border-radius: 16px; text-align: center; background: #0f5132; color: #ffffff; box-shadow: 0 14px 26px -18px rgba(15, 81, 50, 0.9); }
+.qc-prizes li:first-child { background: linear-gradient(160deg, #F5C518, #e0a800); color: #111111; }
+.qc-prizes span { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+.qc-prizes strong { font: 700 18px/1.15 var(--font-display); }
+.qc-note { margin: 0 0 14px; padding: 14px 16px; border-radius: 16px; background: #f1f8f4; border: 1px solid #cfe6d8; }
+.qc-note p { margin: 0; font-family: var(--font-urdu); font-size: 17px; line-height: 1.9; color: #1a1a1a; text-align: right; }
+.qc-note strong { color: #0f5132; }
+@media (max-width: 380px) { .qc-prizes { gap: 6px; } .qc-prizes strong { font-size: 15px; } .qc-prizes li { padding: 12px 6px; } }

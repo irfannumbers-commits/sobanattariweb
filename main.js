@@ -158,7 +158,7 @@
       { title: 'Grand Youth Talk · Karachi', image: '/brand_assets/grand-youth-talk-karachi-jan2027-card.webp', poster: '/brand_assets/grand-youth-talk-karachi-jan2027-poster.webp', start: '2027-01-07T20:45:00+05:00', end: '2027-01-07T23:00:00+05:00', showEnd: true, mode: 'Onsite', city: 'Karachi', place: 'Faysal Marquee, Shahrah-e-Faisal, Karachi', venue: 'Faysal Marquee, Karachi', note: 'Only for males · Free entry' }
     ],
     soon: [
-      { title: 'Youth Qirat Competition', href: '/events/youth-qirat-competition/', image: '/brand_assets/youth-qirat-competition-card.webp', text: 'Big cash prize · Registration opens soon' },
+      { title: 'Youth Qirat Competition', href: '/events/youth-qirat-competition/', image: '/brand_assets/youth-qirat-competition-card-v2.webp', text: '1st prize 50,000 PKR · Register by 12 Dec' },
       { title: 'Youth Night Karachi', image: '/brand_assets/youth-night-karachi-card.webp', city: 'Karachi' },
       { title: 'Youth Night Lahore', image: '/brand_assets/youth-night-lahore-card.webp', city: 'Lahore' },
       { title: 'Lyari Youth Talks', image: '/brand_assets/lyari-youth-talks-card.webp', city: 'Karachi' }
