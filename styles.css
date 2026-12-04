@@ -5526,3 +5526,34 @@ body.ued-page { background: #0c0b12; }
 .ued-page .ued-book-go { flex: 1; text-align: center; padding: 13px 14px; border-radius: 14px; font-size: 15px; white-space: nowrap; }
 @media (max-width: 340px) { .ued-page .ued-book-go { font-size: 13.5px; padding: 12px 10px; } .ued-book-cover img { width: 78px; } }
 @media (min-width: 760px) { .ued-page .ued-book-go { flex: 0 1 auto; margin-left: auto; padding: 13px 28px; } }
+/* Youth Qirat Competition page: prizes + Urdu rules note */
+.qc-prizes { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 18px; padding: 0; }
+.qc-prizes li { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border-radius: 16px; text-align: center; background: #0f5132; color: #ffffff; box-shadow: 0 14px 26px -18px rgba(15, 81, 50, 0.9); }
+.qc-prizes li:first-child { background: linear-gradient(160deg, #F5C518, #e0a800); color: #111111; }
+.qc-prizes span { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+.qc-prizes strong { font: 700 18px/1.15 var(--font-display); }
+@media (max-width: 380px) { .qc-prizes { gap: 6px; } .qc-prizes strong { font-size: 15px; } .qc-prizes li { padding: 12px 6px; } }
+@media (min-width: 900px) { .event-hero-grid:has(.qc-rules) { align-items: start; } .event-hero-grid:has(.qc-rules) .event-poster { position: sticky; top: 100px; } }
+
+/* Youth Qiraat page: detail cards + bilingual guideline cards */
+.qc-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 0 10px; font: 700 17px/1.2 var(--font-display); color: var(--text-heading); }
+.qc-h span { font: 600 16px/1.6 var(--font-urdu); color: var(--text-muted); }
+.qc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.qc-card { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 16px; background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 12px 24px -20px rgba(15, 81, 50, 0.5); }
+.qc-card small { margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.qc-card strong { font: 700 16px/1.25 var(--font-display); color: var(--text-heading); }
+.qc-card a { margin-top: 4px; font-size: 13px; font-weight: 600; color: #0f5132; text-decoration: none; }
+.qc-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.qc-card a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.qc-card.is-due { background: #fff7d6; border-color: #f3df8a; }
+.qc-card.is-due .qc-ico { background: #F5C518; color: #111111; }
+.qc-ico { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; border-radius: 11px; background: #e7f3ec; color: #0f5132; }
+.qc-prizes { margin-top: 16px; }
+.qc-perks { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 4px; }
+.qc-perks span { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 999px; background: #e7f3ec; color: #0f5132; font-size: 13.5px; font-weight: 600; }
+.qc-rules { list-style: none; display: grid; gap: 10px; margin: 0 0 20px; padding: 0; }
+.qc-rules li { display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: #ffffff; border: 1px solid var(--border-light); font-size: 14.5px; line-height: 1.5; color: var(--text-body); }
+.qc-rules b { display: block; font: 700 15.5px/1.3 var(--font-display); color: var(--text-heading); }
+.qc-rules p { margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--border-light); font-family: var(--font-urdu); font-size: 15.5px; line-height: 1.9; color: #2b2b2b; text-align: right; }
+@media (max-width: 360px) { .qc-grid { grid-template-columns: 1fr; } }
+.qc-rules li > div { flex: 1; min-width: 0; }
