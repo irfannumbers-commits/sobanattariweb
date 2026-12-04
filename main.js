@@ -326,7 +326,7 @@
         const today = pkDay(e.s) === pkDay(now);
         const pic = e.poster || e.image;
         nextEl.innerHTML =
-          '<article class="ued-hero-card" id="ev-' + ALL.indexOf(e.src) + '" style="' + tint(e) + '">' +
+          '<article class="ued-hero-card" id="ev-' + ALL.indexOf(e.src) + '"' + (e.href ? ' data-href="' + esc(e.href) + '"' : '') + ' style="' + tint(e) + '">' +
             (e.href ? '<a class="ued-poster" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' : '<div class="ued-poster">') +
               '<img src="' + esc(pic) + '" alt="' + esc(e.title) + ' poster" width="1080" height="1350" fetchpriority="high" />' +
               '<span class="ued-badge"><i aria-hidden="true"></i>' + (live ? 'Live now' : today ? 'Today' : 'Next event') + '</span>' +
@@ -357,7 +357,7 @@
           return '<h3 class="ued-month">' + esc(g.key) + '</h3>' +
             '<ol class="ued-list">' + g.items.map(function (e) {
               const d = new Date(e.s);
-              return '<li class="ued-ev" id="ev-' + ALL.indexOf(e.src) + '" style="' + tint(e) + '">' +
+              return '<li class="ued-ev" id="ev-' + ALL.indexOf(e.src) + '"' + (e.href ? ' data-href="' + esc(e.href) + '"' : '') + ' style="' + tint(e) + '">' +
                 (e.href ? '<a class="ued-pic" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' : '<div class="ued-pic">') +
                   '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="1000" height="500" />' +
                 (e.href ? '</a>' : '</div>') +
@@ -393,7 +393,7 @@
       const items = UPDATES.soon.filter(function (e) { return city === 'All' || e.city === city; });
       document.getElementById('ue-soon-list').innerHTML = items.map(function (e) {
         const img = '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="1000" height="500" />';
-        return '<li class="ued-ev is-soon" id="soon-' + UPDATES.soon.indexOf(e) + '" style="--c1:#feda75;--c2:#d4a000">' +
+        return '<li class="ued-ev is-soon" id="soon-' + UPDATES.soon.indexOf(e) + '"' + (e.href ? ' data-href="' + esc(e.href) + '"' : '') + ' style="--c1:#feda75;--c2:#d4a000">' +
           (e.href ? '<a class="ued-pic" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' + img + '</a>' : '<div class="ued-pic">' + img + '</div>') +
           '<div class="ued-ticket">' +
             '<p class="ued-stub"><small>Date</small><b>?</b><small>Soon</small></p>' +
@@ -495,6 +495,16 @@
 
     render();
     renderSoon();
+    // Whole event card opens its page; buttons/links inside keep their own action,
+    // and a click that ends a text selection is ignored.
+    document.addEventListener('click', function (ev) {
+      const card = ev.target.closest('[data-href]');
+      if (!card || ev.defaultPrevented || ev.button !== 0) return;
+      if (ev.target.closest('a, button, input, select, textarea, label')) return;
+      if (String(window.getSelection ? window.getSelection() : '').length) return;
+      if (ev.metaKey || ev.ctrlKey) { window.open(card.dataset.href, '_blank', 'noopener'); return; }
+      window.location.href = card.dataset.href;
+    });
     tick();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
     window.addEventListener('pageshow', tick);
