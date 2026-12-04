@@ -170,7 +170,6 @@
       price: 'Rs. 500',
       author: 'Soban Attari',
       facts: ['154 pages', 'Urdu'],
-      blurb: 'The life of the Prophet \uFDFA alongside modern research on sleep, health and leadership.',
       register: 'https://forms.gle/jwZgS352GqtLy6Gr8',
       details: '/seerat-mustafa-modern-science/'
     }
@@ -438,7 +437,6 @@
             (bk.urdu ? '<p class="ued-book-urdu" lang="ur" dir="rtl">' + esc(bk.urdu) + '</p>' : '') +
             '<p class="ued-book-facts">' + esc(['By ' + bk.author].concat(bk.facts || []).join(' \u00b7 ')) + '</p>' +
           '</div>' +
-          (bk.blurb ? '<p class="ued-book-blurb">' + esc(bk.blurb).replace('\uFDFA', '<span class="bkp-saw" lang="ar">\uFDFA</span>') + '</p>' : '') +
           '<div class="ued-book-row"><p class="ued-book-price"><small>Price</small>' + esc(bk.price) + '</p>' +
             '<a class="ued-book-go" href="' + esc(bk.register) + '" target="_blank" rel="noopener">Register to Purchase<span aria-hidden="true"> \u2192</span><span class="evf-sr"> (opens in a new tab)</span></a></div>' +
         '</div>';

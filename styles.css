@@ -5520,7 +5520,6 @@ body.ued-page { background: #0c0b12; }
 .ued-book-title { margin: 7px 0 4px; font-size: 17.5px; }
 .ued-book-urdu { margin: 0 0 6px; font: 600 15px/1.6 var(--font-urdu); color: #5a4300; text-align: left; }
 .ued-book-facts { margin: 0; font-size: 12.5px; font-weight: 600; color: #6b6b6b; }
-.ued-book-blurb { grid-column: 1 / -1; margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4a4a4a; }
 .ued-page .ued-book-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: nowrap; padding-top: 12px; border-top: 1px solid #f0e6c4; }
 .ued-book-price { display: flex; flex-direction: column; margin: 0; font-size: 18px; line-height: 1.1; color: #111111; }
 .ued-book-price small { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8a8a; }
