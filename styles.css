@@ -5481,3 +5481,20 @@ body.ued-page { background: #0c0b12; }
 .ued-page [data-href] { cursor: pointer; }
 .ued-page .ued-hero-card[data-href]:active, .ued-page .ued-ev[data-href]:active .ued-ticket { transform: scale(0.99); }
 @media (max-width: 360px) { .ue-sum { border-radius: 18px; } }
+/* Updates hero card: compact on phones so more fits on screen */
+@media (max-width: 759px) {
+  .ued-hero-card { border-radius: 22px; }
+  .ued-poster { display: flex; justify-content: center; background: rgba(0, 0, 0, 0.18); }
+  .ued-poster img { width: auto; max-width: 100%; max-height: 330px; }
+  .ued-badge { top: 10px; left: 10px; padding: 5px 10px; font-size: 11px; }
+  .ued-hero-body { padding: 14px 16px 16px; }
+  .ued-hero-title { font-size: 21px; margin-bottom: 8px; }
+  .ued-hero-card .ue-facts li { font-size: 14px; }
+  .ued-rings { gap: 8px; margin: 12px 0 2px; }
+  .ued-rings span { width: 54px; height: 54px; }
+  .ued-rings i { width: 46px; height: 46px; font-size: 10px; }
+  .ued-rings b { font-size: 16px; }
+  .ued-now { margin: 12px 0 2px; padding: 6px 12px; font-size: 14px; }
+  .ued-page .ued-hero-card .ue-acts { margin-top: 12px; }
+  .ued-page .ued-hero-card .ue-act { min-height: 40px; padding: 0 14px; font-size: 14px; }
+}
