@@ -5544,3 +5544,9 @@ body.ued-page { background: #0c0b12; }
 .qc-facts a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .qc-warn { margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: #fff7d6; border: 1px solid #f3df8a; font-size: 14.5px; line-height: 1.55; color: #4a3b00; }
 @media (min-width: 900px) { .event-hero-grid:has(.qc-facts) { align-items: start; } .event-hero-grid:has(.qc-facts) .event-poster { position: sticky; top: 100px; } }
+.qc-steps { margin: 0 0 14px; padding: 16px; border-radius: 16px; background: #f7f7f7; border: 1px solid var(--border-light); }
+.qc-steps-h { margin: 0 0 10px; font: 700 16px/1.2 var(--font-display); color: var(--text-heading); }
+.qc-steps ol { list-style: none; counter-reset: qcs; display: grid; gap: 12px; margin: 0; padding: 0; }
+.qc-steps li { counter-increment: qcs; position: relative; padding-left: 42px; font-size: 14.5px; line-height: 1.5; color: var(--text-body); }
+.qc-steps li::before { content: counter(qcs); position: absolute; left: 0; top: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #0f5132; color: #ffffff; font: 700 14px/1 var(--font-display); }
+.qc-steps b { display: block; font-weight: 700; color: var(--text-heading); }
