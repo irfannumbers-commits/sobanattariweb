@@ -154,7 +154,7 @@
       { title: 'Online Mega Session for Deeni Tulba', href: '/events/deeni-tulba-mega-session-nov-2026/', image: '/brand_assets/deeni-tulba-mega-session-card.webp', start: '2026-11-22T21:00:00+05:00', end: '2026-11-22T23:00:00+05:00', mode: 'Online', note: 'Registration required' },
       { title: 'Youth Talks Faisalabad', href: '/events/youth-talks-faisalabad-nov-2026/', image: '/brand_assets/youth-talks-faisalabad-card-v2.webp', poster: '/brand_assets/youth-talks-faisalabad-poster-v2.webp', start: '2026-11-27T20:00:00+05:00', end: '2026-11-27T22:00:00+05:00', mode: 'Onsite', city: 'Faisalabad', place: 'Shahryar Restaurant, Jail Road, Faisalabad', venue: 'Shahryar Restaurant, Faisalabad', note: 'Registration required' },
       { title: 'Youth Talks Lahore', href: '/events/youth-talks-lahore-dec-2026/', image: '/brand_assets/youth-talks-lahore-dec-2026-card.webp', poster: '/brand_assets/youth-talks-lahore-dec-2026-poster.webp', start: '2026-12-02T19:30:00+05:00', end: '2026-12-02T21:30:00+05:00', mode: 'Onsite', city: 'Lahore', place: 'Jamia Masjid Sakina Siddique, Qaddafi Stadium, Lahore', venue: 'Jamia Masjid Sakina Siddique, Lahore' },
-      { title: 'Khawateen Session · Part 5', href: '/events/khawateen-session-5-dec-2026/', image: '/brand_assets/khawateen-session-5-card.webp', poster: '/brand_assets/khawateen-session-5-poster.webp', start: '2026-12-04T21:00:00+05:00', end: '2026-12-04T23:00:00+05:00', mode: 'Online', note: 'Only for females' },
+      { title: 'Khawateen Session · Part 5', href: '/events/khawateen-session-5-dec-2026/', image: '/brand_assets/khawateen-session-5-card.webp', poster: '/brand_assets/khawateen-session-5-poster.webp', start: '2026-12-04T21:00:00+05:00', end: '2026-12-04T23:00:00+05:00', mode: 'Online', note: 'Only for females', colour: ['#ffe4ef', '#fbc4dc'] },
       { title: 'Grand Youth Talk · Karachi', image: '/brand_assets/grand-youth-talk-karachi-jan2027-card.webp', poster: '/brand_assets/grand-youth-talk-karachi-jan2027-poster.webp', start: '2027-01-07T20:45:00+05:00', end: '2027-01-07T23:00:00+05:00', showEnd: true, mode: 'Onsite', city: 'Karachi', place: 'Faysal Marquee, Shahrah-e-Faisal, Karachi', venue: 'Faysal Marquee, Karachi', note: 'Only for males · Free entry' }
     ],
     soon: [
@@ -235,7 +235,7 @@
     const fMonShort = fmt({ month: 'short' });
     const CITY_COLOURS = { Lahore: ['#22c55e', '#065f46'], Karachi: ['#fb923c', '#c2410c'], Faisalabad: ['#38bdf8', '#1d4ed8'], Online: ['#c084fc', '#6d28d9'] };
     function cityKey(e) { return e.mode === 'Online' ? 'Online' : e.city; }
-    function tint(e) { const c = CITY_COLOURS[cityKey(e)] || ['#feda75', '#d4a000']; return '--c1:' + c[0] + ';--c2:' + c[1]; }
+    function tint(e) { const c = (e.src || e).colour || CITY_COLOURS[cityKey(e)] || ['#feda75', '#d4a000']; return '--c1:' + c[0] + ';--c2:' + c[1]; }
     // Countdown as three rings: days/hours/minutes, or hours/minutes/seconds on the day
     function cdHtml(e, now) {
       if (now >= e.s) return '<p class="ued-now"><i aria-hidden="true"></i>Happening now</p>';
@@ -314,7 +314,7 @@
         const today = pkDay(e.s) === pkDay(now);
         const pic = e.poster || e.image;
         nextEl.innerHTML =
-          '<article class="ued-hero-card" id="ev-' + ALL.indexOf(e.src) + '"' + (e.href ? ' data-href="' + esc(e.href) + '"' : '') + ' style="' + tint(e) + '">' +
+          '<article class="ued-hero-card' + ((e.src || e).colour ? ' is-light' : '') + '" id="ev-' + ALL.indexOf(e.src) + '"' + (e.href ? ' data-href="' + esc(e.href) + '"' : '') + ' style="' + tint(e) + '">' +
             (e.href ? '<a class="ued-poster" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' : '<div class="ued-poster">') +
               '<img src="' + esc(pic) + '" alt="' + esc(e.title) + ' poster" width="1080" height="1350" fetchpriority="high" />' +
               '<span class="ued-badge"><i aria-hidden="true"></i>' + (live ? 'Live now' : today ? 'Today' : 'Next event') + '</span>' +
