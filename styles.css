@@ -5536,3 +5536,11 @@ body.ued-page { background: #0c0b12; }
 .qc-note p { margin: 0; font-family: var(--font-urdu); font-size: 17px; line-height: 1.9; color: #1a1a1a; text-align: right; }
 .qc-note strong { color: #0f5132; }
 @media (max-width: 380px) { .qc-prizes { gap: 6px; } .qc-prizes strong { font-size: 15px; } .qc-prizes li { padding: 12px 6px; } }
+.qc-facts { list-style: none; display: grid; gap: 8px; margin: 0 0 14px; padding: 0; }
+.qc-facts li { padding: 12px 14px 12px 16px; border-radius: 14px; background: #ffffff; border: 1px solid var(--border-light); border-left: 3px solid #0f5132; font-size: 15px; line-height: 1.55; color: var(--text-body); }
+.qc-facts b { display: block; margin-bottom: 2px; font: 700 15px/1.3 var(--font-display); color: var(--text-heading); }
+.qc-facts a { color: #0f5132; font-weight: 700; text-underline-offset: 3px; }
+.qc-facts a:hover { color: #0a3b24; }
+.qc-facts a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qc-warn { margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: #fff7d6; border: 1px solid #f3df8a; font-size: 14.5px; line-height: 1.55; color: #4a3b00; }
+@media (min-width: 900px) { .event-hero-grid:has(.qc-facts) { align-items: start; } .event-hero-grid:has(.qc-facts) .event-poster { position: sticky; top: 100px; } }
