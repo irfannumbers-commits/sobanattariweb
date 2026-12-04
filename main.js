@@ -286,27 +286,15 @@
     });
     cities.sort(function (a, b) { return a === 'Online' ? 1 : b === 'Online' ? -1 : a.localeCompare(b); });
     const total = ALL.filter(function (e) { return e.x > nowMs(); }).length + UPDATES.soon.length;
-    let city = 'All';
-    const filterEl = document.getElementById('ue-filter');
-    if (cities.length > 1) {
-      filterEl.innerHTML = ['All'].concat(cities).map(function (c) {
-        const n = c === 'All' ? total : (counts[c] || 0);
-        const col = c === 'All' ? '#F5C518' : (CITY_COLOURS[c] || ['#F5C518'])[0];
-        return '<button type="button" class="ue-chip" data-city="' + c + '" aria-pressed="' + (c === 'All') + '" style="--c:' + col + '"><b class="ue-chip-n">' + n + '</b><span>' + c + '</span><span class="evf-sr"> events</span></button>';
+    const city = 'All';
+    // Small summary under the heading: total + per-city counts (no filtering)
+    const sumEl = document.getElementById('ue-sum');
+    if (sumEl && total) {
+      sumEl.innerHTML = '<span class="ue-sum-total"><b>' + total + '</b> events</span>' + cities.map(function (c) {
+        const col = (CITY_COLOURS[c] || ['#F5C518'])[0];
+        return '<span class="ue-sum-city" style="--c:' + col + '"><i aria-hidden="true"></i>' + c + ' <b>' + counts[c] + '</b></span>';
       }).join('');
-      filterEl.hidden = false;
-      const fh = document.createElement('p');
-      fh.className = 'ue-filter-h';
-      fh.innerHTML = 'Events by city <small>tap to filter</small>';
-      filterEl.before(fh);
-      filterEl.addEventListener('click', function (ev) {
-        const btn = ev.target.closest('.ue-chip');
-        if (!btn || btn.dataset.city === city) return;
-        city = btn.dataset.city;
-        filterEl.querySelectorAll('.ue-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-        render();
-        renderSoon();
-      });
+      sumEl.hidden = false;
     }
 
     let shown = { spot: null, live: false, day: 0, text: '' };
