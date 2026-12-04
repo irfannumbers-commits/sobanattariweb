@@ -5458,3 +5458,28 @@ body.ued-page { background: #0c0b12; }
   .nav-mobile-menu .nav-mobile-links a.nm-updates { min-height: 54px; } .nm-ico, .nmu-ico { width: 34px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .nmu-ico::after, .nmu-shine, .nmu-dot, .nmu-beam, .nmu-glow { animation: none; } .nmu-shine { display: none; } }
+
+/* Updates page v2: white book card first, city count tiles */
+.ued-page .ued-head { padding-bottom: 4px; }
+.ued-book { gap: 16px; padding: 14px 16px 14px 14px; border-radius: 20px; background: #ffffff; box-shadow: 0 22px 40px -26px rgba(245, 197, 24, 0.8), 0 2px 0 rgba(245, 197, 24, 0.25); }
+.ued-book img { width: 74px; }
+.ued-book-kicker { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #FFF1B8; color: #7a5a00; font-size: 10px; }
+.ued-book-title { margin: 7px 0 10px; font-size: 16.5px; color: #111111; }
+.ued-book-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ued-book-go { padding: 10px 15px; }
+.ued-book-go:active { transform: scale(0.96); }
+.ue-filter-h { margin: 6px 0 12px; font: 700 19px/1.2 var(--font-display); color: #ffffff; letter-spacing: -0.01em; }
+.ue-filter-h small { margin-left: 6px; font: 500 13px var(--font-body); color: rgba(255, 255, 255, 0.55); }
+.ued-page .ue-filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px; overflow: visible; margin: 0 0 22px; }
+.ued-page .ue-chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 0; padding: 12px 4px 10px;
+  border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.06); color: #ffffff; font-size: 13px; font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; }
+.ued-page .ue-chip::before { display: none; }
+.ued-page .ue-chip .ue-chip-n { margin: 0; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #111111; opacity: 1;
+  font: 800 22px/1 var(--font-display); box-shadow: 0 8px 18px -6px var(--c); }
+.ued-page .ue-chip:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+.ued-page .ue-chip:active { transform: scale(0.95); }
+.ued-page .ue-chip[aria-pressed="true"] { background: rgba(255, 255, 255, 0.14); border-color: var(--c); color: #ffffff; }
+.ued-page .ue-chip[aria-pressed="true"] .ue-chip-n { color: #111111; }
+.ued-page .ue-chip:focus-visible { outline: 2px solid #F5C518; outline-offset: 2px; }
+@media (max-width: 360px) { .ued-page .ue-chip .ue-chip-n { width: 40px; height: 40px; font-size: 19px; } }
