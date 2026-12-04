@@ -168,6 +168,8 @@
       urdu: 'سیرت النبی ﷺ اور جدید سائنس',
       cover: '/brand_assets/seerat-e-mustafa-book-title-opt.webp',
       price: 'Rs. 500',
+      author: 'Soban Attari',
+      facts: ['154 pages', 'Urdu'],
       register: 'https://forms.gle/jwZgS352GqtLy6Gr8',
       details: '/seerat-mustafa-modern-science/'
     }
@@ -428,13 +430,15 @@
     if (bk) {
       document.getElementById('ue-book-body').innerHTML =
         '<div class="ued-book">' +
-          '<a href="' + esc(bk.details) + '" tabindex="-1" aria-hidden="true"><img src="/brand_assets/thumbs/' + esc(bk.cover.split('/').pop()) + '" alt="" width="140" height="210" decoding="async" /></a>' +
+          '<a class="ued-book-cover" href="' + esc(bk.details) + '" tabindex="-1" aria-hidden="true"><img src="/brand_assets/thumbs/' + esc(bk.cover.split('/').pop()) + '" alt="" width="140" height="210" decoding="async" /></a>' +
           '<div class="ued-book-text">' +
             '<p class="ued-book-kicker">New book</p>' +
             '<p class="ued-book-title"><a href="' + esc(bk.details) + '">' + esc(bk.title).replace('\uFDFA', '<span class="bkp-saw" lang="ar">\uFDFA</span>') + '</a></p>' +
-            '<div class="ued-book-row"><p class="ued-book-price">' + esc(bk.price) + '</p>' +
-            '<a class="ued-book-go" href="' + esc(bk.register) + '" target="_blank" rel="noopener">Register<span aria-hidden="true"> \u2192</span><span class="evf-sr"> to purchase (opens in a new tab)</span></a></div>' +
+            (bk.urdu ? '<p class="ued-book-urdu" lang="ur" dir="rtl">' + esc(bk.urdu) + '</p>' : '') +
+            '<p class="ued-book-facts">' + esc(['By ' + bk.author].concat(bk.facts || []).join(' \u00b7 ')) + '</p>' +
           '</div>' +
+          '<div class="ued-book-row"><p class="ued-book-price"><small>Price</small>' + esc(bk.price) + '</p>' +
+            '<a class="ued-book-go" href="' + esc(bk.register) + '" target="_blank" rel="noopener">Register to Purchase<span aria-hidden="true"> \u2192</span><span class="evf-sr"> (opens in a new tab)</span></a></div>' +
         '</div>';
       document.getElementById('ue-book').hidden = false;
     }

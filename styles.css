@@ -5514,3 +5514,15 @@ body.ued-page { background: #0c0b12; }
 .ued-page .ued-hero-card.is-light .ue-act-main { background: #3a0d24; color: #ffffff; }
 .ued-page .ued-hero-card.is-light .ue-act:hover { background: rgba(190, 24, 93, 0.2); color: #3a0d24; }
 .ued-page .ued-hero-card.is-light .ue-act-main:hover { background: #be185d; color: #ffffff; }
+/* Book card v3: a bit bigger, more details, full "Register to Purchase" */
+.ued-page .ued-book { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 16px; padding: 18px; border-radius: 22px; }
+.ued-book-cover img { width: 92px; }
+.ued-book-title { margin: 7px 0 4px; font-size: 17.5px; }
+.ued-book-urdu { margin: 0 0 6px; font: 600 15px/1.6 var(--font-urdu); color: #5a4300; text-align: left; }
+.ued-book-facts { margin: 0; font-size: 12.5px; font-weight: 600; color: #6b6b6b; }
+.ued-page .ued-book-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: nowrap; padding-top: 12px; border-top: 1px solid #f0e6c4; }
+.ued-book-price { display: flex; flex-direction: column; margin: 0; font-size: 18px; line-height: 1.1; color: #111111; }
+.ued-book-price small { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8a8a; }
+.ued-page .ued-book-go { flex: 1; text-align: center; padding: 13px 14px; border-radius: 14px; font-size: 15px; white-space: nowrap; }
+@media (max-width: 340px) { .ued-page .ued-book-go { font-size: 13.5px; padding: 12px 10px; } .ued-book-cover img { width: 78px; } }
+@media (min-width: 760px) { .ued-page .ued-book-go { flex: 0 1 auto; margin-left: auto; padding: 13px 28px; } }
