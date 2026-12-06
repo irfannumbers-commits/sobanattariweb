@@ -1831,7 +1831,7 @@
       started = true;
       document.body.appendChild(root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
-      setTimeout(open, 500);
+      // The card no longer opens by itself; the book button opens it on tap.
     }
     document.addEventListener('gwb:done', function () { setTimeout(start, 350); }, { once: true });
     setTimeout(start, 9000);
