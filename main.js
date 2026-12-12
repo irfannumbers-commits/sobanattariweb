@@ -350,9 +350,11 @@
           return '<h3 class="ued-month">' + esc(g.key) + '</h3>' +
             '<ol class="ued-list">' + g.items.map(function (e) {
               const d = new Date(e.s);
-              return '<li class="ued-ev" id="ev-' + ALL.indexOf(e.src) + '"' + (e.href ? ' data-href="' + esc(e.href) + '"' : '') + ' style="' + tint(e) + '">' +
+              return '<li class="ued-ev' + ((e.src || e).colour ? ' is-light' : '') + '" id="ev-' + ALL.indexOf(e.src) + '"' + (e.href ? ' data-href="' + esc(e.href) + '"' : '') + ' style="' + tint(e) + '">' +
                 (e.href ? '<a class="ued-pic" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' : '<div class="ued-pic">') +
+                  (e.src && e.src.poster ? '<picture><source media="(max-width: 759px)" srcset="' + esc(e.src.poster) + '" />' : '') +
                   '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="1000" height="500" />' +
+                  (e.src && e.src.poster ? '</picture>' : '') +
                 (e.href ? '</a>' : '</div>') +
                 '<div class="ued-ticket">' +
                   '<p class="ued-stub"><small>' + fWeekday.format(d) + '</small><b>' + fDayNum.format(d) + '</b><small>' + fMonShort.format(d) + '</small></p>' +
@@ -389,7 +391,7 @@
         return '<li class="ued-ev is-soon" id="soon-' + UPDATES.soon.indexOf(e) + '"' + (e.href ? ' data-href="' + esc(e.href) + '"' : '') + ' style="--c1:#feda75;--c2:#d4a000">' +
           (e.href ? '<a class="ued-pic" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true">' + img + '</a>' : '<div class="ued-pic">' + img + '</div>') +
           '<div class="ued-ticket">' +
-            '<p class="ued-stub"><small>Date</small><b>?</b><small>Soon</small></p>' +
+            '<p class="ued-stub"><small>Date coming soon</small></p>' +
             '<div class="ued-ticket-body">' + titleHtml(e, 'h4', 'ued-ev-title') +
               '<p class="ued-ev-meta">' + esc([e.city, e.text].filter(Boolean).join(' · ') || 'Pakistan') + '</p>' +
               (e.href ? '<div class="ue-acts"><a class="ue-act ue-act-main" href="' + esc(e.href) + '">Details<span class="evf-sr">: ' + esc(e.title) + '</span></a></div>' : '') +
