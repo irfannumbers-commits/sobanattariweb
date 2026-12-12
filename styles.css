@@ -5557,3 +5557,8 @@ body.ued-page { background: #0c0b12; }
 .qc-rules p { margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--border-light); font-family: var(--font-urdu); font-size: 15.5px; line-height: 1.9; color: #2b2b2b; text-align: right; }
 @media (max-width: 360px) { .qc-grid { grid-template-columns: 1fr; } }
 .qc-rules li > div { flex: 1; min-width: 0; }
+.event-meta-pill.is-closed { background: #fde8e8; border-color: #f5b5b5; color: #9b1c1c; }
+.event-meta-pill.is-closed svg { stroke: #c81e1e; }
+.qc-card.is-closed { background: #fde8e8; border-color: #f5b5b5; }
+.qc-card.is-closed .qc-ico { background: #e02424; color: #ffffff; }
+.qc-card.is-closed strong { color: #9b1c1c; }
