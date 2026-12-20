@@ -2076,6 +2076,7 @@
     mute: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     fs: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     replay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8H8M8 1L4.5 4 8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    yt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 00-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 001.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8z" fill="#ff0033"/><path d="M10 15.5v-7l6 3.5z" fill="#ffffff"/></svg>',
     share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13M3 11h13M3 16h8M17 14v7l5-3.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     shuffle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.6 0 2.8-1.2 3.8-2.8M14 9.6C15 8 16.2 7 17.5 7H21M18.5 4.5L21 7l-2.5 2.5M18.5 14.5L21 17l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -2094,7 +2095,6 @@
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } }
   let hist = load('vl-hist', {});      // id -> [seconds, duration, timestamp]
   let recent = load('vl-recent', []);  // searches
-  let autoplay = load('vl-auto', true);
 
   let ALL = [], BY_ID = {}, PLAYLISTS = [], PL_BY_ID = {};
 
@@ -2454,17 +2454,13 @@
     const c = colours(v);
     els.info.style.setProperty('--c1', c[0]); els.info.style.setProperty('--c2', c[1]);
     els.info.innerHTML = '<h2 class="vl-w-t">' + esc(v.t) + '</h2>' +
-      '<div class="vl-w-ch">' + avatar(v.ch, 44) + '<span class="vl-w-chn"><b>' + esc(CH_NAME[v.ch]) + '</b><span>' + CH[v.ch].subs + ' subscribers</span></span>' +
-        '<a class="vl-sub" href="' + CH[v.ch].yt + '?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div>' +
+      '<div class="vl-w-row"><div class="vl-w-ch">' + avatar(v.ch, 40) + '<span class="vl-w-chn"><b>' + esc(CH_NAME[v.ch]) + '</b><span>' + [fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · ') + '</span></span></div>' +
       '<div class="vl-w-acts">' +
         '<button type="button" class="vl-pill" data-share="' + id + '">' + ICON.share + '<span>Share</span></button>' +
-        (prev ? '<a class="vl-pill" href="' + watchUrl(prev, list) + '">' + ICON.prev + '<span>Previous</span></a>' : '') +
-        (next ? '<a class="vl-pill" href="' + watchUrl(next, list) + '">' + ICON.next + '<span>Next</span></a>' : '') +
-        '<label class="vl-switch"><input type="checkbox" data-autoplay' + (autoplay ? ' checked' : '') + ' /><span aria-hidden="true"></span>Autoplay</label>' +
-      '</div>' +
-      '<div class="vl-w-desc"><p class="vl-w-stats">' + [v.views ? v.views.toLocaleString('en') + ' views' : '', ago(v.date), v.d ? 'Duration ' + v.d : ''].filter(Boolean).join(' · ') + '</p>' +
-      (v.tp.length ? '<div class="vl-chips vl-chips-sm">' + v.tp.map(function (k) { const t = TOPICS.find(function (x) { return x.k === k; }); return '<a class="vl-chip" href="' + url({ topic: k }) + '" style="--c1:' + t.c[0] + ';--c2:' + t.c[1] + '"><span aria-hidden="true">' + t.icon + '</span>' + esc(t.label) + '</a>'; }).join('') + '</div>' : '') +
-      (v.pls.length && !pl ? '<p class="vl-w-pl">Part of: ' + v.pls.map(function (k) { return '<a href="' + url({ list: k }) + '">' + esc(PL_BY_ID[k].t) + '</a>'; }).join(', ') + '</p>' : '') + '</div>';
+        '<a class="vl-pill" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + ICON.yt + '<span>View on YouTube</span></a>' +
+      '</div></div>' +
+      (v.tp.length ? '<div class="vl-chips vl-chips-sm">' + v.tp.map(function (k) { const t = TOPICS.find(function (x) { return x.k === k; }); return '<a class="vl-chip" href="' + url({ topic: k }) + '"><span aria-hidden="true">' + t.icon + '</span>' + esc(t.label) + '</a>'; }).join('') + '</div>' : '') +
+      (v.pls.length && !pl ? '<p class="vl-w-pl">Part of: ' + v.pls.map(function (k) { return '<a href="' + url({ list: k }) + '">' + esc(PL_BY_ID[k].t) + '</a>'; }).join(', ') + '</p>' : '');
 
     let side = '';
     if (pl) {
@@ -2472,7 +2468,7 @@
       side += '<section class="vl-queue"><header class="vl-queue-h"><a href="' + url({ list: pl.id }) + '">' + esc(pl.t) + '</a><span>' + (ids.indexOf(id) + 1) + ' / ' + ids.length + '</span></header>' +
         '<ol class="vl-list vl-list-sm" id="vl-queue">' + ids.map(function (x, n) { return listItem(BY_ID[x], pl.id, n + 1, x === id); }).join('') + '</ol></section>';
     }
-    side += '<h2 class="vl-side-h">Up next</h2><ol class="vl-list vl-list-sm">' + rel.filter(function (x) { return !pl || pl.ids.indexOf(x.id) === -1; }).slice(0, 12).map(function (x) { return listItem(x); }).join('') + '</ol>';
+    side += '<h2 class="vl-side-h">More videos</h2><ol class="vl-list vl-list-sm">' + rel.filter(function (x) { return !pl || pl.ids.indexOf(x.id) === -1; }).slice(0, 12).map(function (x) { return listItem(x); }).join('') + '</ol>';
     els.side.innerHTML = side;
     const q = $('vl-queue');
     if (q) { const curEl = q.querySelector('.is-current'); if (curEl) q.scrollTop = curEl.parentNode.offsetTop - q.offsetTop - 8; }
@@ -2484,7 +2480,7 @@
 
   // ---------- player ----------
   // Standard YouTube embed with YouTube's own controls, title and branding. Nothing is drawn over the
-  // player while it plays (YouTube API policy); our controls (next, playlist, autoplay) sit outside it.
+  // player while it plays (YouTube API policy); our own buttons (share, playlist, sound) sit outside it.
   const player = { yt: null, ready: false, id: '', state: -1, pending: null, saveT: 0, nextT: 0 };
   let apiCbs = null;
   function loadApi(cb) {
@@ -2523,7 +2519,7 @@
           playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, color: 'white', start: Math.floor(start), origin: location.origin },
           events: { onReady: onReady, onStateChange: onState, onError: onError }
         });
-      } else if (player.ready) player.yt.loadVideoById({ videoId: id, startSeconds: start });
+      } else if (player.ready) { player.yt.loadVideoById({ videoId: id, startSeconds: start }); checkAutoplay(); }
       else player.pending = { id: id, start: start };
     });
     if (start) toast('Resumed at ' + clock(start), 'Start over', function () { if (player.ready) player.yt.seekTo(0, true); });
@@ -2532,19 +2528,36 @@
     player.ready = true;
     hidePoster();
     if (player.pending) { player.yt.loadVideoById({ videoId: player.pending.id, startSeconds: player.pending.start }); player.pending = null; }
+    else player.yt.playVideo();
+    checkAutoplay();
+  }
+  // Start playing by itself. If the browser blocks sound, play muted and offer one tap (below the player) to unmute.
+  function checkAutoplay() {
+    clearTimeout(player.autoT);
+    player.autoT = setTimeout(function () {
+      if (!player.ready || !player.id) return;
+      if (player.state !== 1 && player.state !== 3) { player.yt.mute(); player.yt.playVideo(); }
+      else if (!player.yt.isMuted()) return;
+      els.next.innerHTML = '<button type="button" class="vl-btn vl-btn-play" data-unmute>' + ICON.mute + 'Tap to turn sound on</button>';
+      els.next.hidden = false;
+    }, 1800);
   }
   function onState(e) {
     player.state = e.data;
     clearInterval(player.saveT);
-    if (e.data === 1) { clearNext(); player.saveT = setInterval(saveProgress, 5000); }
+    if (e.data === 1) {
+      player.saveT = setInterval(function () {
+        saveProgress();
+        if (!els.next.hidden && els.next.querySelector('[data-unmute]') && !player.yt.isMuted()) clearNext();
+      }, 2000);
+    }
     else if (e.data === 2) saveProgress(true);
     else if (e.data === 0) {
       const d = player.yt.getDuration();
       hist[player.id] = [d, d, Date.now()]; store('vl-hist', hist);
-      showNext(false);
     }
   }
-  function onError() { hidePoster(); showNext(true); }
+  function onError() { hidePoster(); els.next.innerHTML = '<p class="vp-next-err">This video can’t be played here. Please pick another video.</p>'; els.next.hidden = false; }
   function saveProgress(force) {
     if (!player.ready || !player.id || typeof player.yt.getCurrentTime !== 'function') return;
     const t = player.yt.getCurrentTime(), d = player.yt.getDuration();
@@ -2564,30 +2577,9 @@
     player.id = '';
   }
 
-  // "Up next" bar below the player (never on top of it)
-  function clearNext() { clearInterval(player.nextT); els.next.hidden = true; els.next.innerHTML = ''; }
-  function showNext(failed) {
-    const n = BY_ID[watchCtx.next];
-    if (!n && !failed) return;
-    const auto = autoplay && n && !failed;
-    els.next.innerHTML = (failed ? '<p class="vp-next-err">This video can’t be played here.</p>' : '') +
-      (n ? '<a class="vp-next-card" href="' + watchUrl(n.id, watchCtx.list) + '"><img src="' + thumb(n.id) + '" alt="" width="320" height="180" />' +
-        '<span><b>' + (auto ? 'Up next in <i id="vp-count">8</i>s' : 'Up next') + '</b>' + esc(n.t) + '</span></a>' +
-        '<div class="vp-next-acts"><a class="vl-btn vl-btn-play" href="' + watchUrl(n.id, watchCtx.list) + '">' + ICON.play + 'Play now</a>' +
-        (auto ? '<button type="button" class="vl-btn" data-cancel-next>Cancel</button>' : '') + '</div>' : '');
-    els.next.hidden = false;
-    if (auto) {
-      let left = 8;
-      clearInterval(player.nextT);
-      player.nextT = setInterval(function () {
-        left -= 1;
-        const c = $('vp-count'); if (c) c.textContent = left;
-        if (left <= 0) { clearInterval(player.nextT); playNext(true); }
-      }, 1000);
-    }
-  }
+  function clearNext() { els.next.hidden = true; els.next.innerHTML = ''; }
   els.next.addEventListener('click', function (e) {
-    if (e.target.closest('[data-cancel-next]')) { clearInterval(player.nextT); const b = els.next.querySelector('b'); if (b) b.textContent = 'Up next'; e.target.closest('[data-cancel-next]').remove(); }
+    if (e.target.closest('[data-unmute]') && player.ready) { player.yt.unMute(); player.yt.setVolume(100); clearNext(); }
   });
 
   // ---------- global clicks (save / share / shuffle / row arrows) ----------
@@ -2600,7 +2592,6 @@
   });
   app.addEventListener('change', function (e) {
     if (e.target.matches('[data-sort]')) { const r = readRoute(); r.sort = e.target.value; go(r, true); }
-    if (e.target.matches('[data-autoplay]')) { autoplay = e.target.checked; store('vl-auto', autoplay); }
   });
   // Warm up the player as soon as a visitor reaches for a video
   function warm(e) { if (e.target.closest && e.target.closest('[data-v]')) { loadApi(); app.removeEventListener('pointerover', warm); app.removeEventListener('touchstart', warm); } }
