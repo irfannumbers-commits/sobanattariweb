@@ -2454,14 +2454,25 @@
 
     const c = colours(v);
     els.info.style.setProperty('--c1', c[0]); els.info.style.setProperty('--c2', c[1]);
-    els.info.innerHTML = '<h2 class="vl-w-t">' + esc(v.t) + '</h2>' +
-      '<div class="vl-w-row"><div class="vl-w-ch">' + avatar(v.ch, 40) + '<span class="vl-w-chn"><b>' + esc(CH_NAME[v.ch]) + '</b><span>' + [fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · ') + '</span></span></div>' +
+    const day = v.date ? new Date(v.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    const topics = v.tp.length ? '<div class="vl-chips vl-chips-sm">' + v.tp.map(function (k) { const t = TOPICS.find(function (x) { return x.k === k; }); return '<a class="vl-chip" href="' + url({ topic: k }) + '"><span aria-hidden="true">' + t.icon + '</span>' + esc(t.label) + '</a>'; }).join('') + '</div>' : '';
+    const parts = v.pls.length && !pl ? '<p class="vl-w-pl">Part of: ' + v.pls.map(function (k) { return '<a href="' + url({ list: k }) + '">' + esc(PL_BY_ID[k].t) + '</a>'; }).join(', ') + '</p>' : '';
+    // Title stays short (2 lines). "...more" opens the full title, date, topics and playlists, like the YouTube app.
+    els.info.innerHTML = '<h2 class="vl-w-t" data-more>' + esc(v.t) + '</h2>' +
+      '<div class="vl-w-row"><div class="vl-w-ch">' + avatar(v.ch, 36) + '<b class="vl-w-chn">' + esc(CH_NAME[v.ch]) + '</b></div>' +
       '<div class="vl-w-acts">' +
         '<button type="button" class="vl-pill" data-share="' + id + '">' + ICON.share + '<span>Share</span></button>' +
         '<a class="vl-pill" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + ICON.yt + '<span>View on YouTube</span></a>' +
       '</div></div>' +
-      (v.tp.length ? '<div class="vl-chips vl-chips-sm">' + v.tp.map(function (k) { const t = TOPICS.find(function (x) { return x.k === k; }); return '<a class="vl-chip" href="' + url({ topic: k }) + '"><span aria-hidden="true">' + t.icon + '</span>' + esc(t.label) + '</a>'; }).join('') + '</div>' : '') +
-      (v.pls.length && !pl ? '<p class="vl-w-pl">Part of: ' + v.pls.map(function (k) { return '<a href="' + url({ list: k }) + '">' + esc(PL_BY_ID[k].t) + '</a>'; }).join(', ') + '</p>' : '');
+      '<div class="vl-w-desc">' +
+        '<button type="button" class="vl-w-sum" data-more aria-expanded="false" aria-controls="vl-w-more"><span>' + esc([fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · ')) + '</span><b class="vl-w-mo">...more</b></button>' +
+        '<div class="vl-w-more" id="vl-w-more" hidden>' +
+          '<p class="vl-w-full">' + esc(v.t) + '</p>' +
+          '<p class="vl-w-facts">' + esc([day, v.d ? 'Length ' + v.d : ''].filter(Boolean).join(' · ')) + '</p>' +
+          topics + parts +
+          '<button type="button" class="vl-w-less" data-more>Show less</button>' +
+        '</div>' +
+      '</div>';
 
     let side = '';
     if (pl) {
@@ -2564,11 +2575,20 @@
     player.id = '';
   }
 
+  function toggleMore() {
+    const box = els.info.querySelector('.vl-w-more'), btn = els.info.querySelector('.vl-w-sum');
+    if (!box) return;
+    const open = box.hidden;
+    box.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    els.info.classList.toggle('is-more', open);
+    if (!open) btn.focus({ preventScroll: true });
+  }
   function clearNext() { els.next.hidden = true; els.next.innerHTML = ''; }
 
   // ---------- global clicks (save / share / shuffle / row arrows) ----------
   app.addEventListener('click', function (e) {
     const sh = e.target.closest('[data-share]'); if (sh) { share(BY_ID[sh.dataset.share]); return; }
+    const mo = e.target.closest('[data-more]'); if (mo && els.info.contains(mo)) { toggleMore(); return; }
     const shuf = e.target.closest('[data-shuffle]');
     if (shuf) { const p = PL_BY_ID[shuf.dataset.shuffle]; go({ v: p.ids[Math.floor(Math.random() * p.ids.length)], list: p.id }); return; }
     const ar = e.target.closest('[data-scroll]');
