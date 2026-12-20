@@ -5869,35 +5869,8 @@ body.vl-page { background: #000000; }
 .vp-back:hover { background: var(--vl-s3); }
 .vp-back:focus-visible { outline: 2px solid var(--vl-acc); outline-offset: 2px; }
 .vp-back:active { transform: scale(0.95); }
-.vp-wrap:fullscreen .vp-top, .vp-wrap.is-fs .vp-top { display: none; }
-.vp-wrap:-webkit-full-screen .vp-top { display: none; }
 @media (min-width: 768px) { .vp-top { display: none; } }
 .vp { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000000; }
-/* Seek bar + full screen sit under the video, never on top of it */
-.vp-bar { display: flex; align-items: center; gap: 12px; padding: 10px var(--vl-gut, 16px); background: var(--vl-bg, #000000); }
-.vp-bar[hidden] { display: none; }
-.vp-time { flex-shrink: 0; min-width: 38px; color: var(--vl-dim); font: 600 12.5px/1 var(--font-body); font-variant-numeric: tabular-nums; text-align: center; }
-.vp-seek { --p: 0%; flex: 1; min-width: 0; height: 28px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
-.vp-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--vl-acc) var(--p), var(--vl-s3) var(--p)); }
-.vp-seek::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--vl-acc) var(--p), var(--vl-s3) var(--p)); }
-.vp-seek::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -6px; border: 0; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); -webkit-appearance: none; appearance: none; transition: transform 0.15s ease; }
-.vp-seek::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #ffffff; }
-.vp-seek:hover::-webkit-slider-thumb, .vp-seek:active::-webkit-slider-thumb { transform: scale(1.2); }
-.vp-seek:focus-visible { outline: 2px solid var(--vl-acc); outline-offset: 2px; border-radius: 6px; }
-.vp-fs { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--vl-s2); color: #ffffff; cursor: pointer; transition: background-color 0.2s ease, transform 0.15s ease; }
-.vp-fs svg { width: 20px; height: 20px; }
-.vp-fs:hover { background: var(--vl-s3); }
-.vp-fs:focus-visible { outline: 2px solid var(--vl-acc); outline-offset: 2px; }
-.vp-fs:active { transform: scale(0.92); }
-.vp-fs .vp-fs-out, .vp-wrap.is-full .vp-fs .vp-fs-in { display: none; }
-.vp-wrap.is-full .vp-fs .vp-fs-out { display: inline; }
-/* Full screen: video fills the screen, bar stays under it */
-.vp-wrap:fullscreen, .vp-wrap.is-fs { display: flex; flex-direction: column; justify-content: center; width: 100%; height: 100%; background: #000000; }
-.vp-wrap:-webkit-full-screen { display: flex; flex-direction: column; justify-content: center; width: 100%; height: 100%; background: #000000; }
-.vp-wrap.is-fs { position: fixed !important; inset: 0; z-index: 3000; height: 100dvh; box-shadow: none; }
-.vp-wrap:fullscreen .vp, .vp-wrap.is-fs .vp { flex: 1 1 auto; width: 100%; aspect-ratio: auto; border-radius: 0; }
-.vp-wrap:-webkit-full-screen .vp { flex: 1 1 auto; width: 100%; aspect-ratio: auto; border-radius: 0; }
-html.vp-lock, html.vp-lock body { overflow: hidden; }
 .vp-media, .vp-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vp-poster { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #000000; text-align: center; }
 .vp-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
@@ -5992,4 +5965,6 @@ html.vp-lock, html.vp-lock body { overflow: hidden; }
 }
 @media (min-width: 1400px) { .vl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .vl-card, .vl-thumb img, .vl-tile, .vl-bb-dots button { transition: none; } }
-@media (min-width: 768px) { .vp-bar { padding: 10px 2px 2px; } .vp-wrap:fullscreen .vp-bar, .vp-wrap.is-fs .vp-bar { padding: 12px 24px; } }
+/* Watch page: small Share / View on YouTube buttons */
+.vl-w-acts .vl-pill { height: 34px; gap: 6px; padding: 0 12px; font-size: 13px; }
+.vl-w-acts .vl-pill svg { width: 16px; height: 16px; }

@@ -2088,7 +2088,7 @@
   const els = {
     bar: $('vl-bar'), back: $('vl-back'), form: $('vl-search'), q: $('vl-q'), clear: $('vl-clear'), suggest: $('vl-suggest'),
     tabs: $('vl-tabs'), watch: $('vl-watch'), view: $('vl-view'), info: $('vl-winfo'), side: $('vl-side'), toast: $('vl-toast'),
-    vp: $('vp'), poster: $('vp-poster'), posterImg: $('vp-poster-img'), playBtn: $('vp-play'), vpBack: $('vp-back'), wrap: $('vp-wrap'), bar: $('vp-bar'), seek: $('vp-seek'), cur: $('vp-cur'), dur: $('vp-dur'), fs: $('vp-fs'), msg: $('vp-msg'), next: $('vp-next')
+    vp: $('vp'), poster: $('vp-poster'), posterImg: $('vp-poster-img'), playBtn: $('vp-play'), vpBack: $('vp-back'), msg: $('vp-msg'), next: $('vp-next')
   };
 
   function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -2521,8 +2521,7 @@
     if (h && h[1] && h[0] > 20 && h[0] < h[1] - 20) start = h[0];
     player.id = id;
     player.start = start;
-    resetBar();
-    if (!player.yt) { els.bar.hidden = true; showFacade(id); loadApi(function () {}); if (start) toast('Will resume at ' + clock(start)); return; }
+    if (!player.yt) { showFacade(id); loadApi(function () {}); if (start) toast('Will resume at ' + clock(start)); return; }
     if (!player.ready) showPoster(id);
     loadApi(function () {
       if (player.ready) player.yt.loadVideoById({ videoId: id, startSeconds: start });
@@ -2530,7 +2529,7 @@
     });
     if (start) toast('Resumed at ' + clock(start), 'Start over', function () { if (player.ready) player.yt.seekTo(0, true); });
   };
-  // controls: 0 is YouTube's own setting: no bottom bar, tap the video to play / pause. Nothing is placed over the player.
+  // YouTube's own player with its standard control bar (seek, settings, full screen). Nothing is placed over it.
   function startPlayer() {
     const id = player.id, start = player.start || 0;
     if (!id || player.yt) return;
@@ -2540,7 +2539,7 @@
       if (player.yt) return;
       player.yt = new YT.Player('vp-media', {
         host: 'https://www.youtube-nocookie.com', videoId: player.id, width: '100%', height: '100%',
-        playerVars: { autoplay: 1, controls: 0, playsinline: 1, rel: 0, iv_load_policy: 3, start: Math.floor(start), origin: location.origin },
+        playerVars: { autoplay: 1, controls: 1, playsinline: 1, rel: 0, iv_load_policy: 3, start: Math.floor(start), origin: location.origin },
         events: { onReady: onReady, onStateChange: onState, onError: onError }
       });
       if (player.id !== id) player.pending = { id: player.id, start: player.start || 0 };
@@ -2549,7 +2548,6 @@
   els.poster.addEventListener('click', function () { if (els.poster.classList.contains('is-facade')) startPlayer(); });
   function onReady() {
     player.ready = true;
-    els.bar.hidden = false;
     hidePoster();
     if (player.pending) { player.yt.loadVideoById({ videoId: player.pending.id, startSeconds: player.pending.start }); player.pending = null; }
     else player.yt.playVideo();
@@ -2558,9 +2556,6 @@
   function onState(e) {
     player.state = e.data;
     clearInterval(player.saveT);
-    clearInterval(player.tickT);
-    tick();
-    if (e.data === 1 || e.data === 3) player.tickT = setInterval(tick, 250);
     if (e.data === 1) {
       player.saveT = setInterval(saveProgress, 2000);
     }
@@ -2586,45 +2581,9 @@
     saveProgress(true);
     clearNext();
     clearInterval(player.saveT);
-    clearInterval(player.tickT);
-    if (isFs()) { if (els.wrap.classList.contains('is-fs')) fakeFs(false); else (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
     if (player.ready) player.yt.pauseVideo();
     player.id = '';
   }
-
-  // ---------- seek bar + full screen (below the player, never over it) ----------
-  let seeking = false;
-  function paintSeek(t, d) {
-    els.seek.style.setProperty('--p', (d ? Math.min(100, t / d * 100) : 0) + '%');
-    els.cur.textContent = clock(t);
-  }
-  function tick() {
-    if (!player.ready || typeof player.yt.getCurrentTime !== 'function') return;
-    const d = player.yt.getDuration() || 0, t = player.yt.getCurrentTime() || 0;
-    if (d) { els.seek.max = Math.floor(d); els.dur.textContent = clock(d); }
-    if (!seeking) { els.seek.value = Math.floor(t); paintSeek(t, d); }
-  }
-  function resetBar() { els.seek.value = 0; els.cur.textContent = '0:00'; els.dur.textContent = '0:00'; els.seek.style.setProperty('--p', '0%'); }
-  els.seek.addEventListener('input', function () { seeking = true; paintSeek(+els.seek.value, +els.seek.max); });
-  els.seek.addEventListener('change', function () {
-    seeking = false;
-    if (player.ready) { player.yt.seekTo(+els.seek.value, true); if (player.state !== 1) player.yt.playVideo(); }
-  });
-  function isFs() { return document.fullscreenElement === els.wrap || document.webkitFullscreenElement === els.wrap || els.wrap.classList.contains('is-fs'); }
-  function fsIcon() { const on = isFs(); els.wrap.classList.toggle('is-full', on); els.fs.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); }
-  function fakeFs(on) { els.wrap.classList.toggle('is-fs', on); document.documentElement.classList.toggle('vp-lock', on); fsIcon(); }
-  els.fs.addEventListener('click', function () {
-    if (els.wrap.classList.contains('is-fs')) { fakeFs(false); return; }
-    if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
-    const req = els.wrap.requestFullscreen || els.wrap.webkitRequestFullscreen;
-    if (!req) { fakeFs(true); return; }
-    Promise.resolve(req.call(els.wrap)).then(function () {
-      if (screen.orientation && screen.orientation.lock && matchMedia('(max-width: 900px)').matches) screen.orientation.lock('landscape').catch(function () {});
-    }, function () { fakeFs(true); });
-  });
-  document.addEventListener('fullscreenchange', fsIcon);
-  document.addEventListener('webkitfullscreenchange', fsIcon);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && els.wrap.classList.contains('is-fs')) fakeFs(false); });
 
   function clearNext() { els.next.hidden = true; els.next.innerHTML = ''; }
 
