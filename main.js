@@ -2078,13 +2078,6 @@
     right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
-  // Preview-only design switch (?look=cinema|tube|colour)
-  const LOOKS = { cinema: 'A · Cinema', tube: 'B · Tube', colour: 'C · Colour' };
-  let look = new URLSearchParams(location.search).get('look');
-  try { if (look && LOOKS[look]) sessionStorage.setItem('vl-look', look); else look = sessionStorage.getItem('vl-look'); } catch (e) { /* storage blocked */ }
-  if (!LOOKS[look]) look = 'cinema';
-  document.body.setAttribute('data-look', look);
-
   const $ = function (id) { return document.getElementById(id); };
   const els = {
     bar: $('vl-bar'), back: $('vl-back'), form: $('vl-search'), q: $('vl-q'), clear: $('vl-clear'), suggest: $('vl-suggest'),
@@ -2184,7 +2177,7 @@
 
   // ---------- cards ----------
   function card(v, list) {
-    const c = colours(v), t = topicOf(v), h = hist[v.id];
+    const c = colours(v), h = hist[v.id];
     const prog = h && h[1] ? Math.min(1, h[0] / h[1]) : 0;
     const meta = [fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · ');
     return '<a class="vl-card" href="' + watchUrl(v.id, list) + '" data-v="' + v.id + '" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' +
@@ -2192,9 +2185,8 @@
         (v.d ? '<span class="vl-dur">' + esc(v.d) + '</span>' : '') +
         (prog > 0.02 ? '<span class="vl-prog"><i style="transform:scaleX(' + prog.toFixed(3) + ')"></i></span>' : '') +
         '<span class="vl-play">' + ICON.play + '</span></span>' +
-      '<span class="vl-strip">' + (t ? '<span aria-hidden="true">' + t.icon + '</span> ' + esc(t.label) : esc(CH_NAME[v.ch])) + '</span>' +
-      '<span class="vl-body"><span class="vl-av" aria-hidden="true">SA</span><span class="vl-txt"><span class="vl-t">' + esc(v.t) + '</span>' +
-        '<span class="vl-m"><span class="vl-ch">' + esc(CH_NAME[v.ch]) + '</span>' + (meta ? '<span class="vl-mm">' + meta + '</span>' : '') + '</span></span></span>' +
+      '<span class="vl-body"><span class="vl-txt"><span class="vl-t">' + esc(v.t) + '</span>' +
+        (meta ? '<span class="vl-m">' + meta + '</span>' : '') + '</span></span>' +
     '</a>';
   }
   function plCard(p, i) {
@@ -2883,21 +2875,6 @@
 
   els.tabs.innerHTML = TABS.map(function (t) { return '<a href="' + url({ tab: t.k }) + '" data-tab="' + t.k + '">' + t.label + '</a>'; }).join('');
   els.tabs.addEventListener('click', function (e) { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go({ tab: a.dataset.tab }); });
-
-  // Preview-only design switcher
-  if (new URLSearchParams(location.search).get('look') || (function () { try { return sessionStorage.getItem('vl-look'); } catch (e) { return null; } })()) {
-    const sw = document.createElement('div');
-    sw.className = 'vl-lookbar';
-    sw.innerHTML = '<span>Design</span>' + Object.keys(LOOKS).map(function (k) { return '<button type="button" data-look="' + k + '" aria-pressed="' + (k === look) + '">' + LOOKS[k] + '</button>'; }).join('');
-    sw.addEventListener('click', function (e) {
-      const b = e.target.closest('[data-look]'); if (!b) return;
-      look = b.dataset.look; document.body.setAttribute('data-look', look);
-      try { sessionStorage.setItem('vl-look', look); } catch (err) { /* ignore */ }
-      sw.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-    });
-    document.body.appendChild(sw);
-    document.body.classList.add('has-lookbar');
-  }
 
   // ---------- load data ----------
   fetch('/data/videos.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
