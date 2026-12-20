@@ -2088,7 +2088,7 @@
   const els = {
     bar: $('vl-bar'), back: $('vl-back'), form: $('vl-search'), q: $('vl-q'), clear: $('vl-clear'), suggest: $('vl-suggest'),
     tabs: $('vl-tabs'), watch: $('vl-watch'), view: $('vl-view'), info: $('vl-winfo'), side: $('vl-side'), toast: $('vl-toast'),
-    vp: $('vp'), poster: $('vp-poster'), posterImg: $('vp-poster-img'), playBtn: $('vp-play'), msg: $('vp-msg'), next: $('vp-next')
+    vp: $('vp'), poster: $('vp-poster'), posterImg: $('vp-poster-img'), playBtn: $('vp-play'), vpBack: $('vp-back'), wrap: $('vp-wrap'), bar: $('vp-bar'), seek: $('vp-seek'), cur: $('vp-cur'), dur: $('vp-dur'), fs: $('vp-fs'), msg: $('vp-msg'), next: $('vp-next')
   };
 
   function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -2454,24 +2454,11 @@
 
     const c = colours(v);
     els.info.style.setProperty('--c1', c[0]); els.info.style.setProperty('--c2', c[1]);
-    const day = v.date ? new Date(v.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-    const topics = v.tp.length ? '<div class="vl-chips vl-chips-sm">' + v.tp.map(function (k) { const t = TOPICS.find(function (x) { return x.k === k; }); return '<a class="vl-chip" href="' + url({ topic: k }) + '"><span aria-hidden="true">' + t.icon + '</span>' + esc(t.label) + '</a>'; }).join('') + '</div>' : '';
-    const parts = v.pls.length && !pl ? '<p class="vl-w-pl">Part of: ' + v.pls.map(function (k) { return '<a href="' + url({ list: k }) + '">' + esc(PL_BY_ID[k].t) + '</a>'; }).join(', ') + '</p>' : '';
-    // Title stays short (2 lines). "...more" opens the full title, date, topics and playlists, like the YouTube app.
-    els.info.innerHTML = '<h2 class="vl-w-t" data-more>' + esc(v.t) + '</h2>' +
-      '<div class="vl-w-row"><div class="vl-w-ch">' + avatar(v.ch, 36) + '<b class="vl-w-chn">' + esc(CH_NAME[v.ch]) + '</b></div>' +
+    // Kept simple: short title and two buttons. No channel row, views/date or "more" box.
+    els.info.innerHTML = '<h2 class="vl-w-t">' + esc(v.t) + '</h2>' +
       '<div class="vl-w-acts">' +
         '<button type="button" class="vl-pill" data-share="' + id + '">' + ICON.share + '<span>Share</span></button>' +
         '<a class="vl-pill" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + ICON.yt + '<span>View on YouTube</span></a>' +
-      '</div></div>' +
-      '<div class="vl-w-desc">' +
-        '<button type="button" class="vl-w-sum" data-more aria-expanded="false" aria-controls="vl-w-more"><span>' + esc([fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · ')) + '</span><b class="vl-w-mo">...more</b></button>' +
-        '<div class="vl-w-more" id="vl-w-more" hidden>' +
-          '<p class="vl-w-full">' + esc(v.t) + '</p>' +
-          '<p class="vl-w-facts">' + esc([day, v.d ? 'Length ' + v.d : ''].filter(Boolean).join(' · ')) + '</p>' +
-          topics + parts +
-          '<button type="button" class="vl-w-less" data-more>Show less</button>' +
-        '</div>' +
       '</div>';
 
     let side = '';
@@ -2534,7 +2521,8 @@
     if (h && h[1] && h[0] > 20 && h[0] < h[1] - 20) start = h[0];
     player.id = id;
     player.start = start;
-    if (!player.yt) { showFacade(id); loadApi(function () {}); if (start) toast('Will resume at ' + clock(start)); return; }
+    resetBar();
+    if (!player.yt) { els.bar.hidden = true; showFacade(id); loadApi(function () {}); if (start) toast('Will resume at ' + clock(start)); return; }
     if (!player.ready) showPoster(id);
     loadApi(function () {
       if (player.ready) player.yt.loadVideoById({ videoId: id, startSeconds: start });
@@ -2561,6 +2549,7 @@
   els.poster.addEventListener('click', function () { if (els.poster.classList.contains('is-facade')) startPlayer(); });
   function onReady() {
     player.ready = true;
+    els.bar.hidden = false;
     hidePoster();
     if (player.pending) { player.yt.loadVideoById({ videoId: player.pending.id, startSeconds: player.pending.start }); player.pending = null; }
     else player.yt.playVideo();
@@ -2569,6 +2558,9 @@
   function onState(e) {
     player.state = e.data;
     clearInterval(player.saveT);
+    clearInterval(player.tickT);
+    tick();
+    if (e.data === 1 || e.data === 3) player.tickT = setInterval(tick, 250);
     if (e.data === 1) {
       player.saveT = setInterval(saveProgress, 2000);
     }
@@ -2594,24 +2586,51 @@
     saveProgress(true);
     clearNext();
     clearInterval(player.saveT);
+    clearInterval(player.tickT);
+    if (isFs()) { if (els.wrap.classList.contains('is-fs')) fakeFs(false); else (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
     if (player.ready) player.yt.pauseVideo();
     player.id = '';
   }
 
-  function toggleMore() {
-    const box = els.info.querySelector('.vl-w-more'), btn = els.info.querySelector('.vl-w-sum');
-    if (!box) return;
-    const open = box.hidden;
-    box.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    els.info.classList.toggle('is-more', open);
-    if (!open) btn.focus({ preventScroll: true });
+  // ---------- seek bar + full screen (below the player, never over it) ----------
+  let seeking = false;
+  function paintSeek(t, d) {
+    els.seek.style.setProperty('--p', (d ? Math.min(100, t / d * 100) : 0) + '%');
+    els.cur.textContent = clock(t);
   }
+  function tick() {
+    if (!player.ready || typeof player.yt.getCurrentTime !== 'function') return;
+    const d = player.yt.getDuration() || 0, t = player.yt.getCurrentTime() || 0;
+    if (d) { els.seek.max = Math.floor(d); els.dur.textContent = clock(d); }
+    if (!seeking) { els.seek.value = Math.floor(t); paintSeek(t, d); }
+  }
+  function resetBar() { els.seek.value = 0; els.cur.textContent = '0:00'; els.dur.textContent = '0:00'; els.seek.style.setProperty('--p', '0%'); }
+  els.seek.addEventListener('input', function () { seeking = true; paintSeek(+els.seek.value, +els.seek.max); });
+  els.seek.addEventListener('change', function () {
+    seeking = false;
+    if (player.ready) { player.yt.seekTo(+els.seek.value, true); if (player.state !== 1) player.yt.playVideo(); }
+  });
+  function isFs() { return document.fullscreenElement === els.wrap || document.webkitFullscreenElement === els.wrap || els.wrap.classList.contains('is-fs'); }
+  function fsIcon() { const on = isFs(); els.wrap.classList.toggle('is-full', on); els.fs.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); }
+  function fakeFs(on) { els.wrap.classList.toggle('is-fs', on); document.documentElement.classList.toggle('vp-lock', on); fsIcon(); }
+  els.fs.addEventListener('click', function () {
+    if (els.wrap.classList.contains('is-fs')) { fakeFs(false); return; }
+    if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    const req = els.wrap.requestFullscreen || els.wrap.webkitRequestFullscreen;
+    if (!req) { fakeFs(true); return; }
+    Promise.resolve(req.call(els.wrap)).then(function () {
+      if (screen.orientation && screen.orientation.lock && matchMedia('(max-width: 900px)').matches) screen.orientation.lock('landscape').catch(function () {});
+    }, function () { fakeFs(true); });
+  });
+  document.addEventListener('fullscreenchange', fsIcon);
+  document.addEventListener('webkitfullscreenchange', fsIcon);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && els.wrap.classList.contains('is-fs')) fakeFs(false); });
+
   function clearNext() { els.next.hidden = true; els.next.innerHTML = ''; }
 
   // ---------- global clicks (save / share / shuffle / row arrows) ----------
   app.addEventListener('click', function (e) {
     const sh = e.target.closest('[data-share]'); if (sh) { share(BY_ID[sh.dataset.share]); return; }
-    const mo = e.target.closest('[data-more]'); if (mo && els.info.contains(mo)) { toggleMore(); return; }
     const shuf = e.target.closest('[data-shuffle]');
     if (shuf) { const p = PL_BY_ID[shuf.dataset.shuffle]; go({ v: p.ids[Math.floor(Math.random() * p.ids.length)], list: p.id }); return; }
     const ar = e.target.closest('[data-scroll]');
@@ -2663,7 +2682,9 @@
   });
   els.form.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(typing); rememberSearch(els.q.value.trim()); runSearch(); els.q.blur(); });
   els.clear.addEventListener('click', function () { els.q.value = ''; els.clear.hidden = true; els.q.focus(); runSearch(); });
-  els.back.addEventListener('click', function () { if (depth() > 0) history.back(); else go({}); });
+  function goBackToList() { if (depth() > 0) history.back(); else go({}); }
+  els.back.addEventListener('click', goBackToList);
+  els.vpBack.addEventListener('click', goBackToList);
 
   els.tabs.innerHTML = TABS.map(function (t) { return '<a href="' + url({ tab: t.k }) + '" data-tab="' + t.k + '">' + t.label + '</a>'; }).join('');
   els.tabs.addEventListener('click', function (e) { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go({ tab: a.dataset.tab }); });
