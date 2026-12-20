@@ -5993,3 +5993,6 @@ html.vp-lock, html.vp-lock body { overflow: hidden; }
 @media (min-width: 1400px) { .vl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .vl-card, .vl-thumb img, .vl-tile, .vl-bb-dots button { transition: none; } }
 @media (min-width: 768px) { .vp-bar { padding: 10px 2px 2px; } .vp-wrap:fullscreen .vp-bar, .vp-wrap.is-fs .vp-bar { padding: 12px 24px; } }
+/* Watch page: small Share / View on YouTube buttons */
+.vl-w-acts .vl-pill { height: 34px; gap: 6px; padding: 0 12px; font-size: 13px; }
+.vl-w-acts .vl-pill svg { width: 16px; height: 16px; }
