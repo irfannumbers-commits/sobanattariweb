@@ -329,3 +329,89 @@ main.js                 # THE ONLY script file — append here, never create new
 - [ ] Mobile hamburger opens/closes correctly
 - [ ] No console errors
 - [ ] Correct at 375px / 768px / 1280px / 1920px
+
+---
+
+## Event Poster Workflow — Standing Instruction
+
+When the user sends one or more **event posters** (with or without extra details), do the following **without asking again**:
+
+### 1. Read the poster
+- Pull the title, date, time, city, venue, organiser, audience (males/females, ages), and extras (gifts, breakfast, free entry) from the poster.
+- Decode any QR code (`cv2.QRCodeDetector`). It is usually a Google Form (registration) or a Google Maps link (directions).
+- If the poster and the user's text disagree, follow the user's text and mention the difference in the reply.
+- **Do not** put organiser phone numbers on the site.
+
+### 2. Save the images to `brand_assets/`
+- **Poster:** `<slug>-poster.webp`, portrait, about 1100×1400, kept as sent.
+- **Landscape card:** `<slug>-card.webp` + `.jpg`, 1200×600.
+  - Text on the left: kicker pill such as "Karachi · Saddar", a big 2-line title in the event's colours, and 3 icon rows (date, time, venue/online).
+  - On the right: the poster, tilted slightly, with a shadow.
+  - Background colour is taken from the poster.
+- If an event gets a new poster, add `-v2` to the file names. Never overwrite old files.
+
+### 3. Add to the Updates page (always)
+Add an object to `UPDATES.events` in `main.js`, sorted by date:
+```js
+{ title, href, image: '/brand_assets/<slug>-card.webp', poster: '/brand_assets/<slug>-poster.webp',
+  start: 'YYYY-MM-DDTHH:MM:00+05:00', end: '…', mode: 'Onsite'|'Online', city, place, venue,
+  maps: '<maps link from QR, optional>', note: 'Only for males · Free entry',
+  colour: ['#ffe4ef', '#fbc4dc'] /* optional, light pastel cards (e.g. Khawateen pink) */ }
+```
+- Events with no date yet go in `UPDATES.soon`.
+- Past events drop off automatically, so do not delete them.
+
+### 4. Event page (only when the user asks for one)
+- Copy an existing page as the template:
+  - onsite: `events/youth-talks-karachi-saddar-dec-2026/`
+  - online: `events/khawateen-session-6-jan-2027/`
+- Name the folder `events/<slug>-<mon>-<yyyy>/`.
+- Update:
+  - title, meta, canonical, OG and JSON-LD
+  - breadcrumb, hero pills and lede
+  - poster section
+  - venue map embed and directions link
+  - Register button (form from the QR)
+  - the "more events" teasers
+- Add the URL to `sitemap.xml`.
+- If the event belongs to a program, also update that program page's **Upcoming** section, for example `programs/youth-talks/` or `programs/female-session/`.
+
+### 5. Updates page design — LOCKED, keep this look
+The user approved this design (Dec 2026). Do **not** redesign it; new events must fit into it as-is.
+
+**Page and summary**
+- Dark page (`.ued-page`).
+- A colourful summary pill at the top (`#ue-sum`): total events plus a count per city.
+- No filters and no story circles.
+
+**Book card first**
+- A gold gradient card showing the Urdu title, "By Soban Attari · 154 pages · Urdu", and the "Register to Purchase →" button.
+- No description text.
+
+**Next-event hero**
+- A big card for the nearest event, with countdown rings and Details / Share / Directions.
+
+**Timeline cards (`.ued-ev`)**
+- Full width, with no left timeline line or dots.
+- A gradient frame in the event's city colour (`--c1` → `--c2`, from `CITY_COLOURS` or `colour`).
+- **Phone:** the full portrait **poster** on top, via `<picture>` with `poster` for phones and `image` for desktop.
+- **Desktop:** the landscape card on the left and the ticket on the right.
+- A short **date strip** under the image, e.g. "SUN 20 DEC".
+- Small text below: title 17px, meta 13px, note, and an "in N days" pill.
+- Actions: Details (black button), Share (WhatsApp), Directions (onsite only).
+- Pastel `colour` events get `.is-light`, which uses dark pink text.
+- The whole card is clickable through `data-href`.
+
+**Month headings**
+- Uppercase, followed by a gold → pink gradient line.
+
+**Coming soon**
+- Same cards, with "DATE COMING SOON" in the strip.
+
+### 6. Verify and report
+- Run Playwright at 390px and 1280px and check for:
+  - no console errors
+  - no broken images
+  - no horizontal scroll
+- Show the user screenshots: Updates, the new event page(s), and any program page that changed.
+- **Push to `main` only when the user says "push" / "push to main" / "kr du live".** Until then, commit to the dev branch only.

@@ -5594,3 +5594,60 @@ body.ued-page { background: #0c0b12; }
 @media (min-width: 760px) {
   .ued-pic { background: linear-gradient(145deg, var(--c1), var(--c2)); }
 }
+
+
+/* ── Projects page in the Updates style (body.prj-page): dark page, framed cards, colour strip ── */
+.prj-page main section.event-page-section { background: transparent; padding: 16px 0 40px; }
+.prj-page .welfare-section .section-header { margin-bottom: 20px; }
+.prj-page .welfare-section .section-header h2 { color: #ffffff; font-size: clamp(28px, 6vw, 40px); }
+.prj-page .event-type-card { --c1: #F5C518; --c2: #fa7e1e; --strip: #ffffff; }
+.prj-page .event-type-card[href*="youth-talks"] { --c1: #feda75; --c2: #fa7e1e; }
+.prj-page .event-type-card[href*="female-session"] { --c1: #ffe4ef; --c2: #f49ac1; --strip: #8a1f4f; }
+.prj-page .event-type-card[href*="youth-seminar"] { --c1: #5ab0ff; --c2: #4f5bd5; }
+.prj-page .event-type-card[href*="rijal-ul-fajr"] { --c1: #a78bfa; --c2: #f59e0b; }
+.prj-page .event-type-card[href*="/fos/"] { --c1: #34d399; --c2: #0f9f6e; }
+.prj-page .event-type-card[href*="youth-night"] { --c1: #F5C518; --c2: #d97706; }
+.prj-page .event-type-card[href*="workers-convention"] { --c1: #f472b6; --c2: #d62976; }
+.prj-page .event-type-card[href*="deeni-tulba"] { --c1: #2dd4bf; --c2: #0e7490; }
+.prj-page .event-type-card[href="/books/"] { --c1: #fde68a; --c2: #d4a000; --strip: #3a2a00; }
+.prj-page .event-type-card[href="/courses/"] { --c1: #60a5fa; --c2: #2563eb; }
+.prj-page .event-type-card[href*="overseas"] { --c1: #c084fc; --c2: #7c3aed; }
+.prj-page .event-type-card[href*="blood-camp"] { --c1: #fb7185; --c2: #be123c; }
+.prj-page .event-type-card[href*="plantation"] { --c1: #a3e635; --c2: #16a34a; }
+.prj-page .event-type-card[href*="flood-relief"] { --c1: #67e8f9; --c2: #0284c7; }
+
+.prj-page .event-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.prj-page .event-type-card {
+  height: auto; min-height: 0; padding: 3px; border: 0; border-radius: 20px;
+  background: linear-gradient(145deg, var(--c1), var(--c2));
+  box-shadow: 0 20px 36px -24px var(--c2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.prj-page .event-type-card:hover { transform: translateY(-4px); box-shadow: 0 28px 46px -22px var(--c1); }
+.prj-page .event-type-card:active { transform: scale(0.985); }
+.prj-page .event-type-card:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+.prj-page .event-type-card-image { aspect-ratio: 2 / 1; margin: 0; border: 0; border-radius: 17px 17px 0 0; }
+.prj-page .event-type-card > div:last-child { background: #ffffff; border-radius: 0 0 17px 17px; padding: 0 12px 12px; overflow: hidden; }
+.prj-page .event-type-cta {
+  order: -1; margin: 0 -12px 10px; padding: 6px 12px; border: 0; border-radius: 0;
+  background: linear-gradient(90deg, var(--c1), var(--c2)); color: var(--strip);
+  font-size: 10px; letter-spacing: 0.12em;
+}
+.prj-page .event-type-cta-arrow { width: 20px; height: 20px; background: rgba(255, 255, 255, 0.28); color: var(--strip); }
+.prj-page .event-type-card:hover .event-type-cta { background: linear-gradient(90deg, var(--c1), var(--c2)); color: var(--strip); }
+.prj-page .event-type-card:hover .event-type-cta-arrow { background: #ffffff; color: #111111; }
+.prj-page .event-type-card h2, .prj-page .event-type-card h3 { font-size: 14.5px; line-height: 1.25; margin: 0; color: #111111; letter-spacing: -0.01em; }
+.prj-page .event-type-card h2 span[lang="ur"] { display: block; text-align: left; margin-top: 2px; font-size: 13px; color: #555555; }
+.prj-page .event-type-card p { display: none; }
+
+@media (min-width: 641px) {
+  .prj-page .event-type-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .prj-page .event-type-card > div:last-child { padding: 0 16px 16px; }
+  .prj-page .event-type-cta { margin: 0 -16px 12px; padding: 7px 16px; font-size: 11px; }
+  .prj-page .event-type-card h2, .prj-page .event-type-card h3 { font-size: 17px; margin-bottom: 4px; }
+  .prj-page .event-type-card p { display: -webkit-box; font-size: 13px; line-height: 1.5; color: #555555; -webkit-line-clamp: 2; line-clamp: 2; max-width: none; }
+}
+@media (min-width: 1100px) {
+  .prj-page .event-type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .prj-page .event-type-card:last-child:nth-child(3n + 1) { grid-column: auto; }
+}
