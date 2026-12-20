@@ -2057,7 +2057,7 @@
   const DEFAULT_C = ['#F5C518', '#fa7e1e'];
   const TABS = [
     { k: '', label: 'Home' }, { k: 'playlists', label: 'Playlists' }, { k: 'topics', label: 'Topics' },
-    { k: 'clips', label: 'Short clips' }, { k: 'saved', label: 'My list' }
+    { k: 'clips', label: 'Short clips' }
   ];
   const POPULAR = ['Marriage', 'Success', 'AI', 'Ramadan', 'Parents', 'Youth', 'Seerat', 'Health'];
   const PAGE = window.matchMedia('(min-width: 900px)').matches ? 12 : 8;
@@ -2070,7 +2070,6 @@
     mute: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     fs: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     replay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8H8M8 1L4.5 4 8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>',
     share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13M3 11h13M3 16h8M17 14v7l5-3.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     shuffle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.6 0 2.8-1.2 3.8-2.8M14 9.6C15 8 16.2 7 17.5 7H21M18.5 4.5L21 7l-2.5 2.5M18.5 14.5L21 17l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -2082,14 +2081,12 @@
   const els = {
     bar: $('vl-bar'), back: $('vl-back'), form: $('vl-search'), q: $('vl-q'), clear: $('vl-clear'), suggest: $('vl-suggest'),
     tabs: $('vl-tabs'), watch: $('vl-watch'), view: $('vl-view'), info: $('vl-winfo'), side: $('vl-side'), toast: $('vl-toast'),
-    vp: $('vp'), poster: $('vp-poster'), posterImg: $('vp-poster-img'), msg: $('vp-msg'), hit: $('vp-hit'), buffer: $('vp-buffer'),
-    flash: $('vp-flash'), sound: $('vp-sound'), end: $('vp-end'), ctrl: $('vp-ctrl'), expand: $('vp-expand'), close: $('vp-close')
+    vp: $('vp'), poster: $('vp-poster'), posterImg: $('vp-poster-img'), msg: $('vp-msg'), next: $('vp-next')
   };
 
   function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } }
   let hist = load('vl-hist', {});      // id -> [seconds, duration, timestamp]
-  let saved = load('vl-saved', []);    // ids
   let recent = load('vl-recent', []);  // searches
   let autoplay = load('vl-auto', true);
 
@@ -2162,13 +2159,6 @@
   }
   function hideToast() { els.toast.classList.remove('is-on'); setTimeout(function () { els.toast.hidden = true; }, 250); }
 
-  function isSaved(id) { return saved.indexOf(id) !== -1; }
-  function toggleSave(id) {
-    if (isSaved(id)) { saved = saved.filter(function (x) { return x !== id; }); toast('Removed from My list'); }
-    else { saved.unshift(id); toast('Saved to My list'); }
-    store('vl-saved', saved);
-    document.querySelectorAll('[data-save="' + id + '"]').forEach(function (b) { b.setAttribute('aria-pressed', String(isSaved(id))); });
-  }
   function share(v) {
     const link = location.origin + watchUrl(v.id);
     if (navigator.share) { navigator.share({ title: v.t, text: v.t + ' · Soban Attari', url: link }).catch(function () {}); return; }
@@ -2259,14 +2249,14 @@
           '<div class="container vl-bb-txt"><p class="vl-bb-kick">' + (i < 3 && latest.indexOf(v) < 3 ? 'New' : 'Most watched') + ' · ' + esc(CH_NAME[v.ch]) + '</p>' +
           '<h2 class="vl-bb-t">' + esc(v.t) + '</h2><p class="vl-bb-m">' + [v.d, fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · ') + '</p>' +
           '<div class="vl-bb-acts"><a class="vl-btn vl-btn-play" href="' + watchUrl(v.id) + '" data-v="' + v.id + '">' + ICON.play + 'Play</a>' +
-          '<button type="button" class="vl-btn vl-btn-ghost" data-save="' + v.id + '" aria-pressed="' + isSaved(v.id) + '">' + ICON.heart + '<span>My list</span></button></div></div></article>';
+          '</div></div></article>';
       }).join('') + '</div><div class="vl-bb-dots" id="vl-bb-dots">' +
       featured.map(function (v, i) { return '<button type="button" data-dot="' + i + '" aria-label="Show featured video ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('') + '</div></section>';
 
     html += '<section class="vl-chipbar" aria-label="Topics"><div class="container"><div class="vl-chips">' +
       TOPICS.map(function (t) { return '<a class="vl-chip" href="' + url({ topic: t.k }) + '" style="--c1:' + t.c[0] + ';--c2:' + t.c[1] + '"><span aria-hidden="true">' + t.icon + '</span>' + esc(t.label) + '</a>'; }).join('') + '</div></div></section>';
 
-    if (cont.length) html += row('Continue watching', 'Pick up where you left off', cont.map(function (v) { return card(v); }).join(''), url({ tab: 'saved' }), 'vl-s-cont');
+    if (cont.length) html += row('Continue watching', 'Pick up where you left off', cont.map(function (v) { return card(v); }).join(''), '', 'vl-s-cont');
     html += row('Latest uploads', 'New talks from Soban Attari', latest.slice(0, 12).map(function (v) { return card(v); }).join(''), url({ tab: 'all' }), 'vl-s-latest');
     html += row('Explore by topic', 'What do you want to learn today?', TOPICS.map(topicTile).join(''), url({ tab: 'topics' }), 'vl-s-topics', 'vl-row-tiles');
     html += row('Series & playlists', 'Watch in order, one after another', PLAYLISTS.map(plCard).join(''), url({ tab: 'playlists' }), 'vl-s-pl', 'vl-row-pl');
@@ -2293,7 +2283,7 @@
     });
     let cur = 0;
     const slides = track.children;
-    function show(i) { cur = (i + slides.length) % slides.length; track.scrollTo({ left: slides[cur].offsetLeft, behavior: 'smooth' }); }
+    function show(i) { cur = (i + slides.length) % slides.length; track.scrollTo({ left: slides[cur].offsetLeft - (track.clientWidth - slides[cur].offsetWidth) / 2, behavior: 'smooth' }); }
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(function (en) {
         en.forEach(function (x) {
@@ -2380,15 +2370,7 @@
     els.view.innerHTML = header('Library', 'Explore by topic', 'Pick a topic and start watching', ['#34d399', '#0284c7']) +
       '<section class="vl-shelf"><div class="container"><div class="vl-tiles">' + TOPICS.map(topicTile).join('') + '</div></div></section>';
   }
-  function viewSaved() {
-    const s = saved.map(function (id) { return BY_ID[id]; }).filter(Boolean);
-    const h = Object.keys(hist).sort(function (a, b) { return hist[b][2] - hist[a][2]; }).map(function (id) { return BY_ID[id]; }).filter(Boolean);
-    els.view.innerHTML = header('Just for you', 'My list', 'Saved videos and watch history stay on this device', ['#fb7185', '#d62976']) +
-      '<section class="vl-shelf"><div class="container"><h2 class="vl-h2">Saved</h2>' +
-      (s.length ? '<div class="vl-grid">' + s.map(function (v) { return card(v); }).join('') + '</div>' : '<p class="vl-empty">Tap <b>My list</b> under any video to save it here.</p>') + '</div></section>' +
-      '<section class="vl-shelf"><div class="container"><div class="vl-shelf-head"><h2 class="vl-h2">Watch history</h2>' + (h.length ? '<button type="button" class="vl-link" data-clear-hist>Clear history</button>' : '') + '</div>' +
-      (h.length ? '<div class="vl-grid">' + h.slice(0, 40).map(function (v) { return card(v); }).join('') + '</div>' : '<p class="vl-empty">Videos you watch will show here.</p>') + '</div></section>';
-  }
+
 
   // ---------- render ----------
   let lastRouteKey = '';
@@ -2409,7 +2391,8 @@
       openWatch(r.v, r.list);
     } else {
       els.view.hidden = false;
-      setMini(!!player.id);
+      stopPlayer();
+      els.watch.hidden = true;
       document.title = 'Videos · Soban Attari';
       const key = [r.list, r.topic, r.q, r.tab, r.sort].join('|');
       if (key !== lastRouteKey || !els.view.children.length || fromPop) {
@@ -2420,7 +2403,6 @@
         else if (r.tab === 'playlists') viewPlaylists();
         else if (r.tab === 'topics') viewTopics();
         else if (r.tab === 'clips') listView('Library', 'Short clips', 'Quick reminders, most under 6 minutes', ['#5ab0ff', '#4f5bd5'], ALL.filter(function (v) { return v.ch === 2; }), r);
-        else if (r.tab === 'saved') viewSaved();
         else if (r.tab === 'all') listView('Library', 'All videos', 'Every talk, speech and clip in one place', DEFAULT_C, ALL, r);
         else viewHome();
         lastRouteKey = key;
@@ -2452,7 +2434,6 @@
     const pl = list && PL_BY_ID[list] && PL_BY_ID[list].ids.indexOf(id) !== -1 ? PL_BY_ID[list] : null;
     list = pl ? pl.id : '';
     els.watch.hidden = false;
-    setMini(false);
     document.title = v.t + ' · Soban Attari';
     const rel = related(v);
     let next = rel[0] ? rel[0].id : '', prev = '';
@@ -2469,7 +2450,6 @@
     els.info.innerHTML = '<h2 class="vl-w-t">' + esc(v.t) + '</h2>' +
       '<p class="vl-w-m"><span class="vl-av" aria-hidden="true">SA</span><span><b>' + esc(CH_NAME[v.ch]) + '</b><br />' + [fmtViews(v.views), ago(v.date), v.d].filter(Boolean).join(' · ') + '</span></p>' +
       '<div class="vl-w-acts">' +
-        '<button type="button" class="vl-pill" data-save="' + id + '" aria-pressed="' + isSaved(id) + '">' + ICON.heart + '<span>My list</span></button>' +
         '<button type="button" class="vl-pill" data-share="' + id + '">' + ICON.share + '<span>Share</span></button>' +
         (prev ? '<a class="vl-pill" href="' + watchUrl(prev, list) + '">' + ICON.prev + '<span>Previous</span></a>' : '') +
         (next ? '<a class="vl-pill" href="' + watchUrl(next, list) + '">' + ICON.next + '<span>Next</span></a>' : '') +
@@ -2488,13 +2468,6 @@
     els.side.innerHTML = side;
     const q = $('vl-queue');
     if (q) { const curEl = q.querySelector('.is-current'); if (curEl) q.scrollTop = curEl.parentNode.offsetTop - q.offsetTop - 8; }
-    els.ctrl.querySelector('[data-c="next"]').hidden = !next;
-  }
-  function setMini(on) {
-    if (!player.id) { els.watch.hidden = !app.classList.contains('is-watching'); els.watch.classList.remove('is-mini'); return; }
-    els.watch.hidden = false;
-    els.watch.classList.toggle('is-mini', on);
-    showCtrl();
   }
   function playNext(replace) {
     if (!watchCtx.next) return;
@@ -2502,7 +2475,9 @@
   }
 
   // ---------- player ----------
-  const player = { yt: null, ready: false, id: '', state: -1, started: false, pending: null, raf: 0, lastSave: 0, seeking: false, blockTimer: 0, endTimer: 0, rate: 1 };
+  // Standard YouTube embed with YouTube's own controls, title and branding. Nothing is drawn over the
+  // player while it plays (YouTube API policy); our controls (next, playlist, autoplay) sit outside it.
+  const player = { yt: null, ready: false, id: '', state: -1, pending: null, saveT: 0, nextT: 0 };
   let apiCbs = null;
   function loadApi(cb) {
     if (window.YT && window.YT.Player) { if (cb) cb(); return; }
@@ -2514,315 +2489,106 @@
     const s = document.createElement('script');
     s.src = 'https://www.youtube.com/iframe_api';
     s.async = true;
-    s.onerror = function () { showPoster('Video could not load. Check your internet and try again.', true); };
+    s.onerror = function () { loadApi.started = false; els.msg.textContent = 'Video could not load. Check your internet and try again.'; els.poster.classList.add('is-error'); };
     document.head.appendChild(s);
   }
-
-  els.ctrl.innerHTML =
-    '<button type="button" class="vp-big" data-c="toggle" aria-label="Play">' + ICON.play + '</button>' +
-    '<div class="vp-bottom">' +
-      '<div class="vp-prog" id="vp-prog"><div class="vp-bar"><i class="vp-loaded" id="vp-loaded"></i><i class="vp-fill" id="vp-fill"></i><span class="vp-knob-track" id="vp-knob"><i class="vp-knob"></i></span></div>' +
-        '<input class="vp-range" id="vp-range" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek" /><span class="vp-tip" id="vp-tip" hidden>0:00</span></div>' +
-      '<div class="vp-row">' +
-        '<button type="button" class="vp-btn" data-c="toggle" aria-label="Play">' + ICON.play + '</button>' +
-        '<button type="button" class="vp-btn" data-c="next" aria-label="Next video">' + ICON.next + '</button>' +
-        '<button type="button" class="vp-btn" data-c="mute" aria-label="Mute">' + ICON.vol + '</button>' +
-        '<input class="vp-vol" id="vp-vol" type="range" min="0" max="100" step="1" value="100" aria-label="Volume" />' +
-        '<span class="vp-time" id="vp-time">0:00 / 0:00</span>' +
-        '<span class="vp-gap"></span>' +
-        '<div class="vp-speed-wrap"><button type="button" class="vp-btn vp-speed" data-c="speed" aria-label="Playback speed" aria-expanded="false">1x</button>' +
-          '<div class="vp-menu" id="vp-menu" hidden>' + [0.75, 1, 1.25, 1.5, 2].map(function (r) { return '<button type="button" data-rate="' + r + '" aria-pressed="' + (r === 1) + '">' + (r === 1 ? 'Normal' : r + 'x') + '</button>'; }).join('') + '</div></div>' +
-        '<button type="button" class="vp-btn" data-c="fs" aria-label="Full screen">' + ICON.fs + '</button>' +
-      '</div>' +
-    '</div>';
-  const pc = {
-    fill: $('vp-fill'), loaded: $('vp-loaded'), knob: $('vp-knob'), range: $('vp-range'), tip: $('vp-tip'), time: $('vp-time'), vol: $('vp-vol'),
-    prog: $('vp-prog'), menu: $('vp-menu'), speed: els.ctrl.querySelector('[data-c="speed"]'), mute: els.ctrl.querySelector('[data-c="mute"]'),
-    toggles: els.ctrl.querySelectorAll('[data-c="toggle"]')
-  };
-  let volume = load('vl-vol', 100), muted = false;
-  pc.vol.value = volume;
-
-  function showPoster(msg, isError) {
+  // Thumbnail + spinner shown only until the YouTube player exists (no black box while it loads)
+  function showPoster(id) {
+    els.posterImg.src = thumb(id, 'hqdefault');
+    els.msg.textContent = 'Loading video…';
+    els.poster.classList.remove('is-error');
     els.poster.hidden = false;
-    els.poster.classList.toggle('is-error', !!isError);
-    els.msg.innerHTML = msg;
   }
-  function setPlayingUi(on) {
-    els.vp.classList.toggle('is-playing', on);
-    pc.toggles.forEach(function (b) { b.innerHTML = on ? ICON.pause : ICON.play; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); });
-  }
+  function hidePoster() { els.poster.hidden = true; }
   player.play = function (id) {
     saveProgress(true);
+    clearNext();
     const h = hist[id];
     let start = 0;
     if (h && h[1] && h[0] > 20 && h[0] < h[1] - 20) start = h[0];
-    player.id = id; player.started = false; player.state = -1; els.vp.classList.remove('is-started');
-    clearTimeout(player.blockTimer); clearInterval(player.endTimer);
-    els.end.hidden = true; els.sound.hidden = true; els.buffer.hidden = true;
-    els.posterImg.src = thumb(id, 'hqdefault');
-    showPoster('Loading video…');
-    setPlayingUi(false);
-    updateBar(start, 0);
+    player.id = id;
+    if (!player.ready) showPoster(id);
     loadApi(function () {
       if (!player.yt) {
         player.yt = new YT.Player('vp-media', {
-          host: 'https://www.youtube-nocookie.com', videoId: id,
-          playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, playsinline: 1, rel: 0, start: Math.floor(start), origin: location.origin },
+          host: 'https://www.youtube-nocookie.com', videoId: id, width: '100%', height: '100%',
+          playerVars: { autoplay: 1, playsinline: 1, rel: 0, start: Math.floor(start), origin: location.origin },
           events: { onReady: onReady, onStateChange: onState, onError: onError }
         });
       } else if (player.ready) player.yt.loadVideoById({ videoId: id, startSeconds: start });
       else player.pending = { id: id, start: start };
     });
-    player.blockTimer = setTimeout(checkBlocked, 3500);
-    if (start) toast('Resumed at ' + clock(start), 'Start over', function () { if (player.yt && player.ready) player.yt.seekTo(0, true); });
+    if (start) toast('Resumed at ' + clock(start), 'Start over', function () { if (player.ready) player.yt.seekTo(0, true); });
   };
   function onReady() {
     player.ready = true;
-    player.yt.setVolume(volume);
+    hidePoster();
     if (player.pending) { player.yt.loadVideoById({ videoId: player.pending.id, startSeconds: player.pending.start }); player.pending = null; }
-    else player.yt.playVideo();
   }
   function onState(e) {
     player.state = e.data;
-    if (e.data === 1) {
-      if (!player.started) { player.started = true; els.poster.hidden = true; els.vp.classList.add('is-started'); }
-      els.buffer.hidden = true; els.end.hidden = true;
-      setPlayingUi(true); loop(); hideCtrlSoon();
-    } else if (e.data === 2) {
-      setPlayingUi(false); showCtrl(); saveProgress(true);
-    } else if (e.data === 3) {
-      if (player.started) els.buffer.hidden = false;
-    } else if (e.data === 0) {
-      setPlayingUi(false); showCtrl();
+    clearInterval(player.saveT);
+    if (e.data === 1) { clearNext(); player.saveT = setInterval(saveProgress, 5000); }
+    else if (e.data === 2) saveProgress(true);
+    else if (e.data === 0) {
       const d = player.yt.getDuration();
       hist[player.id] = [d, d, Date.now()]; store('vl-hist', hist);
-      showEnd();
+      showNext(false);
     }
   }
-  function onError() {
-    clearTimeout(player.blockTimer);
-    showPoster('This video can’t be played here.' + (watchCtx.next ? '<br /><button type="button" class="vl-btn vl-btn-play" data-c="nextnow">' + ICON.next + 'Play next video</button>' : ''), true);
-  }
-  function checkBlocked() {
-    if (player.started || !player.yt || !player.ready) {
-      if (!player.started) showPoster('Still loading… <br /><button type="button" class="vl-btn vl-btn-play" data-c="kick">' + ICON.play + 'Tap to play</button>');
-      return;
-    }
-    if (player.state === 1 || player.state === 3) return;
-    // Browser blocked autoplay with sound: start muted and offer sound
-    player.yt.mute(); muted = true; syncMute();
-    player.yt.playVideo();
-    els.sound.hidden = false;
-    player.blockTimer = setTimeout(function () {
-      if (!player.started) showPoster('<button type="button" class="vl-btn vl-btn-play" data-c="kick">' + ICON.play + 'Tap to play</button>');
-    }, 3000);
-  }
-  function loop() {
-    cancelAnimationFrame(player.raf);
-    (function tick() {
-      if (!player.yt || player.state !== 1) return;
-      const t = player.yt.getCurrentTime(), d = player.yt.getDuration();
-      if (!player.seeking) updateBar(t, d);
-      pc.loaded.style.transform = 'scaleX(' + (player.yt.getVideoLoadedFraction() || 0) + ')';
-      if (Date.now() - player.lastSave > 5000) saveProgress();
-      player.raf = requestAnimationFrame(tick);
-    })();
-  }
-  function updateBar(t, d) {
-    const p = d ? Math.min(1, t / d) : 0;
-    pc.fill.style.transform = 'scaleX(' + p + ')';
-    pc.knob.style.transform = 'translateX(' + ((p - 1) * 100) + '%)';
-    if (!player.seeking) pc.range.value = Math.round(p * 1000);
-    pc.time.textContent = clock(t) + ' / ' + clock(d || (BY_ID[player.id] && toSec(BY_ID[player.id].d)));
-  }
-  function toSec(d) { return (d || '0').split(':').map(Number).reduce(function (x, y) { return x * 60 + y; }, 0); }
+  function onError() { hidePoster(); showNext(true); }
   function saveProgress(force) {
-    if (!player.yt || !player.ready || !player.id || !player.started || typeof player.yt.getCurrentTime !== 'function') return;
+    if (!player.ready || !player.id || typeof player.yt.getCurrentTime !== 'function') return;
     const t = player.yt.getCurrentTime(), d = player.yt.getDuration();
-    if (!d || (!force && t < 5)) return;
-    player.lastSave = Date.now();
+    if (!d || (!force && t < 5) || t < 1) return;
     hist[player.id] = [Math.floor(t), Math.floor(d), Date.now()];
     const ids = Object.keys(hist);
     if (ids.length > 80) ids.sort(function (a, b) { return hist[a][2] - hist[b][2]; }).slice(0, ids.length - 80).forEach(function (k) { delete hist[k]; });
     store('vl-hist', hist);
   }
   window.addEventListener('pagehide', function () { saveProgress(true); });
-
-  function toggle() {
-    if (!player.yt || !player.ready) return;
-    if (player.state === 1 || player.state === 3) { player.yt.pauseVideo(); flash(ICON.pause); }
-    else { if (player.state === 0) player.yt.seekTo(0, true); player.yt.playVideo(); flash(ICON.play); }
-  }
-  function seekBy(s) {
-    if (!player.yt || !player.ready) return;
-    const d = player.yt.getDuration(), t = Math.max(0, Math.min(d - 0.5, player.yt.getCurrentTime() + s));
-    player.yt.seekTo(t, true); updateBar(t, d);
-    flash('<b>' + (s > 0 ? '+' : '−') + Math.abs(s) + 's</b>', s > 0 ? 'r' : 'l');
-  }
-  let flashT = 0;
-  function flash(html, side) {
-    els.flash.innerHTML = html;
-    els.flash.className = 'vp-flash is-on' + (side ? ' is-' + side : '');
-    clearTimeout(flashT);
-    flashT = setTimeout(function () { els.flash.className = 'vp-flash' + (side ? ' is-' + side : ''); }, 450);
-  }
-  function syncMute() {
-    pc.mute.innerHTML = muted || volume === 0 ? ICON.mute : ICON.vol;
-    pc.mute.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
-    pc.vol.value = muted ? 0 : volume;
-  }
-  function setMuted(m) {
-    muted = m;
-    if (player.yt && player.ready) { if (m) player.yt.mute(); else { player.yt.unMute(); player.yt.setVolume(volume || 50); } }
-    if (!m) els.sound.hidden = true;
-    syncMute();
-  }
-  function isFs() { return document.fullscreenElement === els.vp || document.webkitFullscreenElement === els.vp || els.vp.classList.contains('is-fs'); }
-  function toggleFs() {
-    if (isFs()) {
-      if (document.fullscreenElement) document.exitFullscreen(); else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
-      els.vp.classList.remove('is-fs'); document.body.classList.remove('vl-lock');
-      return;
-    }
-    const req = els.vp.requestFullscreen || els.vp.webkitRequestFullscreen;
-    if (req) {
-      const r = req.call(els.vp);
-      if (r && r.then) r.then(function () { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); }).catch(function () {});
-    } else { els.vp.classList.add('is-fs'); document.body.classList.add('vl-lock'); }
-  }
-
-  // Controls visibility
-  let hideT = 0;
-  function showCtrl() { els.vp.classList.add('show-ctrl'); clearTimeout(hideT); if (player.state === 1) hideCtrlSoon(); }
-  function hideCtrlSoon() {
-    clearTimeout(hideT);
-    hideT = setTimeout(function () { if (player.state === 1 && pc.menu.hidden && !els.vp.matches(':focus-within')) els.vp.classList.remove('show-ctrl'); }, 2600);
-  }
-  els.vp.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') showCtrl(); });
-  els.vp.addEventListener('mouseleave', function () { if (player.state === 1) hideCtrlSoon(); });
-
-  // Click/tap layer: mouse click toggles play; touch tap shows controls; double-tap the sides skips 10s
-  let lastTap = 0, tapT = 0, pType = 'mouse';
-  els.hit.addEventListener('pointerdown', function (e) { pType = e.pointerType; });
-  els.hit.addEventListener('touchstart', function () { pType = 'touch'; }, { passive: true });
-  els.hit.addEventListener('click', function (e) {
-    if (els.watch.classList.contains('is-mini')) { go({ v: player.id, list: watchCtx.list }); return; }
-    const rect = els.hit.getBoundingClientRect(), x = (e.clientX - rect.left) / rect.width;
-    const now = Date.now();
-    if (pType !== 'mouse') {
-      if (now - lastTap < 300 && (x < 0.35 || x > 0.65)) { clearTimeout(tapT); seekBy(x < 0.35 ? -10 : 10); lastTap = 0; return; }
-      lastTap = now;
-      clearTimeout(tapT);
-      tapT = setTimeout(function () {
-        if (els.vp.classList.contains('show-ctrl') && player.state === 1) { els.vp.classList.remove('show-ctrl'); } else showCtrl();
-      }, 260);
-      return;
-    }
-    clearTimeout(tapT);
-    tapT = setTimeout(toggle, 220);
-  });
-  els.hit.addEventListener('dblclick', function () { if (pType === 'mouse') { clearTimeout(tapT); toggleFs(); } });
-
-  els.vp.addEventListener('click', function (e) {
-    const b = e.target.closest('[data-c],[data-rate]');
-    if (!b) return;
-    showCtrl();
-    const c = b.dataset.c;
-    if (b.dataset.rate) {
-      player.rate = Number(b.dataset.rate);
-      if (player.yt && player.ready) player.yt.setPlaybackRate(player.rate);
-      pc.speed.textContent = player.rate === 1 ? '1x' : player.rate + 'x';
-      pc.menu.querySelectorAll('[data-rate]').forEach(function (x) { x.setAttribute('aria-pressed', String(Number(x.dataset.rate) === player.rate)); });
-      pc.menu.hidden = true; pc.speed.setAttribute('aria-expanded', 'false');
-    } else if (c === 'toggle') toggle();
-    else if (c === 'next' || c === 'nextnow') playNext(false);
-    else if (c === 'mute') setMuted(!muted);
-    else if (c === 'fs') toggleFs();
-    else if (c === 'speed') { pc.menu.hidden = !pc.menu.hidden; pc.speed.setAttribute('aria-expanded', String(!pc.menu.hidden)); }
-    else if (c === 'kick') { if (player.yt && player.ready) { player.yt.playVideo(); showPoster('Loading video…'); } }
-    else if (c === 'replay') { els.end.hidden = true; clearInterval(player.endTimer); player.yt.seekTo(0, true); player.yt.playVideo(); }
-    else if (c === 'cancel') { clearInterval(player.endTimer); const r = els.end.querySelector('.vp-end-ring'); if (r) r.classList.add('is-stopped'); b.hidden = true; }
-  });
-  els.sound.addEventListener('click', function () { setMuted(false); });
-  document.addEventListener('click', function (e) { if (!pc.menu.hidden && !e.target.closest('.vp-speed-wrap')) { pc.menu.hidden = true; pc.speed.setAttribute('aria-expanded', 'false'); } });
-
-  // Seek bar
-  pc.range.addEventListener('input', function () {
-    player.seeking = true;
-    const d = player.yt && player.ready ? player.yt.getDuration() : 0, p = pc.range.value / 1000;
-    pc.fill.style.transform = 'scaleX(' + p + ')';
-    pc.knob.style.transform = 'translateX(' + ((p - 1) * 100) + '%)';
-    pc.time.textContent = clock(p * d) + ' / ' + clock(d);
-    showCtrl();
-  });
-  pc.range.addEventListener('change', function () {
-    if (player.yt && player.ready) player.yt.seekTo(pc.range.value / 1000 * player.yt.getDuration(), true);
-    player.seeking = false;
-  });
-  pc.prog.addEventListener('pointermove', function (e) {
-    if (!player.yt || !player.ready) return;
-    const r = pc.prog.getBoundingClientRect(), p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    pc.tip.hidden = false;
-    pc.tip.textContent = clock(p * player.yt.getDuration());
-    pc.tip.style.transform = 'translateX(' + Math.max(20, Math.min(r.width - 20, p * r.width)) + 'px) translateX(-50%)';
-  });
-  pc.prog.addEventListener('pointerleave', function () { pc.tip.hidden = true; });
-  pc.vol.addEventListener('input', function () {
-    volume = Number(pc.vol.value); store('vl-vol', volume);
-    if (player.yt && player.ready) { player.yt.setVolume(volume); if (volume > 0 && muted) setMuted(false); }
-    syncMute();
-  });
-
-  // End screen with "Up next" countdown
-  function showEnd() {
-    const n = BY_ID[watchCtx.next];
-    els.end.hidden = false;
-    els.end.innerHTML = (n ? '<div class="vp-end-card"><p class="vp-end-k">Up next</p><img src="' + thumb(n.id) + '" alt="" width="320" height="180" /><p class="vp-end-t">' + esc(n.t) + '</p>' +
-      (autoplay ? '<span class="vp-end-ring"><i></i></span>' : '') +
-      '<div class="vp-end-acts"><button type="button" class="vl-btn vl-btn-play" data-c="nextnow">' + ICON.play + 'Play now</button>' +
-      (autoplay ? '<button type="button" class="vl-btn vl-btn-ghost" data-c="cancel">Cancel</button>' : '') + '</div></div>' : '') +
-      '<button type="button" class="vp-replay" data-c="replay">' + ICON.replay + 'Watch again</button>';
-    if (n && autoplay && !els.watch.classList.contains('is-mini')) {
-      let left = 8;
-      clearInterval(player.endTimer);
-      player.endTimer = setInterval(function () { left -= 1; if (left <= 0) { clearInterval(player.endTimer); playNext(true); } }, 1000);
-    }
-  }
-
-  els.expand.addEventListener('click', function () { go({ v: player.id, list: watchCtx.list }); });
-  els.close.addEventListener('click', function () {
+  function stopPlayer() {
+    if (!player.id) return;
     saveProgress(true);
-    if (player.yt && player.ready) player.yt.stopVideo();
-    player.id = ''; clearInterval(player.endTimer); cancelAnimationFrame(player.raf);
-    els.watch.classList.remove('is-mini'); els.watch.hidden = true;
-  });
+    clearNext();
+    clearInterval(player.saveT);
+    if (player.ready) player.yt.pauseVideo();
+    player.id = '';
+  }
 
-  // Keyboard shortcuts (YouTube style) while the big player is open
-  document.addEventListener('keydown', function (e) {
-    if (els.watch.hidden || els.watch.classList.contains('is-mini') || !player.id) return;
-    if (e.target.closest('input:not([type="range"]), textarea, select, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
-    const k = e.key;
-    if (k === ' ' || k === 'k') { if (e.target.closest('button, a')) return; e.preventDefault(); toggle(); }
-    else if (k === 'ArrowLeft' || k === 'j') { if (e.target === pc.range) return; e.preventDefault(); seekBy(k === 'j' ? -10 : -5); }
-    else if (k === 'ArrowRight' || k === 'l') { if (e.target === pc.range) return; e.preventDefault(); seekBy(k === 'l' ? 10 : 5); }
-    else if (k === 'm') setMuted(!muted);
-    else if (k === 'f') toggleFs();
-    else if (k === 'N') playNext(false);
-    else if (k === 'Escape' && els.vp.classList.contains('is-fs')) toggleFs();
-    else return;
-    showCtrl();
+  // "Up next" bar below the player (never on top of it)
+  function clearNext() { clearInterval(player.nextT); els.next.hidden = true; els.next.innerHTML = ''; }
+  function showNext(failed) {
+    const n = BY_ID[watchCtx.next];
+    if (!n && !failed) return;
+    const auto = autoplay && n && !failed;
+    els.next.innerHTML = (failed ? '<p class="vp-next-err">This video can’t be played here.</p>' : '') +
+      (n ? '<a class="vp-next-card" href="' + watchUrl(n.id, watchCtx.list) + '"><img src="' + thumb(n.id) + '" alt="" width="320" height="180" />' +
+        '<span><b>' + (auto ? 'Up next in <i id="vp-count">8</i>s' : 'Up next') + '</b>' + esc(n.t) + '</span></a>' +
+        '<div class="vp-next-acts"><a class="vl-btn vl-btn-play" href="' + watchUrl(n.id, watchCtx.list) + '">' + ICON.play + 'Play now</a>' +
+        (auto ? '<button type="button" class="vl-btn" data-cancel-next>Cancel</button>' : '') + '</div>' : '');
+    els.next.hidden = false;
+    if (auto) {
+      let left = 8;
+      clearInterval(player.nextT);
+      player.nextT = setInterval(function () {
+        left -= 1;
+        const c = $('vp-count'); if (c) c.textContent = left;
+        if (left <= 0) { clearInterval(player.nextT); playNext(true); }
+      }, 1000);
+    }
+  }
+  els.next.addEventListener('click', function (e) {
+    if (e.target.closest('[data-cancel-next]')) { clearInterval(player.nextT); const b = els.next.querySelector('b'); if (b) b.textContent = 'Up next'; e.target.closest('[data-cancel-next]').remove(); }
   });
 
   // ---------- global clicks (save / share / shuffle / row arrows) ----------
   app.addEventListener('click', function (e) {
-    const s = e.target.closest('[data-save]'); if (s) { e.preventDefault(); toggleSave(s.dataset.save); return; }
     const sh = e.target.closest('[data-share]'); if (sh) { share(BY_ID[sh.dataset.share]); return; }
     const shuf = e.target.closest('[data-shuffle]');
     if (shuf) { const p = PL_BY_ID[shuf.dataset.shuffle]; go({ v: p.ids[Math.floor(Math.random() * p.ids.length)], list: p.id }); return; }
     const ar = e.target.closest('[data-scroll]');
     if (ar) { const r = ar.parentNode.querySelector('.vl-row'); r.scrollBy({ left: Number(ar.dataset.scroll) * r.clientWidth * 0.9, behavior: 'smooth' }); return; }
-    if (e.target.closest('[data-clear-hist]')) { hist = {}; store('vl-hist', hist); viewSaved(); toast('Watch history cleared'); }
   });
   app.addEventListener('change', function (e) {
     if (e.target.matches('[data-sort]')) { const r = readRoute(); r.sort = e.target.value; go(r, true); }
