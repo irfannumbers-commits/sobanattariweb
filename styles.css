@@ -5883,6 +5883,15 @@ body.vl-page { background: #000000; }
 .vp-poster .vp-spin, .vp-msg { position: relative; }
 .vp-msg { margin: 0; padding: 0 20px; color: #ffffff; font: 600 15px/1.5 var(--font-body); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
 .vp-poster.is-error .vp-spin { display: none; }
+.vp-poster.is-facade { cursor: pointer; }
+.vp-poster.is-facade img { opacity: 1; }
+.vp-poster.is-facade .vp-spin, .vp-poster.is-facade .vp-msg { display: none; }
+.vp-play { position: relative; display: grid; place-items: center; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.55); color: #ffffff; cursor: pointer; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 18px 40px -12px rgba(0, 0, 0, 0.8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: transform 0.18s ease, background-color 0.18s ease; }
+.vp-play svg { width: 34px; height: 34px; margin-left: 4px; }
+.vp-play:hover { background: var(--vl-acc); color: #000000; transform: scale(1.06); }
+.vp-play:focus-visible { outline: 3px solid var(--vl-acc); outline-offset: 4px; }
+.vp-play:active { transform: scale(0.94); }
+.vp-play[hidden] { display: none; }
 .vp-spin { display: block; width: 46px; height: 46px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.25); border-top-color: var(--vl-acc, #6bfe12); animation: vpSpin 0.8s linear infinite; }
 @keyframes vpSpin { to { transform: rotate(360deg); } }
 .vp-next { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; padding: 12px; border-radius: 16px; background: var(--vl-s1); border: 1px solid var(--vl-acc); }
