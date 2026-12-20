@@ -2053,7 +2053,13 @@
     { k: 'seerat', label: 'Seerat & Prophets', icon: '🌙', c: ['#fde68a', '#d4a000'], re: /seerat|prophet|nabi|sahaba|ﷺ|rasool|mustafa|madina|rabi|milad|hazrat|karbala|hussain|ashura|stories/ },
     { k: 'deen', label: 'Quran & Deen', icon: '📖', c: ['#34d399', '#0f9f6e'], re: /quran|allah|dua|namaz|salah|prayer|fajr|ramadan|ramzan|rajab|juma|darood|bayan|islam|deen|jannah|jannat|tauba|tawbah|istighfar|shab|hajj|zakat|iman|akhirat|death|qabar|muharram|eid|dajjal|yajooj|qayamat|surah|laylat|iftar|naat|durood/ }
   ];
-  const CH_NAME = ['Soban Attari', 'Soban Attari Speeches', 'Soban Attari Clips'];
+  const CH_NAME = ['Soban Attari', 'Soban Attari Speeches', 'Soban Attari Shorts'];
+  const CH = [
+    { av: '/brand_assets/yt-avatar-main.webp', subs: '1.03M', yt: 'https://www.youtube.com/@SobanAttari26' },
+    { av: '/brand_assets/yt-avatar-speeches.webp', subs: '76.6K', yt: 'https://www.youtube.com/@SobanAttariSpeeches26' },
+    { av: '/brand_assets/yt-avatar-shorts.webp', subs: '158K', yt: 'https://www.youtube.com/@sobanattarishorts26' }
+  ];
+  function avatar(ch, size) { return '<img class="vl-av" src="' + CH[ch].av + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async" />'; }
   const DEFAULT_C = ['#F5C518', '#fa7e1e'];
   const TABS = [
     { k: '', label: 'Home' }, { k: 'playlists', label: 'Playlists' }, { k: 'topics', label: 'Topics' },
@@ -2175,8 +2181,8 @@
         (v.d ? '<span class="vl-dur">' + esc(v.d) + '</span>' : '') +
         (prog > 0.02 ? '<span class="vl-prog"><i style="transform:scaleX(' + prog.toFixed(3) + ')"></i></span>' : '') +
         '<span class="vl-play">' + ICON.play + '</span></span>' +
-      '<span class="vl-body"><span class="vl-txt"><span class="vl-t">' + esc(v.t) + '</span>' +
-        (meta ? '<span class="vl-m">' + meta + '</span>' : '') + '</span></span>' +
+      '<span class="vl-body">' + avatar(v.ch, 36) + '<span class="vl-txt"><span class="vl-t">' + esc(v.t) + '</span>' +
+        '<span class="vl-m">' + esc(CH_NAME[v.ch]) + (meta ? '<br />' + meta : '') + '</span></span></span>' +
     '</a>';
   }
   function plCard(p, i) {
@@ -2448,15 +2454,17 @@
     const c = colours(v);
     els.info.style.setProperty('--c1', c[0]); els.info.style.setProperty('--c2', c[1]);
     els.info.innerHTML = '<h2 class="vl-w-t">' + esc(v.t) + '</h2>' +
-      '<p class="vl-w-m"><span class="vl-av" aria-hidden="true">SA</span><span><b>' + esc(CH_NAME[v.ch]) + '</b><br />' + [fmtViews(v.views), ago(v.date), v.d].filter(Boolean).join(' · ') + '</span></p>' +
+      '<div class="vl-w-ch">' + avatar(v.ch, 44) + '<span class="vl-w-chn"><b>' + esc(CH_NAME[v.ch]) + '</b><span>' + CH[v.ch].subs + ' subscribers</span></span>' +
+        '<a class="vl-sub" href="' + CH[v.ch].yt + '?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div>' +
       '<div class="vl-w-acts">' +
         '<button type="button" class="vl-pill" data-share="' + id + '">' + ICON.share + '<span>Share</span></button>' +
         (prev ? '<a class="vl-pill" href="' + watchUrl(prev, list) + '">' + ICON.prev + '<span>Previous</span></a>' : '') +
         (next ? '<a class="vl-pill" href="' + watchUrl(next, list) + '">' + ICON.next + '<span>Next</span></a>' : '') +
         '<label class="vl-switch"><input type="checkbox" data-autoplay' + (autoplay ? ' checked' : '') + ' /><span aria-hidden="true"></span>Autoplay</label>' +
       '</div>' +
+      '<div class="vl-w-desc"><p class="vl-w-stats">' + [v.views ? v.views.toLocaleString('en') + ' views' : '', ago(v.date), v.d ? 'Duration ' + v.d : ''].filter(Boolean).join(' · ') + '</p>' +
       (v.tp.length ? '<div class="vl-chips vl-chips-sm">' + v.tp.map(function (k) { const t = TOPICS.find(function (x) { return x.k === k; }); return '<a class="vl-chip" href="' + url({ topic: k }) + '" style="--c1:' + t.c[0] + ';--c2:' + t.c[1] + '"><span aria-hidden="true">' + t.icon + '</span>' + esc(t.label) + '</a>'; }).join('') + '</div>' : '') +
-      (v.pls.length && !pl ? '<p class="vl-w-pl">Part of: ' + v.pls.map(function (k) { return '<a href="' + url({ list: k }) + '">' + esc(PL_BY_ID[k].t) + '</a>'; }).join(', ') + '</p>' : '');
+      (v.pls.length && !pl ? '<p class="vl-w-pl">Part of: ' + v.pls.map(function (k) { return '<a href="' + url({ list: k }) + '">' + esc(PL_BY_ID[k].t) + '</a>'; }).join(', ') + '</p>' : '') + '</div>';
 
     let side = '';
     if (pl) {
@@ -2512,7 +2520,7 @@
       if (!player.yt) {
         player.yt = new YT.Player('vp-media', {
           host: 'https://www.youtube-nocookie.com', videoId: id, width: '100%', height: '100%',
-          playerVars: { autoplay: 1, playsinline: 1, rel: 0, start: Math.floor(start), origin: location.origin },
+          playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, color: 'white', start: Math.floor(start), origin: location.origin },
           events: { onReady: onReady, onStateChange: onState, onError: onError }
         });
       } else if (player.ready) player.yt.loadVideoById({ videoId: id, startSeconds: start });
