@@ -5869,7 +5869,6 @@ body.vl-page { background: #000000; }
 .vp-spin { display: block; width: 46px; height: 46px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.25); border-top-color: var(--vl-acc, #6bfe12); animation: vpSpin 0.8s linear infinite; }
 @keyframes vpSpin { to { transform: rotate(360deg); } }
 .vp-next { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; padding: 12px; border-radius: 16px; background: var(--vl-s1); border: 1px solid var(--vl-acc); }
-.vp-next:has([data-unmute]) { padding: 0; border: 0; background: none; }
 .vp-next-err { flex-basis: 100%; margin: 0; color: #ffffff; font-weight: 600; }
 .vp-next-card { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; min-width: 0; color: #ffffff; text-decoration: none; }
 .vp-next-card img { flex-shrink: 0; width: 120px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
@@ -5887,9 +5886,23 @@ body.vl-page { background: #000000; }
 @media (max-width: 767px) {
   .vl-app.is-watching .vl-bar { display: none; }
   .vl-app.is-watching .vl-watch .vl-watch-grid { padding: 0; gap: 14px; }
-  .vl-app.is-watching .vp { position: sticky; top: var(--vl-nav); z-index: 20; }
   .vl-app.is-watching .vl-winfo, .vl-app.is-watching .vl-side, .vl-app.is-watching .vp-next { margin-left: var(--vl-gut); margin-right: var(--vl-gut); }
-  .vl-app.is-watching .vl-winfo { padding-top: 0; margin-top: 14px; }
+  .vl-app.is-watching .vl-winfo { padding-top: 0; }
+  .vl-app.is-watching .vp-next { margin-top: 0; }
+}
+/* Watch: the player stays on screen while the page scrolls (like the YouTube app) */
+.vl-app.is-watching .vp { position: sticky; top: var(--vl-nav); z-index: 20; }
+@media (max-width: 999px) {
+  /* Let the player stick for the whole page, not just its own box */
+  .vl-app.is-watching .vl-wmain { display: contents; }
+}
+@media (min-width: 768px) {
+  .vl-app.is-watching .vl-bar { position: relative; top: auto; }
+  .vl-app.is-watching .vp { top: calc(var(--vl-nav) + 12px); box-shadow: 0 0 0 12px var(--vl-bg); }
+}
+@media (min-width: 768px) and (max-width: 999px) {
+  .vl-app.is-watching .vl-winfo { padding-top: 0; }
+  .vl-app.is-watching .vp-next { margin-top: 0; }
 }
 @media (min-width: 600px) {
   .vl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

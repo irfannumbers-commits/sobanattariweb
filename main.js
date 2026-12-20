@@ -2166,9 +2166,10 @@
   function hideToast() { els.toast.classList.remove('is-on'); setTimeout(function () { els.toast.hidden = true; }, 250); }
 
   function share(v) {
-    const link = location.origin + watchUrl(v.id);
-    if (navigator.share) { navigator.share({ title: v.t, text: v.t + ' · Soban Attari', url: link }).catch(function () {}); return; }
-    (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () { toast('Link copied'); }, function () { toast(link); });
+    const site = location.origin + watchUrl(v.id), yt = 'https://www.youtube.com/watch?v=' + v.id;
+    const text = v.t + '\n\nWatch on website: ' + site + '\nWatch on YouTube: ' + yt;
+    if (navigator.share) { navigator.share({ title: v.t, text: text }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Links copied'); }, function () { toast(site); });
   }
 
   // ---------- cards ----------
@@ -2519,7 +2520,7 @@
           playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, color: 'white', start: Math.floor(start), origin: location.origin },
           events: { onReady: onReady, onStateChange: onState, onError: onError }
         });
-      } else if (player.ready) { player.yt.loadVideoById({ videoId: id, startSeconds: start }); checkAutoplay(); }
+      } else if (player.ready) { player.yt.loadVideoById({ videoId: id, startSeconds: start }); }
       else player.pending = { id: id, start: start };
     });
     if (start) toast('Resumed at ' + clock(start), 'Start over', function () { if (player.ready) player.yt.seekTo(0, true); });
@@ -2529,27 +2530,13 @@
     hidePoster();
     if (player.pending) { player.yt.loadVideoById({ videoId: player.pending.id, startSeconds: player.pending.start }); player.pending = null; }
     else player.yt.playVideo();
-    checkAutoplay();
   }
-  // Start playing by itself. If the browser blocks sound, play muted and offer one tap (below the player) to unmute.
-  function checkAutoplay() {
-    clearTimeout(player.autoT);
-    player.autoT = setTimeout(function () {
-      if (!player.ready || !player.id) return;
-      if (player.state !== 1 && player.state !== 3) { player.yt.mute(); player.yt.playVideo(); }
-      else if (!player.yt.isMuted()) return;
-      els.next.innerHTML = '<button type="button" class="vl-btn vl-btn-play" data-unmute>' + ICON.mute + 'Tap to turn sound on</button>';
-      els.next.hidden = false;
-    }, 1800);
-  }
+  // Try to start by itself. If the browser blocks it, the viewer just taps YouTube's own play button.
   function onState(e) {
     player.state = e.data;
     clearInterval(player.saveT);
     if (e.data === 1) {
-      player.saveT = setInterval(function () {
-        saveProgress();
-        if (!els.next.hidden && els.next.querySelector('[data-unmute]') && !player.yt.isMuted()) clearNext();
-      }, 2000);
+      player.saveT = setInterval(saveProgress, 2000);
     }
     else if (e.data === 2) saveProgress(true);
     else if (e.data === 0) {
@@ -2578,9 +2565,6 @@
   }
 
   function clearNext() { els.next.hidden = true; els.next.innerHTML = ''; }
-  els.next.addEventListener('click', function (e) {
-    if (e.target.closest('[data-unmute]') && player.ready) { player.yt.unMute(); player.yt.setVolume(100); clearNext(); }
-  });
 
   // ---------- global clicks (save / share / shuffle / row arrows) ----------
   app.addEventListener('click', function (e) {
