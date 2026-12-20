@@ -2088,7 +2088,7 @@
   const els = {
     bar: $('vl-bar'), back: $('vl-back'), form: $('vl-search'), q: $('vl-q'), clear: $('vl-clear'), suggest: $('vl-suggest'),
     tabs: $('vl-tabs'), watch: $('vl-watch'), view: $('vl-view'), info: $('vl-winfo'), side: $('vl-side'), toast: $('vl-toast'),
-    vp: $('vp'), poster: $('vp-poster'), posterImg: $('vp-poster-img'), msg: $('vp-msg'), next: $('vp-next')
+    vp: $('vp'), poster: $('vp-poster'), posterImg: $('vp-poster-img'), playBtn: $('vp-play'), msg: $('vp-msg'), next: $('vp-next')
   };
 
   function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -2512,8 +2512,18 @@
   function showPoster(id) {
     els.posterImg.src = thumb(id, 'hqdefault');
     els.msg.textContent = 'Loading video…';
-    els.poster.classList.remove('is-error');
+    els.poster.classList.remove('is-error', 'is-facade');
     els.poster.hidden = false;
+  }
+  // Before the first tap only a clean thumbnail and one play button are shown (no YouTube player yet).
+  // The player loads on tap, so it starts with sound and the page stays light.
+  function showFacade(id) {
+    showPoster(id);
+    const img = new Image();
+    img.onload = function () { if (player.id === id && img.naturalWidth > 120) els.posterImg.src = img.src; };
+    img.src = thumb(id, 'maxresdefault');
+    els.poster.classList.add('is-facade');
+    els.playBtn.hidden = false;
   }
   function hidePoster() { els.poster.hidden = true; }
   player.play = function (id) {
@@ -2523,19 +2533,32 @@
     let start = 0;
     if (h && h[1] && h[0] > 20 && h[0] < h[1] - 20) start = h[0];
     player.id = id;
+    player.start = start;
+    if (!player.yt) { showFacade(id); loadApi(function () {}); if (start) toast('Will resume at ' + clock(start)); return; }
     if (!player.ready) showPoster(id);
     loadApi(function () {
-      if (!player.yt) {
-        player.yt = new YT.Player('vp-media', {
-          host: 'https://www.youtube-nocookie.com', videoId: id, width: '100%', height: '100%',
-          playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, color: 'white', start: Math.floor(start), origin: location.origin },
-          events: { onReady: onReady, onStateChange: onState, onError: onError }
-        });
-      } else if (player.ready) { player.yt.loadVideoById({ videoId: id, startSeconds: start }); }
+      if (player.ready) player.yt.loadVideoById({ videoId: id, startSeconds: start });
       else player.pending = { id: id, start: start };
     });
     if (start) toast('Resumed at ' + clock(start), 'Start over', function () { if (player.ready) player.yt.seekTo(0, true); });
   };
+  // controls: 0 is YouTube's own setting: no bottom bar, tap the video to play / pause. Nothing is placed over the player.
+  function startPlayer() {
+    const id = player.id, start = player.start || 0;
+    if (!id || player.yt) return;
+    els.playBtn.hidden = true;
+    showPoster(id);
+    loadApi(function () {
+      if (player.yt) return;
+      player.yt = new YT.Player('vp-media', {
+        host: 'https://www.youtube-nocookie.com', videoId: player.id, width: '100%', height: '100%',
+        playerVars: { autoplay: 1, controls: 0, playsinline: 1, rel: 0, iv_load_policy: 3, start: Math.floor(start), origin: location.origin },
+        events: { onReady: onReady, onStateChange: onState, onError: onError }
+      });
+      if (player.id !== id) player.pending = { id: player.id, start: player.start || 0 };
+    });
+  }
+  els.poster.addEventListener('click', function () { if (els.poster.classList.contains('is-facade')) startPlayer(); });
   function onReady() {
     player.ready = true;
     hidePoster();
