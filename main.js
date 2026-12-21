@@ -2253,9 +2253,10 @@
 
   function share(v) {
     const site = location.origin + watchUrl(v.id), yt = 'https://www.youtube.com/watch?v=' + v.id;
-    const text = v.t + '\n\nWatch on website: ' + site + '\nWatch on YouTube: ' + yt;
+    // YouTube link first: WhatsApp/Facebook build the preview from the first link, so it shows the YouTube thumbnail
+    const text = v.t + '\n\n▶ Watch on YouTube:\n' + yt + '\n\nAlso on the website:\n' + site;
     if (navigator.share) { navigator.share({ title: v.t, text: text }).catch(function () {}); return; }
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Links copied'); }, function () { toast(site); });
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Links copied'); }, function () { toast(yt); });
   }
 
   // ---------- cards ----------
