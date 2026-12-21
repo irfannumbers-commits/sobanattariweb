@@ -2617,9 +2617,12 @@
     recent = [q].concat(recent.filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); })).slice(0, 5);
     store('vl-recent', recent);
   }
+  const SUG_CLOCK = '<svg class="vl-sug-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+  const SUG_ARROW = '<svg class="vl-sug-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg>';
   function renderSuggest() {
     if (els.q.value.trim()) { els.suggest.hidden = true; return; }
-    els.suggest.innerHTML = (recent.length ? '<p>Recent</p><div class="vl-chips">' + recent.map(function (q) { return '<a class="vl-chip" href="' + url({ q: q }) + '">' + esc(q) + '</a>'; }).join('') + '</div>' : '') +
+    const row = function (q, ico) { return '<li><a class="vl-sug-i" href="' + url({ q: q }) + '">' + ico + '<span>' + esc(q) + '</span>' + SUG_ARROW + '</a></li>'; };
+    els.suggest.innerHTML = (recent.length ? '<p>Recent</p><ul class="vl-sug">' + recent.map(function (q) { return row(q, SUG_CLOCK); }).join('') + '</ul>' : '') +
       '<p>Popular searches</p><div class="vl-chips">' + POPULAR.map(function (q) { return '<a class="vl-chip" href="' + url({ q: q }) + '">' + esc(q) + '</a>'; }).join('') + '</div>';
     els.suggest.hidden = false;
   }
