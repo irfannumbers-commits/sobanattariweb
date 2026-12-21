@@ -6127,3 +6127,11 @@ body.vl-page { background: #000000; }
   .nm-sheet .nm-sheet-grid b { font: 600 13.5px/1.2 var(--font-body); white-space: nowrap; }
   .nm-sheet .nm-sheet-grid a.is-gold { background: linear-gradient(135deg, #F5C518, #ffb703); }
 }
+
+/* Phones/tablets with the app dock: the top bar only carries the logo, so keep it slim */
+@media (max-width: 880px) {
+  #navbar { height: 52px; }
+  .nav-inner { padding-top: 0; padding-bottom: 0; }
+  .logo-line-1, .logo-line-2 { font-size: 17px; }
+  .vl-page { --vl-nav: 52px; }
+}
