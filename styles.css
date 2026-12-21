@@ -6160,3 +6160,15 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
   .vl-page .vl-app { padding-top: calc(var(--vl-nav) + 10px); }
   .vl-page .vl-app.is-watching { padding-top: var(--vl-nav); }
 }
+
+/* App dock v3: a bit wider and taller so every button is an easy thumb tap */
+@media (max-width: 880px) {
+  body.has-dock { --dock-h: clamp(58px, 16vw, 64px); --dock-space: calc(var(--dock-h) + 22px + env(safe-area-inset-bottom, 0px)); }
+  .app-dock { width: min(calc(100% - 20px), 480px); padding: 5px; border-radius: 22px; }
+  .app-dock-ind { top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 5); border-radius: 17px; }
+  .app-dock > a, .app-dock > button { gap: 3px; font-size: clamp(10px, 2.8vw, 11.5px); font-weight: 600; letter-spacing: 0.1px; }
+  .app-dock svg { width: clamp(21px, 5.8vw, 23px); height: clamp(21px, 5.8vw, 23px); }
+  .app-dock-dot { top: clamp(8px, 2.2vw, 10px); width: 7px; height: 7px; }
+  .nav-mobile-menu.nm-sheet { right: max(10px, calc((100% - 480px) / 2)); }
+}
+@media (max-width: 360px) { .app-dock { width: calc(100% - 16px); } .app-dock > a, .app-dock > button { font-size: 9.5px; } .app-dock svg { width: 20px; height: 20px; } }
