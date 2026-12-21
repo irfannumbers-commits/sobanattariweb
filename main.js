@@ -2066,9 +2066,11 @@
     { k: 'clips', label: 'Short clips' }
   ];
   const POPULAR = ['Marriage', 'Success', 'AI', 'Ramadan', 'Parents', 'Youth', 'Seerat', 'Health'];
-  const PAGE = window.matchMedia('(min-width: 900px)').matches ? 12 : 8;
+  // 10 videos at a time (12 on wide screens so the 3/4-column grid stays even); more only on tap
+  const PAGE = window.matchMedia('(min-width: 1000px)').matches ? 12 : 10;
   const ICON = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>',
     next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8.5 6L6 18zM16 6h2.5v12H16z" fill="currentColor"/></svg>',
     prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-8.5 6L18 18zM5.5 6H8v12H5.5z" fill="currentColor"/></svg>',
@@ -2206,33 +2208,32 @@
       '<button type="button" class="vl-arrow vl-arrow-r" data-scroll="1" aria-label="Scroll right">' + ICON.right + '</button></div></div></section>';
   }
 
-  // Grid with automatic "load more" when the visitor reaches the bottom
-  let gridIO = null;
+  // Grid: first PAGE videos, then a clear "Show more" button adds PAGE more each tap
   function grid(list, opts) {
     opts = opts || {};
     return '<div class="vl-grid" data-grid></div>' +
       '<p class="vl-empty" ' + (list.length ? 'hidden' : '') + '>' + (opts.empty || 'No videos here yet.') + '</p>' +
-      '<div class="vl-more-wrap"><button type="button" class="vl-more" data-more hidden>Show more videos</button><span class="vl-sentinel" data-sentinel></span></div>';
+      '<div class="vl-more-wrap"><button type="button" class="vl-more" data-more hidden></button></div>';
   }
   function mountGrid(list, listId) {
     const g = els.view.querySelector('[data-grid]');
     if (!g) return;
-    const more = els.view.querySelector('[data-more]'), sentinel = els.view.querySelector('[data-sentinel]');
+    const more = els.view.querySelector('[data-more]');
     let shown = 0;
     function add() {
       const next = list.slice(shown, shown + PAGE);
       g.insertAdjacentHTML('beforeend', next.map(function (v) { return card(v, listId); }).join(''));
       shown += next.length;
       more.hidden = shown >= list.length;
-      more.textContent = 'Show more videos (' + (list.length - shown) + ' left)';
+      more.innerHTML = '<span>Show more videos</span><small>' + (list.length - shown).toLocaleString('en') + ' more</small>' + ICON.down;
     }
     add();
-    more.onclick = add;
-    if (gridIO) gridIO.disconnect();
-    if ('IntersectionObserver' in window) {
-      gridIO = new IntersectionObserver(function (en) { if (en[0].isIntersecting && shown < list.length) add(); }, { rootMargin: '600px 0px' });
-      gridIO.observe(sentinel);
-    }
+    more.onclick = function () {
+      const first = shown;
+      add();
+      const card1 = g.children[first];
+      if (card1) { const l = card1.querySelector('a') || card1; if (l.focus) l.focus({ preventScroll: true }); }
+    };
   }
 
   // ---------- views ----------
@@ -2302,6 +2303,12 @@
       Array.prototype.forEach.call(slides, function (s) { io.observe(s); });
     }
     dots.onclick = function (e) { const b = e.target.closest('[data-dot]'); if (b) { stop(); show(Number(b.dataset.dot)); } };
+    // Tapping anywhere on a featured card opens that video (not only the Play button)
+    track.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      const sl = e.target.closest('.vl-bb-slide'), btn = sl && sl.querySelector('.vl-btn-play');
+      if (btn) { stop(); btn.click(); }
+    });
     function stop() { clearInterval(bbTimer); bbTimer = null; }
     track.addEventListener('pointerdown', stop, { once: true });
     track.addEventListener('touchstart', stop, { once: true, passive: true });
@@ -2354,7 +2361,7 @@
     const i = PLAYLISTS.indexOf(p), c = TOPICS[i % TOPICS.length].c;
     const total = vids.reduce(function (s, v) { const a = (v.d || '0').split(':').map(Number); return s + a.reduce(function (x, y) { return x * 60 + y; }, 0); }, 0);
     els.view.innerHTML = '<header class="vl-plhead" style="--c1:' + c[0] + ';--c2:' + c[1] + '"><img class="vl-plhead-bg" src="' + thumb(p.ids[0], 'hqdefault') + '" alt="" />' +
-      '<div class="container vl-plhead-in"><img class="vl-plhead-cover" src="' + thumb(p.ids[0], 'hqdefault') + '" alt="" width="480" height="270" />' +
+      '<div class="container vl-plhead-in"><a class="vl-plhead-link" href="' + watchUrl(vids[0].id, p.id) + '" aria-label="Play all"><img class="vl-plhead-cover" src="' + thumb(p.ids[0], 'hqdefault') + '" alt="" width="480" height="270" /><span class="vl-play">' + ICON.play + '</span></a>' +
       '<div><p class="vl-phead-k">Playlist · ' + esc(CH_NAME[p.ch]) + '</p><h2 class="vl-phead-t">' + esc(p.t) + '</h2>' +
       '<p class="vl-phead-s">' + vids.length + ' videos · ' + (total >= 3600 ? Math.floor(total / 3600) + ' hr ' : '') + Math.round((total % 3600) / 60) + ' min</p>' +
       '<div class="vl-bb-acts"><a class="vl-btn vl-btn-play" href="' + watchUrl(vids[0].id, p.id) + '">' + ICON.play + 'Play all</a>' +
@@ -2513,6 +2520,9 @@
     els.playBtn.hidden = false;
   }
   function hidePoster() { els.poster.hidden = true; }
+  // Remember the visitor's last tap/click: a video opened by a tap starts at once (with sound)
+  let lastTap = 0;
+  ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { lastTap = Date.now(); }, true); });
   player.play = function (id) {
     saveProgress(true);
     clearNext();
@@ -2521,6 +2531,7 @@
     if (h && h[1] && h[0] > 20 && h[0] < h[1] - 20) start = h[0];
     player.id = id;
     player.start = start;
+    if (!player.yt && Date.now() - lastTap < 3000) { startPlayer(); if (start) toast('Resumed at ' + clock(start)); return; }
     if (!player.yt) { showFacade(id); loadApi(function () {}); if (start) toast('Will resume at ' + clock(start)); return; }
     if (!player.ready) showPoster(id);
     loadApi(function () {
