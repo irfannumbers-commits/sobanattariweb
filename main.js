@@ -546,7 +546,6 @@
         </div>
         <a href="${home}#book-session" class="nav-cta">Book a Session</a>
       </div>
-      <a href="${home}#book-session" class="nav-book">Book</a>
       <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMenu()" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>`;
@@ -2479,6 +2478,7 @@
     const r = readRoute();
     const watching = !!(r.v && BY_ID[r.v]);
     app.classList.toggle('is-watching', watching);
+    document.body.classList.toggle('vl-watching', watching); // phones: dock steps aside while a video is open
     els.back.hidden = !(r.v || r.list || r.topic || r.q || r.tab);
     els.tabs.querySelectorAll('a').forEach(function (a) {
       const on = !r.v && !r.q && !r.list && !r.topic && (a.dataset.tab === r.tab || (a.dataset.tab === '' && r.tab === 'all'));
