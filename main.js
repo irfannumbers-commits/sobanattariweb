@@ -607,33 +607,18 @@
       { href: about, nav: 'about', label: 'About', sub: 'Biography', icon: NM_ICONS.about },
       { href: books, nav: 'books', label: 'Books', sub: 'Read & order', icon: NM_ICONS.books },
       { href: home + '#contact', nav: 'contact', label: 'Contact', sub: 'Get in touch', icon: NM_ICONS.contact },
-      { href: home + '#book-session', nav: 'book', label: 'Book a Session', sub: 'Invite Soban Attari', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>' }
+      { href: home + '#book-session', nav: 'book', label: 'Book Session', sub: 'Invite Soban Attari', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>' }
     ];
     mobileMenu.classList.add('nm-sheet');
+    mobileMenu.setAttribute('aria-label', 'More pages');
     mobileMenu.innerHTML = `
-      <div class="nm-sheet-grab" aria-hidden="true"></div>
-      <div class="nav-mobile-header">
-        <span class="nm-sheet-title">More</span>
-        <button class="nav-mobile-close" type="button" onclick="closeMenu()" aria-label="Close menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
       <nav class="nm-sheet-grid" aria-label="More pages">
         ${SHEET.map(function (l) {
           return `<a href="${l.href}" data-nav="${l.nav}" class="${l.nav === 'book' ? 'is-gold' : ''}" onclick="closeMenu()">
-            <span class="nm-sheet-ico" aria-hidden="true">${l.icon}</span>
-            <b>${l.label}</b><small>${l.sub}</small>
+            <span class="nm-sheet-ico" aria-hidden="true">${l.icon}</span><b>${l.label}</b>
           </a>`;
         }).join('')}
-      </nav>
-      <div class="nav-mobile-footer">
-        <div class="nav-mobile-socials">
-          ${MOBILE_SOCIALS.map(function (s) {
-            return `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.path}"/></svg></a>`;
-          }).join('')}
-        </div>
-        <a href="mailto:team@sobanattari.com" class="nav-mobile-email">team@sobanattari.com</a>
-      </div>`;
+      </nav>`;
 
     /* ---- Pages that open on a light breadcrumb bar (no dark hero) start
             with the solid white navbar so the links are readable. ---- */
@@ -764,7 +749,7 @@
 
       function setPageInert(on) {
         Array.prototype.forEach.call(document.body.children, function (el) {
-          if (el === mobileMenu || el === backdrop) return;
+          if (el === mobileMenu || el === backdrop || el.classList.contains('app-dock')) return;
           if (on) el.setAttribute('inert', '');
           else el.removeAttribute('inert');
         });
@@ -792,8 +777,8 @@
         if (moreBtn) moreBtn.setAttribute('aria-expanded', 'true');
         setPageInert(true);
         document.addEventListener('keydown', trapTab, true);
-        const close = mobileMenu.querySelector('.nav-mobile-close');
-        if (close) close.focus();
+        const close = mobileMenu.querySelector('.nav-mobile-close, a[href]');
+        if (close) close.focus({ preventScroll: true });
       }
 
       function closeMenu() {
