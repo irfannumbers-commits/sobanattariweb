@@ -6172,3 +6172,20 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
   .nav-mobile-menu.nm-sheet { right: max(10px, calc((100% - 480px) / 2)); }
 }
 @media (max-width: 360px) { .app-dock { width: calc(100% - 16px); } .app-dock > a, .app-dock > button { font-size: 9.5px; } .app-dock svg { width: 20px; height: 20px; } }
+
+/* App dock v4: clearly a navigation bar — solid dark, gold rim, bright labels */
+@media (max-width: 880px) {
+  .app-dock {
+    background: #121214; border: 1.5px solid rgba(245, 197, 24, 0.55);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.75), 0 0 0 4px rgba(245, 197, 24, 0.08), 0 -2px 18px -6px rgba(245, 197, 24, 0.25);
+  }
+  .app-dock > a, .app-dock > button { color: rgba(255, 255, 255, 0.82); }
+  .app-dock > a:hover, .app-dock > button:hover { color: #ffffff; }
+  .app-dock > a:active, .app-dock > button:active { background: rgba(255, 255, 255, 0.08); }
+  .app-dock svg { stroke-width: 2.1; }
+  .app-dock .is-on { color: #111111; font-weight: 800; }
+  .app-dock-ind { background: linear-gradient(180deg, #ffd43b, #F5C518); box-shadow: 0 6px 16px -6px rgba(245, 197, 24, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+  .app-dock-dot { border-color: #121214; }
+  .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: var(--accent); background: rgba(245, 197, 24, 0.12); }
+}
