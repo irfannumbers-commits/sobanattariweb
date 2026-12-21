@@ -6152,3 +6152,11 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
   .nm-sheet .nm-sheet-grid a { min-height: 44px; }
 }
 @media (max-width: 360px) { .app-dock { width: calc(100% - 20px); } .app-dock > a, .app-dock > button { font-size: 9px; letter-spacing: 0; } .app-dock svg { width: 18px; height: 18px; } }
+
+/* Videos page on phones/tablets: no top bar at all (the dock handles navigation) */
+@media (max-width: 880px) {
+  body.vl-page #navbar { display: none; }
+  body.vl-page { --vl-nav: env(safe-area-inset-top, 0px); }
+  .vl-page .vl-app { padding-top: calc(var(--vl-nav) + 10px); }
+  .vl-page .vl-app.is-watching { padding-top: var(--vl-nav); }
+}
