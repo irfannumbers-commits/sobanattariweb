@@ -803,6 +803,19 @@
       window.toggleMenu = toggleMenu;
       window.closeMenu = closeMenu;
 
+      // "More" popup: a tap or swipe anywhere outside it closes it (works on
+      // every page, with or without the backdrop element)
+      function outsideClose(e) {
+        if (!mobileMenu.classList.contains('open') || !mobileMenu.classList.contains('nm-sheet')) return;
+        const t = e.target;
+        if (mobileMenu.contains(t) || (t.closest && t.closest('[data-nav-dock="more"], .hamburger, .app-dock a'))) return;
+        if (e.type === 'click') { e.preventDefault(); e.stopPropagation(); } // the closing tap must not also open what sits underneath
+        closeMenu();
+      }
+      document.addEventListener('click', outsideClose, true);
+      document.addEventListener('touchmove', outsideClose, { capture: true, passive: true });
+      document.addEventListener('wheel', outsideClose, { capture: true, passive: true });
+
       let resizeTimer;
       window.addEventListener('resize', function () {
         clearTimeout(resizeTimer);
