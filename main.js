@@ -534,18 +534,44 @@
         <span class="logo-mark"><span class="logo-line-1">SOBAN</span><span class="logo-line-2">ATTARI</span></span>
       </a>
       <div class="nav-links" id="nav-links">
-        <a href="${home}" data-nav="home">Home</a>
-        <a href="${about}" data-nav="about">About</a>
-        <a href="${updates}" data-nav="updates"><span class="updates-shine"></span>Updates${updatesDot}${updatesScribble}</a>
-        <a href="${projects}" data-nav="projects">Projects</a>
-        <a href="${videos}" data-nav="videos">Videos</a>
-        <a href="${books}" data-nav="books">Books</a>
-        <a href="${home}#contact" data-nav="contact">Contact</a>
+        <div class="nav-pill">
+          <span class="nav-ind" aria-hidden="true"></span>
+          <a href="${home}" data-nav="home">Home</a>
+          <a href="${about}" data-nav="about">About</a>
+          <a href="${updates}" data-nav="updates">Updates${updatesDot}</a>
+          <a href="${projects}" data-nav="projects">Projects</a>
+          <a href="${videos}" data-nav="videos">Videos</a>
+          <a href="${books}" data-nav="books">Books</a>
+          <a href="${home}#contact" data-nav="contact">Contact</a>
+        </div>
         <a href="${home}#book-session" class="nav-cta">Book a Session</a>
       </div>
+      <a href="${home}#book-session" class="nav-book">Book</a>
       <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMenu()" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>`;
+
+    /* ---- Phones/tablets: app-style dock at the bottom (Home, Updates, Videos,
+            Projects, More). "More" opens the bottom sheet (#mobile-menu). ---- */
+    const dockSvg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    const DOCK = [
+      { nav: 'home', label: 'Home', href: home, icon: dockSvg('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>') },
+      { nav: 'updates', label: 'Updates', href: updates, icon: dockSvg('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>') },
+      { nav: 'videos', label: 'Videos', href: videos, icon: dockSvg('<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>') },
+      { nav: 'projects', label: 'Projects', href: projects, icon: dockSvg('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>') },
+      { nav: 'more', label: 'More', icon: dockSvg('<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>') }
+    ];
+    const dock = document.createElement('nav');
+    dock.className = 'app-dock';
+    dock.setAttribute('aria-label', 'Quick menu');
+    dock.innerHTML = '<span class="app-dock-ind" aria-hidden="true"></span>' + DOCK.map(function (d, i) {
+      const inner = d.icon + '<span>' + d.label + '</span>' + (d.nav === 'updates' ? '<i class="app-dock-dot" aria-hidden="true"></i>' : '');
+      return d.href
+        ? '<a href="' + d.href + '" data-dock="' + i + '" data-nav-dock="' + d.nav + '">' + inner + '</a>'
+        : '<button type="button" data-dock="' + i + '" data-nav-dock="more" aria-controls="mobile-menu" aria-expanded="false" aria-label="More pages">' + inner + '</button>';
+    }).join('');
+    document.body.appendChild(dock);
+    document.body.classList.add('has-dock');
 
     /* ---- Mobile drawer: brand header, numbered links, pinned CTA + socials ---- */
     const MOBILE_LINKS = [
@@ -578,35 +604,30 @@
       books: svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'),
       contact: svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/>')
     };
+    const SHEET = [
+      { href: about, nav: 'about', label: 'About', sub: 'Biography', icon: NM_ICONS.about },
+      { href: books, nav: 'books', label: 'Books', sub: 'Read & order', icon: NM_ICONS.books },
+      { href: home + '#contact', nav: 'contact', label: 'Contact', sub: 'Get in touch', icon: NM_ICONS.contact },
+      { href: home + '#book-session', nav: 'book', label: 'Book a Session', sub: 'Invite Soban Attari', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>' }
+    ];
+    mobileMenu.classList.add('nm-sheet');
     mobileMenu.innerHTML = `
+      <div class="nm-sheet-grab" aria-hidden="true"></div>
       <div class="nav-mobile-header">
-        <a href="${home}" class="site-logo" onclick="closeMenu()" aria-label="Soban Attari Home">
-          <span class="logo-mark"><span class="logo-line-1">SOBAN</span><span class="logo-line-2">ATTARI</span></span>
-        </a>
+        <span class="nm-sheet-title">More</span>
         <button class="nav-mobile-close" type="button" onclick="closeMenu()" aria-label="Close menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <nav class="nav-mobile-links" aria-label="Main menu">
-        ${MOBILE_LINKS.map(function (l) {
-          if (l.nav === 'updates') {
-            return `<a href="${l.href}" class="nm-updates" data-nav="updates" onclick="closeMenu()">
-            <span class="nmu-glow" aria-hidden="true"></span>
-            <span class="nmu-ring" aria-hidden="true"><span class="nmu-beam"></span></span>
-            <span class="nmu-fill" aria-hidden="true"><span class="nmu-shine"></span></span>
-            <span class="nmu-ico" aria-hidden="true">${NM_ICONS.updates}</span>
-            <span class="nmu-text"><b>Updates</b><i class="nmu-dot" aria-hidden="true"></i></span>
-            <span class="nmu-go" aria-hidden="true">${ARROW_ICON}</span>
-          </a>`;
-          }
-          return `<a href="${l.href}" data-nav="${l.nav}" onclick="closeMenu()" style="--t:${l.tint}">
-            <span class="nm-ico" aria-hidden="true">${NM_ICONS[l.nav]}</span>
-            <span class="nm-label">${l.label}</span>
+      <nav class="nm-sheet-grid" aria-label="More pages">
+        ${SHEET.map(function (l) {
+          return `<a href="${l.href}" data-nav="${l.nav}" class="${l.nav === 'book' ? 'is-gold' : ''}" onclick="closeMenu()">
+            <span class="nm-sheet-ico" aria-hidden="true">${l.icon}</span>
+            <b>${l.label}</b><small>${l.sub}</small>
           </a>`;
         }).join('')}
       </nav>
       <div class="nav-mobile-footer">
-        <a href="${home}#book-session" class="nav-mobile-cta" onclick="closeMenu()">Book a Session</a>
         <div class="nav-mobile-socials">
           ${MOBILE_SOCIALS.map(function (s) {
             return `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.path}"/></svg></a>`;
@@ -647,6 +668,68 @@
         el.setAttribute('aria-current', 'page');
       });
     }
+
+    /* ---- Dock: highlight the current section (About/Books/Contact live under "More"),
+            slide the gold pill on tap, then open the page ---- */
+    (function setupDock() {
+      const items = dock.querySelectorAll('[data-dock]');
+      const ind = dock.querySelector('.app-dock-ind');
+      const key = ['home', 'updates', 'videos', 'projects'].indexOf(navKey) !== -1 ? navKey : (navKey ? 'more' : '');
+      function moveTo(i) {
+        if (i < 0) { dock.classList.remove('has-active'); return; }
+        dock.classList.add('has-active');
+        ind.style.transform = 'translateX(' + (i * 100) + '%)';
+        items.forEach(function (el, j) { el.classList.toggle('is-on', j === i); });
+      }
+      let cur = -1;
+      items.forEach(function (el, i) { if (el.dataset.navDock === key) cur = i; });
+      if (cur >= 0) items[cur].setAttribute('aria-current', 'page');
+      moveTo(cur);
+      dock.addEventListener('click', function (e) {
+        const it = e.target.closest('[data-dock]'); if (!it) return;
+        const i = Number(it.dataset.dock);
+        if (it.tagName === 'BUTTON') { window.toggleMenu && window.toggleMenu(); return; }
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+        if (i === cur && it.getAttribute('href').indexOf('#') === -1 && location.pathname === new URL(it.href).pathname) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        e.preventDefault();
+        moveTo(i);
+        it.classList.add('is-pop');
+        setTimeout(function () { location.href = it.href; }, 170);
+      });
+      // keep the dock out of the way while typing (phone keyboard)
+      document.addEventListener('focusin', function (e) { if (e.target.matches('input, textarea, select')) document.body.classList.add('dock-away'); });
+      document.addEventListener('focusout', function () { document.body.classList.remove('dock-away'); });
+      window.addEventListener('pageshow', function () { moveTo(cur); items.forEach(function (el) { el.classList.remove('is-pop'); }); });
+    })();
+
+    /* ---- Desktop: gold pill slides under the hovered / current link ---- */
+    (function setupPill() {
+      const pill = nav.querySelector('.nav-pill'), ind = pill && pill.querySelector('.nav-ind');
+      if (!pill || !ind) return;
+      const links = pill.querySelectorAll('a');
+      function place(a) {
+        if (!a) { if (pill.classList.contains('has-ind')) pill.classList.remove('has-ind'); return; }
+        if (!pill.classList.contains('has-ind')) pill.classList.add('has-ind');
+        ind.style.width = a.offsetWidth + 'px';
+        ind.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+      }
+      const current = function () { return pill.querySelector('a.active'); };
+      links.forEach(function (a) {
+        a.addEventListener('mouseenter', function () { pill.classList.add('is-hover'); place(a); links.forEach(function (x) { x.classList.toggle('is-hot', x === a); }); });
+        a.addEventListener('focus', function () { place(a); });
+      });
+      pill.addEventListener('mouseleave', function () { pill.classList.remove('is-hover'); links.forEach(function (x) { x.classList.remove('is-hot'); }); place(current()); });
+      // the home page's Contact scroll-spy moves .active between links: follow it
+      const spy = new MutationObserver(function (recs) {
+        if (pill.classList.contains('is-hover')) return;
+        if (recs.some(function (r) { return r.oldValue !== null && (r.oldValue.indexOf('active') !== -1) !== r.target.classList.contains('active'); })) place(current());
+      });
+      links.forEach(function (a) { spy.observe(a, { attributes: true, attributeFilter: ['class'], attributeOldValue: true }); });
+      const settle = function () { pill.classList.add('no-anim'); place(current()); requestAnimationFrame(function () { pill.classList.remove('no-anim'); }); };
+      settle();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+      window.addEventListener('resize', settle);
+    })();
 
     /* ---- Home page only: "Contact" nav link takes over the active/underline
            state while the #contact section is in view, and hands it back to
@@ -706,6 +789,8 @@
         mobileMenu.setAttribute('aria-hidden', 'false');
         if (hamburger) { hamburger.setAttribute('aria-expanded', 'true'); hamburger.setAttribute('aria-label', 'Close menu'); }
         document.body.classList.add('menu-open');
+        const moreBtn = document.querySelector('.app-dock [data-nav-dock="more"]');
+        if (moreBtn) moreBtn.setAttribute('aria-expanded', 'true');
         setPageInert(true);
         document.addEventListener('keydown', trapTab, true);
         const close = mobileMenu.querySelector('.nav-mobile-close');
@@ -719,6 +804,8 @@
         mobileMenu.setAttribute('aria-hidden', 'true');
         if (hamburger) { hamburger.setAttribute('aria-expanded', 'false'); hamburger.setAttribute('aria-label', 'Open menu'); }
         document.body.classList.remove('menu-open');
+        const moreBtn = document.querySelector('.app-dock [data-nav-dock="more"]');
+        if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
         setPageInert(false);
         document.removeEventListener('keydown', trapTab, true);
         if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
