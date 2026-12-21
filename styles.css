@@ -6151,4 +6151,4 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
   .nav-mobile-menu.nm-sheet { right: max(14px, calc((100% - 400px) / 2)); bottom: calc(var(--dock-b) + var(--dock-h) + 8px); width: min(300px, calc(100% - 28px)); }
   .nm-sheet .nm-sheet-grid a { min-height: 44px; }
 }
-@media (max-width: 340px) { .app-dock > a, .app-dock > button { font-size: 0; gap: 0; } }
+@media (max-width: 360px) { .app-dock { width: calc(100% - 20px); } .app-dock > a, .app-dock > button { font-size: 9px; letter-spacing: 0; } .app-dock svg { width: 18px; height: 18px; } }
