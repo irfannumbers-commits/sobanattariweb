@@ -6189,3 +6189,32 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
   .app-dock-dot { border-color: #121214; }
   .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: var(--accent); background: rgba(245, 197, 24, 0.12); }
 }
+
+/* App dock v5: a bright gold bar you can't miss; the active page is a black pill */
+@media (max-width: 880px) {
+  .app-dock {
+    background: linear-gradient(180deg, #ffd84a 0%, #F5C518 100%);
+    border: 1.5px solid rgba(0, 0, 0, 0.12);
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.55), 0 4px 14px -4px rgba(245, 197, 24, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    animation: dockIn 0.6s cubic-bezier(.2, .9, .3, 1.2) 0.3s backwards;
+  }
+  body.vl-watching .app-dock, body.dock-away .app-dock { animation: none;
+  }
+  .app-dock::after {
+    content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.9); opacity: 0;
+    animation: dockRing 1.4s ease-out 1s 2;
+  }
+  .app-dock > a, .app-dock > button { color: #1a1a1a; font-weight: 700; }
+  .app-dock > a:hover, .app-dock > button:hover { color: #000000; }
+  .app-dock > a:active, .app-dock > button:active { background: rgba(0, 0, 0, 0.08); }
+  .app-dock .is-on { color: #F5C518; font-weight: 800; }
+  .app-dock-ind { background: #111111; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  .app-dock-dot { background: #e0102f; border-color: #F5C518; }
+  .app-dock .is-on .app-dock-dot { border-color: #111111; }
+  .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: #111111; background: rgba(0, 0, 0, 0.1); }
+  .app-dock:focus-within > a:focus-visible, .app-dock > button:focus-visible { outline-color: #111111; }
+}
+@keyframes dockIn { from { transform: translate(-50%, 130%); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
+@keyframes dockRing { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.06, 1.25); } }
+@media (prefers-reduced-motion: reduce) { .app-dock, .app-dock::after { animation: none; } }
