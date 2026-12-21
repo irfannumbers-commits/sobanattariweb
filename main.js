@@ -2649,7 +2649,7 @@
   els.tabs.addEventListener('click', function (e) { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go({ tab: a.dataset.tab }); });
 
   // ---------- load data ----------
-  fetch('/data/videos.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+  fetch('/data/videos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
     const inPl = {};
     PLAYLISTS = data.pl;
     PLAYLISTS.forEach(function (p) { PL_BY_ID[p.id] = p; p.ids.forEach(function (id) { (inPl[id] = inPl[id] || []).push(p.id); }); });
