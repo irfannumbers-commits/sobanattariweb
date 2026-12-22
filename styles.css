@@ -6267,3 +6267,76 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
   .nm-sheet .nm-sheet-grid a.nm-grow small { margin-left: auto; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.85); font: 700 10px/1.2 var(--font-body); letter-spacing: 0.4px; text-transform: uppercase; }
   .nm-sheet.open .nm-sheet-grid a:nth-child(5) { transition-delay: 0.16s; }
 }
+
+/* App dock v6: emerald bar, white active pill, YouTube icon for Videos, soft springy taps */
+@media (max-width: 880px) {
+  .app-dock {
+    background: linear-gradient(180deg, #17a673 0%, #0c7a53 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 26px;
+    box-shadow: 0 16px 34px -12px rgba(4, 58, 38, 0.65), 0 4px 12px -4px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .app-dock::after { box-shadow: 0 0 0 3px rgba(23, 166, 115, 0.85); }
+  .app-dock > a, .app-dock > button {
+    color: rgba(255, 255, 255, 0.92); font-weight: 600; border-radius: 20px; touch-action: manipulation;
+    transition: color 0.25s ease, transform 0.35s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .app-dock > a:hover, .app-dock > button:hover { color: #ffffff; }
+  .app-dock > a:active, .app-dock > button:active { background: transparent; }
+  .app-dock .is-press { transform: scale(0.9); transition-duration: 0.12s; }
+  .app-dock .is-on { color: #0c7a53; font-weight: 800; }
+  .app-dock-ind { border-radius: 20px; background: #ffffff; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35); transition: transform 0.5s cubic-bezier(.25, 1.25, .45, 1), opacity 0.2s ease; }
+  .app-dock-dot { background: #ff3b30; border-color: #12925f; }
+  .app-dock .is-on .app-dock-dot { border-color: #ffffff; }
+  .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: #ffffff; background: rgba(255, 255, 255, 0.18); }
+  .app-dock > a:focus-visible, .app-dock > button:focus-visible { outline-color: #ffffff; }
+  /* icons */
+  .app-dock .ic-fill { opacity: 0; transition: opacity 0.25s ease; }
+  .app-dock .is-on .ic-fill { opacity: 1; }
+  .app-dock svg.ic-yt { width: clamp(25px, 7vw, 28px); height: auto; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
+  .app-dock .is-on svg.ic-yt { filter: none; }
+  .app-dock .ic-bell { transform-origin: 12px 3px; animation: bellRing 1s ease-in-out 1.4s 1; }
+  .app-dock .is-pop .ic-bell { animation: bellRing 0.8s ease-in-out; }
+  .app-dock .is-on svg { animation: iconPop 0.5s cubic-bezier(.3, 1.6, .5, 1) 0.15s 1; }
+}
+@keyframes bellRing { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 75% { transform: rotate(2deg); } }
+@keyframes iconPop { 0% { transform: scale(0.8); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .app-dock .ic-bell, .app-dock .is-on svg { animation: none; } }
+
+/* Videos page on laptops/desktops: focus mode — no top navbar, a small emerald dock at the bottom */
+@media (min-width: 881px) {
+  body.vl-page #navbar { display: none; }
+  body.vl-page { --vl-nav: 0px; padding-bottom: 92px; }
+  body.vl-page .vl-app { padding-top: 14px; }
+  body.vl-page .app-dock {
+    position: fixed; z-index: 990; left: 50%; bottom: 18px; transform: translateX(-50%);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 400px; height: 58px; padding: 5px;
+    border-radius: 24px; background: linear-gradient(180deg, #17a673 0%, #0c7a53 100%); border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    animation: dockIn 0.6s cubic-bezier(.2, .9, .3, 1.2) 0.3s backwards;
+  }
+  body.vl-page .app-dock [data-nav-dock="more"] { display: none; }
+  body.vl-page .app-dock-ind { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); border-radius: 19px; background: #ffffff; opacity: 0; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35); transition: transform 0.5s cubic-bezier(.25, 1.25, .45, 1), opacity 0.2s ease; }
+  body.vl-page .app-dock.has-active .app-dock-ind { opacity: 1; }
+  body.vl-page .app-dock > a { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 19px; color: rgba(255, 255, 255, 0.92); font: 600 11px/1 var(--font-body); text-decoration: none; transition: color 0.25s ease, transform 0.35s cubic-bezier(.3, 1.6, .5, 1); }
+  body.vl-page .app-dock > a:hover { color: #ffffff; transform: translateY(-1px); }
+  body.vl-page .app-dock > a:focus-visible { outline: 2px solid #ffffff; outline-offset: -2px; }
+  body.vl-page .app-dock .is-press { transform: scale(0.92); }
+  body.vl-page .app-dock .is-on { color: #0c7a53; font-weight: 800; }
+  body.vl-page .app-dock svg { width: 21px; height: 21px; }
+  body.vl-page .app-dock svg.ic-yt { width: 26px; height: auto; }
+  body.vl-page .app-dock .ic-fill { opacity: 0; }
+  body.vl-page .app-dock .is-on .ic-fill { opacity: 1; }
+  body.vl-page .app-dock-dot { position: absolute; top: 8px; left: calc(50% + 5px); width: 7px; height: 7px; border-radius: 50%; background: #ff3b30; border: 1.5px solid #12925f; }
+  body.vl-page .vl-toast { bottom: 92px; }
+}
+
+/* App dock: a little slimmer (still a comfortable thumb target) */
+@media (max-width: 880px) {
+  body.has-dock { --dock-h: clamp(54px, 14.5vw, 58px); }
+  .app-dock { padding: 4px; }
+  .app-dock-ind { top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 5); }
+  .app-dock > a, .app-dock > button { gap: 2px; }
+  .app-dock svg { width: clamp(20px, 5.4vw, 22px); height: clamp(20px, 5.4vw, 22px); }
+  .app-dock svg.ic-yt { width: clamp(24px, 6.6vw, 26px); height: auto; margin-block: 2px; }
+}

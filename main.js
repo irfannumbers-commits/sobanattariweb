@@ -554,9 +554,9 @@
             Projects, More). "More" opens the bottom sheet (#mobile-menu). ---- */
     const dockSvg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     const DOCK = [
-      { nav: 'home', label: 'Home', href: home, icon: dockSvg('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>') },
-      { nav: 'updates', label: 'Updates', href: updates, icon: dockSvg('<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>') },
-      { nav: 'videos', label: 'Videos', href: videos, icon: dockSvg('<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>') },
+      { nav: 'home', label: 'Home', href: home, icon: dockSvg('<path class="ic-fill" d="M5.5 10.2 12 4.8l6.5 5.4V20h-4.2v-5.2h-4.6V20H5.5z" fill="currentColor" stroke="none"/><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h4.2v-5.2h4.6V20h4.2V10"/>') },
+      { nav: 'updates', label: 'Updates', href: updates, icon: dockSvg('<g class="ic-bell"><path class="ic-fill" d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" fill="currentColor" stroke="none"/><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></g>') },
+      { nav: 'videos', label: 'Videos', href: videos, icon: '<svg class="ic-yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#FF0000"/><path d="M11.3 5.7v8.6l7.4-4.3z" fill="#FFFFFF"/></svg>' },
       { nav: 'projects', label: 'Projects', href: projects, icon: dockSvg('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>') },
       { nav: 'more', label: 'More', icon: dockSvg('<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>') }
     ];
@@ -682,7 +682,16 @@
         e.preventDefault();
         moveTo(i);
         it.classList.add('is-pop');
-        setTimeout(function () { location.href = it.href; }, 170);
+        try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) { /* ignore */ }
+        setTimeout(function () { location.href = it.href; }, 110);
+      });
+      // instant, soft feedback the moment a finger lands (before the click fires)
+      dock.addEventListener('pointerdown', function (e) {
+        const it = e.target.closest('[data-dock]'); if (!it) return;
+        it.classList.add('is-press');
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
+        dock.addEventListener(t, function () { items.forEach(function (el) { el.classList.remove('is-press'); }); });
       });
       // keep the dock out of the way while typing (phone keyboard)
       document.addEventListener('focusin', function (e) { if (e.target.matches('input, textarea, select')) document.body.classList.add('dock-away'); });
