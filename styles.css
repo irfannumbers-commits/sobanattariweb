@@ -6218,3 +6218,41 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
 @keyframes dockIn { from { transform: translate(-50%, 130%); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
 @keyframes dockRing { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.06, 1.25); } }
 @media (prefers-reduced-motion: reduce) { .app-dock, .app-dock::after { animation: none; } }
+
+/* ============================================================
+   Desktop / medium-screen polish (881px and up)
+   ============================================================ */
+@media (min-width: 881px) {
+  /* slimmer navbar */
+  #navbar { height: 62px; }
+  .nav-pill { padding: 4px; }
+  .nav-pill > a { padding: 8px 14px; }
+  .nav-ind { top: 4px; bottom: 4px; }
+  .nav-links > a.nav-cta { padding: 10px 20px; font-size: 12px; }
+  .vl-page { --vl-nav: 62px; }
+
+  /* dark pages (Updates, Projects, Videos): the bar stays dark when scrolled, no white strip */
+  body.ued-page #navbar.scrolled { background: rgba(11, 11, 13, 0.88); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07); }
+  body.ued-page #navbar.scrolled .logo-line-1 { color: #ffffff; }
+  body.ued-page #navbar.scrolled .nav-pill { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); }
+  body.ued-page #navbar.scrolled .nav-pill > a { color: rgba(255, 255, 255, 0.86); }
+  body.ued-page #navbar.scrolled .nav-pill > a:hover { color: #ffffff; }
+  body.ued-page #navbar.scrolled .nav-pill > a.active, body.ued-page #navbar.scrolled .nav-pill > a.is-hot { color: #111111; }
+  body.ued-page #navbar.scrolled .nav-pill.is-hover > a.active:not(.is-hot) { color: rgba(255, 255, 255, 0.86); }
+
+  /* Updates: one centred column — the heading lines up with the cards */
+  .ued-page:not(.prj-page):not(.vl-page) .ue-narrow,
+  .ued-page:not(.prj-page):not(.vl-page) .ued-head .container { max-width: 880px; }
+  .ued-page:not(.prj-page):not(.vl-page) .ue-hero { padding-top: 96px; }
+}
+/* Projects: 4 cards a row on wide screens, header aligned to the grid */
+@media (min-width: 1360px) {
+  .prj-page .event-type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+}
+@media (min-width: 881px) { .prj-page .ue-hero { padding-top: 96px; } }
+@media (min-width: 881px) and (max-width: 1000px) {
+  .nav-inner { gap: 14px; padding: 0 18px; }
+  .nav-links { gap: 10px; }
+  .nav-pill > a { padding: 8px 9px; font-size: 12px; }
+  .nav-links > a.nav-cta { padding: 9px 13px; font-size: 11px; letter-spacing: 0.6px; }
+}

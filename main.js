@@ -2605,7 +2605,18 @@
     els.poster.classList.add('is-facade');
     els.playBtn.hidden = false;
   }
-  function hidePoster() { els.poster.hidden = true; }
+  function hidePoster() { clearTimeout(player.revealT); player.awaiting = false; els.poster.hidden = true; }
+  // Keep the thumbnail + spinner up until the video really plays, so slow internet never shows a black box.
+  // If the browser blocks autoplay (player sits "unstarted"), uncover YouTube's own play button.
+  function armReveal() {
+    clearTimeout(player.revealT);
+    player.revealT = setTimeout(function check() {
+      const st = player.yt && typeof player.yt.getPlayerState === 'function' ? player.yt.getPlayerState() : -1;
+      if (st === 3) { player.revealT = setTimeout(check, 1500); return; } // still buffering: keep loading view
+      if (st !== 1) els.msg.textContent = 'Tap play to start';
+      hidePoster();
+    }, 2200);
+  }
   // Remember the visitor's last tap/click: a video opened by a tap starts at once (with sound)
   let lastTap = 0;
   ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { lastTap = Date.now(); }, true); });
@@ -2619,9 +2630,9 @@
     player.start = start;
     if (!player.yt && Date.now() - lastTap < 3000) { startPlayer(); if (start) toast('Resumed at ' + clock(start)); return; }
     if (!player.yt) { showFacade(id); loadApi(function () {}); if (start) toast('Will resume at ' + clock(start)); return; }
-    if (!player.ready) showPoster(id);
+    showPoster(id);
     loadApi(function () {
-      if (player.ready) player.yt.loadVideoById({ videoId: id, startSeconds: start });
+      if (player.ready) { player.awaiting = true; player.yt.loadVideoById({ videoId: id, startSeconds: start }); armReveal(); }
       else player.pending = { id: id, start: start };
     });
     if (start) toast('Resumed at ' + clock(start), 'Start over', function () { if (player.ready) player.yt.seekTo(0, true); });
@@ -2645,7 +2656,7 @@
   els.poster.addEventListener('click', function () { if (els.poster.classList.contains('is-facade')) startPlayer(); });
   function onReady() {
     player.ready = true;
-    hidePoster();
+    armReveal();
     if (player.pending) { player.yt.loadVideoById({ videoId: player.pending.id, startSeconds: player.pending.start }); player.pending = null; }
     else player.yt.playVideo();
   }
@@ -2653,6 +2664,9 @@
   function onState(e) {
     player.state = e.data;
     clearInterval(player.saveT);
+    // while a new video is loading, the old one's pause/end events must not uncover a black player
+    if (e.data === 1) { player.awaiting = false; hidePoster(); }
+    else if ((e.data === 2 || e.data === 0) && !player.awaiting) hidePoster();
     if (e.data === 1) {
       player.saveT = setInterval(saveProgress, 2000);
     }
