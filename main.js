@@ -2798,3 +2798,142 @@
     els.view.innerHTML = '<div class="container"><p class="vl-empty">Videos could not load. Please check your internet and refresh the page.</p></div>';
   });
 })();
+
+// ---- Smooth scroll (the "Editorial" feel) ----
+// Desktop mouse/trackpad only: the page glides to a stop instead of jumping.
+// Phones keep their own native scrolling, and people who ask for reduced motion
+// get the normal scroll. Lenis is loaded after the page, so it never slows the first paint.
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (reduce || !fine || document.body.classList.contains('vl-page')) return;
+
+  // Inner areas that scroll on their own keep their normal scroll.
+  const INNER = '.nav-mobile-menu, .terms-modal-body, [role="dialog"], [aria-modal="true"], .vl-list, [data-lenis-prevent]';
+
+  function start() {
+    if (!window.Lenis) return;
+    const lenis = new window.Lenis({
+      lerp: 0.085,
+      wheelMultiplier: 1,
+      smoothWheel: true,
+      prevent: function (node) { return !!(node && node.closest && node.closest(INNER)); }
+    });
+    function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    // Pause while a popup or menu has locked the page (they set body overflow: hidden).
+    function sync() { if (document.body.style.overflow === 'hidden') lenis.stop(); else lenis.start(); }
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['style'] });
+    sync();
+
+    // Same-page #links glide too, clear of the fixed navbar.
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a) return;
+      const url = new URL(a.href, location.href);
+      if (url.pathname !== location.pathname || !url.hash || url.hash === '#') return;
+      let el = null;
+      try { el = document.querySelector(decodeURIComponent(url.hash)); } catch (err) { return; }
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el, { offset: -92, duration: 1.2 });
+      history.pushState(null, '', url.hash);
+    });
+    window.__lenis = lenis;
+  }
+
+  function load() {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';
+    s.async = true;
+    s.onload = start;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+})();
+
+// ---- Editorial scroll animations ----
+// As each part comes into view: heading words rise up one by one, the big quote
+// lights up word by word, photos are uncovered by a sliding panel and settle from
+// a slight zoom. Only transform/opacity move; IntersectionObserver starts each one.
+// Off for reduced motion, the Videos page and the locked Updates design.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const b = document.body;
+  if (b.classList.contains('vl-page') || document.querySelector('.ued-page')) return;
+  document.documentElement.classList.add('ed-motion');
+
+  // Wrap every word of an element's text (inner tags such as <em> are kept).
+  function splitWords(el, wrap) {
+    let i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) { walk(n); return; }
+        if (n.nodeType !== 3 || !n.nodeValue.trim()) return;
+        const frag = document.createDocumentFragment();
+        n.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          frag.appendChild(wrap(part, i++));
+        });
+        node.replaceChild(frag, n);
+      });
+    })(el);
+    return i;
+  }
+
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('ed-in');
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+
+  // 1. Headings: words rise from behind a line.
+  document.querySelectorAll('main h2, section h2').forEach(function (h) {
+    if (h.closest('#hero, .hero, nav, footer, [role="dialog"]') || h.dataset.ed) return;
+    h.dataset.ed = '1';
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    splitWords(h, function (w, i) {
+      const o = document.createElement('span'); o.className = 'ed-l'; o.setAttribute('aria-hidden', 'true');
+      const s = document.createElement('span'); s.className = 'ed-w'; s.style.setProperty('--i', i); s.textContent = w;
+      o.appendChild(s); return o;
+    });
+    h.classList.add('ed-split'); io.observe(h);
+  });
+
+  // 2. The big quote lights up word by word.
+  document.querySelectorAll('.quote-text').forEach(function (q) {
+    splitWords(q, function (w, i) {
+      const s = document.createElement('span'); s.className = 'ed-q'; s.style.setProperty('--i', i); s.textContent = w; return s;
+    });
+    q.classList.add('ed-quote'); io.observe(q);
+  });
+
+  // 3. Feature photos: a panel slides off, the photo settles from a slight zoom.
+  document.querySelectorAll('.about-image-wrap, .bio-figure').forEach(function (wrap) {
+    const img = wrap.querySelector(':scope > img');
+    if (!img) return;
+    const f = document.createElement('span'); f.className = 'ed-frame';
+    const c = document.createElement('span'); c.className = 'ed-cover'; c.setAttribute('aria-hidden', 'true');
+    img.parentNode.insertBefore(f, img); f.appendChild(img); f.appendChild(c);
+    wrap.classList.add('ed-photo'); io.observe(wrap);
+  });
+
+  // 4. Cards: each card rises in turn (grids that had no stagger get one too).
+  document.querySelectorAll('.books-grid, .courses-grid, .bks-grid').forEach(function (g) { g.classList.add('stagger'); });
+  document.querySelectorAll('.stagger').forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--i', Math.min(i, 8)); });
+    const cardIo = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      g.classList.add('in-view', 'ed-in'); cardIo.disconnect();
+    }, { rootMargin: '0px 0px -10% 0px' });
+    cardIo.observe(g);
+  });
+
+  // 5. Stats: numbers rise up one after another, then their labels.
+  document.querySelectorAll('.stats-grid').forEach(function (g) { g.classList.add('ed-stats'); });
+})();

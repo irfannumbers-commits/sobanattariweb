@@ -6340,3 +6340,54 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
   .app-dock svg { width: clamp(20px, 5.4vw, 22px); height: clamp(20px, 5.4vw, 22px); }
   .app-dock svg.ic-yt { width: clamp(24px, 6.6vw, 26px); height: auto; margin-block: 2px; }
 }
+
+/* Videos page, desktop: no dock either — only a small logo beside the search bar to get back home */
+.vl-home { display: none; }
+@media (min-width: 881px) {
+  body.vl-page .app-dock { display: none; }
+  body.vl-page { padding-bottom: 0; }
+  body.vl-page .vl-toast { bottom: 24px; }
+  .vl-home { display: inline-flex; align-items: center; gap: 6px; flex: none; margin-right: 18px; padding: 8px 4px; color: #ffffff; font: 800 17px/1 var(--font-display); letter-spacing: 0.4px; text-decoration: none; border-radius: 8px; transition: opacity 0.2s ease; }
+  .vl-home .g { color: var(--accent); }
+  .vl-home:hover { opacity: 0.8; }
+  .vl-home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+/* ── Smooth scroll (Lenis, desktop only) ── */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Softer, longer entrance, the same Editorial feel */
+.animate-on-scroll { transition: opacity 1s cubic-bezier(.16, 1, .3, 1), transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+
+/* ── Editorial scroll animations (classes added by main.js) ── */
+.ed-motion .ed-split .ed-l { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.ed-motion .ed-split .ed-w { display: inline-block; transform: translateY(105%); transition: transform 1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 60ms); }
+.ed-motion .ed-split.ed-in .ed-w { transform: none; }
+
+.ed-motion .ed-quote .ed-q { opacity: .14; transition: opacity .5s ease; transition-delay: calc(var(--i) * 55ms); }
+.ed-motion .ed-quote.ed-in .ed-q { opacity: 1; }
+
+.ed-motion .ed-photo { position: relative; }
+.ed-motion .ed-frame { display: block; position: relative; overflow: hidden; }
+.ed-motion .ed-frame img { display: block; transform: scale(1.14); transition: transform 1.8s cubic-bezier(.16, 1, .3, 1) .15s; }
+.ed-motion .ed-photo.ed-in .ed-frame img { transform: none; }
+.ed-motion .ed-cover { position: absolute; inset: 0; z-index: 3; background: var(--bg-off-white, #f7f7f7); transform-origin: top; transition: transform 1.2s cubic-bezier(.77, 0, .18, 1); pointer-events: none; }
+.ed-motion .ed-photo.ed-in .ed-cover { transform: scaleY(0); }
+.ed-motion .about-image-wrap.ed-photo .about-badge { opacity: 0; transform: translateY(24px); transition: opacity .7s ease 1s, transform .9s cubic-bezier(.16, 1, .3, 1) 1s; }
+.ed-motion .about-image-wrap.ed-photo.ed-in .about-badge { opacity: 1; transform: none; }
+
+/* Cards: Editorial rise, one after another; hover lift still works afterwards */
+@keyframes edCardIn { from { opacity: 0; transform: translateY(56px) scale(.97); } to { opacity: 1; transform: none; } }
+.ed-motion .stagger:not(.in-view) > * { opacity: 0; }
+.ed-motion .stagger.in-view > * { animation: edCardIn 1.05s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+
+/* Stats: numbers rise, labels follow */
+.ed-motion .ed-stats.in-view > .stat-item { animation-name: none; }
+.ed-motion .ed-stats .stat-number,
+.ed-motion .ed-stats .stat-label { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform 1.1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 110ms); }
+.ed-motion .ed-stats .stat-label { transition-delay: calc(var(--i, 0) * 110ms + .25s); }
+.ed-motion .ed-stats.ed-in .stat-number,
+.ed-motion .ed-stats.ed-in .stat-label { opacity: 1; transform: none; }
