@@ -6256,3 +6256,14 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
   .nav-pill > a { padding: 8px 9px; font-size: 12px; }
   .nav-links > a.nav-cta { padding: 9px 13px; font-size: 11px; letter-spacing: 0.6px; }
 }
+
+/* Phones/tablets: "Grow With Soban" lives in the More popup instead of floating on the page */
+@media (max-width: 880px) {
+  .gwf { display: none !important; }
+  .nm-sheet .nm-sheet-grid a.nm-grow { grid-column: 1 / -1; gap: 10px; background: linear-gradient(90deg, rgba(214, 41, 118, 0.22), rgba(255, 0, 0, 0.16)); border-color: rgba(255, 255, 255, 0.1); }
+  .nm-grow-logos { display: flex; flex: none; }
+  .nm-grow-logos img { width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 0 0 2px #1a1a1c; }
+  .nm-grow-logos img + img { margin-left: -5px; }
+  .nm-sheet .nm-sheet-grid a.nm-grow small { margin-left: auto; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.85); font: 700 10px/1.2 var(--font-body); letter-spacing: 0.4px; text-transform: uppercase; }
+  .nm-sheet.open .nm-sheet-grid a:nth-child(5) { transition-delay: 0.16s; }
+}
