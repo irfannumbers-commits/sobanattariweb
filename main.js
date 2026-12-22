@@ -618,6 +618,10 @@
             <span class="nm-sheet-ico" aria-hidden="true">${l.icon}</span><b>${l.label}</b>
           </a>`;
         }).join('')}
+        <a href="/grow/" data-nav="grow" class="nm-grow" onclick="closeMenu()">
+          <span class="nm-grow-logos" aria-hidden="true"><img src="/brand_assets/grow/instagram.webp" alt="" width="20" height="20" loading="lazy" /><img src="/brand_assets/grow/youtube.webp" alt="" width="20" height="20" loading="lazy" /></span>
+          <b>Grow With Soban</b><small>In English</small>
+        </a>
       </nav>`;
 
     /* ---- Pages that open on a light breadcrumb bar (no dark hero) start
