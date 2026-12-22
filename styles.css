@@ -6340,3 +6340,15 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
   .app-dock svg { width: clamp(20px, 5.4vw, 22px); height: clamp(20px, 5.4vw, 22px); }
   .app-dock svg.ic-yt { width: clamp(24px, 6.6vw, 26px); height: auto; margin-block: 2px; }
 }
+
+/* Videos page, desktop: no dock either — only a small logo beside the search bar to get back home */
+.vl-home { display: none; }
+@media (min-width: 881px) {
+  body.vl-page .app-dock { display: none; }
+  body.vl-page { padding-bottom: 0; }
+  body.vl-page .vl-toast { bottom: 24px; }
+  .vl-home { display: inline-flex; align-items: center; gap: 6px; flex: none; margin-right: 18px; padding: 8px 4px; color: #ffffff; font: 800 17px/1 var(--font-display); letter-spacing: 0.4px; text-decoration: none; border-radius: 8px; transition: opacity 0.2s ease; }
+  .vl-home .g { color: var(--accent); }
+  .vl-home:hover { opacity: 0.8; }
+  .vl-home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
