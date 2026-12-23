@@ -2937,3 +2937,24 @@
   // 5. Stats: numbers rise up one after another, then their labels.
   document.querySelectorAll('.stats-grid').forEach(function (g) { g.classList.add('ed-stats'); });
 })();
+
+// ---- Hero headline: Editorial style ----
+// The last word of each cycling phrase is set in gold italic serif (Playfair, already loaded)
+// ("Faith That Guides." → "Faith That <em>Guides.</em>"). The phrases and timing stay as they are.
+(function () {
+  const el = document.getElementById('hero-cycle-text');
+  if (!el) return;
+  document.documentElement.classList.add('hero-ed');
+  function dress() {
+    if (el.querySelector('em')) return;
+    const t = el.textContent.trim();
+    const cut = t.lastIndexOf(' ');
+    if (cut < 0) return;
+    el.textContent = t.slice(0, cut + 1);
+    const em = document.createElement('em');
+    em.textContent = t.slice(cut + 1);
+    el.appendChild(em);
+  }
+  dress();
+  new MutationObserver(dress).observe(el, { childList: true });
+})();
