@@ -6391,3 +6391,6 @@ html.lenis, html.lenis body { height: auto; }
 .ed-motion .ed-stats .stat-label { transition-delay: calc(var(--i, 0) * 110ms + .25s); }
 .ed-motion .ed-stats.ed-in .stat-number,
 .ed-motion .ed-stats.ed-in .stat-label { opacity: 1; transform: none; }
+
+/* ── Hero headline: last word in gold italic serif (font already loaded) ── */
+.hero-ed .hero-headline em { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; color: var(--accent); letter-spacing: -0.01em; }
