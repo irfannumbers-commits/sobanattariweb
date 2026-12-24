@@ -6944,3 +6944,19 @@ html.lenis, html.lenis body { height: auto; }
   #contact .cnt-cards .contact-card-value { overflow-wrap: normal; font-size: 13.5px; }
   #contact .cnt-home-form .field-label { margin-top: 8px; }
 }
+/* Contact on phones: Email row on top, a slim Book a Session row under it */
+@media (max-width: 768px) {
+  #contact .cnt-cards { grid-template-columns: 1fr; gap: 8px; }
+  #contact .cnt-cards .contact-card { width: 100%; padding: 10px 14px; border-radius: 12px; }
+  #contact .cnt-cards .contact-card-icon { width: 34px; height: 34px; }
+  #contact .cnt-cards .contact-card[href^="/#book"] { padding: 7px 14px; }
+  #contact .cnt-cards .contact-card[href^="/#book"] .contact-card-icon { width: 28px; height: 28px; }
+  #contact .cnt-cards .contact-card[href^="/#book"] .contact-card-icon svg { width: 13px; height: 13px; }
+  #contact .cnt-cards .contact-card[href^="/#book"] .contact-card-label { display: none; }
+  #contact .cnt-cards .contact-card[href^="/#book"] .contact-card-value { margin: 0; font-size: 13px; }
+}
+@media (max-width: 768px) {
+  #contact .cnt-cards .contact-card[href^="/#book"] .contact-card-label { display: block; margin: 0; font-size: 13.5px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text-dark); }
+  #contact .cnt-cards .contact-card[href^="/#book"] .contact-card-label::after { content: " \2192"; color: #8f6c00; }
+  #contact .cnt-cards .contact-card[href^="/#book"] .contact-card-value { display: none; }
+}
