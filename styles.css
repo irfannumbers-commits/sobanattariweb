@@ -7143,3 +7143,11 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
   .bkb.bkb--nav .bkb-panel::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bkb .bkb-panel, .bkb .bkb-cover { transform: none !important; transition: opacity 0.2s ease, visibility 0s !important; } .bkb.is-open .bkb-cover { transform: rotate(-8deg) !important; } }
+
+/* Book card v4.2 (phones): right at the top, beside the round button */
+@media (max-width: 768px) {
+  .bkb.bkb--nav .bkb-panel { top: 30px; right: 58px; width: calc(100vw - 68px); max-width: 340px; min-height: 138px; }
+  .bkb.bkb--nav .bkb-actions { margin-top: 10px; }
+}
+/* Hero on phones: keep the text above the bottom menu now that "Discover More" is gone */
+@media (max-width: 768px) { #hero .hero-content { padding-bottom: 46px; } }
