@@ -1899,7 +1899,7 @@
     text: 'Get your copy today. <b class="bkb-price">Rs. 500</b>',
     register: 'https://forms.gle/jwZgS352GqtLy6Gr8',
     details: '/seerat-mustafa-modern-science/',
-    stayMs: 3000,        // how long it stays open each time
+    stayMs: 5000,        // how long it stays open each time
     showAfterMs: 0,       // the button is there as soon as the page opens
     openAfterMs: 5000    // the card opens by itself this long after the page opens
   };
