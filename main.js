@@ -1166,21 +1166,34 @@
   // Starts once the row is on screen; a touch, hover or keyboard focus pauses
   // it, and it carries on a moment later. The cards are copied once so the
   // row loops without a gap.
-  (function booksRail() {
-    const rail = document.querySelector('.hbk-rail');
-    const track = rail && rail.querySelector('.hbk-track');
+  // Used by Books, Courses and Reviews on the home page.
+  document.querySelectorAll('.hbk-rail, .auto-rail').forEach(function autoRail(rail) {
+    const track = rail.querySelector('.hbk-track, .auto-track');
     if (!track) return;
     const originals = Array.prototype.slice.call(track.children);
-    originals.forEach(function (c) {
-      const copy = c.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      copy.querySelectorAll('img').forEach(function (i) { i.alt = ''; });
-      track.appendChild(copy);
-    });
+    // Courses: when every card already fits on screen (computers), the row
+    // stays still; it only slides on small screens.
+    if (rail.classList.contains('crs-rail') && track.scrollWidth <= rail.clientWidth + 4) {
+      rail.classList.add('is-static');
+      return;
+    }
+    // Enough copies that the row is always full, even with only two cards
+    const setWidth = track.scrollWidth || 1;
+    const sets = Math.max(1, Math.ceil((rail.clientWidth || window.innerWidth) / setWidth));
+    for (let n = 0; n < sets; n++) {
+      originals.forEach(function (c) {
+        const copy = c.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelectorAll('img').forEach(function (i) { i.alt = ''; });
+        copy.querySelectorAll('a, button, [tabindex]').forEach(function (el) { el.setAttribute('tabindex', '-1'); });
+        track.appendChild(copy);
+      });
+    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const SPEED = 0.45;           // pixels per frame (about 27px a second)
+    const SPEED = rail.classList.contains('tst-rail') ? 0.6 : 0.45;   // pixels per frame
     let visible = false, holdUntil = 0, last = 0, pos = 0;
-    function loopWidth() { return track.scrollWidth / 2; }
+    const firstCopy = track.children[originals.length];
+    function loopWidth() { return (firstCopy.offsetLeft - originals[0].offsetLeft) || 1; }
     function hold(ms) { holdUntil = performance.now() + ms; }
     function step(t) {
       const dt = last ? Math.min(t - last, 50) : 16; last = t;
@@ -1200,13 +1213,15 @@
     new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; }, { threshold: 0.2 }).observe(rail);
     rail.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold(1e9); });
     rail.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold(400); });
-    rail.addEventListener('touchstart', function () { hold(2500); }, { passive: true });
-    rail.addEventListener('touchend', function () { hold(2500); }, { passive: true });
-    rail.addEventListener('wheel', function () { hold(2000); }, { passive: true });
-    rail.addEventListener('focusin', function () { hold(1e9); });
-    rail.addEventListener('focusout', function () { hold(800); });
+    // A touch pauses it only for a moment, then it slides on again
+    rail.addEventListener('touchstart', function () { hold(1500); }, { passive: true });
+    rail.addEventListener('touchend', function () { hold(1500); }, { passive: true });
+    rail.addEventListener('wheel', function () { hold(1500); }, { passive: true });
+    // Keyboard focus pauses it; a tap that focuses the row does not
+    rail.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) hold(1e9); });
+    rail.addEventListener('focusout', function () { if (holdUntil - performance.now() > 1e8) hold(800); });
     requestAnimationFrame(step);
-  })();
+  });
 
   // ---- Floating "Email us" button — home page only ----
   // Pinned bottom-right once the visitor has scrolled through half of the
