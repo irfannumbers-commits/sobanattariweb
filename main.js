@@ -814,6 +814,12 @@
         (mobileMenu.classList.contains('open') ? closeMenu : openMenu)();
       }
 
+      // phone "More" popup closes by itself 5s after it opens (a touch inside restarts the timer)
+      let autoT = 0;
+      function armAuto() { clearTimeout(autoT); if (mobileMenu.classList.contains('open') && mobileMenu.classList.contains('nm-sheet')) autoT = setTimeout(closeMenu, 5000); }
+      new MutationObserver(armAuto).observe(mobileMenu, { attributes: true, attributeFilter: ['class'] });
+      mobileMenu.addEventListener('pointerdown', armAuto);
+
       window.toggleMenu = toggleMenu;
       window.closeMenu = closeMenu;
 
