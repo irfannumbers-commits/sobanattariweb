@@ -6912,3 +6912,35 @@ html.lenis, html.lenis body { height: auto; }
 .hbk-card { flex-basis: 190px; }
 .hbk-card h4 { font-size: 15px; }
 @media (max-width: 768px) { .hbk-card { flex-basis: 150px; } .hbk-card h4 { font-size: 13.5px; } }
+
+/* Contact on phones: same content, much less height */
+@media (max-width: 768px) {
+  #contact { padding-top: 52px; padding-bottom: 40px; }
+  #contact .section-header { margin-bottom: 0; }
+  #contact .section-intro { font-size: 14px; line-height: 1.55; margin-top: 8px; }
+  #contact .cnt-cards { margin-top: 18px; gap: 8px; }
+  #contact .cnt-cards .contact-card { flex-direction: row; align-items: center; gap: 10px; padding: 10px 10px; }
+  #contact .cnt-cards .contact-card-icon { width: 32px; height: 32px; flex-shrink: 0; margin: 0; }
+  #contact .cnt-cards .contact-card-icon svg { width: 15px; height: 15px; }
+  #contact .cnt-cards .contact-card-label { font-size: 9px; letter-spacing: 1px; margin: 0; }
+  #contact .cnt-cards .contact-card-value { font-size: 12.5px; margin-top: 2px; overflow-wrap: anywhere; }
+  .cnt-home-form { margin-top: 12px; }
+  .cnt-home-form .cnt-form { padding: 16px; border-radius: 14px; }
+  .cnt-home-form .field-label { font-size: 10.5px; margin: 10px 0 5px; }
+  .cnt-home-form .field-label:first-child { margin-top: 0; }
+  .cnt-home-form input { min-height: 44px; height: 44px; padding: 0 12px; font-size: 16px; }
+  .cnt-home-form textarea { min-height: 88px; height: 88px; padding: 10px 12px; font-size: 16px; }
+  .cnt-home-form .cnt-submit { margin-top: 14px; min-height: 48px; }
+  .cnt-home-form .cnt-note { font-size: 12px; line-height: 1.5; margin-top: 8px; }
+}
+/* Contact on phones: just Email + Book a Session and the form */
+@media (max-width: 768px) {
+  #contact .section-label, #contact .section-intro { display: none; }
+  #contact .cnt-cards .contact-card[href*="whatsapp"], #contact .cnt-cards .contact-card--static { display: none; }
+  #contact .cnt-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  #contact .cnt-cards { grid-template-columns: 1fr; }
+  #contact .cnt-cards .contact-card-value { overflow-wrap: normal; font-size: 13.5px; }
+  #contact .cnt-home-form .field-label { margin-top: 8px; }
+}
