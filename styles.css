@@ -7151,3 +7151,97 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
 }
 /* Hero on phones: keep the text above the bottom menu now that "Discover More" is gone */
 @media (max-width: 768px) { #hero .hero-content { padding-bottom: 46px; } }
+
+/* ================================================================
+   Book card v5 — grows out of the round button; the book stands
+   inside on a small gold arch (mihrab) with a glowing stand.
+   ================================================================ */
+.bkb .bkb-panel {
+  display: grid; grid-template-columns: minmax(0, 1fr) 104px; grid-template-rows: 1fr auto; column-gap: 10px; row-gap: 8px;
+  overflow: hidden; min-height: 0; width: min(352px, calc(100vw - 20px));
+  padding: 16px 12px 14px 18px; border-radius: 24px;
+  background:
+    radial-gradient(120% 90% at 100% 100%, rgba(245, 197, 24, 0.16), transparent 60%),
+    linear-gradient(150deg, #1f1a10 0%, #0e0d0b 55%, #0a0a0a 100%);
+  color: #ffffff;
+  box-shadow: 0 28px 56px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(245, 197, 24, 0.4), inset 0 1px 0 rgba(255, 229, 138, 0.25);
+  opacity: 0; transform: scale(0.08);
+  transition: transform 0.6s cubic-bezier(.2, .9, .25, 1.08), opacity 0.25s ease, visibility 0s linear 0.6s;
+}
+.bkb.is-open .bkb-panel { opacity: 1; transform: none; transition: transform 0.6s cubic-bezier(.2, .9, .25, 1.08), opacity 0.2s ease, visibility 0s; }
+.bkb .bkb-panel::before { display: none; }
+.bkb .bkb-panel::after { display: none !important; }
+.bkb .bkb-top { display: contents; }
+.bkb .bkb-copy { grid-column: 1; grid-row: 1; align-self: center; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.bkb .bkb-from {
+  align-self: flex-end; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(245, 197, 24, 0.12); border: 1px solid rgba(245, 197, 24, 0.45); color: #F5C518;
+  font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em;
+}
+.bkb .bkb-from i { width: 6px; height: 6px; border-radius: 50%; background: #ff5a4a; box-shadow: 0 0 0 3px rgba(255, 90, 74, 0.2); }
+.bkb .bkb-urdu { display: block; color: #ffffff; font-size: 18px; line-height: 1.6; text-align: right; }
+.bkb .bkb-ur2 { color: #e9c45a; font-size: 0.88em; }
+.bkb .bkb-actions { grid-column: 1; grid-row: 2; display: flex; justify-content: flex-end; margin: 0; }
+.bkb .bkb-link { min-height: 34px; padding: 0 16px; border-radius: 999px; background: #F5C518; color: #111111; font-size: 12.5px; box-shadow: 0 8px 18px -8px rgba(245, 197, 24, 0.8); }
+.bkb .bkb-timer { left: 18px; right: 18px; bottom: 0; height: 3px; border-radius: 0; background: linear-gradient(90deg, rgba(245,197,24,0.15), #F5C518); }
+
+/* the stage: gold arch behind, glowing stand below, book standing on it */
+.bkb .bkb-stage { grid-column: 2; grid-row: 1 / 3; position: relative; align-self: stretch; min-height: 116px; }
+.bkb .bkb-stage::before {   /* arch */
+  content: ""; position: absolute; left: 10px; right: 10px; top: 4px; bottom: 14px;
+  border-radius: 999px 999px 10px 10px;
+  background: linear-gradient(180deg, rgba(245, 197, 24, 0.22), rgba(245, 197, 24, 0.04));
+  box-shadow: inset 0 0 0 1.5px rgba(245, 197, 24, 0.6);
+}
+.bkb .bkb-stage::after {    /* glowing stand */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 16px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 90, 0.85), rgba(245, 197, 24, 0.25) 60%, transparent);
+}
+.bkb .bkb-cover {
+  position: absolute; z-index: 1; left: 50%; bottom: 13px; top: auto; width: 62px; height: auto;
+  margin-left: -31px; border-radius: 2px 5px 5px 2px;
+  box-shadow: 0 14px 18px -8px rgba(0, 0, 0, 0.9), 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+  opacity: 0; transform: translateY(22px) rotate(0deg);
+  transition: opacity 0.35s ease, transform 0.6s cubic-bezier(.2, .9, .25, 1.15);
+}
+.bkb.is-open .bkb-cover { opacity: 1; transform: rotate(-5deg); transition-delay: 0.28s; }
+.bkb.is-open .bkb-panel:hover .bkb-cover { transform: rotate(-2deg) translateY(-4px); transition-delay: 0s; }
+/* text and button follow just after the card has grown */
+.bkb .bkb-copy, .bkb .bkb-actions, .bkb .bkb-stage::before { opacity: 0; transform: translateY(6px); transition: opacity 0.25s ease, transform 0.25s ease; }
+.bkb.is-open .bkb-copy, .bkb.is-open .bkb-actions { opacity: 1; transform: none; transition: opacity 0.4s ease 0.32s, transform 0.4s ease 0.32s; }
+.bkb.is-open .bkb-actions { transition-delay: 0.4s; }
+.bkb .bkb-stage::before { transition: opacity 0.4s ease, transform 0.4s ease; }
+.bkb.is-open .bkb-stage::before { opacity: 1; transform: none; transition-delay: 0.18s; }
+
+/* the round button "breathes out" the card */
+.bkb.is-open .bkb-fab { transform: scale(1.08); box-shadow: 0 0 0 3px #111111, 0 0 0 7px rgba(245, 197, 24, 0.35), 0 12px 26px -10px rgba(0,0,0,0.6); }
+
+/* Phones: card hangs right under the round button and grows out of it */
+@media (max-width: 768px) {
+  .bkb.bkb--nav .bkb-panel {
+    position: fixed; top: 54px; right: 10px; left: auto; width: min(352px, calc(100vw - 20px)); max-width: none; min-height: 0;
+    transform-origin: calc(100% - 24px) -26px; border-radius: 24px 10px 24px 24px;
+  }
+  .bkb.bkb--nav.is-open .bkb-panel { transform: none; }
+  .bkb .bkb-urdu { font-size: 16.5px; }
+  .bkb .bkb-panel { grid-template-columns: minmax(0, 1fr) 96px; padding-left: 14px; }
+  .bkb .bkb-cover { width: 58px; margin-left: -29px; }
+}
+@media (max-width: 360px) { .bkb .bkb-urdu { font-size: 15px; } .bkb .bkb-panel { grid-template-columns: minmax(0, 1fr) 84px; } .bkb .bkb-cover { width: 52px; margin-left: -26px; } }
+/* Computers: grows up out of the button at the bottom-left */
+@media (min-width: 769px) {
+  .bkb:not(.bkb--nav) .bkb-panel { transform-origin: 30px calc(100% + 44px); border-radius: 24px 24px 24px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bkb .bkb-panel, .bkb .bkb-cover, .bkb .bkb-copy, .bkb .bkb-actions { transform: none !important; transition: opacity 0.2s ease, visibility 0s !important; }
+}
+/* v5 tune: compact card, slower visible grow, softer button ring */
+.bkb .bkb-panel { width: min(310px, calc(100vw - 20px)); transition: transform 0.75s cubic-bezier(.22, 1, .36, 1), opacity 0.15s ease, visibility 0s linear 0.75s; }
+.bkb.is-open .bkb-panel { transition: transform 0.75s cubic-bezier(.22, 1, .36, 1), opacity 0.12s ease, visibility 0s; }
+.bkb .bkb-copy { align-items: flex-end; }
+.bkb.bkb--nav.is-open .bkb-fab { transform: none; box-shadow: 0 0 0 2px #111111, 0 0 0 5px rgba(245, 197, 24, 0.45), 0 10px 22px -10px rgba(0,0,0,0.6); }
+@media (max-width: 768px) { .bkb.bkb--nav .bkb-panel { width: min(310px, calc(100vw - 20px)); } }
+@media (max-width: 768px) {
+  .bkb.bkb--nav .bkb-panel { transform: scale(0.08); transform-origin: calc(100% - 24px) -26px; }
+  .bkb.bkb--nav.is-open .bkb-panel { transform: none; }
+}
