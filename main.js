@@ -1899,7 +1899,8 @@
     text: 'Get your copy today. <b class="bkb-price">Rs. 500</b>',
     register: 'https://forms.gle/jwZgS352GqtLy6Gr8',
     details: '/seerat-mustafa-modern-science/',
-    stayMs: 5000         // how long it stays open each time
+    stayMs: 3000,        // how long it stays open each time
+    showAfterMs: 4300    // the button shows this long after the page opens (card opens ~0.7s later)
   };
   (function bookBubble() {
     const path = location.pathname;
@@ -1992,9 +1993,13 @@
     function start() {
       if (started) return;
       started = true;
-      document.body.appendChild(root);
+      // Small round button in the top bar, beside the logo; the card opens
+      // downward by itself for a few seconds, then closes.
+      const logo = document.querySelector('#navbar .site-logo');
+      if (logo) { root.classList.add('bkb--nav'); logo.insertAdjacentElement('afterend', root); }
+      else document.body.appendChild(root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
-      // The card no longer opens by itself; the book button opens it on tap.
+      setTimeout(function () { if (!root.classList.contains('is-away')) open(); }, 700);
       // The button shows at the top of the page and hides once "Meet Soban
       // Attari" comes up; it comes back when the visitor scrolls up again.
       const about = document.getElementById('about');
@@ -2007,8 +2012,7 @@
         }, { rootMargin: '0px 0px -20% 0px' }).observe(about);
       }
     }
-    document.addEventListener('gwb:done', function () { setTimeout(start, 350); }, { once: true });
-    setTimeout(start, 600);
+    setTimeout(start, BOOK_BUBBLE.showAfterMs);
   })();
 
 
