@@ -1132,9 +1132,8 @@
   }
 
   // ---- Book page: the 3D book leans toward the finger or cursor ----
-  (function bookTilt() {
-    const book = document.querySelector('.bkp-book');
-    if (!book || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.bkp-book').forEach(function bookTilt(book) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const REST = { ry: -26, rx: 4 };
     let frame = 0, last = null;
     function apply() {
@@ -1161,6 +1160,52 @@
     book.addEventListener('pointerdown', move);
     book.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.buttons) move(e); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { book.addEventListener(t, reset); });
+  });
+
+  // ---- Home Books: coming-soon cards slide by themselves and can be swiped ----
+  // Starts once the row is on screen; a touch, hover or keyboard focus pauses
+  // it, and it carries on a moment later. The cards are copied once so the
+  // row loops without a gap.
+  (function booksRail() {
+    const rail = document.querySelector('.hbk-rail');
+    const track = rail && rail.querySelector('.hbk-track');
+    if (!track) return;
+    const originals = Array.prototype.slice.call(track.children);
+    originals.forEach(function (c) {
+      const copy = c.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('img').forEach(function (i) { i.alt = ''; });
+      track.appendChild(copy);
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const SPEED = 0.45;           // pixels per frame (about 27px a second)
+    let visible = false, holdUntil = 0, last = 0, pos = 0;
+    function loopWidth() { return track.scrollWidth / 2; }
+    function hold(ms) { holdUntil = performance.now() + ms; }
+    function step(t) {
+      const dt = last ? Math.min(t - last, 50) : 16; last = t;
+      if (visible && t > holdUntil) {
+        if (Math.abs(rail.scrollLeft - pos) > 2) pos = rail.scrollLeft;  // the visitor scrolled
+        pos += SPEED * dt / 16;
+        const w = loopWidth();
+        if (pos >= w) pos -= w;
+        rail.scrollLeft = pos;
+      } else {
+        pos = rail.scrollLeft;
+        const w = loopWidth();
+        if (pos >= w) { pos -= w; rail.scrollLeft = pos; }
+      }
+      requestAnimationFrame(step);
+    }
+    new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; }, { threshold: 0.2 }).observe(rail);
+    rail.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold(1e9); });
+    rail.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold(400); });
+    rail.addEventListener('touchstart', function () { hold(2500); }, { passive: true });
+    rail.addEventListener('touchend', function () { hold(2500); }, { passive: true });
+    rail.addEventListener('wheel', function () { hold(2000); }, { passive: true });
+    rail.addEventListener('focusin', function () { hold(1e9); });
+    rail.addEventListener('focusout', function () { hold(800); });
+    requestAnimationFrame(step);
   })();
 
   // ---- Floating "Email us" button — home page only ----
