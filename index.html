@@ -540,18 +540,57 @@
       <h2>Let's Connect</h2>
       <p class="section-intro">For bookings, inquiries, media requests, or institutional programs, reach out and the team will respond promptly.</p>
     </div>
-    <div class="contact-cards animate-on-scroll">
+    <div class="cnt-cards animate-on-scroll">
       <a class="contact-card" href="mailto:team@sobanattari.com">
-        <span class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-        <span class="contact-card-label">Email</span>
-        <span class="contact-card-value">team@sobanattari.com</span>
+        <span class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+        <span class="cnt-txt"><span class="contact-card-label">Email</span>
+        <span class="contact-card-value">team@sobanattari.com</span></span>
+      </a>
+      <a class="contact-card" href="https://whatsapp.com/channel/0029VaCXU29CxoB2JMf6Py1u" target="_blank" rel="noopener">
+        <span class="contact-card-icon"><svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>
+        <span class="cnt-txt"><span class="contact-card-label">WhatsApp Channel</span>
+        <span class="contact-card-value">Event dates &amp; updates</span></span>
+      </a>
+      <a class="contact-card" href="/#book-session">
+        <span class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span>
+        <span class="cnt-txt"><span class="contact-card-label">Book a Session</span>
+        <span class="contact-card-value">Invite Soban Attari</span></span>
       </a>
       <div class="contact-card contact-card--static">
-        <span class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <span class="contact-card-label">Location</span>
-        <span class="contact-card-value">Lahore, Punjab, Pakistan</span>
+        <span class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="cnt-txt"><span class="contact-card-label">Location</span>
+        <span class="contact-card-value">Lahore, Punjab, Pakistan</span></span>
       </div>
     </div>
+    <div class="cnt-home-form">
+    <form class="contact-form cnt-form " id="cnt-form" novalidate>
+      <fieldset class="cnt-types">
+        <legend class="field-label">Type of request</legend>
+        <label><input type="radio" name="type" value="Lecture" checked /><span>Lecture</span></label>
+        <label><input type="radio" name="type" value="Seminar" /><span>Seminar</span></label>
+        <label><input type="radio" name="type" value="Workshop" /><span>Workshop</span></label>
+        <label><input type="radio" name="type" value="Youth Session" /><span>Youth Session</span></label>
+        <label><input type="radio" name="type" value="Institutional Program" /><span>Institutional</span></label>
+        <label><input type="radio" name="type" value="Media Request" /><span>Media</span></label>
+        <label><input type="radio" name="type" value="Other" /><span>Other</span></label>
+      </fieldset>
+      <div class="cnt-row">
+        <div><label class="field-label" for="cnt-name">Your name *</label><input id="cnt-name" name="name" type="text" autocomplete="name" required /></div>
+        <div><label class="field-label" for="cnt-email">Email *</label><input id="cnt-email" name="email" type="email" autocomplete="email" required /></div>
+      </div>
+      <div class="cnt-row">
+        <div><label class="field-label" for="cnt-phone">Phone</label><input id="cnt-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" /></div>
+        <div><label class="field-label" for="cnt-org">Organisation / City</label><input id="cnt-org" name="org" type="text" autocomplete="organization" /></div>
+      </div>
+      <label class="field-label" for="cnt-msg">What you&rsquo;d like to discuss *</label>
+      <textarea id="cnt-msg" name="message" required></textarea>
+      <p class="cnt-error" id="cnt-error" role="alert" hidden></p>
+      <button class="btn btn-primary cnt-submit" type="submit">Send Request <span aria-hidden="true">&rarr;</span></button>
+      <p class="cnt-note">This opens your email app with the details filled in. You can also write directly to <a href="mailto:team@sobanattari.com">team@sobanattari.com</a>.</p>
+      <p class="cnt-ok" id="cnt-ok" role="status" hidden>Thank you! Your email app should open now &mdash; press send and the team will get back to you.</p>
+    </form>
+    </div>
+    <p class="cnt-home-more"><a href="/contact/">All contact details <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 

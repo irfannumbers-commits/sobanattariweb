@@ -6449,3 +6449,37 @@ html.lenis, html.lenis body { height: auto; }
   .cnt-row { grid-template-columns: 1fr; }
   .cnt-types span { padding: 9px 13px; font-size: 13px; }
 }
+
+/* Contact — compact cards (contact page + home #contact) */
+.cnt-cards { gap: 12px; }
+.cnt-cards .contact-card { flex-direction: row; align-items: center; text-align: left; gap: 12px; padding: 14px 16px; border-radius: 10px; min-width: 0; }
+.cnt-cards .contact-card-icon { width: 38px; height: 38px; }
+.cnt-cards .contact-card-icon svg { width: 18px; height: 18px; }
+.cnt-cards .contact-card > .contact-card-icon ~ * { min-width: 0; }
+.cnt-cards .contact-card-label { display: block; font-size: 10px; letter-spacing: 1.5px; }
+.cnt-cards .contact-card-value { display: block; font-size: 14px; line-height: 1.3; margin-top: 3px; }
+#contact .cnt-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1040px; margin: var(--space-lg) auto 0; }
+.cnt-home-form { max-width: 760px; margin: var(--space-md) auto 0; }
+.cnt-home-form .cnt-form { padding: var(--space-md) var(--space-lg); }
+.cnt-home-more { margin: var(--space-sm) 0 0; text-align: center; font-size: 14px; font-weight: 600; }
+.cnt-home-more a { color: var(--accent-text); }
+.cnt-home-more a:hover { text-decoration: underline; }
+@media (max-width: 1024px) { #contact .cnt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .cnt-cards .contact-card { padding: 12px; gap: 10px; }
+  .cnt-cards .contact-card-icon { width: 32px; height: 32px; }
+  .cnt-cards .contact-card-icon svg { width: 15px; height: 15px; }
+  .cnt-cards .contact-card-value { font-size: 12.5px; }
+  .cnt-cards .contact-card-label { font-size: 9px; letter-spacing: 1px; }
+  .cnt-home-form .cnt-form { padding: var(--space-md); }
+}
+@media (max-width: 600px) {
+  .cnt-cards { gap: 8px; }
+  .cnt-cards .contact-card { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+  .cnt-cards .contact-card-value { font-size: 12.5px; overflow-wrap: normal; word-break: normal; }
+  .cnt-form .cnt-types { gap: 6px; margin-bottom: var(--space-sm); }
+  .cnt-form .cnt-types span { padding: 7px 11px; font-size: 12.5px; }
+  .cnt-form input, .cnt-form textarea { padding: 11px 13px; font-size: 15px; margin-bottom: 12px; }
+  .cnt-form textarea { height: 100px; }
+  .cnt-form .field-label { margin-bottom: 6px; }
+}
