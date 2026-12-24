@@ -2986,7 +2986,8 @@
   });
 
   // 3. Feature photos: a panel slides off, the photo settles from a slight zoom.
-  document.querySelectorAll('.about-image-wrap, .bio-figure').forEach(function (wrap) {
+  // (Turned off: the speaker photos now stay still, with no cover or zoom.)
+  [].forEach(function (wrap) {
     const img = wrap.querySelector(':scope > img');
     if (!img) return;
     const f = document.createElement('span'); f.className = 'ed-frame';
