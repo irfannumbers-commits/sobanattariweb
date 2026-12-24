@@ -7402,3 +7402,11 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
   .nav-mobile-menu.nm-sheet { width: min(calc(100% - 28px), 330px); right: calc((100% - min(calc(100% - 28px), 330px)) / 2); bottom: calc(var(--dock-b, 12px) + 64px + 8px); }
 }
 @media (max-width: 360px) { .nav-mobile-menu.nm-sheet { width: calc(100% - 20px); right: 10px; } }
+
+/* Phone "More": no screen blink — the tap-catcher behind the popup stays fully clear
+   (it used to dim the page and briefly blur it while fading out) */
+@media (max-width: 880px) {
+  .nav-mobile-backdrop, .nav-mobile-backdrop.open, body.menu-open .nav-mobile-backdrop {
+    background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; transition: none; opacity: 1;
+  }
+}
