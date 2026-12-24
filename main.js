@@ -684,7 +684,7 @@
         moveTo(i);
         it.classList.add('is-pop');
         try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) { /* ignore */ }
-        setTimeout(function () { location.href = it.href; }, 110);
+        location.href = it.href;   // open right away, no waiting
       });
       // instant, soft feedback the moment a finger lands (before the click fires)
       dock.addEventListener('pointerdown', function (e) {
