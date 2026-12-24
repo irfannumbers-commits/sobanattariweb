@@ -6622,3 +6622,12 @@ html.lenis, html.lenis body { height: auto; }
 .about-text .btn-primary { background: linear-gradient(135deg, #ffd25e, #f2a900); color: #2b1f00; box-shadow: 0 12px 26px -12px rgba(210, 130, 0, 0.7); }
 .about-text .btn-primary:hover { box-shadow: 0 16px 30px -12px rgba(210, 130, 0, 0.8); }
 @media (max-width: 768px) { .about-role img { width: 22px; height: 22px; } }
+/* Meet Soban Attari quote card — honey gold to match the role pills and button */
+.about-pullquote {
+  background: linear-gradient(135deg, #fff6df 0%, #ffeab8 100%);
+  border: 1px solid rgba(230, 160, 30, 0.4);
+  box-shadow: 0 22px 44px -30px rgba(210, 130, 0, 0.6);
+}
+.about-pullquote::before { color: #f2a900; }
+.about-pullquote::after { color: rgba(242, 169, 0, 0.45); }
+.about-pullquote p { color: #3a2a00; }
