@@ -542,7 +542,7 @@
           <a href="${projects}" data-nav="projects">Projects</a>
           <a href="${videos}" data-nav="videos">Videos</a>
           <a href="${books}" data-nav="books">Books</a>
-          <a href="${home}#contact" data-nav="contact">Contact</a>
+          <a href="/contact/" data-nav="contact">Contact</a>
         </div>
         <a href="${home}#book-session" class="nav-cta">Book a Session</a>
       </div>
@@ -580,7 +580,7 @@
       { href: projects, nav: 'projects', label: 'Projects' },
       { href: videos, nav: 'videos', label: 'Videos' },
       { href: books, nav: 'books', label: 'Books' },
-      { href: home + '#contact', nav: 'contact', label: 'Contact' }
+      { href: '/contact/', nav: 'contact', label: 'Contact' }
     ];
     const MOBILE_SOCIALS = [
       { label: 'YouTube', href: 'https://www.youtube.com/@SobanAttari26', path: 'M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z' },
@@ -606,7 +606,7 @@
     const SHEET = [
       { href: about, nav: 'about', label: 'About', sub: 'Biography', icon: NM_ICONS.about },
       { href: books, nav: 'books', label: 'Books', sub: 'Read & order', icon: NM_ICONS.books },
-      { href: home + '#contact', nav: 'contact', label: 'Contact', sub: 'Get in touch', icon: NM_ICONS.contact },
+      { href: '/contact/', nav: 'contact', label: 'Contact', sub: 'Get in touch', icon: NM_ICONS.contact },
       { href: home + '#book-session', nav: 'book', label: 'Book Session', sub: 'Invite Soban Attari', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>' }
     ];
     mobileMenu.classList.add('nm-sheet');
@@ -644,6 +644,7 @@
       'videos': 'videos',
       'books': 'books',
       'seerat-mustafa-modern-science': 'books',
+      'contact': 'contact',
       // local .html fallback (pre-rewrite / file:// testing)
       'index': 'home',
       'biography': 'about',
@@ -2958,3 +2959,55 @@
   dress();
   new MutationObserver(dress).observe(el, { childList: true });
 })();
+
+/* ==========================================================================
+   CONTACT PAGE — request form opens the visitor's email app, pre-filled
+   ========================================================================== */
+(function setupContactPage() {
+  const form = document.getElementById('cnt-form');
+  if (!form) return;
+  const err = document.getElementById('cnt-error');
+  const ok = document.getElementById('cnt-ok');
+  // Same fake-number rules as the booking form: 7–15 digits, not all the
+  // same digit, not a straight run like 1234567 / 9876543.
+  function phoneProblem(raw) {
+    const d = raw.replace(/\D/g, '');
+    if (!d) return '';
+    if (d.length < 7 || d.length > 15) return 'Please enter a phone number with 7 to 15 digits.';
+    if (/^(\d)\1+$/.test(d)) return 'Please enter a real phone number.';
+    const seq = '01234567890123456789', rev = '98765432109876543210';
+    if (seq.indexOf(d) !== -1 || rev.indexOf(d) !== -1) return 'Please enter a real phone number.';
+    return '';
+  }
+  function fail(field, msg) {
+    field.setAttribute('aria-invalid', 'true');
+    err.textContent = msg; err.hidden = false; ok.hidden = true;
+    field.focus();
+  }
+  form.addEventListener('input', function (e) { if (e.target.hasAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); err.hidden = true; } });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const f = form.elements;
+    const name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim(), org = f.org.value.trim(), msg = f.message.value.trim();
+    const type = (form.querySelector('input[name="type"]:checked') || {}).value || 'Other';
+    if (!name) return fail(f.name, 'Please enter your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(f.email, 'Please enter a valid email address.');
+    const p = phoneProblem(phone);
+    if (p) return fail(f.phone, p);
+    if (!msg) return fail(f.message, 'Please tell us what you\'d like to discuss.');
+    err.hidden = true;
+    const body = [
+      'Request type: ' + type,
+      'Name: ' + name,
+      'Email: ' + email,
+      'Phone: ' + (phone || '-'),
+      'Organisation / City: ' + (org || '-'),
+      '',
+      msg
+    ].join('\n');
+    const subject = type + ' request — ' + name;
+    ok.hidden = false;
+    window.location.href = 'mailto:team@sobanattari.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+})();
+
