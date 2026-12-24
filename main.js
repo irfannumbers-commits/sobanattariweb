@@ -1935,9 +1935,20 @@
       document.body.appendChild(root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
       // The card no longer opens by itself; the book button opens it on tap.
+      // The button shows at the top of the page and hides once "Meet Soban
+      // Attari" comes up; it comes back when the visitor scrolls up again.
+      const about = document.getElementById('about');
+      if (about && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          const e = entries[entries.length - 1];
+          const away = e.isIntersecting || e.boundingClientRect.top < 0;
+          if (away && root.classList.contains('is-open')) close();
+          root.classList.toggle('is-away', away);
+        }, { rootMargin: '0px 0px -20% 0px' }).observe(about);
+      }
     }
     document.addEventListener('gwb:done', function () { setTimeout(start, 350); }, { once: true });
-    setTimeout(start, 9000);
+    setTimeout(start, 600);
   })();
 
 

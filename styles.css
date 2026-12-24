@@ -6729,3 +6729,5 @@ html.lenis, html.lenis body { height: auto; }
 .offer-card > :not(.offer-card-number) { position: relative; z-index: 1; }
 .offer-card:hover .offer-card-number { opacity: 0.16; }
 @media (max-width: 768px) { .offer-card-number { font-size: 52px; top: -6px; right: 12px; } }
+/* Book button: hidden once "Meet Soban Attari" is reached, back when scrolling up */
+.bkb.is-in.is-away .bkb-fab { opacity: 0; transform: scale(0.4); pointer-events: none; }
