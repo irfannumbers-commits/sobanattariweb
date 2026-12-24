@@ -1899,7 +1899,7 @@
     text: 'Get your copy today. <b class="bkb-price">Rs. 500</b>',
     register: 'https://forms.gle/jwZgS352GqtLy6Gr8',
     details: '/seerat-mustafa-modern-science/',
-    stayMs: 3000,        // how long it stays open each time
+    stayMs: 4000,        // how long it stays open each time
     showAfterMs: 4300    // the button shows this long after the page opens (card opens ~0.7s later)
   };
   (function bookBubble() {
@@ -1995,8 +1995,9 @@
       started = true;
       // Small round button in the top bar, beside the logo; the card opens
       // downward by itself for a few seconds, then closes.
+      // Phones: in the top bar's right corner. Computers: bottom-left corner as before.
       const logo = document.querySelector('#navbar .site-logo');
-      if (logo) { root.classList.add('bkb--nav'); logo.insertAdjacentElement('afterend', root); }
+      if (logo && window.matchMedia('(max-width: 768px)').matches) { root.classList.add('bkb--nav'); logo.parentNode.appendChild(root); }
       else document.body.appendChild(root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
       setTimeout(function () { if (!root.classList.contains('is-away')) open(); }, 700);
