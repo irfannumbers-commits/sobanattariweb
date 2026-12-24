@@ -6414,7 +6414,7 @@ html.lenis, html.lenis body { height: auto; }
 .cnt-points { list-style: none; margin: var(--space-sm) 0 0; padding: 0; counter-reset: cnt; display: grid; gap: 12px; }
 .cnt-points li { counter-increment: cnt; display: flex; align-items: center; gap: 14px; font-size: 15px; color: var(--text-dark); }
 .cnt-points li::before { content: counter(cnt); flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-dim); color: var(--accent-text); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
-.cnt-meet { display: flex; gap: var(--space-sm); align-items: flex-start; margin-top: var(--space-lg); padding: var(--space-md); background: var(--bg-off-white); border: 1px solid var(--border-light); border-left: 3px solid var(--accent); border-radius: 10px; }
+.cnt-meet { display: flex; gap: var(--space-sm); align-items: flex-start; margin-top: var(--space-md); padding: var(--space-md); background: var(--bg-off-white); border: 1px solid var(--border-light); border-left: 3px solid var(--accent); border-radius: 10px; }
 .cnt-meet p { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-body); }
 .cnt-follow { display: block; margin-top: var(--space-lg); }
 .cnt-socials { margin-top: 12px; }
@@ -6483,3 +6483,8 @@ html.lenis, html.lenis body { height: auto; }
   .cnt-form textarea { height: 100px; }
   .cnt-form .field-label { margin-bottom: 6px; }
 }
+.cnt-opt { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.cnt-form textarea { height: 150px; }
+.cnt-form ::placeholder { color: #9a9a9a; }
+.cnt-home-form { max-width: 620px; }
+@media (max-width: 600px) { .cnt-form textarea { height: 120px; } }

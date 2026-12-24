@@ -2988,26 +2988,15 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     const f = form.elements;
-    const name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim(), org = f.org.value.trim(), msg = f.message.value.trim();
-    const type = (form.querySelector('input[name="type"]:checked') || {}).value || 'Other';
-    if (!name) return fail(f.name, 'Please enter your name.');
+    const email = f.email.value.trim(), phone = f.phone.value.trim(), msg = f.message.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(f.email, 'Please enter a valid email address.');
     const p = phoneProblem(phone);
     if (p) return fail(f.phone, p);
-    if (!msg) return fail(f.message, 'Please tell us what you\'d like to discuss.');
+    if (!msg) return fail(f.message, 'Please write your message.');
     err.hidden = true;
-    const body = [
-      'Request type: ' + type,
-      'Name: ' + name,
-      'Email: ' + email,
-      'Phone: ' + (phone || '-'),
-      'Organisation / City: ' + (org || '-'),
-      '',
-      msg
-    ].join('\n');
-    const subject = type + ' request — ' + name;
+    const body = msg + '\n\n---\nEmail: ' + email + '\nPhone: ' + (phone || '-');
     ok.hidden = false;
-    window.location.href = 'mailto:team@sobanattari.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    window.location.href = 'mailto:team@sobanattari.com?subject=' + encodeURIComponent('Website message from ' + email) + '&body=' + encodeURIComponent(body);
   });
 })();
 

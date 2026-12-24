@@ -129,16 +129,11 @@
 <section class="cnt-main">
   <div class="container cnt-grid">
     <div class="cnt-head animate-on-scroll">
-      <span class="section-label">Send a Request</span>
-      <h2>Tell us about your session</h2>
-      <p>Lectures, seminars, workshops, youth sessions, media requests or a program at your institution &mdash; share the details and the team will get back to you.</p>
+      <span class="section-label">Send a Message</span>
+      <h2>We&rsquo;d love to hear from you</h2>
+      <p>Have a question, an invitation or a request? Write to us and the team will get back to you.</p>
     </div>
     <div class="cnt-info animate-on-scroll">
-      <ul class="cnt-points">
-        <li>Fill in the form &mdash; it takes under a minute.</li>
-        <li>Your email app opens with everything filled in. Press send.</li>
-        <li>The team replies to you by email.</li>
-      </ul>
       <div class="cnt-meet">
         <span class="contact-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 2 4 3 4 6H8c0-3 2-4 4-6z"/><path d="M5 21V11h14v10"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/><path d="M3 21h18"/></svg></span>
         <div>
@@ -157,30 +152,16 @@
     </div>
 
     <form class="contact-form cnt-form animate-on-scroll" id="cnt-form" novalidate>
-      <fieldset class="cnt-types">
-        <legend class="field-label">Type of request</legend>
-        <label><input type="radio" name="type" value="Lecture" checked /><span>Lecture</span></label>
-        <label><input type="radio" name="type" value="Seminar" /><span>Seminar</span></label>
-        <label><input type="radio" name="type" value="Workshop" /><span>Workshop</span></label>
-        <label><input type="radio" name="type" value="Youth Session" /><span>Youth Session</span></label>
-        <label><input type="radio" name="type" value="Institutional Program" /><span>Institutional</span></label>
-        <label><input type="radio" name="type" value="Media Request" /><span>Media</span></label>
-        <label><input type="radio" name="type" value="Other" /><span>Other</span></label>
-      </fieldset>
-      <div class="cnt-row">
-        <div><label class="field-label" for="cnt-name">Your name *</label><input id="cnt-name" name="name" type="text" autocomplete="name" required /></div>
-        <div><label class="field-label" for="cnt-email">Email *</label><input id="cnt-email" name="email" type="email" autocomplete="email" required /></div>
-      </div>
-      <div class="cnt-row">
-        <div><label class="field-label" for="cnt-phone">Phone</label><input id="cnt-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" /></div>
-        <div><label class="field-label" for="cnt-org">Organisation / City</label><input id="cnt-org" name="org" type="text" autocomplete="organization" /></div>
-      </div>
-      <label class="field-label" for="cnt-msg">What you&rsquo;d like to discuss *</label>
-      <textarea id="cnt-msg" name="message" required></textarea>
+      <label class="field-label" for="cnt-email">Your email *</label>
+      <input id="cnt-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+      <label class="field-label" for="cnt-phone">Phone <span class="cnt-opt">(optional)</span></label>
+      <input id="cnt-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" />
+      <label class="field-label" for="cnt-msg">Your message *</label>
+      <textarea id="cnt-msg" name="message" placeholder="How can we help? Tell us a little about your request." required></textarea>
       <p class="cnt-error" id="cnt-error" role="alert" hidden></p>
-      <button class="btn btn-primary cnt-submit" type="submit">Send Request <span aria-hidden="true">&rarr;</span></button>
-      <p class="cnt-note">This opens your email app with the details filled in. You can also write directly to <a href="mailto:team@sobanattari.com">team@sobanattari.com</a>.</p>
-      <p class="cnt-ok" id="cnt-ok" role="status" hidden>Thank you! Your email app should open now &mdash; press send and the team will get back to you.</p>
+      <button class="btn btn-primary cnt-submit" type="submit">Send Message <span aria-hidden="true">&rarr;</span></button>
+      <p class="cnt-note">Your email app will open with your message ready to send to <a href="mailto:team@sobanattari.com">team@sobanattari.com</a>.</p>
+      <p class="cnt-ok" id="cnt-ok" role="status" hidden>Thank you! Your email app should open now &mdash; just press send.</p>
     </form>
   </div>
 </section>
