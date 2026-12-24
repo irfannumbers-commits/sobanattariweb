@@ -7053,3 +7053,28 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
 .bkb .bkb-panel { padding: 12px 14px 14px; column-gap: 14px; }
 .bkb .bkb-top { gap: 12px; }
 @media (max-width: 768px) { .bkb .bkb-urdu { font-size: 16px; } .bkb .bkb-cover { width: 48px; } }
+
+/* Book card v3: a little bigger, warm, Urdu name on two clean lines */
+.bkb .bkb-panel {
+  width: min(370px, calc(100vw - 24px)); padding: 14px 16px 16px; column-gap: 14px; border-radius: 20px;
+  background: linear-gradient(135deg, #fffdf6 0%, #fff3cf 100%);
+  box-shadow: 0 24px 48px -18px rgba(80, 50, 0, 0.55), 0 0 0 1px rgba(242, 169, 0, 0.35);
+}
+.bkb .bkb-panel::after { background: #fffdf6; }
+.bkb .bkb-top { gap: 14px; }
+.bkb .bkb-cover { width: 62px; transform: rotate(-6deg); box-shadow: 0 12px 20px -8px rgba(60,40,0,0.6), 0 0 0 2px #ffffff; }
+.bkb .bkb-from { align-self: flex-start; padding: 3px 9px; border-radius: 999px; background: #111111; color: #F5C518; font-size: 9px; letter-spacing: 0.12em; }
+.bkb .bkb-from i { background: #ff5a4a; }
+.bkb .bkb-copy { gap: 6px; min-width: 0; }
+.bkb .bkb-urdu { font-size: 18px; line-height: 1.5; text-align: right; color: #111111; }
+.bkb .bkb-ur1, .bkb .bkb-ur2 { display: block; white-space: nowrap; }
+.bkb .bkb-ur2 { color: #6b4e00; font-size: 0.9em; }
+.bkb .bkb-link { min-height: 40px; padding: 0 16px; font-size: 13px; box-shadow: 0 8px 16px -8px rgba(0,0,0,0.6); }
+.bkb .bkb-timer { background: linear-gradient(90deg, #f2a900, rgba(242,169,0,0.3)); height: 3px; bottom: 6px; left: 16px; right: 16px; }
+@media (max-width: 768px) {
+  .bkb--nav .bkb-panel { top: 64px; width: min(370px, calc(100vw - 20px)); right: 10px; }
+  .bkb .bkb-urdu { font-size: 16.5px; }
+  .bkb .bkb-cover { width: 56px; }
+}
+@media (max-width: 360px) { .bkb .bkb-urdu { font-size: 15px; } .bkb .bkb-link { padding: 0 12px; } }
+.bkb--nav .bkb-panel::after { background: #fff5d8; box-shadow: -1px -1px 0 rgba(242,169,0,0.35); }

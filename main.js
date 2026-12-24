@@ -1895,12 +1895,13 @@
   const BOOK_BUBBLE = {
     cover: '/brand_assets/seerat-e-mustafa-book-title-opt.webp',
     title: 'Seerat & Modern Science',
-    urdu: 'سیرت مصطفیٰ ﷺ اور جدید سائنس',
+    urdu: '<span class="bkb-ur1">سیرت مصطفیٰ ﷺ</span> <span class="bkb-ur2">اور جدید سائنس</span>',
     text: 'Get your copy today. <b class="bkb-price">Rs. 500</b>',
     register: 'https://forms.gle/jwZgS352GqtLy6Gr8',
     details: '/seerat-mustafa-modern-science/',
-    stayMs: 5000,        // how long it stays open each time
-    showAfterMs: 4300    // the button shows this long after the page opens (card opens ~0.7s later)
+    stayMs: 3000,        // how long it stays open each time
+    showAfterMs: 0,       // the button is there as soon as the page opens
+    openAfterMs: 5000    // the card opens by itself this long after the page opens
   };
   (function bookBubble() {
     const path = location.pathname;
@@ -2000,7 +2001,7 @@
       if (logo && window.matchMedia('(max-width: 768px)').matches) { root.classList.add('bkb--nav'); logo.parentNode.appendChild(root); }
       else document.body.appendChild(root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
-      setTimeout(function () { if (!root.classList.contains('is-away')) open(); }, 700);
+      setTimeout(function () { if (!root.classList.contains('is-away')) open(); }, BOOK_BUBBLE.openAfterMs);
       // The button shows at the top of the page and hides once "Meet Soban
       // Attari" comes up; it comes back when the visitor scrolls up again.
       const about = document.getElementById('about');
