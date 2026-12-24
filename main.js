@@ -1914,7 +1914,7 @@
         '<button type="button" class="bkb-close" aria-label="Close">' +
           '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
         '<div class="bkb-top">' +
-          '<span class="bkb-stage" aria-hidden="true"><img class="bkb-cover" src="' + BOOK_BUBBLE.cover + '" alt="" width="52" height="78" draggable="false" /></span>' +
+          '<span class="bkb-stage" aria-hidden="true"><i class="bkb-spark bkb-s1">✦</i><i class="bkb-spark bkb-s2">✦</i><i class="bkb-spark bkb-s3">✦</i><img class="bkb-cover" src="' + BOOK_BUBBLE.cover + '" alt="" width="52" height="78" draggable="false" /></span>' +
           '<div class="bkb-copy">' +
             '<span class="bkb-from"><i aria-hidden="true"></i>New book</span>' +
             '<strong class="bkb-title">' + BOOK_BUBBLE.title + '</strong>' +
