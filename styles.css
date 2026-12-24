@@ -6488,3 +6488,49 @@ html.lenis, html.lenis body { height: auto; }
 .cnt-form ::placeholder { color: #9a9a9a; }
 .cnt-home-form { max-width: 620px; }
 @media (max-width: 600px) { .cnt-form textarea { height: 120px; } }
+
+/* =========================================================
+   NAVBAR — desktop frosted glass pill (Dec 2026)
+   The links pill is see-through glass, like the logo sitting on the video.
+   ========================================================= */
+@media (min-width: 881px) {
+  .nav-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .nav-ind { background: rgba(255, 255, 255, 0.16); box-shadow: none; }
+  .nav-pill > a.active, .nav-pill > a.is-hot { color: var(--accent); }
+  .nav-links > a.nav-cta { box-shadow: 0 8px 22px -10px rgba(245, 197, 24, 0.7); }
+  #navbar.scrolled {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  }
+  #navbar.scrolled .nav-pill {
+    background: rgba(255, 255, 255, 0.6); border-color: rgba(0, 0, 0, 0.07);
+    box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.25);
+  }
+  #navbar.scrolled .nav-ind { background: #111111; }
+  #navbar.scrolled .nav-pill > a.active, #navbar.scrolled .nav-pill > a.is-hot { color: var(--accent); }
+  body.ued-page #navbar.scrolled .nav-pill > a.active, body.ued-page #navbar.scrolled .nav-pill > a.is-hot { color: var(--accent); }
+}
+
+/* =========================================================
+   PHONE DOCK — calm and simple: no glow, no bounces, no ringing
+   ========================================================= */
+@media (max-width: 880px) {
+  .app-dock {
+    animation: none;
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  .app-dock::after { display: none; }
+  .app-dock-ind { box-shadow: none; transition: transform 0.3s ease, opacity 0.2s ease; }
+  .app-dock > a, .app-dock > button { transition: color 0.2s ease; }
+  .app-dock .is-press, .app-dock > a:active, .app-dock > button:active { transform: none; }
+  .app-dock .ic-bell, .app-dock .is-pop .ic-bell, .app-dock .is-on svg, .app-dock .is-pop svg { animation: none; }
+  .app-dock svg.ic-yt { filter: none; }
+  .app-dock-dot { animation: none; box-shadow: none; }
+}
