@@ -1895,11 +1895,11 @@
   const BOOK_BUBBLE = {
     cover: '/brand_assets/seerat-e-mustafa-book-title-opt.webp',
     title: 'Seerat & Modern Science',
-    urdu: 'سیرت النبی ﷺ اور جدید سائنس',
+    urdu: 'سیرت مصطفیٰ ﷺ اور جدید سائنس',
     text: 'Get your copy today. <b class="bkb-price">Rs. 500</b>',
     register: 'https://forms.gle/jwZgS352GqtLy6Gr8',
     details: '/seerat-mustafa-modern-science/',
-    stayMs: 4000,        // how long it stays open each time
+    stayMs: 5000,        // how long it stays open each time
     showAfterMs: 4300    // the button shows this long after the page opens (card opens ~0.7s later)
   };
   (function bookBubble() {

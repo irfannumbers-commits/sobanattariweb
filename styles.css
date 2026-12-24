@@ -7046,3 +7046,10 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
   .bkb--nav .bkb-panel { position: fixed; top: 66px; right: 12px; left: auto; width: min(340px, calc(100vw - 24px)); transform-origin: 90% 0%; border-radius: 16px 6px 16px 16px; }
   .bkb--nav .bkb-panel::after { display: block; top: -6px; bottom: auto; left: auto; right: 22px; width: 12px; height: 12px; }
 }
+/* Book card: Urdu name, a bigger cover */
+.bkb .bkb-title { display: none; }
+.bkb .bkb-urdu { display: block; font-family: 'Noto Naskh Arabic', serif; font-size: 17px; font-weight: 700; line-height: 1.55; color: #111111; text-align: right; }
+.bkb .bkb-cover { width: 52px; }
+.bkb .bkb-panel { padding: 12px 14px 14px; column-gap: 14px; }
+.bkb .bkb-top { gap: 12px; }
+@media (max-width: 768px) { .bkb .bkb-urdu { font-size: 16px; } .bkb .bkb-cover { width: 48px; } }
