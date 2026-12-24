@@ -6534,3 +6534,41 @@ html.lenis, html.lenis body { height: auto; }
   .app-dock svg.ic-yt { filter: none; }
   .app-dock-dot { animation: none; box-shadow: none; }
 }
+
+/* =========================================================
+   HOME — Meet Soban Attari: highlight, framed photo, role pills, quote card
+   ========================================================= */
+.about-hl { background: linear-gradient(transparent 60%, rgba(245, 197, 24, 0.5) 0); color: var(--text-dark); font-weight: 700; padding: 0 2px; }
+.about-image-wrap { isolation: isolate; }
+.about-image-wrap::before { content: ""; position: absolute; inset: -14px 14px 14px -14px; border-radius: 30px; background: var(--accent); z-index: -1; }
+.about-image-wrap img, .about-image-wrap .ed-frame { border-radius: 26px; }
+.about-image-wrap img { border: 0; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.4); }
+.about-image-wrap .ed-frame { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.4); }
+.about-badge { z-index: 4; border-radius: 16px; }
+.about-roles { gap: 10px; }
+.about-role {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  background: linear-gradient(135deg, #fffaf0, #fff1c7); border: 1px solid #f3e1a2;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.2px; text-transform: none; color: var(--text-dark);
+  box-shadow: 0 6px 14px -10px rgba(143, 108, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.about-role::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.25); }
+.about-role:hover { transform: translateY(-2px); box-shadow: 0 10px 18px -10px rgba(143, 108, 0, 0.6); }
+.about-pullquote {
+  position: relative; border-left: 0; margin: var(--space-lg) 0; padding: 30px 30px 26px 76px; border-radius: 22px;
+  background: linear-gradient(135deg, #fffaf0 0%, #fff0c2 100%); border: 1px solid #f3e1a2;
+  box-shadow: 0 22px 44px -30px rgba(143, 108, 0, 0.55);
+}
+.about-pullquote::before { content: "\201C"; position: absolute; left: 22px; top: 14px; font: 700 76px/1 Georgia, 'Times New Roman', serif; color: var(--accent); }
+.about-pullquote::after { content: "\201D"; position: absolute; right: 22px; bottom: -18px; font: 700 56px/1 Georgia, 'Times New Roman', serif; color: rgba(245, 197, 24, 0.45); }
+.about-pullquote p { margin: 0; font-size: 18px; line-height: 1.65; font-style: italic; font-weight: 500; color: #3a3326; }
+@media (max-width: 768px) {
+  .about-image-wrap { margin-left: 14px; }
+  .about-image-wrap img, .about-image-wrap .ed-frame { border-radius: 22px; }
+  .about-image-wrap::before { border-radius: 26px; }
+  .about-role { padding: 8px 13px; font-size: 12.5px; }
+  .about-pullquote { padding: 56px 22px 24px; }
+  .about-pullquote::before { left: 18px; top: 8px; font-size: 64px; }
+  .about-pullquote p { font-size: 16px; }
+}
