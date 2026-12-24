@@ -7410,3 +7410,11 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
     background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; transition: none; opacity: 1;
   }
 }
+
+/* Home on phones: the top bar slides away together with the book button once
+   "Meet Soban Attari" comes up, and comes back when scrolling up again */
+@media (max-width: 768px) {
+  #navbar { transition: background var(--transition), box-shadow var(--transition), transform 0.3s ease, opacity 0.25s ease; }
+  body.nav-away:not(.menu-open) #navbar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { body.nav-away #navbar { transition: none; } }

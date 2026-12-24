@@ -2017,7 +2017,8 @@
           const away = e.isIntersecting || e.boundingClientRect.top < 0;
           if (away && root.classList.contains('is-open')) close();
           root.classList.toggle('is-away', away);
-        }, { rootMargin: '0px 0px -20% 0px' }).observe(about);
+          document.body.classList.toggle('nav-away', away); // phones: the top bar hides with it (CSS)
+        }, { rootMargin: '1000000px 0px -20% 0px' }).observe(about);
       }
     }
     setTimeout(start, BOOK_BUBBLE.showAfterMs);
