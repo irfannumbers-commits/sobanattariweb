@@ -7363,3 +7363,42 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
 @media (max-width: 360px) { .app-dock { width: calc(100% - 20px); } .app-dock-ind::after { width: 58px; margin-left: -29px; } }
 @keyframes lampBreath { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
 @media (prefers-reduced-motion: reduce) { .app-dock-ind::after { animation: none; } .app-dock-ind { transition: none; } }
+
+/* =========================================================
+   PHONE "MORE" POPUP v2 — same ivory paper + crimson as the dock,
+   and no screen jitter: the small popup no longer locks page scroll
+   ========================================================= */
+@media (max-width: 880px) {
+  body.menu-open { overflow: visible; }
+  body.menu-open .nav-mobile-backdrop { background: rgba(0, 0, 0, 0.18); transition: opacity 0.18s ease, visibility 0.18s ease; }
+  .app-dock [data-nav-dock="more"] svg { transition: transform 0.18s ease; }
+  .nav-mobile-menu.nm-sheet {
+    padding: 9px; border: 0; border-radius: 16px;
+    background: #fbf8f1; backdrop-filter: none; -webkit-backdrop-filter: none;
+    box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.55), inset 0 0 0 1px #e7dcc6, inset 0 0 0 4px #fbf8f1, inset 0 0 0 5px rgba(155, 28, 49, 0.35);
+    transform: translateY(8px); transform-origin: 85% 100%;
+    transition: transform 0.18s ease-out, opacity 0.16s ease, visibility 0.18s ease;
+    will-change: transform, opacity;
+  }
+  .nav-mobile-menu.nm-sheet.open { transform: none; }
+  .nm-sheet .nm-sheet-grid a, .nm-sheet.open .nm-sheet-grid a {
+    opacity: 1; transform: none; transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease; transition-delay: 0s;
+    background: #f3ecdd; border: 1px solid #e7dcc6; color: #2a1d05;
+  }
+  .nm-sheet .nm-sheet-grid a:hover, .nm-sheet .nm-sheet-grid a:focus-visible { background: #efe4cf; border-color: rgba(155, 28, 49, 0.45); }
+  .nm-sheet .nm-sheet-grid a:active { transform: scale(0.97); }
+  .nm-sheet .nm-sheet-grid a.active { border-color: #9b1c31; color: #9b1c31; }
+  .nm-sheet .nm-sheet-ico { color: #9b1c31; }
+  .nm-sheet .nm-sheet-grid a.is-gold { background: #9b1c31; border-color: #9b1c31; color: #fbf8f1; }
+  .nm-sheet .nm-sheet-grid a.is-gold .nm-sheet-ico { color: #fbf8f1; }
+  .nm-sheet .nm-sheet-grid a.is-gold:hover, .nm-sheet .nm-sheet-grid a.is-gold:focus-visible { background: #84162a; border-color: #84162a; }
+  .nm-sheet .nm-sheet-grid a.nm-grow { background: #2a1d05; border-color: #2a1d05; color: #fbf8f1; }
+  .nm-sheet .nm-sheet-grid a.nm-grow:hover, .nm-sheet .nm-sheet-grid a.nm-grow:focus-visible { background: #3a2a0c; }
+  .nm-sheet .nm-sheet-grid a.nm-grow small { background: rgba(251, 248, 241, 0.14); color: rgba(251, 248, 241, 0.85); }
+  .nm-sheet .nm-grow-logos img { box-shadow: 0 0 0 2px #2a1d05; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-mobile-menu.nm-sheet { transition: none; } }
+@media (max-width: 880px) {
+  .nav-mobile-menu.nm-sheet { width: min(calc(100% - 28px), 330px); right: calc((100% - min(calc(100% - 28px), 330px)) / 2); bottom: calc(var(--dock-b, 12px) + 64px + 8px); }
+}
+@media (max-width: 360px) { .nav-mobile-menu.nm-sheet { width: calc(100% - 20px); right: 10px; } }

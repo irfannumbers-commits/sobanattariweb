@@ -806,8 +806,8 @@
         if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
         setPageInert(false);
         document.removeEventListener('keydown', trapTab, true);
-        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-        else if (hamburger) hamburger.focus();
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus({ preventScroll: true });
+        else if (hamburger) hamburger.focus({ preventScroll: true });
       }
 
       function toggleMenu() {
