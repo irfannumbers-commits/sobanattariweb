@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="marble" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f1f2f8"/><stop offset="1" stop-color="#c9cddd"/>
+    </linearGradient>
+    <linearGradient id="marbleV" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dce8"/>
+    </linearGradient>
+    <radialGradient id="dome" cx="0.38" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#eef0f7"/><stop offset="1" stop-color="#b9bed3"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffe27a"/><stop offset="0.5" stop-color="#f5b81c"/><stop offset="1" stop-color="#c98200"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#6a3f9a"/><stop offset="1" stop-color="#3a1f5c"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f3e6c8"/><stop offset="1" stop-color="#d7bf8c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- platform -->
+  <rect x="6" y="104" width="116" height="12" rx="4" fill="url(#base)"/>
+  <rect x="6" y="104" width="116" height="3" rx="1.5" fill="#fff6e0"/>
+
+  <!-- minarets -->
+  <g id="minaret">
+    <rect x="12" y="40" width="12" height="64" rx="2" fill="url(#marble)"/>
+    <rect x="10" y="58" width="16" height="4" rx="1.5" fill="url(#marbleV)" stroke="#c9cddd" stroke-width=".6"/>
+    <rect x="10" y="80" width="16" height="4" rx="1.5" fill="url(#marbleV)" stroke="#c9cddd" stroke-width=".6"/>
+    <rect x="11" y="36" width="14" height="5" rx="1.5" fill="url(#marbleV)" stroke="#c9cddd" stroke-width=".6"/>
+    <path d="M18 18 C11 26 11 32 12 36 H24 C25 32 25 26 18 18 Z" fill="url(#dome)"/>
+    <rect x="17.2" y="11" width="1.6" height="8" rx=".8" fill="url(#gold)"/>
+    <circle cx="18" cy="11" r="2" fill="url(#gold)"/>
+    <rect x="16.2" y="66" width="3.6" height="7" rx="1.8" fill="url(#door)"/>
+  </g>
+  <use href="#minaret" transform="translate(92 0)"/>
+
+  <!-- prayer hall -->
+  <rect x="28" y="68" width="72" height="36" rx="2" fill="url(#marble)"/>
+  <rect x="26" y="66" width="76" height="5" rx="2" fill="url(#marbleV)" stroke="#c9cddd" stroke-width=".6"/>
+  <!-- gold band -->
+  <rect x="28" y="71" width="72" height="2" fill="url(#gold)" opacity=".9"/>
+  <!-- arches -->
+  <path d="M56 104 V88 C56 80 72 80 72 88 V104 Z" fill="url(#door)"/>
+  <path d="M58 90 C58 84 70 84 70 90" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
+  <path d="M36 104 V92 C36 86 48 86 48 92 V104 Z" fill="url(#door)"/>
+  <path d="M80 104 V92 C80 86 92 86 92 92 V104 Z" fill="url(#door)"/>
+
+  <!-- side domes -->
+  <g id="sdome">
+    <rect x="34" y="58" width="16" height="8" rx="1.5" fill="url(#marble)"/>
+    <path d="M42 40 C33 48 32 54 34 58 H50 C52 54 51 48 42 40 Z" fill="url(#dome)"/>
+    <rect x="41.3" y="33" width="1.4" height="8" rx=".7" fill="url(#gold)"/>
+    <circle cx="42" cy="33.5" r="1.8" fill="url(#gold)"/>
+  </g>
+  <use href="#sdome" transform="translate(44 0)"/>
+
+  <!-- central dome -->
+  <rect x="47" y="56" width="34" height="10" rx="2" fill="url(#marble)"/>
+  <rect x="47" y="56" width="34" height="2" fill="url(#gold)" opacity=".85"/>
+  <path d="M64 20 C44 32 42 46 46 56 H82 C86 46 84 32 64 20 Z" fill="url(#dome)"/>
+  <path d="M55 32 C51 38 50 45 51.5 50" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+  <!-- finial with crescent -->
+  <rect x="63" y="10" width="2" height="11" rx="1" fill="url(#gold)"/>
+  <circle cx="64" cy="15" r="2.2" fill="url(#gold)"/>
+  <path d="M66.5 4.5 A4 4 0 1 0 66.5 11.5 A3.1 3.1 0 1 1 66.5 4.5 Z" fill="url(#gold)"/>
+</svg>
