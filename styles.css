@@ -6631,3 +6631,27 @@ html.lenis, html.lenis body { height: auto; }
 .about-pullquote::before { color: #f2a900; }
 .about-pullquote::after { color: rgba(242, 169, 0, 0.45); }
 .about-pullquote p { color: #3a2a00; }
+/* Meet Soban Attari — lighter, thinner photo frame; floating glass badge with a 3D star */
+.about-image-wrap::before { inset: -10px 10px 10px -10px; background: #ffe08a; }
+.about-badge {
+  display: flex; align-items: center; gap: 14px; padding: 14px 20px 14px 14px; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 24px 44px -18px rgba(120, 80, 0, 0.45), 0 4px 10px -4px rgba(0, 0, 0, 0.12);
+  animation: badgeFloat 4s ease-in-out infinite;
+}
+.about-badge .num { font-size: 32px; color: #1a1a1a; }
+.about-badge .lbl { color: #a06a00; }
+.about-badge-ic { width: 44px; height: 44px; flex: none; filter: drop-shadow(0 6px 8px rgba(210, 130, 0, 0.35)); animation: starSpin 4s ease-in-out infinite; }
+@keyframes badgeFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes starSpin { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .about-badge, .about-badge-ic { animation: none; } }
+@media (max-width: 768px) {
+  .about-image-wrap { margin-left: 6px; }
+  .about-image-wrap::before { inset: -6px 6px 6px -6px; border-radius: 24px; }
+  .about-badge { padding: 10px 16px 10px 10px; gap: 10px; border-radius: 16px; }
+  .about-badge .num { font-size: 26px; }
+  .about-badge-ic { width: 36px; height: 36px; }
+}
+.about-image-wrap .about-badge .about-badge-ic { width: 44px; height: 44px; object-fit: contain; border: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 768px) { .about-image-wrap .about-badge .about-badge-ic { width: 36px; height: 36px; } }
