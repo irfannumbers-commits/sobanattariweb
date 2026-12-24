@@ -6719,3 +6719,13 @@ html.lenis, html.lenis body { height: auto; }
   .offer-card h3 { font-size: 16px; margin: 2px 0 4px; }
   .offer-card p { font-size: 13.5px; }
 }
+/* Areas of Expertise v3 — bring back the big soft number in the corner */
+.offer-card { position: relative; overflow: hidden; }
+.offer-card-number {
+  display: block; position: absolute; top: -8px; right: 14px; z-index: 0;
+  font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: 1;
+  color: #f2a900; opacity: 0.09; user-select: none; pointer-events: none;
+}
+.offer-card > :not(.offer-card-number) { position: relative; z-index: 1; }
+.offer-card:hover .offer-card-number { opacity: 0.16; }
+@media (max-width: 768px) { .offer-card-number { font-size: 52px; top: -6px; right: 12px; } }
