@@ -8027,3 +8027,31 @@ html body .bkb .bkb-panel { padding-top: 8px !important; padding-bottom: 10px !i
 .tst-sponsor-logo { width: min(220px, 80%); height: auto; display: block; }
 .tst-sponsor-line { font-size: 14px; line-height: 1.55; color: #4a4030; }
 .tst-sponsor-more { font-size: 12.5px; font-weight: 700; color: #0b5cad; }
+
+/* ── HOME Platforms That Connect: option 1 (cream + white cards) with real app icons ── */
+/* Option 1 layout (cream + white cards) */
+html body #social-platforms { background: linear-gradient(180deg, #fffaf0, #fff4d6) !important; }
+html body #social-platforms .section-label { color: #c99700 !important; opacity: 1 !important; }
+html body #social-platforms .social-card { background: #ffffff !important; border: 1px solid #f1e3b5 !important; border-radius: 22px !important; box-shadow: 0 14px 30px -20px rgba(150,110,0,.45) !important; }
+html body #social-platforms .social-card:hover { border-color: #F5C518 !important; transform: translateY(-4px) !important; }
+html body #social-platforms .social-card-count { color: #1a1a1a !important; }
+html body #social-platforms .social-card-name { color: #6b5a2e !important; }
+html body #social-platforms .social-card.total { background: linear-gradient(135deg, #F5C518, #ffd84d) !important; border: 0 !important; box-shadow: 0 14px 30px -20px rgba(150,110,0,.6) !important; }
+html body #social-platforms .social-card.total .social-card-count, html body #social-platforms .social-card.total .social-card-name { color: #1a1a1a !important; }
+/* real-looking icons: no tilt, no gloss */
+html body #social-platforms .social-card-icon { transform: none !important; width: 60px !important; height: 60px !important; border-radius: 15px !important; }
+html body #social-platforms .social-card-icon::after { content: none !important; }
+html body #social-platforms .social-card-icon svg { filter: none !important; }
+html body #social-platforms .social-card:hover .social-card-icon { transform: scale(1.06) !important; }
+/* R2: asli app icon (phone par jaisa dikhta hai): brand rang ka tile, safed nishan */
+html body #social-platforms .social-card-icon svg { width: 34px !important; height: 34px !important; }
+html body #social-platforms .social-card-icon svg path { fill: #ffffff !important; }
+html body #social-platforms .social-card-icon { box-shadow: 0 6px 14px -8px rgba(0,0,0,.35) !important; }
+html body #social-platforms .social-card:nth-child(1) .social-card-icon { background: #1877F2 !important; }
+html body #social-platforms .social-card:nth-child(2) .social-card-icon { background: #ffffff !important; box-shadow: 0 0 0 1px #eee6cf, 0 6px 14px -8px rgba(0,0,0,.25) !important; }
+html body #social-platforms .social-card:nth-child(2) .social-card-icon svg { width: 40px !important; height: 40px !important; }
+html body #social-platforms .social-card:nth-child(2) .social-card-icon svg path { fill: #FF0000 !important; }
+html body #social-platforms .social-card:nth-child(3) .social-card-icon { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%) !important; }
+html body #social-platforms .social-card:nth-child(4) .social-card-icon { background: #000000 !important; }
+html body #social-platforms .social-card:nth-child(5) .social-card-icon { background: #25D366 !important; }
+html body #social-platforms .social-card:nth-child(6) .social-card-icon { background: #0A66C2 !important; }
