@@ -3363,36 +3363,39 @@ function ytLive() {
   });
 })();
 
-/* ── Leaving the site: a short, friendly "you're about to go to …" sheet before any link
-   that opens another website (Google Forms, YouTube, WhatsApp, Maps, social pages, news).
-   Booking/payment links (Cal.com, Stripe) and Ctrl/Cmd-clicks are left alone. ── */
+/* ── Leaving the site: a clear "you're going to YouTube / Google Forms / …" sheet before any
+   link that opens another website. Shows where you are going (brand icon + name), one short line
+   in English and Urdu, and Open / Stay buttons. Booking/payment links (Cal.com, Stripe) and
+   Ctrl/Cmd-clicks are left alone. ── */
 (function leaveNotice() {
   const OWN = /(^|\.)sobanattari\.com$|^localhost$|^127\.0\.0\.1$/;
   const SKIP = /(^|\.)(cal\.com|stripe\.com)$/;
-  const DEST = [
-    { re: /^(forms\.gle|docs\.google\.com)$/, name: 'Google Forms', icon: 'form', title: 'Opening the registration form', text: 'You’re going to Google Forms to fill in the registration. Keep this page open so you can come back after submitting.', cta: 'Open the form' },
-    { re: /(^|\.)(youtube\.com|youtu\.be)$/, name: 'YouTube', icon: 'yt', title: 'Watch on YouTube', text: 'This opens Soban Attari’s talks on YouTube. Subscribe there to get new videos.', cta: 'Go to YouTube' },
-    { re: /(^|\.)(whatsapp\.com|wa\.me)$/, name: 'WhatsApp', icon: 'wa', title: 'Opening WhatsApp', text: 'You’re going to WhatsApp to join the channel or share this page.', cta: 'Open WhatsApp' },
-    { re: /^(maps\.app\.goo\.gl|maps\.google\.com|goo\.gl|share\.google)$|^www\.google\.com$/, name: 'Google Maps', icon: 'map', title: 'Get directions', text: 'This opens the venue location in Google Maps.', cta: 'Open Maps' },
-    { re: /(^|\.)facebook\.com$/, name: 'Facebook', icon: 'fb', title: 'Visit on Facebook', text: 'You’re going to Facebook. Follow the page there for photos and updates.', cta: 'Go to Facebook' },
-    { re: /(^|\.)instagram\.com$/, name: 'Instagram', icon: 'ig', title: 'Visit on Instagram', text: 'You’re going to Instagram for short clips and updates.', cta: 'Go to Instagram' },
-    { re: /(^|\.)(twitter\.com|x\.com)$/, name: 'X (Twitter)', icon: 'x', title: 'Visit on X', text: 'You’re going to X (Twitter).', cta: 'Go to X' },
-    { re: /(^|\.)linkedin\.com$/, name: 'LinkedIn', icon: 'in', title: 'Visit on LinkedIn', text: 'You’re going to LinkedIn.', cta: 'Go to LinkedIn' },
-    { re: /(^|\.)tiktok\.com$/, name: 'TikTok', icon: 'tt', title: 'Visit on TikTok', text: 'You’re going to TikTok for short clips.', cta: 'Go to TikTok' }
-  ];
-  const ICONS = {
-    form: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 12h6M10 16h6"/>',
-    yt: '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/>',
-    wa: '<path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9.5 9.5c.5 2 2 3.5 4 4"/>',
-    map: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-    fb: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>',
-    ig: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/>',
-    x: '<path d="M5 4l14 16M19 4L5 20"/>',
-    in: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2 2 0 0 1 4 0v3"/>',
-    tt: '<path d="M14 4v10a3.5 3.5 0 1 1-3-3.5M14 4c.5 2.5 2.5 4 5 4"/>',
-    web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'
+  // Simple brand marks drawn in SVG (24×24)
+  const MARK = {
+    form: '<rect x="5" y="2.5" width="14" height="19" rx="2.2" fill="#7248b9"/><circle cx="9" cy="9" r="1.2" fill="#fff"/><rect x="11" y="8.2" width="5" height="1.6" rx=".8" fill="#fff"/><circle cx="9" cy="12.5" r="1.2" fill="#fff"/><rect x="11" y="11.7" width="5" height="1.6" rx=".8" fill="#fff"/><circle cx="9" cy="16" r="1.2" fill="#fff"/><rect x="11" y="15.2" width="5" height="1.6" rx=".8" fill="#fff"/>',
+    yt: '<rect x="1.5" y="5" width="21" height="14.5" rx="4.5" fill="#ff0000"/><path d="M10 9l5.5 3.25L10 15.5z" fill="#fff"/>',
+    wa: '<path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="#25d366"/><path d="M9 7.6c-.3 0-.7.1-1 .5-.4.4-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.3 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5H9z" fill="#fff"/>',
+    map: '<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#ea4335"/><circle cx="12" cy="9" r="2.8" fill="#fff"/>',
+    fb: '<circle cx="12" cy="12" r="10.5" fill="#1877f2"/><path d="M13.3 21.4v-7.2h2.4l.4-2.8h-2.8V9.6c0-.8.2-1.4 1.4-1.4h1.5V5.7c-.3 0-1.1-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2.1H8v2.8h2.4v7.2z" fill="#fff"/>',
+    ig: '<defs><linearGradient id="lvig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#lvig)"/><rect x="6.5" y="6.5" width="11" height="11" rx="3.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1" fill="#fff"/>',
+    x: '<rect x="2" y="2" width="20" height="20" rx="5" fill="#111"/><path d="M7 6.5h2.8l7.2 11H14.2zM16.6 6.5L7.6 17.5" stroke="#fff" stroke-width="1.6" fill="none"/>',
+    in: '<rect x="2" y="2" width="20" height="20" rx="4" fill="#0a66c2"/><path d="M7.2 10v7M7.2 7v.01M11 17v-4.2a2.3 2.3 0 0 1 4.6 0V17M11 10v7" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>',
+    tt: '<rect x="2" y="2" width="20" height="20" rx="5" fill="#111"/><path d="M13.5 6v8.3a2.6 2.6 0 1 1-2.3-2.6" stroke="#25f4ee" stroke-width="2" fill="none" transform="translate(-.6 .4)"/><path d="M13.5 6v8.3a2.6 2.6 0 1 1-2.3-2.6M13.5 6c.4 1.9 1.9 3.1 3.8 3.1" stroke="#fff" stroke-width="2" fill="none"/>',
+    web: '<circle cx="12" cy="12" r="10" fill="#3b4a5a"/><path d="M2.5 12h19M12 2.2c3 3.2 3 16.4 0 19.6M12 2.2c-3 3.2-3 16.4 0 19.6" stroke="#fff" stroke-width="1.4" fill="none"/>'
   };
+  const DEST = [
+    { re: /^(forms\.gle|docs\.google\.com)$/, mark: 'form', name: 'Google Forms', c: '#7248b9', title: 'Opening the registration form', text: 'Fill in the form on Google Forms to register.', ur: 'رجسٹریشن فارم گوگل فارمز پر کھلے گا', cta: 'Open form' },
+    { re: /(^|\.)(youtube\.com|youtu\.be)$/, mark: 'yt', name: 'YouTube', c: '#ff0000', title: 'Opening YouTube', text: 'Watch Soban Attari’s full talks on YouTube.', ur: 'مکمل بیانات یوٹیوب پر دیکھیں', cta: 'Open YouTube' },
+    { re: /(^|\.)(whatsapp\.com|wa\.me)$/, mark: 'wa', name: 'WhatsApp', c: '#1fa855', title: 'Opening WhatsApp', text: 'Join the channel, or share with family and friends.', ur: 'واٹس ایپ کھل رہا ہے', cta: 'Open WhatsApp' },
+    { re: /^(maps\.app\.goo\.gl|maps\.google\.com|goo\.gl|share\.google|www\.google\.com)$/, mark: 'map', name: 'Google Maps', c: '#ea4335', title: 'Opening Google Maps', text: 'See the venue on the map and get directions.', ur: 'جگہ اور راستہ گوگل میپس پر دیکھیں', cta: 'Open Maps' },
+    { re: /(^|\.)facebook\.com$/, mark: 'fb', name: 'Facebook', c: '#1877f2', title: 'Opening Facebook', text: 'Photos and updates on Soban Attari’s Facebook page.', ur: 'فیس بک پیج کھل رہا ہے', cta: 'Open Facebook' },
+    { re: /(^|\.)instagram\.com$/, mark: 'ig', name: 'Instagram', c: '#d62976', title: 'Opening Instagram', text: 'Short clips and updates on Instagram.', ur: 'انسٹاگرام کھل رہا ہے', cta: 'Open Instagram' },
+    { re: /(^|\.)(twitter\.com|x\.com)$/, mark: 'x', name: 'X', c: '#111111', title: 'Opening X (Twitter)', text: 'Updates from Soban Attari on X.', ur: 'ایکس (ٹوئٹر) کھل رہا ہے', cta: 'Open X' },
+    { re: /(^|\.)linkedin\.com$/, mark: 'in', name: 'LinkedIn', c: '#0a66c2', title: 'Opening LinkedIn', text: 'Soban Attari’s profile on LinkedIn.', ur: 'لنکڈ اِن کھل رہا ہے', cta: 'Open LinkedIn' },
+    { re: /(^|\.)tiktok\.com$/, mark: 'tt', name: 'TikTok', c: '#111111', title: 'Opening TikTok', text: 'Short clips on TikTok.', ur: 'ٹک ٹاک کھل رہا ہے', cta: 'Open TikTok' }
+  ];
   let sheet = null, lastFocus = null, pending = null;
+  const svg = function (m, size) { return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">' + MARK[m] + '</svg>'; };
 
   function build() {
     sheet = document.createElement('div');
@@ -3401,12 +3404,18 @@ function ytLive() {
     sheet.innerHTML =
       '<div class="lv-backdrop" data-lv-close></div>' +
       '<div class="lv-card" role="dialog" aria-modal="true" aria-labelledby="lv-title" aria-describedby="lv-text">' +
-        '<span class="lv-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></span>' +
-        '<span class="lv-kicker">Leaving sobanattari.com</span>' +
+        '<button type="button" class="lv-x" data-lv-close aria-label="Close">&times;</button>' +
+        '<div class="lv-route" aria-hidden="true">' +
+          '<span class="lv-tile lv-from"><b>SA</b></span>' +
+          '<span class="lv-path"><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>' +
+          '<span class="lv-tile lv-to"></span>' +
+        '</div>' +
+        '<div class="lv-labels" aria-hidden="true"><span>This website</span><span class="lv-to-name"></span></div>' +
         '<h2 class="lv-title" id="lv-title"></h2>' +
         '<p class="lv-text" id="lv-text"></p>' +
-        '<span class="lv-host"></span>' +
-        '<div class="lv-actions"><button type="button" class="lv-go"></button><button type="button" class="lv-stay" data-lv-close>Stay on this page</button></div>' +
+        '<p class="lv-ur" lang="ur" dir="rtl"></p>' +
+        '<p class="lv-note"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span></span></p>' +
+        '<div class="lv-actions"><button type="button" class="lv-stay" data-lv-close>Stay here</button><button type="button" class="lv-go"></button></div>' +
       '</div>';
     document.body.appendChild(sheet);
     sheet.addEventListener('click', function (e) {
@@ -3428,14 +3437,17 @@ function ytLive() {
     if (!sheet) build();
     const host = url.hostname.replace(/^www\./, '');
     const d = DEST.find(function (x) { return x.re.test(url.hostname); }) ||
-      { name: host, icon: 'web', title: 'Visit another website', text: 'This link opens ' + host + ', a website outside sobanattari.com.', cta: 'Continue' };
-    sheet.querySelector('.lv-icon svg').innerHTML = ICONS[d.icon];
-    sheet.querySelector('.lv-icon').dataset.kind = d.icon;
+      { mark: 'web', name: host, c: '#3b4a5a', title: 'Opening another website', text: 'This link takes you to ' + host + '.', ur: 'آپ دوسری ویب سائٹ پر جا رہے ہیں', cta: 'Continue' };
+    const blank = link.target === '_blank';
+    sheet.style.setProperty('--lv-c', d.c);
+    sheet.querySelector('.lv-to').innerHTML = svg(d.mark, 34);
+    sheet.querySelector('.lv-to-name').textContent = d.name;
     sheet.querySelector('.lv-title').textContent = d.title;
     sheet.querySelector('.lv-text').textContent = d.text;
-    sheet.querySelector('.lv-host').textContent = host;
-    sheet.querySelector('.lv-go').textContent = d.cta + ' →';
-    pending = { href: link.href, blank: link.target === '_blank' };
+    sheet.querySelector('.lv-ur').textContent = d.ur;
+    sheet.querySelector('.lv-note span').textContent = blank ? 'Opens in a new tab · this page stays open' : 'You are leaving sobanattari.com';
+    sheet.querySelector('.lv-go').innerHTML = svg(d.mark, 18).replace('aria-hidden="true">', 'aria-hidden="true" class="lv-go-mark">') + '<span>' + d.cta + '</span>';
+    pending = { href: link.href, blank: blank };
     lastFocus = link;
     sheet.hidden = false;
     document.body.classList.add('lv-open');
