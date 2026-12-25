@@ -8089,3 +8089,11 @@ html body #testimonials .rating-summary-text { white-space: normal !important; t
   html body #testimonials.tst-warm .rating-summary { flex-direction: column !important; display: inline-flex !important; gap: 4px !important; }
   html body #testimonials.tst-warm .rating-summary-text { font-size: 13px !important; line-height: 1.4 !important; }
 }
+
+/* ── HOME Reviews: cards hug their text (no big gap before the name) ── */
+html body #testimonials .tst-rail .auto-track { align-items: flex-start !important; }
+html body #testimonials.tst-warm .testimonial-card { height: auto !important; min-height: 0 !important; }
+html body #testimonials.tst-warm .testimonial-card .testimonial-quote { flex: none !important; margin-bottom: 14px !important; }
+html body #testimonials.tst-warm .testimonial-card .testimonial-author-row { margin-top: 0 !important; }
+html body #testimonials.tst-warm .testimonial-card.tst-sponsor { gap: 8px !important; padding-top: 18px !important; padding-bottom: 18px !important; }
+html body #testimonials .tst-sponsor-logo { width: min(180px, 70%) !important; }
