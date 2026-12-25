@@ -3344,7 +3344,7 @@ function ytLive() {
     const subs = live.channels.map(function (c) { return c.subs || 0; });
     const total = subs.reduce(function (a, b) { return a + b; }, 0);
     if (!total) return;
-    const text = ytFmt(total, 2);
+    const text = ytFmt(total, 1);
     const count = card.querySelector('.social-card-count');
     if (count) count.textContent = text;
     // the popup builds on first open, so updating its list is enough
@@ -3361,11 +3361,11 @@ function ytLive() {
         s.setAttribute('data-target', String(total)); s.setAttribute('data-display', text); s.textContent = text;
       }
     });
-    // combined audience = YouTube's exact live total + the other platform cards, rounded down (it reads "N+")
+    // combined audience = YouTube as shown (e.g. 1.3M) + the other platform cards, rounded down (it reads "N+")
     const parse = function (s) { const m = /([\d.]+)\s*([KM]?)/.exec(s || ''); return m ? parseFloat(m[1]) * (m[2] === 'M' ? 1e6 : m[2] === 'K' ? 1e3 : 1) : 0; };
     const cards = document.querySelectorAll('#social-platforms .social-card:not(.total):not(#yt-combined-card) .social-card-count');
     if (!cards.length) return;
-    const all = Array.prototype.reduce.call(cards, function (a, el) { return a + parse(el.textContent); }, total);
+    const all = Array.prototype.reduce.call(cards, function (a, el) { return a + parse(el.textContent); }, parse(text));
     const down = Math.floor(all / 1e4) / 100;
     const sumText = down.toFixed(2).replace(/\.?0+$/, '') + 'M+';
     const sum = document.querySelector('#social-platforms .social-card.total .social-card-count');
