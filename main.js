@@ -2260,7 +2260,7 @@
   function avatar(ch, size) { return '<img class="vl-av" src="' + CH[ch].av + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async" />'; }
   const DEFAULT_C = ['#F5C518', '#fa7e1e'];
   const TABS = [
-    { k: '', label: 'Home' }, { k: 'playlists', label: 'Playlists' }, { k: 'topics', label: 'Topics' },
+    { k: '', label: 'Home' }, { k: 'reels', label: 'Reels' }, { k: 'playlists', label: 'Playlists' }, { k: 'topics', label: 'Topics' },
     { k: 'clips', label: 'Short clips' }, { k: 'favs', label: '♥ Favourites' }
   ];
   const POPULAR = ['Marriage', 'Success', 'AI', 'Ramadan', 'Parents', 'Youth', 'Seerat', 'Health'];
@@ -2306,7 +2306,7 @@
   }
   function favList() { return favs.map(function (id) { return BY_ID[id]; }).filter(Boolean); }
 
-  let ALL = [], BY_ID = {}, PLAYLISTS = [], PL_BY_ID = {};
+  let ALL = [], BY_ID = {}, PLAYLISTS = [], PL_BY_ID = {}, REELS = [];
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function norm(s) { return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); }
@@ -2351,7 +2351,7 @@
     history[replace ? 'replaceState' : 'pushState'](st, '', url(r));
     render(false);
   }
-  window.addEventListener('popstate', function (e) { render(true, e.state && e.state.vlY); });
+  window.addEventListener('popstate', function (e) { if (closeReelsOnBack()) return; render(true, e.state && e.state.vlY); });
 
   // SPA navigation for every in-page link (real hrefs keep "open in new tab" and sharing working)
   app.addEventListener('click', function (e) {
@@ -2476,6 +2476,7 @@
     if (fl.length) html += row('♥ Your favourites', 'Videos you saved', fl.slice(0, 12).map(function (v) { return card(v); }).join(''), url({ tab: 'favs' }), 'vl-s-favs');
     if (cont.length) html += row('Continue watching', 'Pick up where you left off', cont.map(function (v) { return card(v); }).join(''), '', 'vl-s-cont');
     html += row('Latest uploads', 'New talks from Soban Attari', latest.slice(0, 12).map(function (v) { return card(v); }).join(''), url({ tab: 'all' }), 'vl-s-latest');
+    if (REELS.length) html += row('Reels', 'Short reminders, made for your phone', REELS.slice(0, 16).map(reelCard).join(''), url({ tab: 'reels' }), 'vl-s-reels', 'vl-row-reels');
     html += row('Explore by topic', 'What do you want to learn today?', TOPICS.map(topicTile).join(''), url({ tab: 'topics' }), 'vl-s-topics', 'vl-row-tiles');
     html += row('Series & playlists', 'Watch in order, one after another', PLAYLISTS.map(plCard).join(''), url({ tab: 'playlists' }), 'vl-s-pl', 'vl-row-pl');
     html += row('Most watched this year', '', popular.slice(0, 12).map(function (v) { return card(v); }).join(''), url({ tab: 'all', sort: 'views' }), 'vl-s-pop');
@@ -2627,6 +2628,7 @@
         else if (r.topic) viewTopic(r);
         else if (r.tab === 'playlists') viewPlaylists();
         else if (r.tab === 'topics') viewTopics();
+        else if (r.tab === 'reels') viewReels();
         else if (r.tab === 'clips') listView('Library', 'Short clips', 'Quick reminders, most under 6 minutes', ['#5ab0ff', '#4f5bd5'], ALL.filter(function (v) { return v.ch === 2; }), r);
         else if (r.tab === 'favs') { listView('Library', '♥ Your favourites', 'Tap ♥ Favourite on any video to save it here', ['#5ab0ff', '#2557c7'], favList(), r, 'No favourites yet. Open a video and tap ♥ Favourite.'); if (!r.sort) { els.view.querySelector('[data-grid]').innerHTML = ''; mountGrid(favList()); } }
         else if (r.tab === 'all') listView('Library', 'All videos', 'Every talk, speech and clip in one place', DEFAULT_C, ALL, r);
@@ -2893,6 +2895,95 @@
   els.tabs.innerHTML = TABS.map(function (t) { return '<a href="' + url({ tab: t.k }) + '" data-tab="' + t.k + '">' + t.label + '</a>'; }).join('');
   els.tabs.addEventListener('click', function (e) { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go({ tab: a.dataset.tab }); });
 
+  // ---------- reels (YouTube Shorts): tall cards + full-height player ----------
+  function reelThumb(id) { return 'https://i.ytimg.com/vi/' + id + '/oar2.jpg'; }
+  function reelCard(v) {
+    return '<button type="button" class="vl-reel-card" data-reel="' + v.id + '" aria-label="Play reel: ' + esc(v.t) + '">' +
+      '<img src="' + reelThumb(v.id) + '" alt="" loading="lazy" decoding="async" width="270" height="480" />' +
+      '<span class="vl-reel-play" aria-hidden="true">' + ICON.play + '</span>' +
+      '<span class="vl-reel-cap"><span class="vl-reel-t">' + esc(v.t) + '</span>' +
+      (v.views ? '<span class="vl-reel-m">' + esc(fmtViews(v.views)) + '</span>' : '') + '</span></button>';
+  }
+  function viewReels() {
+    document.title = 'Reels · Videos · Soban Attari';
+    els.view.innerHTML = '<section class="vl-shelf vl-reels-page"><div class="container"><div class="vl-shelf-head"><div>' +
+      '<h2 class="vl-h2">Reels</h2><p class="vl-shelf-sub">' + REELS.length + ' short reminders. Tap one, then swipe up for the next.</p></div></div>' +
+      (REELS.length ? '<div class="vl-reel-grid">' + REELS.map(reelCard).join('') + '</div>' : '<p class="vl-empty">No reels yet.</p>') +
+      '</div></section>';
+  }
+  let reelsBox = null, reelsIO = null, reelsTapped = false;
+  function reelSlide(v, i) {
+    return '<section class="vl-reel" data-i="' + i + '" data-id="' + v.id + '"><div class="vl-reel-frame">' +
+      '<img class="vl-reel-img" src="' + reelThumb(v.id) + '" alt="" ' + (i ? 'loading="lazy" ' : '') + 'decoding="async" />' +
+      '<button type="button" class="vl-reel-go" aria-label="Play">' + ICON.play + '</button>' +
+      '<div class="vl-reel-info"><p class="vl-reel-ch">' + avatar(v.ch, 28) + esc(CH_NAME[v.ch]) + '</p><p class="vl-reel-title">' + esc(v.t) + '</p>' +
+      '<a class="vl-reel-yt" href="https://www.youtube.com/shorts/' + v.id + '" target="_blank" rel="noopener">' + ICON.yt + 'Open on YouTube</a></div>' +
+      '</div></section>';
+  }
+  function reelPlay(slide) {
+    if (!slide || slide.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + slide.dataset.id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=' + slide.dataset.id;
+    f.title = 'Reel';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    slide.querySelector('.vl-reel-frame').appendChild(f);
+    slide.classList.add('is-playing');
+  }
+  function reelStop(slide) {
+    const f = slide.querySelector('iframe');
+    if (f) f.remove();
+    slide.classList.remove('is-playing');
+  }
+  function openReels(id) {
+    const start = Math.max(0, REELS.findIndex(function (v) { return v.id === id; }));
+    reelsTapped = true;   // opened by a tap, so the first reel may start with sound
+    reelsBox = document.createElement('div');
+    reelsBox.className = 'vl-reels';
+    reelsBox.setAttribute('role', 'dialog');
+    reelsBox.setAttribute('aria-modal', 'true');
+    reelsBox.setAttribute('aria-label', 'Reels');
+    reelsBox.innerHTML = '<button type="button" class="vl-reels-x" aria-label="Close reels">' + ICON.left + '</button>' +
+      '<div class="vl-reels-nav"><button type="button" data-step="-1" aria-label="Previous reel">' + ICON.left + '</button><button type="button" data-step="1" aria-label="Next reel">' + ICON.right + '</button></div>' +
+      '<div class="vl-reels-feed">' + REELS.map(reelSlide).join('') + '</div>';
+    document.body.appendChild(reelsBox);
+    document.body.classList.add('vl-reels-open');
+    history.pushState(Object.assign({}, history.state, { vlReels: 1, vlY: window.scrollY }), '');
+    const feed = reelsBox.querySelector('.vl-reels-feed');
+    feed.scrollTop = start * feed.clientHeight;
+    reelsIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.intersectionRatio >= 0.6) { if (reelsTapped) reelPlay(en.target); }
+        else reelStop(en.target);
+      });
+    }, { root: feed, threshold: [0, 0.6] });
+    feed.querySelectorAll('.vl-reel').forEach(function (s) { reelsIO.observe(s); });
+    reelsBox.addEventListener('click', function (e) {
+      if (e.target.closest('.vl-reels-x')) { history.back(); return; }
+      const step = e.target.closest('[data-step]');
+      if (step) { feed.scrollBy({ top: +step.dataset.step * feed.clientHeight, behavior: 'smooth' }); return; }
+      const go = e.target.closest('.vl-reel-go, .vl-reel-img');
+      if (go) { reelsTapped = true; reelPlay(go.closest('.vl-reel')); }
+    });
+    reelsBox.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); feed.scrollBy({ top: (e.key === 'ArrowDown' ? 1 : -1) * feed.clientHeight, behavior: 'smooth' }); }
+      if (e.key === 'Escape') history.back();
+    });
+    reelsBox.querySelector('.vl-reels-x').focus({ preventScroll: true });
+  }
+  function closeReelsOnBack() {
+    if (!reelsBox) return false;
+    if (reelsIO) reelsIO.disconnect();
+    reelsBox.remove();
+    reelsBox = reelsIO = null;
+    document.body.classList.remove('vl-reels-open');
+    return true;
+  }
+  app.addEventListener('click', function (e) {
+    const c = e.target.closest('[data-reel]');
+    if (c) { e.preventDefault(); openReels(c.dataset.reel); }
+  });
+
   // ---------- load data ----------
   Promise.all([
     fetch('/data/videos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
@@ -2917,10 +3008,14 @@
       const pls = inPl[r[0]] || [];
       const plNames = pls.map(function (id) { return PL_BY_ID[id].t; }).join(' ');
       const topicNames = TOPICS.filter(function (x) { return tp.indexOf(x.k) !== -1; }).map(function (x) { return x.label; }).join(' ');
-      const v = { id: r[0], t: t, d: r[2], views: r[3], date: r[4], ch: r[5], tp: tp, pls: pls, s: norm(t + ' ' + topicNames + ' ' + plNames + ' ' + CH_NAME[r[5]]) };
+      const v = { id: r[0], t: t, d: r[2], views: r[3], date: r[4], ch: r[5], reel: r[6] === 1, tp: tp, pls: pls, s: norm(t + ' ' + topicNames + ' ' + plNames + ' ' + CH_NAME[r[5]]) };
       BY_ID[v.id] = v;
       return v;
     });
+    // Reels (YouTube Shorts) get their own tall section and stay out of the normal lists
+    REELS = ALL.filter(function (v) { return v.reel; }).sort(byDate);
+    ALL = ALL.filter(function (v) { return !v.reel; });
+    REELS.forEach(function (v) { delete BY_ID[v.id]; });
     PLAYLISTS.forEach(function (p) { p.ids = p.ids.filter(function (id) { return BY_ID[id]; }); });
     PLAYLISTS = PLAYLISTS.filter(function (p) { return p.ids.length; });
     history.replaceState(Object.assign({ vlDepth: 0 }, history.state), '');

@@ -1,5 +1,5 @@
 // Vercel serverless function: live YouTube numbers for the website.
-// GET /api/youtube -> { updated, channels: [{ handle, subs, views, videos }], v: [[id, title, duration, views, date, ch], ...] }
+// GET /api/youtube -> { updated, channels: [{ handle, subs, views, videos }], v: [[id, title, duration, views, date, ch, reel?], ...] }  (reel = 1 for Shorts)
 // The API key stays on the server (Vercel env var YOUTUBE_API_KEY); the browser never sees it.
 // Vercel's edge cache keeps one copy for 2 days, so YouTube is asked at most about once every 2 days.
 
@@ -16,6 +16,10 @@ async function yt(path, params, key) {
 }
 
 // "PT1H2M3S" -> "1:02:03", "PT4M5S" -> "4:05"
+function secondsOf(iso) {
+  const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso || '');
+  return m ? (+(m[1] || 0)) * 3600 + (+(m[2] || 0)) * 60 + (+(m[3] || 0)) : 0;
+}
 function duration(iso) {
   const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso || '');
   if (!m) return '';
@@ -47,27 +51,42 @@ module.exports = async function handler(req, res) {
       });
     }));
 
-    // 1 unit per channel: the newest uploads
-    const lists = await Promise.all(chans.map(function (c, i) {
-      if (!c.uploads) return [];
-      return yt('playlistItems', { part: 'contentDetails', playlistId: c.uploads, maxResults: LATEST_PER_CHANNEL }, key)
-        .then(function (d) { return (d.items || []).map(function (it) { return { id: it.contentDetails.videoId, ch: i }; }); })
+    // 2 units per channel: the newest uploads, and the newest Shorts (reels).
+    // Every channel has a Shorts-only list whose id is the uploads id with "UU" changed to "UUSH".
+    const pull = function (playlistId, ch) {
+      return yt('playlistItems', { part: 'contentDetails', playlistId: playlistId, maxResults: LATEST_PER_CHANNEL }, key)
+        .then(function (d) { return (d.items || []).map(function (it) { return { id: it.contentDetails.videoId, ch: ch }; }); })
         .catch(function () { return []; });
-    }));
+    };
+    const lists = await Promise.all(chans.map(function (c, i) { return c.uploads ? pull(c.uploads, i) : []; }));
+    const shortLists = await Promise.all(chans.map(function (c, i) { return c.uploads ? pull('UUSH' + c.uploads.slice(2), i) : []; }));
+    const isShort = {};
+    [].concat.apply([], shortLists).forEach(function (x) { isShort[x.id] = true; });
     const seen = {};
-    const latest = [].concat.apply([], lists).filter(function (x) { return seen[x.id] ? false : (seen[x.id] = true); });
+    const latest = [].concat.apply([], lists.concat(shortLists)).filter(function (x) { return seen[x.id] ? false : (seen[x.id] = true); });
 
-    // 1 unit: titles, length, views and dates for those videos (max 50 per call)
+    // 1 unit per 50 videos: titles, length, views and dates
     let rows = [];
     if (latest.length) {
-      const d = await yt('videos', { part: 'snippet,contentDetails,statistics', id: latest.map(function (x) { return x.id; }).slice(0, 50).join(',') }, key);
+      const ids = latest.map(function (x) { return x.id; });
+      const chunks = [];
+      for (let k = 0; k < ids.length; k += 50) chunks.push(ids.slice(k, k + 50));
+      const pages = await Promise.all(chunks.map(function (c) { return yt('videos', { part: 'snippet,contentDetails,statistics', id: c.join(',') }, key); }));
+      const items = [].concat.apply([], pages.map(function (d) { return d.items || []; }));
       const chOf = {};
       latest.forEach(function (x) { chOf[x.id] = x.ch; });
-      rows = (d.items || [])
+      // A short video missing from the Shorts list is still a reel if YouTube has a tall (9:16) cover for it
+      await Promise.all(items.map(function (v) {
+        if (isShort[v.id] || secondsOf(v.contentDetails && v.contentDetails.duration) > 180) return null;
+        return fetch('https://i.ytimg.com/vi/' + v.id + '/oar2.jpg', { method: 'HEAD' })
+          .then(function (r) { if (r.ok) isShort[v.id] = true; }).catch(function () {});
+      }));
+      rows = items
         .filter(function (v) { return v.snippet && v.snippet.liveBroadcastContent === 'none'; })
         .map(function (v) {
           return [v.id, v.snippet.title, duration(v.contentDetails && v.contentDetails.duration),
-            Number((v.statistics && v.statistics.viewCount) || 0), (v.snippet.publishedAt || '').slice(0, 10), chOf[v.id]];
+            Number((v.statistics && v.statistics.viewCount) || 0), (v.snippet.publishedAt || '').slice(0, 10), chOf[v.id]]
+            .concat(isShort[v.id] ? [1] : []);
         })
         .sort(function (a, b) { return a[4] < b[4] ? 1 : a[4] > b[4] ? -1 : 0; });
     }
