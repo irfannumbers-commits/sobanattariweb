@@ -7918,3 +7918,16 @@ body.vl-page.vl-watching .app-dock,
 body.vl-page.vl-watching.dock-fold .app-dock,
 body.vl-page.vl-watching:not(.dock-fold) .app-dock { transform: translate(-50%, 140%) !important; opacity: 0 !important; pointer-events: none !important; }
 body.vl-page.vl-watching #navbar { transform: translateY(-110%) !important; opacity: 0 !important; pointer-events: none !important; }
+
+/* ── HOME "Meet Soban Attari" v6: photo frame in the Book popup gold; each role in its own dashed rectangle with its icon; original quote style (gold left bar); rectangular button ── */
+html body #about .about-image-wrap::before { background: linear-gradient(135deg, #F5C518, #ffcf3f) !important; }
+html body #about .about-roles { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+@media (min-width: 900px) { html body #about .about-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+html body #about .about-role { display: flex !important; align-items: center; gap: 10px; padding: 10px 12px !important; background: #fffdf5 !important; border: 1.5px dashed #e0b20e !important; border-radius: 4px !important; box-shadow: none !important; font: 600 14px/1.3 var(--font-body) !important; color: #1a1a1a !important; transition: transform .2s ease, background-color .2s ease, border-color .2s ease !important; }
+html body #about .about-role:hover { transform: translateY(-2px) !important; background: #fff6d6 !important; border-color: #c99700 !important; box-shadow: none !important; }
+html body #about .about-role img { width: 26px !important; height: 26px !important; padding: 3px; background: #fdf3c8; border-radius: 3px !important; }
+html body #about .about-pullquote { position: static !important; margin: 24px 0 26px !important; padding: 4px 0 4px 20px !important; background: none !important; border: 0 !important; border-left: 3px solid var(--accent) !important; border-radius: 0 !important; box-shadow: none !important; }
+html body #about .about-pullquote::before, html body #about .about-pullquote::after { content: none !important; display: none !important; }
+html body #about .about-pullquote p { margin: 0 !important; font-size: 18px !important; line-height: 1.65 !important; font-style: italic !important; font-weight: 500 !important; color: #1a1a1a !important; }
+@media (max-width: 768px) { html body #about .about-pullquote p { font-size: 16px !important; } }
+html body #about .about-text .btn { border-radius: 4px !important; }
