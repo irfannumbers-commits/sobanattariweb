@@ -7659,3 +7659,26 @@ body.vl-page, .vl-page .vl-app { background: #0f0f0f !important; }
   .vl-page .vl-bar { background: rgba(15,15,15,.96) !important; box-shadow: 0 1px 0 rgba(255,255,255,.1) !important; }
   .vl-page .vl-bb-slide::after { background: linear-gradient(90deg, #0f0f0f 28%, rgba(15,15,15,.7) 50%, transparent 75%) !important; }
 }
+
+/* ── Videos page (phones): YouTube-style dark dock + round button while a video plays ── */
+.dock-fab { display: none; }
+@media (max-width: 880px) {
+  body.vl-page .app-dock { background: #212121 !important; border: 0 !important; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(255, 255, 255, .08) !important; }
+  body.vl-page .app-dock > a, body.vl-page .app-dock > button { color: #aaaaaa !important; }
+  body.vl-page .app-dock .is-on { color: #ffffff !important; }
+  body.vl-page .app-dock-ind::before { background: #3f3f3f !important; border: 0 !important; box-shadow: none !important; transform: none !important; }
+  body.vl-page.vl-watching .dock-fab {
+    display: grid; place-items: center; position: fixed; z-index: 1200;
+    right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgba(33, 33, 33, .92); color: #f1f1f1;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(255, 255, 255, .14);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  body.vl-page .dock-fab svg { width: 22px; height: 22px; }
+  body.vl-page .dock-fab:hover { background: rgba(63, 63, 63, .95); }
+  body.vl-page .dock-fab:active { transform: scale(.92); }
+  body.vl-page .dock-fab:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+  body.vl-page.vl-watching.dock-open .dock-fab { opacity: 0; transform: scale(.6); pointer-events: none; }
+  body.vl-page.vl-watching.dock-open:not(.menu-open) .app-dock { transform: translate(-50%, 0); opacity: 1; }
+}

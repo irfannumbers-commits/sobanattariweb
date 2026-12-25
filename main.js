@@ -573,6 +573,25 @@
     document.body.appendChild(dock);
     document.body.classList.add('has-dock');
 
+    /* ---- Videos page: while a video plays the dock folds into a small round
+            button in the corner; a tap opens it, and it folds again after 5 s. ---- */
+    if (document.body.classList.contains('vl-page')) {
+      const fab = document.createElement('button');
+      fab.type = 'button';
+      fab.className = 'dock-fab';
+      fab.setAttribute('aria-label', 'Open menu');
+      fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>';
+      document.body.appendChild(fab);
+      let fabT = 0;
+      const fold = function () { document.body.classList.remove('dock-open'); };
+      const arm = function () { clearTimeout(fabT); fabT = setTimeout(fold, 5000); };
+      fab.addEventListener('click', function () { document.body.classList.add('dock-open'); arm(); });
+      dock.addEventListener('pointerdown', function () { if (document.body.classList.contains('dock-open')) arm(); });
+      new MutationObserver(function () {
+        if (!document.body.classList.contains('vl-watching') && document.body.classList.contains('dock-open')) { clearTimeout(fabT); fold(); }
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+
     /* ---- Mobile drawer: brand header, numbered links, pinned CTA + socials ---- */
     const MOBILE_LINKS = [
       { href: home, nav: 'home', label: 'Home' },
