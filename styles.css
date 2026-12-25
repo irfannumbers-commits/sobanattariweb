@@ -7418,3 +7418,26 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
   body.nav-away:not(.menu-open) #navbar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) { body.nav-away #navbar { transition: none; } }
+
+/* =========================================================
+   PHONE DOCK v8 — active tab = a tilted peach sticker with a small
+   crimson star (replaces the v7 lamp bar + light cone)
+   ========================================================= */
+@media (max-width: 880px) {
+  .app-dock-ind { top: 7px; bottom: 7px; }
+  .app-dock-ind::before, .app-dock-ind::after {
+    width: auto; height: auto; margin: 0; top: auto; left: auto; right: auto; bottom: auto;
+    box-shadow: none; background: none; clip-path: none; animation: none; border-radius: 0;
+  }
+  .app-dock-ind::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 3px; right: 3px; border-radius: 12px;
+    background: #ffe1d3; box-shadow: 0 4px 0 #e9b8a3; transform: rotate(-4deg);
+  }
+  .app-dock-ind::after {
+    content: "\2726"; position: absolute; top: -4px; right: 6px; font-size: 13px; line-height: 1;
+    color: #9b1c31; transform: rotate(12deg);
+  }
+  .app-dock .is-on { color: #9b1c31; font-weight: 900; }
+  .app-dock .is-on svg:not(.ic-yt) { filter: none; }
+}
+@media (max-width: 360px) { .app-dock-ind::after { width: auto; margin: 0; } }
