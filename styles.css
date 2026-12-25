@@ -7684,73 +7684,73 @@ body.vl-page, .vl-page .vl-app { background: #0f0f0f !important; }
   body.vl-page.menu-open .dock-fab { opacity: 0; pointer-events: none; }
 }
 
-/* ── HOME PAGE — ROSE PAPER + PLUM (soft rose page, white cards, plum ink, raspberry accent) ── */
-  body.home-rose {--accent: #b0305c; --accent-dark: #8c2449; --accent-hover: #8c2449; --accent-text: #b0305c; --accent-dim: rgba(176,48,92,.10);
-  --bg-light: #f7e9ec; --bg-page: #f7e9ec; --bg-off-white: #fcf3f5; --text-dark: #3b1d2e; --text-heading: #3b1d2e; --text-body: #5e4250; --text-muted: #80606f; --border-light: #e5c9d1; }
-  body.home-rose {background: #f7e9ec !important; }
-  body.home-rose #quote-strip, body.home-rose #stats, body.home-rose #about, body.home-rose #institutions, body.home-rose #courses, body.home-rose #contact {background: #f7e9ec !important; }
-  body.home-rose #what-we-offer, body.home-rose #books, body.home-rose #testimonials {background: #fcf3f5 !important; }
-  body.home-rose #quote-strip, body.home-rose #stats, body.home-rose #about, body.home-rose #what-we-offer, body.home-rose #institutions, body.home-rose #books, body.home-rose #courses, body.home-rose #testimonials, body.home-rose #contact {border-top: 2px solid #3b1d2e; }
-  body.home-rose #social-platforms {background: #3b1d2e !important; }
-  body.home-rose h1, body.home-rose h2, body.home-rose h3, body.home-rose h4 {color: #3b1d2e; }
-  body.home-rose #social-platforms h2, body.home-rose #social-platforms h3, body.home-rose #hero h1 {color: #ffffff; }
-  body.home-rose .label, body.home-rose .section-label, body.home-rose [class*="eyebrow"] {color: #b0305c !important; }
-  body.home-rose #social-platforms .label, body.home-rose #social-platforms [class*="eyebrow"] {color: #ffa3c2 !important; }
-  body.home-rose .purpose-bar {background: #3b1d2e !important; }
-  body.home-rose .purpose-bar .purpose-label, body.home-rose .purpose-bar .purpose-text {color: #ffffff !important; }
-  body.home-rose .purpose-bar .purpose-label {color: #ffa3c2 !important; }
-  body.home-rose .purpose-bar .purpose-divider {background: rgba(255,255,255,.35) !important; }
-  body.home-rose #ticker {background: #b0305c !important; border-top: 2px solid #3b1d2e; border-bottom: 2px solid #3b1d2e; }
-  body.home-rose #ticker span {color: #ffffff !important; }
-  body.home-rose #platform-badges {background: #ffffff !important; border-bottom: 2px solid #3b1d2e; }
-  body.home-rose #platform-badges .badge-total {color: #b0305c !important; }
-  body.home-rose #quote-strip .quote-text em {color: #b0305c !important; }
-  body.home-rose .stat-item, body.home-rose .offer-card, body.home-rose .about-image-wrap, body.home-rose .about-pullquote, body.home-rose .recap-card, body.home-rose .hbk-feature, body.home-rose .course-card, body.home-rose .testimonial-card, body.home-rose .contact-card, body.home-rose .cnt-home-form, body.home-rose .contact-form, body.home-rose .rating-summary {background: #ffffff !important; border: 2px solid #3b1d2e !important; border-radius: 16px !important; box-shadow: 4px 4px 0 #3b1d2e !important; }
-  body.home-rose .stat-item {padding: 18px 10px !important; }
-  body.home-rose .stats-grid {gap: 14px !important; }
-  body.home-rose .stat-item .stat-number, body.home-rose .stat-number {color: #3b1d2e !important; -webkit-text-fill-color: #3b1d2e; background: none !important; }
-  body.home-rose .stat-number span, body.home-rose .stat-item .stat-suffix {color: #b0305c !important; -webkit-text-fill-color: #b0305c; }
-  body.home-rose .offer-card:hover, body.home-rose .course-card:hover, body.home-rose .recap-card:hover, body.home-rose .testimonial-card:hover {transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #3b1d2e !important; }
-  body.home-rose .offer-card-number {color: #b0305c !important; }
-  body.home-rose .about-badge {background: #b0305c !important; color: #fff !important; border: 2px solid #3b1d2e !important; box-shadow: 3px 3px 0 #3b1d2e !important; }
-  body.home-rose .about-badge * {color: #fff !important; }
-  body.home-rose .about-role {background: #ffffff !important; border: 2px solid #3b1d2e !important; box-shadow: 2px 2px 0 #3b1d2e; color: #3b1d2e !important; }
-  body.home-rose .about-text strong, body.home-rose .about-text b, body.home-rose .about-text a {color: #b0305c !important; }
-  body.home-rose .about-pullquote {border-left: 6px solid #b0305c !important; }
-  body.home-rose .about-pullquote * {color: #3b1d2e !important; }
-  body.home-rose .btn, body.home-rose .btn-primary, body.home-rose .bkp-btn, body.home-rose .gws-strip-go, body.home-rose a[class*="btn"], body.home-rose button[class*="btn"], body.home-rose .recap-more a, body.home-rose .hero-cta {background: #b0305c !important; color: #ffffff !important; border: 2px solid #3b1d2e !important; border-radius: 12px !important; box-shadow: 3px 3px 0 #3b1d2e !important; }
-  body.home-rose .btn:active, body.home-rose .bkp-btn:active {transform: translate(2px,2px); box-shadow: none !important; }
-  body.home-rose .social-card {background: #4d2a3d !important; border: 2px solid #ffa3c233 !important; border-radius: 16px !important; }
-  body.home-rose .social-card * {color: #ffffff; }
-  body.home-rose .testimonial-stars, body.home-rose .rating-summary-stars {color: #b0305c !important; }
-  body.home-rose .marquee-row span, body.home-rose .marquee-track > * {background: #ffffff !important; border: 2px solid #3b1d2e !important; color: #3b1d2e !important; border-radius: 999px; }
-  body.home-rose .contact-form input, body.home-rose .contact-form textarea, body.home-rose .contact-form select {background: #fff8fa !important; border: 2px solid #e5c9d1 !important; border-radius: 10px !important; }
-  body.home-rose .contact-form input:focus, body.home-rose .contact-form textarea:focus {border-color: #b0305c !important; }
-  body.home-rose #navbar.scrolled {background: rgba(247,233,236,.96) !important; box-shadow: 0 2px 0 #3b1d2e !important; }
-  body.home-rose #navbar .nav-cta, body.home-rose #navbar a[href*="book-session"] {background: #b0305c !important; color: #fff !important; }
-  body.home-rose .logo-line-2, body.home-rose .vl-home .g {color: #F5C518 !important; }
-  body.home-rose #navbar.scrolled .logo-line-2 {color: #b8890a !important; }
-  body.home-rose .cnt-home-more a {color: #b0305c !important; font-weight: 700; }
-  body.home-rose .about-image-wrap {border-color: #3b1d2e !important; }
-  body.home-rose .about-image-wrap::before, body.home-rose .about-image-wrap::after {border-color: #b0305c !important; background-color: transparent; }
-  body.home-rose .about-text mark, body.home-rose .about-text .hl, body.home-rose .about-text u, body.home-rose .about-text span[class*="hl"] {background: #f6d3de !important; color: #3b1d2e !important; text-decoration-color: #b0305c !important; }
-  body.home-rose .about-pullquote::before, body.home-rose .about-pullquote::after, body.home-rose .about-pullquote [class*="quote"] {color: #b0305c !important; }
-  body.home-rose .course-card [class*="tag"], body.home-rose .course-card [class*="kicker"], body.home-rose .course-card [class*="eyebrow"], body.home-rose .hbk-meta, body.home-rose .hbk-meta * {color: #b0305c !important; }
-  body.home-rose .gws-strip-go, body.home-rose .social-card .btn {background: #b0305c !important; color: #fff !important; }
-  body.home-rose .social-card {opacity: 1 !important; }
-  body.home-rose .recap-uni, body.home-rose .section-label {color: #b0305c !important; }
-  body.home-rose .quote-text .ed-q {color: #3b1d2e !important; }
-  body.home-rose .quote-text em .ed-q, body.home-rose .quote-text em {color: #b0305c !important; }
-  body.home-rose #social-platforms .section-label {color: #ffa3c2 !important; }
-  body.home-rose .hero-headline em, body.home-rose #hero em {color: #ffa3c2 !important; -webkit-text-fill-color: #ffa3c2; }
-  body.home-rose .social-card.total {background: #b0305c !important; }
-  body.home-rose .social-card.total * {color: #ffffff !important; }
-  body.home-rose .gws-strip {background: #4d2a3d !important; border: 2px solid #ffa3c255 !important; }
-  body.home-rose .gws-strip * {color: #ffffff; }
-  body.home-rose #quote-strip .quote-text {color: #3b1d2e !important; }
+/* ── HOME PAGE — MIST PAPER + DEEP TEAL (soft mist page, white cards, dark teal ink, deep teal accent) ── */
+  body.home-teal {--accent: #2f6f73; --accent-dark: #245a5d; --accent-hover: #245a5d; --accent-text: #2f6f73; --accent-dim: rgba(47,111,115,.10);
+  --bg-light: #e5eeee; --bg-page: #e5eeee; --bg-off-white: #f2f7f7; --text-dark: #16302f; --text-heading: #16302f; --text-body: #3f5554; --text-muted: #627877; --border-light: #c9dbda; }
+  body.home-teal {background: #e5eeee !important; }
+  body.home-teal #quote-strip, body.home-teal #stats, body.home-teal #about, body.home-teal #institutions, body.home-teal #courses, body.home-teal #contact {background: #e5eeee !important; }
+  body.home-teal #what-we-offer, body.home-teal #books, body.home-teal #testimonials {background: #f2f7f7 !important; }
+  body.home-teal #quote-strip, body.home-teal #stats, body.home-teal #about, body.home-teal #what-we-offer, body.home-teal #institutions, body.home-teal #books, body.home-teal #courses, body.home-teal #testimonials, body.home-teal #contact {border-top: 2px solid #16302f; }
+  body.home-teal #social-platforms {background: #16302f !important; }
+  body.home-teal h1, body.home-teal h2, body.home-teal h3, body.home-teal h4 {color: #16302f; }
+  body.home-teal #social-platforms h2, body.home-teal #social-platforms h3, body.home-teal #hero h1 {color: #ffffff; }
+  body.home-teal .label, body.home-teal .section-label, body.home-teal [class*="eyebrow"] {color: #2f6f73 !important; }
+  body.home-teal #social-platforms .label, body.home-teal #social-platforms [class*="eyebrow"] {color: #9fd3d1 !important; }
+  body.home-teal .purpose-bar {background: #16302f !important; }
+  body.home-teal .purpose-bar .purpose-label, body.home-teal .purpose-bar .purpose-text {color: #ffffff !important; }
+  body.home-teal .purpose-bar .purpose-label {color: #9fd3d1 !important; }
+  body.home-teal .purpose-bar .purpose-divider {background: rgba(255,255,255,.35) !important; }
+  body.home-teal #ticker {background: #2f6f73 !important; border-top: 2px solid #16302f; border-bottom: 2px solid #16302f; }
+  body.home-teal #ticker span {color: #ffffff !important; }
+  body.home-teal #platform-badges {background: #ffffff !important; border-bottom: 2px solid #16302f; }
+  body.home-teal #platform-badges .badge-total {color: #2f6f73 !important; }
+  body.home-teal #quote-strip .quote-text em {color: #2f6f73 !important; }
+  body.home-teal .stat-item, body.home-teal .offer-card, body.home-teal .about-image-wrap, body.home-teal .about-pullquote, body.home-teal .recap-card, body.home-teal .hbk-feature, body.home-teal .course-card, body.home-teal .testimonial-card, body.home-teal .contact-card, body.home-teal .cnt-home-form, body.home-teal .contact-form, body.home-teal .rating-summary {background: #ffffff !important; border: 2px solid #16302f !important; border-radius: 16px !important; box-shadow: 4px 4px 0 #16302f !important; }
+  body.home-teal .stat-item {padding: 18px 10px !important; }
+  body.home-teal .stats-grid {gap: 14px !important; }
+  body.home-teal .stat-item .stat-number, body.home-teal .stat-number {color: #16302f !important; -webkit-text-fill-color: #16302f; background: none !important; }
+  body.home-teal .stat-number span, body.home-teal .stat-item .stat-suffix {color: #2f6f73 !important; -webkit-text-fill-color: #2f6f73; }
+  body.home-teal .offer-card:hover, body.home-teal .course-card:hover, body.home-teal .recap-card:hover, body.home-teal .testimonial-card:hover {transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #16302f !important; }
+  body.home-teal .offer-card-number {color: #2f6f73 !important; }
+  body.home-teal .about-badge {background: #2f6f73 !important; color: #fff !important; border: 2px solid #16302f !important; box-shadow: 3px 3px 0 #16302f !important; }
+  body.home-teal .about-badge * {color: #fff !important; }
+  body.home-teal .about-role {background: #ffffff !important; border: 2px solid #16302f !important; box-shadow: 2px 2px 0 #16302f; color: #16302f !important; }
+  body.home-teal .about-text strong, body.home-teal .about-text b, body.home-teal .about-text a {color: #2f6f73 !important; }
+  body.home-teal .about-pullquote {border-left: 6px solid #2f6f73 !important; }
+  body.home-teal .about-pullquote * {color: #16302f !important; }
+  body.home-teal .btn, body.home-teal .btn-primary, body.home-teal .bkp-btn, body.home-teal .gws-strip-go, body.home-teal a[class*="btn"], body.home-teal button[class*="btn"], body.home-teal .recap-more a, body.home-teal .hero-cta {background: #2f6f73 !important; color: #ffffff !important; border: 2px solid #16302f !important; border-radius: 12px !important; box-shadow: 3px 3px 0 #16302f !important; }
+  body.home-teal .btn:active, body.home-teal .bkp-btn:active {transform: translate(2px,2px); box-shadow: none !important; }
+  body.home-teal .social-card {background: #21403f !important; border: 2px solid #9fd3d133 !important; border-radius: 16px !important; }
+  body.home-teal .social-card * {color: #ffffff; }
+  body.home-teal .testimonial-stars, body.home-teal .rating-summary-stars {color: #2f6f73 !important; }
+  body.home-teal .marquee-row span, body.home-teal .marquee-track > * {background: #ffffff !important; border: 2px solid #16302f !important; color: #16302f !important; border-radius: 999px; }
+  body.home-teal .contact-form input, body.home-teal .contact-form textarea, body.home-teal .contact-form select {background: #f7fbfb !important; border: 2px solid #c9dbda !important; border-radius: 10px !important; }
+  body.home-teal .contact-form input:focus, body.home-teal .contact-form textarea:focus {border-color: #2f6f73 !important; }
+  body.home-teal #navbar.scrolled {background: rgba(229,238,238,.96) !important; box-shadow: 0 2px 0 #16302f !important; }
+  body.home-teal #navbar .nav-cta, body.home-teal #navbar a[href*="book-session"] {background: #2f6f73 !important; color: #fff !important; }
+  body.home-teal .logo-line-2, body.home-teal .vl-home .g {color: #F5C518 !important; }
+  body.home-teal #navbar.scrolled .logo-line-2 {color: #b8890a !important; }
+  body.home-teal .cnt-home-more a {color: #2f6f73 !important; font-weight: 700; }
+  body.home-teal .about-image-wrap {border-color: #16302f !important; }
+  body.home-teal .about-image-wrap::before, body.home-teal .about-image-wrap::after {border-color: #2f6f73 !important; background-color: transparent; }
+  body.home-teal .about-text mark, body.home-teal .about-text .hl, body.home-teal .about-text u, body.home-teal .about-text span[class*="hl"] {background: #d5e8e7 !important; color: #16302f !important; text-decoration-color: #2f6f73 !important; }
+  body.home-teal .about-pullquote::before, body.home-teal .about-pullquote::after, body.home-teal .about-pullquote [class*="quote"] {color: #2f6f73 !important; }
+  body.home-teal .course-card [class*="tag"], body.home-teal .course-card [class*="kicker"], body.home-teal .course-card [class*="eyebrow"], body.home-teal .hbk-meta, body.home-teal .hbk-meta * {color: #2f6f73 !important; }
+  body.home-teal .gws-strip-go, body.home-teal .social-card .btn {background: #2f6f73 !important; color: #fff !important; }
+  body.home-teal .social-card {opacity: 1 !important; }
+  body.home-teal .recap-uni, body.home-teal .section-label {color: #2f6f73 !important; }
+  body.home-teal .quote-text .ed-q {color: #16302f !important; }
+  body.home-teal .quote-text em .ed-q, body.home-teal .quote-text em {color: #2f6f73 !important; }
+  body.home-teal #social-platforms .section-label {color: #9fd3d1 !important; }
+  body.home-teal .hero-headline em, body.home-teal #hero em {color: #9fd3d1 !important; -webkit-text-fill-color: #9fd3d1; }
+  body.home-teal .social-card.total {background: #2f6f73 !important; }
+  body.home-teal .social-card.total * {color: #ffffff !important; }
+  body.home-teal .gws-strip {background: #21403f !important; border: 2px solid #9fd3d155 !important; }
+  body.home-teal .gws-strip * {color: #ffffff; }
+  body.home-teal #quote-strip .quote-text {color: #16302f !important; }
 @media (min-width: 900px) {
-  body.home-rose #stats .stats-grid {gap: 22px !important; }
-  body.home-rose #stats .stat-item {padding: 22px 8px !important; border-right: 2px solid #3b1d2e !important; }
-  body.home-rose #stats .stat-number {font-size: clamp(30px, 3vw, 44px) !important; }
+  body.home-teal #stats .stats-grid {gap: 22px !important; }
+  body.home-teal #stats .stat-item {padding: 22px 8px !important; border-right: 2px solid #16302f !important; }
+  body.home-teal #stats .stat-number {font-size: clamp(30px, 3vw, 44px) !important; }
 }
-  body.home-rose footer h4, body.home-rose footer h3 { color: #ffa3c2 !important; }
+  body.home-teal footer h4, body.home-teal footer h3 { color: #9fd3d1 !important; }
