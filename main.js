@@ -385,7 +385,7 @@
       renderRail(upcoming);
     }
 
-    // Small posters at the top: every upcoming and coming-soon event in one
+    // Small posters at the top: every dated upcoming event in one
     // swipeable row; a tap scrolls down to that event's detailed card.
     function renderRail(upcoming) {
       const rail = document.getElementById('ue-rail');
@@ -394,9 +394,7 @@
       const items = upcoming.map(function (e) {
         const d = new Date(e.s);
         return { id: 'ev-' + ALL.indexOf(e.src), pic: e.poster || e.image, when: fWeekday.format(d) + ' ' + fDayNum.format(d) + ' ' + fMonShort.format(d), title: e.title, style: tint(e), soon: false };
-      }).concat(UPDATES.soon.map(function (e, i) {
-        return { id: 'soon-' + i, pic: e.poster || e.image, when: 'Soon', title: e.title, style: '--c1:#feda75;--c2:#d4a000', soon: true };
-      }));
+      }); // only dated events with a final poster; coming-soon events stay in their own section below
       rail.innerHTML = items.map(function (it) {
         return '<a class="ue-rail-item' + (it.soon ? ' is-soon' : '') + '" role="listitem" href="#' + it.id + '" style="' + it.style + '">' +
           '<span class="ue-rail-pic"><img src="' + esc(it.pic) + '" alt="" width="240" height="300" decoding="async" /></span>' +
