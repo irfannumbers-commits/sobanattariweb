@@ -8355,3 +8355,29 @@ body.lv-open { overflow: hidden; }
 }
 @media (max-width: 380px) { .ch-go { padding: 9px 10px; } .ch-av { width: 42px; height: 42px; font-size: 21px; } }
 @media (prefers-reduced-motion: reduce) { .ch-pop .channels-modal-box, .ch-pop .channels-row { animation: none; opacity: 1; } }
+
+/* Areas of Expertise — phone: editorial list (big outlined numbers, hairline rules, no boxes).
+   Desktop keeps the card grid; the italic intro line shows on phones only. */
+.offer-intro { display: none; }
+@media (max-width: 768px) {
+  html body #what-we-offer .offer-intro { display: block; margin: 12px 0 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 21px; line-height: 1.35; color: #3a3a3a; }
+  html body #what-we-offer .offer-intro em { font-style: italic; color: var(--text-dark); background: linear-gradient(transparent 62%, rgba(245, 197, 24, 0.45) 62%); }
+  html body #what-we-offer .offer-grid { display: block; margin-top: 22px; border-top: 1px solid var(--text-dark); }
+  html body #what-we-offer .offer-card {
+    display: grid; grid-template-columns: 46px minmax(0, 1fr) 30px; grid-template-areas: "num title icon" "num desc desc";
+    column-gap: 16px; align-items: start; padding: 20px 2px; text-align: left;
+    background: none; border: 0; border-bottom: 1px solid #e6e6e6; border-radius: 0; box-shadow: none; overflow: visible;
+  }
+  html body #what-we-offer .offer-card:hover { transform: none; box-shadow: none; }
+  html body #what-we-offer .offer-card::after { display: none; }
+  html body #what-we-offer .offer-card-number {
+    grid-area: num; position: static; display: block; opacity: 1; z-index: auto;
+    font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: -0.03em;
+    color: transparent; -webkit-text-stroke: 1.2px var(--text-dark);
+  }
+  html body #what-we-offer .offer-card:first-child .offer-card-number { color: var(--accent); -webkit-text-stroke: 0; }
+  html body #what-we-offer .offer-ic { grid-area: icon; grid-row: auto; width: 30px; height: 30px; margin: 0; border-radius: 0; background: none; box-shadow: none; }
+  html body #what-we-offer .offer-ic img { width: 30px; height: 30px; }
+  html body #what-we-offer .offer-card h3 { grid-area: title; align-self: center; max-width: none; margin: 0; font-size: 19px; line-height: 1.2; }
+  html body #what-we-offer .offer-card p { grid-area: desc; margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--text-body); }
+}
