@@ -7784,3 +7784,15 @@ html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-
   html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card, html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card.pc-anim { opacity: 1 !important; transform: none !important; transition: none !important; }
   html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card::after { display: none !important; }
 }
+
+/* PHONE DOCK v10 — active tab = tilted pink gradient tile, white label (replaces lavender sticker) */
+@media (max-width: 880px) {
+  .app-dock-ind::before {
+    left: 3px; right: 5px; bottom: 3px; border-radius: 12px; border: 0;
+    background: linear-gradient(135deg, #ffb199, #ff7a8a 55%, #c2185b);
+    box-shadow: 0 6px 14px -6px rgba(194, 24, 91, 0.6); transform: rotate(-5deg);
+  }
+  .app-dock-ind::after { content: none; }
+  .app-dock .is-on { color: #ffffff; font-weight: 900; }
+  .app-dock .is-on .app-dock-dot { border-color: #ffffff; }
+}
