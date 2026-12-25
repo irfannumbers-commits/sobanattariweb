@@ -8213,3 +8213,41 @@ a.co-tile:hover .co-more { color: #8a6a00; }
   .session-grid + .ss-head, .co-grid + .ss-head { margin-top: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { .ss-jump a, a.co-tile { transition: none; } }
+
+/* ── SESSION DETAIL pages: photo hero with host logo and meta, nicer takeaways/sources, logo chips on teasers ── */
+.sd-hero-photo { position: relative; overflow: hidden; isolation: isolate; min-height: 460px; display: flex; align-items: flex-end; padding-bottom: 48px !important; }
+.sd-hero-bg { position: absolute; inset: 0; z-index: -1; }
+.sd-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.sd-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 8, 8, 0.78) 0%, rgba(8, 8, 8, 0.45) 40%, rgba(8, 8, 8, 0.92) 100%); }
+.sd-hero-photo .container { width: 100%; text-align: left; }
+.sd-hero-photo h1 { margin: 14px 0 0 !important; max-width: 860px; text-align: left; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35); }
+.sd-hero-host { display: inline-flex; align-items: center; gap: 12px; margin-top: 56px; padding: 6px 16px 6px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--text-light); font-size: 13px; font-weight: 600; letter-spacing: 0.3px; }
+.sd-hero-logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #ffffff; overflow: hidden; flex: none; }
+.sd-hero-logo img { width: 32px; height: 32px; object-fit: contain; }
+.sd-hero-logo.is-mono { background: var(--accent); color: #111111; font-family: var(--font-display); font-weight: 800; font-size: 11px; }
+.sd-hero-meta { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 20px 0 0; padding: 0; }
+.sd-hero-meta li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(255, 255, 255, 0.85); }
+.sd-hero-meta svg { color: var(--accent); flex: none; }
+@media (max-width: 768px) {
+  .sd-hero-photo { min-height: 400px; padding-bottom: 32px !important; }
+  .sd-hero-host { margin-top: 36px; font-size: 12px; }
+  .sd-hero-meta { gap: 8px 16px; }
+  .sd-hero-meta li { font-size: 13px; }
+}
+.sd-article > h2 { position: relative; padding-top: 18px; }
+.sd-article > h2::before { content: ""; position: absolute; left: 0; top: 0; width: 36px; height: 3px; border-radius: 2px; background: var(--accent); }
+.sd-takeaways { counter-reset: tk; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px !important; }
+.sd-takeaways li { counter-increment: tk; padding: 20px 20px 20px 20px !important; background: #ffffff !important; border-radius: 14px !important; box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 14px 28px -24px rgba(17, 17, 17, 0.4); }
+.sd-takeaways li::before { content: counter(tk, decimal-leading-zero) !important; position: static !important; display: block; width: auto !important; height: auto !important; margin-bottom: 8px; background: none !important; border-radius: 0 !important; font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1; color: #c99a00; }
+.sd-source ul { gap: 0 !important; border: 1px solid var(--border-light); border-radius: 12px; overflow: hidden; }
+.sd-source li + li { border-top: 1px solid var(--border-light); }
+.sd-source a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 0 !important; color: var(--text-heading) !important; font-size: 14px; transition: background-color .2s ease, color .2s ease; }
+.sd-source a::after { content: "↗"; color: #8a6a00; font-weight: 700; flex: none; }
+.sd-source a:hover, .sd-source a:focus-visible { background: var(--bg-off-white); color: #8a6a00 !important; }
+.sd-source a:active { background: #f0ede4; }
+.sd-more .session-card { border-radius: 16px; box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 18px 36px -26px rgba(17, 17, 17, 0.35); }
+.sd-more .session-photo .sp-bg { display: none; }
+.sd-more .session-photo .sp-fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.sd-more .uni-badge { background: none; padding: 0; margin-bottom: 6px; color: #8a6a00; }
+.sd-more .session-year { font-size: 12px; color: var(--text-muted); }
+.sd-hero-bg img { filter: blur(2px) saturate(1.05); transform: scale(1.04); }
