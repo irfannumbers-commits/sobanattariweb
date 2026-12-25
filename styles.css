@@ -7451,3 +7451,7 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
   .app-dock-ind::after { content: none; }
   .app-dock .is-on { color: #2a1d05; font-weight: 900; }
 }
+
+/* Dock: colourful static 3D icons */
+.app-dock img.dock-3d { display: block; width: 26px; height: 26px; object-fit: contain; filter: none; pointer-events: none; }
+@media (max-width: 360px) { .app-dock img.dock-3d { width: 23px; height: 23px; } }
