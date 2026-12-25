@@ -7816,3 +7816,57 @@ html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-
   .nm-sheet .nm-sheet-grid a.nm-grow { background: #2a1d05; border-color: #2a1d05; color: #fffaf7; box-shadow: 0 8px 16px -8px rgba(194, 24, 91, 0.7); }
   .nm-sheet .nm-sheet-grid a.nm-grow small { background: linear-gradient(135deg, #ffb199, #ff7a8a 55%, #c2185b); color: #ffffff; }
 }
+
+/* ── PROJECTS cards v2: no "View Details" row, glass box sits lower (less overlap), smaller card, pressable-button feel ── */
+html body.prj-page .event-type-grid.event-type-grid.event-type-grid { gap: 16px !important; }
+html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-cta { display: none !important; }
+html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card { border-radius: 20px !important; box-shadow: 0 6px 0 #e4d6b4, 0 14px 24px -14px rgba(120, 90, 0, 0.45) !important; }
+html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card > div:last-child { margin: -12px 8px 8px !important; padding: 10px 14px 12px !important; border-radius: 14px !important; }
+html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card > div:last-child::before { font-size: 30px !important; top: 8px !important; right: 12px !important; -webkit-text-stroke-width: 1.2px !important; }
+html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card h2 { font-size: 17px !important; padding-right: 46px !important; }
+html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card p { font-size: 13px !important; line-height: 1.5 !important; margin-top: 3px !important; }
+html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card.pc-done:active, html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card:active { transform: translateY(5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) !important; box-shadow: 0 1px 0 #e4d6b4, 0 6px 12px -10px rgba(120, 90, 0, 0.45) !important; transition-duration: .08s !important; }
+html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card > div:last-child { margin: 8px 8px 8px !important; }
+
+/* ── BOOK A SESSION popup: white + gold (gold-edged card, gold primary option, dashed "coming soon", 3D mic + video-call icons) ── */
+#booking-modal .channels-row { position: relative; }
+#booking-modal .channels-row::before { content: ""; flex: none; width: 44px; height: 44px; background: center/28px no-repeat url(/brand_assets/role-speaker.webp); }
+#booking-modal .channels-row.is-disabled::before { background-image: url(/brand_assets/role-coach.webp); }
+#booking-modal .channels-row { display: flex !important; align-items: center; gap: 12px; }
+#booking-modal .channels-info { flex: 1; min-width: 0; }
+#booking-modal .terms-modal-box { border-radius: 26px !important; border: 1.5px solid transparent !important; background: linear-gradient(#fff,#fff) padding-box, linear-gradient(135deg,#F5C518,#fff3c4 40%,#ece7d6 60%,#e0b20e) border-box !important; box-shadow: 0 30px 60px -24px rgba(160,120,0,.55) !important; animation: bs-pop .45s cubic-bezier(.2,1.3,.4,1); }
+@keyframes bs-pop { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+#booking-modal .terms-modal-header { border: 0 !important; padding-bottom: 6px !important; }
+#booking-modal .terms-badge { border-radius: 999px !important; }
+#booking-modal .terms-modal-header h2 { font-size: 26px !important; }
+#booking-modal .channels-list { display: grid !important; gap: 10px !important; padding-top: 10px !important; }
+#booking-modal .channels-row { margin: 0 !important; padding: 14px !important; border-radius: 18px !important; }
+#booking-modal .channels-row:not(.is-disabled) { border: 0 !important; background: linear-gradient(135deg, #F5C518, #ffcf3f) !important; box-shadow: 0 12px 24px -14px rgba(180,130,0,.9) !important; }
+#booking-modal .channels-row:not(.is-disabled) small { color: #3a2a00 !important; }
+#booking-modal .channels-row::before { border-radius: 14px; background-color: rgba(255,255,255,.7); }
+#booking-modal .channels-row.is-disabled { border: 1px dashed #e0d3a6 !important; background: #fffdf5 !important; }
+#booking-modal .channels-row.is-disabled::before { background-color: #fbf3d0; }
+#booking-modal .channels-info b { font-size: 15.5px !important; color: #1a1a1a !important; }
+#booking-modal .channels-info small { font-size: 13px !important; line-height: 1.45 !important; }
+#booking-modal .channels-arrow { width: 34px; height: 34px; display: grid !important; place-items: center; border-radius: 50%; background: #1a1a1a; color: #F5C518 !important; flex: none; }
+#booking-modal .channels-row.is-disabled::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFD84D%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23D4A000%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%2240%22%20height%3D%2234%22%20rx%3D%229%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M46%2024l13-7v28l-13-7z%22%20fill%3D%22%23C99700%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2225%22%20r%3D%226.5%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M12.5%2042c1.6-6.2%206.2-9.5%2011.5-9.5S33.9%2035.8%2035.5%2042z%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2251%22%20r%3D%229%22%20fill%3D%22%231a1a1a%22/%3E%3Cpath%20d%3D%22M47%2051.2l2.8%202.8%205.2-5.6%22%20stroke%3D%22%23F5C518%22%20stroke-width%3D%222.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"); background-size: 30px; }
+#booking-modal .terms-modal-box { width: min(480px, calc(100% - 28px)) !important; max-width: none !important; max-height: calc(100dvh - 40px); overflow-y: auto; box-sizing: border-box; }
+@media (min-width: 900px) { #booking-modal .terms-modal-box { width: 520px !important; } }
+@media (max-width: 380px) {
+  #booking-modal .terms-modal-box { padding: 18px 14px 16px !important; }
+  #booking-modal .terms-modal-header h2 { font-size: 22px !important; }
+  #booking-modal .channels-row { padding: 12px !important; gap: 10px !important; }
+  #booking-modal .channels-row::before { width: 38px; height: 38px; background-size: 24px; }
+  #booking-modal .channels-info b { font-size: 14.5px !important; }
+  #booking-modal .channels-info small { font-size: 12.5px !important; }
+  #booking-modal .channels-arrow { width: 30px; height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { #booking-modal .terms-modal-box { animation: none; } }
+@media (max-width: 600px) {
+  #booking-modal .channels-list { padding: 8px 0 0 !important; margin: 0 !important; }
+  #booking-modal .terms-modal-box { padding: 20px 16px 16px !important; }
+  #booking-modal .terms-modal-header { padding: 0 0 4px !important; margin: 0 !important; }
+  #booking-modal .channels-row { gap: 10px !important; padding: 12px !important; }
+  #booking-modal .channels-row::before { width: 40px; height: 40px; background-size: 26px; }
+  #booking-modal .channels-arrow { width: 30px; height: 30px; }
+}
