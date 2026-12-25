@@ -44,12 +44,12 @@
   // Home "Recent Session Recaps": latest first, then the clearest photos (LUMS, FAST, COMSATS, UCP, IUB and UoG stay on the Sessions page only)
   const HOME_RAIL = [
     { slug: 'youth-talks-karachi', mono: 'YT', uni: 'Youth Talks · Karachi', title: '800+ students and professionals' },
+    { slug: 'bahria-university-karachi', img: '/brand_assets/sessions/bahria-university-karachi-2-opt.webp', logo: 'BAHRIA_logo-opt.webp', uni: 'Bahria University · Karachi', title: 'Seerah Conference: Confusion to Clarity' },
     { slug: 'salim-habib-university', logo: 'SHU_logo-opt.webp', uni: 'Salim Habib University · Karachi', title: 'Noor-e-Risalat Session' },
     { href: '/events/suzuki-seerat-conference-nov-2026/', img: '/brand_assets/suzuki-seerat-conference-card.webp', logo: 'SUZUKI_logo-opt.webp', uni: 'Suzuki Motors · Karachi', title: 'Seerat Conference' },
     { slug: 'uet-lahore', logo: 'UET_logo-opt.webp', uni: 'UET Lahore · Lahore', title: 'Seerat Seminar & Ilm-o-Iftar' },
     { slug: 'lahore-garrison-university', logo: 'LGU_logo.jpeg', uni: 'Lahore Garrison University · Lahore', title: 'Milaad & How to Stop Overthinking' },
     { slug: 'university-of-education', logo: 'UE_logo-opt.webp', uni: 'University of Education · Lahore', title: 'Time Management Seminar' },
-    { slug: 'bahria-university-karachi', img: '/brand_assets/sessions/bahria-university-karachi-2-opt.webp', logo: 'BAHRIA_logo-opt.webp', uni: 'Bahria University · Karachi', title: 'Seerah Conference: Confusion to Clarity' },
     { slug: 'punjab-university', logo: 'PU_logo-opt.webp', uni: 'Punjab University · Lahore', title: 'Seerah & Business Seminar' },
     { slug: 'kemu', logo: 'KEMU_logo-opt.webp', uni: 'King Edward Medical University · Lahore', title: 'Seerat-un-Nabi Conference' },
     { slug: 'university-of-south-asia', logo: 'USA_logo-opt.webp', uni: 'University of South Asia · Lahore', title: 'Student Training Session' },
