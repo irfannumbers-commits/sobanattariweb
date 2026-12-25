@@ -34,52 +34,24 @@
   // ---- Home page: horizontal rail of university session recaps ----
   // Each entry links to /blog/<slug>/ and uses brand_assets/sessions/<slug>-1-opt.webp.
   const HOME_RECAPS = [
-    { slug: 'youth-talks-karachi', uni: 'Youth Talks · Karachi', title: 'Youth Talks Karachi with 800+ Students and Professionals', text: 'A full hall at Sadabahar Banquet for an evening on motivation, career and character.' },
-    { slug: 'uet-lahore', uni: 'UET Lahore', title: 'Seerat Seminar and Ilm-o-Iftar at UET Lahore', text: 'A packed main auditorium of professors and students.' },
-    { slug: 'bahria-university-karachi', uni: 'Bahria University Karachi', title: 'International Seerah Conference and “Confusion to Clarity”', text: 'Finding your purpose in life, with future doctors and faculty.' },
-    { slug: 'arid-university-gujrat', uni: 'Arid University Gujrat', title: 'Istiqbal-e-Ramadan Seminar at Arid University', text: 'Welcoming the holy month with professors and students.' },
-    { slug: 'punjab-university', uni: 'Punjab University · Lahore', title: 'Seerah & Business Seminar, Milaad and Plantation Drive', text: 'Sessions across departments, from HCBF to Space Science.' }
+    { slug: 'youth-talks-karachi', short: '800+ students and professionals', uni: 'Youth Talks · Karachi', title: 'Youth Talks Karachi with 800+ Students and Professionals', text: 'A full hall at Sadabahar Banquet for an evening on motivation, career and character.' },
+    { slug: 'uet-lahore', short: 'Seerat Seminar & Ilm-o-Iftar', uni: 'UET Lahore', title: 'Seerat Seminar and Ilm-o-Iftar at UET Lahore', text: 'A packed main auditorium of professors and students.' },
+    { slug: 'bahria-university-karachi', short: 'Seerah Conference: Confusion to Clarity', uni: 'Bahria University Karachi', title: 'International Seerah Conference and “Confusion to Clarity”', text: 'Finding your purpose in life, with future doctors and faculty.' },
+    { slug: 'arid-university-gujrat', short: 'Istiqbal-e-Ramadan Seminar', uni: 'Arid University Gujrat', title: 'Istiqbal-e-Ramadan Seminar at Arid University', text: 'Welcoming the holy month with professors and students.' },
+    { slug: 'punjab-university', short: 'Seerah & Business Seminar', uni: 'Punjab University · Lahore', title: 'Seerah & Business Seminar, Milaad and Plantation Drive', text: 'Sessions across departments, from HCBF to Space Science.' }
   ];
   (function renderHomeRecaps() {
     const rail = document.getElementById('home-recaps');
     if (!rail) return;
-    const arrow = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    rail.innerHTML = HOME_RECAPS.map(function (r) {
+    // Small cards: photo with a short glass caption; the row slides by itself (autoRail below)
+    rail.classList.add('auto-rail');
+    rail.innerHTML = '<div class="auto-track">' + HOME_RECAPS.map(function (r) {
       const img = '/brand_assets/sessions/' + r.slug + '-1-opt.webp';
       return '<a class="recap-card" role="listitem" href="/blog/' + r.slug + '/">' +
-        '<span class="recap-media"><img class="sp-bg" src="' + img + '" alt="" aria-hidden="true" loading="lazy" />' +
-        '<img class="sp-fg" src="' + img + '" alt="Soban Attari at ' + r.uni + '" loading="lazy" /></span>' +
+        '<span class="recap-media"><img src="' + img + '" alt="Soban Attari at ' + r.uni + '" loading="lazy" draggable="false" /></span>' +
         '<span class="recap-body"><span class="recap-uni">' + r.uni + '</span>' +
-        '<span class="recap-title">' + r.title + '</span>' +
-        '<span class="recap-text">' + r.text + '</span>' +
-        '<span class="recap-more">Read recap ' + arrow + '</span></span></a>';
-    }).join('') +
-      '<a class="recap-card recap-card-all" role="listitem" href="/blog/"><span class="recap-all-inner">' +
-      '<span class="recap-title">Explore all university sessions</span>' +
-      '<span class="recap-more">View all ' + arrow + '</span></span></a>';
-
-    const wrap = rail.closest('.recap-rail-wrap');
-    const prev = wrap.querySelector('.recap-nav[data-dir="-1"]');
-    const next = wrap.querySelector('.recap-nav[data-dir="1"]');
-    function step() {
-      const card = rail.querySelector('.recap-card');
-      return card ? card.getBoundingClientRect().width + 20 : rail.clientWidth * 0.8;
-    }
-    function update() {
-      const max = rail.scrollWidth - rail.clientWidth - 2;
-      prev.disabled = rail.scrollLeft <= 2;
-      next.disabled = rail.scrollLeft >= max;
-      wrap.classList.toggle('at-start', rail.scrollLeft <= 2);
-      wrap.classList.toggle('at-end', rail.scrollLeft >= max);
-    }
-    [prev, next].forEach(function (b) {
-      b.addEventListener('click', function () {
-        rail.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' });
-      });
-    });
-    rail.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
+        '<span class="recap-title">' + (r.short || r.title) + '</span></span></a>';
+    }).join('') + '</div>';
   })();
 
   (function removeEndedEvents() {
@@ -1206,10 +1178,10 @@
   });
 
   // ---- Home Books: coming-soon cards slide by themselves and can be swiped ----
-  // Starts once the row is on screen; a touch, hover or keyboard focus pauses
-  // it, and it carries on a moment later. The cards are copied once so the
+  // Starts once the row is on screen and keeps going; it stops only while it
+  // is held down, and carries on as soon as it is let go. The cards are copied once so the
   // row loops without a gap.
-  // Used by Books, Courses and Reviews on the home page.
+  // Used by Session recaps, Books, Courses and Reviews on the home page.
   document.querySelectorAll('.hbk-rail, .auto-rail').forEach(function autoRail(rail) {
     const track = rail.querySelector('.hbk-track, .auto-track');
     if (!track) return;
@@ -1233,7 +1205,7 @@
       });
     }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const SPEED = rail.classList.contains('tst-rail') ? 0.6 : 0.45;   // pixels per frame
+    const SPEED = rail.classList.contains('tst-rail') ? 1.1 : 0.95;   // pixels per frame (faster)
     let visible = false, holdUntil = 0, last = 0, pos = 0;
     const firstCopy = track.children[originals.length];
     function loopWidth() { return (firstCopy.offsetLeft - originals[0].offsetLeft) || 1; }
@@ -1254,15 +1226,22 @@
       requestAnimationFrame(step);
     }
     new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; }, { threshold: 0.2 }).observe(rail);
-    rail.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold(1e9); });
-    rail.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold(400); });
-    // A touch pauses it only for a moment, then it slides on again
-    rail.addEventListener('touchstart', function () { hold(1500); }, { passive: true });
-    rail.addEventListener('touchend', function () { hold(1500); }, { passive: true });
-    rail.addEventListener('wheel', function () { hold(1500); }, { passive: true });
+    // It keeps sliding all the time. It stops only while someone holds it
+    // (a thumb or a pressed mouse button on the row) and carries on as soon as
+    // it is let go.
+    let held = false;
+    const grab = function () { held = true; hold(1e9); };
+    const release = function () { if (held) { held = false; hold(350); } };
+    // Fingers use touch events (a pointercancel fires as soon as the page
+    // starts scrolling, while the thumb is still down); mouse and pen use pointer events.
+    rail.addEventListener('touchstart', grab, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (t) { rail.addEventListener(t, release, { passive: true }); });
+    rail.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'touch') grab(); });
+    window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'touch') release(); });
+    rail.addEventListener('wheel', function () { hold(600); }, { passive: true });
     // Keyboard focus pauses it; a tap that focuses the row does not
     rail.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) hold(1e9); });
-    rail.addEventListener('focusout', function () { if (holdUntil - performance.now() > 1e8) hold(800); });
+    rail.addEventListener('focusout', function () { if (!held && holdUntil - performance.now() > 1e8) hold(800); });
     requestAnimationFrame(step);
   });
 
