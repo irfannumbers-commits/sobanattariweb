@@ -8149,3 +8149,5 @@ body.vl-reels-open .app-dock, body.vl-reels-open #navbar, body.vl-reels-open .co
   .vl-reels-nav button:hover { background: rgba(255, 255, 255, 0.26); }
   .vl-reels-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
+/* Vertical videos longer than 2 minutes: use their tall cover, cropped to the card, instead of YouTube's boxed thumbnail */
+.vl-thumb img.vl-tall { object-fit: cover; object-position: 50% 30%; }

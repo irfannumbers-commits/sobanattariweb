@@ -2388,7 +2388,7 @@
     const prog = h && h[1] ? Math.min(1, h[0] / h[1]) : 0;
     const meta = [fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · ');
     return '<a class="vl-card" href="' + watchUrl(v.id, list) + '" data-v="' + v.id + '" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' +
-      '<span class="vl-thumb"><img src="' + thumb(v.id) + '" alt="" loading="lazy" decoding="async" width="320" height="180" />' +
+      '<span class="vl-thumb"><img src="' + (v.tall ? reelThumb(v.id) : thumb(v.id)) + '"' + (v.tall ? ' class="vl-tall" data-reel-img="' + v.id + '"' : '') + ' alt="" loading="lazy" decoding="async" width="320" height="180" />' +
         (v.d ? '<span class="vl-dur">' + esc(v.d) + '</span>' : '') +
         (prog > 0.02 ? '<span class="vl-prog"><i style="transform:scaleX(' + prog.toFixed(3) + ')"></i></span>' : '') +
         '<span class="vl-play">' + ICON.play + '</span></span>' +
@@ -2489,6 +2489,7 @@
     html += '<section class="vl-shelf"><div class="container"><div class="vl-shelf-head"><div><h2 class="vl-h2">All videos</h2><p class="vl-shelf-sub">' + ALL.length.toLocaleString('en') + ' videos, newest first</p></div></div>' + grid(ALL) + '</div></section>';
     els.view.innerHTML = html;
     mountGrid(ALL.slice().sort(byDate));
+    reelImgFix(els.view);
     startBillboard();
   }
 
@@ -2896,10 +2897,26 @@
   els.tabs.addEventListener('click', function (e) { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go({ tab: a.dataset.tab }); });
 
   // ---------- reels (YouTube Shorts): tall cards + full-height player ----------
+  // Any video shorter than 2 minutes is a reel (live sessions have no length and stay videos)
+  function isReel(d) {
+    if (!d) return false;
+    const s = d.split(':').reduce(function (a, x) { return a * 60 + (+x || 0); }, 0);
+    return s > 0 && s < 120;
+  }
+  // Tall (9:16) cover for real Shorts; landscape clips fall back to their normal thumbnail
   function reelThumb(id) { return 'https://i.ytimg.com/vi/' + id + '/oar2.jpg'; }
+  function reelImgFix(root) {
+    root.querySelectorAll('img[data-reel-img]').forEach(function (img) {
+      const alt = 'https://i.ytimg.com/vi/' + img.dataset.reelImg + '/hqdefault.jpg';
+      const swap = function () { if (img.src !== alt) img.src = alt; };
+      img.addEventListener('error', swap, { once: true });
+      img.addEventListener('load', function () { if (img.naturalWidth < 200) swap(); });
+      if (img.complete && img.naturalWidth && img.naturalWidth < 200) swap();
+    });
+  }
   function reelCard(v) {
     return '<button type="button" class="vl-reel-card" data-reel="' + v.id + '" aria-label="Play reel: ' + esc(v.t) + '">' +
-      '<img src="' + reelThumb(v.id) + '" alt="" loading="lazy" decoding="async" width="270" height="480" />' +
+      '<img src="' + reelThumb(v.id) + '" data-reel-img="' + v.id + '" alt="" loading="lazy" decoding="async" width="270" height="480" />' +
       '<span class="vl-reel-play" aria-hidden="true">' + ICON.play + '</span>' +
       '<span class="vl-reel-cap"><span class="vl-reel-t">' + esc(v.t) + '</span>' +
       (v.views ? '<span class="vl-reel-m">' + esc(fmtViews(v.views)) + '</span>' : '') + '</span></button>';
@@ -2910,11 +2927,12 @@
       '<h2 class="vl-h2">Reels</h2><p class="vl-shelf-sub">' + REELS.length + ' short reminders. Tap one, then swipe up for the next.</p></div></div>' +
       (REELS.length ? '<div class="vl-reel-grid">' + REELS.map(reelCard).join('') + '</div>' : '<p class="vl-empty">No reels yet.</p>') +
       '</div></section>';
+    reelImgFix(els.view);
   }
   let reelsBox = null, reelsIO = null, reelsTapped = false;
   function reelSlide(v, i) {
     return '<section class="vl-reel" data-i="' + i + '" data-id="' + v.id + '"><div class="vl-reel-frame">' +
-      '<img class="vl-reel-img" src="' + reelThumb(v.id) + '" alt="" ' + (i ? 'loading="lazy" ' : '') + 'decoding="async" />' +
+      '<img class="vl-reel-img" src="' + reelThumb(v.id) + '" data-reel-img="' + v.id + '" alt="" ' + (i ? 'loading="lazy" ' : '') + 'decoding="async" />' +
       '<button type="button" class="vl-reel-go" aria-label="Play">' + ICON.play + '</button>' +
       '<div class="vl-reel-info"><p class="vl-reel-ch">' + avatar(v.ch, 28) + esc(CH_NAME[v.ch]) + '</p><p class="vl-reel-title">' + esc(v.t) + '</p>' +
       '<a class="vl-reel-yt" href="https://www.youtube.com/shorts/' + v.id + '" target="_blank" rel="noopener">' + ICON.yt + 'Open on YouTube</a></div>' +
@@ -2947,6 +2965,7 @@
       '<div class="vl-reels-nav"><button type="button" data-step="-1" aria-label="Previous reel">' + ICON.left + '</button><button type="button" data-step="1" aria-label="Next reel">' + ICON.right + '</button></div>' +
       '<div class="vl-reels-feed">' + REELS.map(reelSlide).join('') + '</div>';
     document.body.appendChild(reelsBox);
+    reelImgFix(reelsBox);
     document.body.classList.add('vl-reels-open');
     history.pushState(Object.assign({}, history.state, { vlReels: 1, vlY: window.scrollY }), '');
     const feed = reelsBox.querySelector('.vl-reels-feed');
@@ -3008,7 +3027,7 @@
       const pls = inPl[r[0]] || [];
       const plNames = pls.map(function (id) { return PL_BY_ID[id].t; }).join(' ');
       const topicNames = TOPICS.filter(function (x) { return tp.indexOf(x.k) !== -1; }).map(function (x) { return x.label; }).join(' ');
-      const v = { id: r[0], t: t, d: r[2], views: r[3], date: r[4], ch: r[5], reel: r[6] === 1, tp: tp, pls: pls, s: norm(t + ' ' + topicNames + ' ' + plNames + ' ' + CH_NAME[r[5]]) };
+      const v = { id: r[0], t: t, d: r[2], views: r[3], date: r[4], ch: r[5], reel: isReel(r[2]), tall: r[6] === 1, tp: tp, pls: pls, s: norm(t + ' ' + topicNames + ' ' + plNames + ' ' + CH_NAME[r[5]]) };
       BY_ID[v.id] = v;
       return v;
     });
