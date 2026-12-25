@@ -8018,3 +8018,12 @@ html body .bkb .bkb-panel .bkb-cover { width: 118px !important; height: 168px !i
 html body .bkb .bkb-panel .bkb-cover { width: 110px !important; height: 158px !important; }
 html body .bkb .bkb-panel { padding-top: 8px !important; padding-bottom: 10px !important; }
 @media (max-width: 380px) { html body .bkb .bkb-panel .bkb-cover { width: 100px !important; height: 144px !important; } }
+
+/* ── HOME Reviews: first card = proud sponsor (Access Group of Companies) ── */
+#testimonials.tst-warm .testimonial-card.tst-sponsor { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; text-decoration: none; background: linear-gradient(160deg, #ffffff 40%, #fff3c4) !important; box-shadow: 0 0 0 2px #F5C518, 0 22px 36px -24px rgba(150, 90, 0, 0.6) !important; }
+#testimonials.tst-warm .testimonial-card.tst-sponsor::before { background: linear-gradient(90deg, #F5C518, #ffcf3f) !important; }
+#testimonials.tst-warm .testimonial-card.tst-sponsor:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tst-sponsor-kicker { font-size: 11px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: #a37c00; }
+.tst-sponsor-logo { width: min(220px, 80%); height: auto; display: block; }
+.tst-sponsor-line { font-size: 14px; line-height: 1.55; color: #4a4030; }
+.tst-sponsor-more { font-size: 12.5px; font-weight: 700; color: #0b5cad; }
