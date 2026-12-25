@@ -1016,11 +1016,11 @@
     title: 'Our YouTube Channels',
     intro: 'Lectures, shorts &amp; speeches &mdash; three channels, one message.',
     icon: YT_ICON,
-    channels: [
+    channels: (window.YT_POPUP_CHANNELS = [   // counts refreshed from /api/youtube (see "Live YouTube numbers")
       { name: 'Soban Attari', count: '1M', href: 'https://www.youtube.com/@SobanAttari26' },
       { name: 'Soban Attari Shorts', count: '140K', href: 'https://www.youtube.com/@sobanattarishorts26' },
       { name: 'Soban Attari Speeches', count: '69K', href: 'https://www.youtube.com/@SobanAttariSpeeches26' }
-    ]
+    ])
   });
 
   const IG_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><defs><radialGradient id="ig-grad-modal" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><path fill="url(#ig-grad-modal)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>';
@@ -2894,7 +2894,20 @@
   els.tabs.addEventListener('click', function (e) { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go({ tab: a.dataset.tab }); });
 
   // ---------- load data ----------
-  fetch('/data/videos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+  Promise.all([
+    fetch('/data/videos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    ytLive()
+  ]).then(function (both) {
+    const data = both[0], live = both[1];
+    if (live) {
+      // newest uploads go on top, and known videos get fresh view counts
+      const at = {};
+      data.v.forEach(function (r, i) { at[r[0]] = i; });
+      const fresh = [];
+      live.v.forEach(function (r) { if (at[r[0]] == null) fresh.push(r); else data.v[at[r[0]]][3] = r[3]; });
+      data.v = fresh.concat(data.v);
+      live.channels.forEach(function (c, i) { if (CH[i] && c.subs) CH[i].subs = ytFmt(c.subs, 2); });
+    }
     const inPl = {};
     PLAYLISTS = data.pl;
     PLAYLISTS.forEach(function (p) { PL_BY_ID[p.id] = p; p.ids.forEach(function (id) { (inPl[id] = inPl[id] || []).push(p.id); }); });
@@ -3161,5 +3174,57 @@
     c.addEventListener('pointerleave', reset);
     c.addEventListener('pointerup', reset);
     c.addEventListener('pointercancel', reset);
+  });
+})();
+
+
+// ---- Live YouTube numbers ----
+// /api/youtube (a Vercel function holding the API key) returns subscribers and the newest uploads,
+// refreshed about every 2 days. If it is slow or down, the page keeps its saved numbers.
+function ytFmt(n, digits) {
+  if (n >= 1e6) return (n / 1e6).toFixed(digits).replace(/\.?0+$/, '') + 'M';
+  if (n >= 1e3) return (n < 1e5 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') : Math.round(n / 1e3)) + 'K';
+  return String(n);
+}
+function ytLive() {
+  if (ytLive.p) return ytLive.p;
+  const slow = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 2500); });
+  const get = fetch('/api/youtube').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    return d && Array.isArray(d.channels) && Array.isArray(d.v) ? d : null;
+  }).catch(function () { return null; });
+  ytLive.p = Promise.race([get, slow]);
+  return ytLive.p;
+}
+(function homeYouTubeNumbers() {
+  const card = document.getElementById('yt-combined-card');
+  if (!card) return;
+  ytLive().then(function (live) {
+    if (!live) return;
+    const subs = live.channels.map(function (c) { return c.subs || 0; });
+    const total = subs.reduce(function (a, b) { return a + b; }, 0);
+    if (!total) return;
+    const text = ytFmt(total, 1);
+    const count = card.querySelector('.social-card-count');
+    if (count) count.textContent = text;
+    // the popup builds on first open, so updating its list is enough
+    (window.YT_POPUP_CHANNELS || []).forEach(function (c, i) {
+      const n = subs[[0, 2, 1][i]];   // popup order: main, shorts, speeches
+      if (n) c.count = ytFmt(n, 2);
+    });
+    document.querySelectorAll('.badge-item').forEach(function (b) {
+      const t = b.lastChild;
+      if (t && t.nodeType === 3 && / YouTube$/.test(t.textContent)) t.textContent = text + ' YouTube';
+    });
+    document.querySelectorAll('.stat-number').forEach(function (s) {
+      if (s.nextElementSibling && /YouTube/.test(s.nextElementSibling.textContent)) {
+        s.setAttribute('data-target', String(total)); s.setAttribute('data-display', text); s.textContent = text;
+      }
+    });
+    // combined audience = sum of all platform cards
+    const parse = function (s) { const m = /([\d.]+)\s*([KM]?)/.exec(s || ''); return m ? parseFloat(m[1]) * (m[2] === 'M' ? 1e6 : m[2] === 'K' ? 1e3 : 1) : 0; };
+    const cards = document.querySelectorAll('#social-platforms .social-card:not(.total) .social-card-count');
+    const all = Array.prototype.reduce.call(cards, function (a, el) { return a + parse(el.textContent); }, 0);
+    const sum = document.querySelector('#social-platforms .social-card.total .social-card-count');
+    if (sum && all) sum.textContent = ytFmt(all, 2) + '+';
   });
 })();
