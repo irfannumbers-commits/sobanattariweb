@@ -8289,8 +8289,7 @@ html body #hero .hero-subtext { color: rgba(255, 255, 255, 0.96) !important; fon
 .lv-labels { display: flex; justify-content: center; gap: 62px; margin: 8px 0 18px; font-size: 11px; font-weight: 600; color: var(--text-muted); }
 .lv-labels span { width: 84px; text-align: center; }
 .lv-title { font-size: 22px; line-height: 1.2; margin: 0 0 6px; color: #111111; }
-.lv-text { font-size: 15px; line-height: 1.55; color: var(--text-body); margin: 0 0 4px; }
-.lv-ur { font-family: 'Noto Naskh Arabic', serif; font-size: 16px; line-height: 1.9; color: #333333; margin: 0 0 12px; }
+.lv-text { font-size: 15px; line-height: 1.55; color: var(--text-body); margin: 0 0 14px; }
 .lv-note { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--bg-off-white); font-size: 12px; color: var(--text-muted); margin: 0 0 18px; }
 .lv-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
 .lv-go, .lv-stay { min-height: 50px; border-radius: 14px; font-family: var(--font-body); font-size: 15px; font-weight: 700; cursor: pointer; transition: filter .2s ease, transform .15s ease, background-color .2s ease, border-color .2s ease; }
@@ -8308,3 +8307,10 @@ body.lv-open { overflow: hidden; }
   .lv-card::after { content: ""; position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: rgba(17, 17, 17, 0.15); z-index: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .lv-backdrop, .lv-card, .lv-to { transition: none; } .lv-path i { animation: none; opacity: 0.6; } }
+.lv-site { display: flex; flex-direction: column; width: 104px; height: 70px; border-radius: 14px; overflow: hidden; background: #111111; box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.08), 0 10px 22px -10px rgba(17, 17, 17, 0.45); }
+.lv-site-bar { display: flex; gap: 3px; align-items: center; height: 14px; padding: 0 7px; background: #222222; }
+.lv-site-bar i { width: 4px; height: 4px; border-radius: 50%; background: #555555; }
+.lv-site-bar i:first-child { background: var(--accent); }
+.lv-site img { flex: 1; min-height: 0; width: 100%; object-fit: contain; padding: 6px 10px 8px; }
+.lv-labels { gap: 40px !important; }
+.lv-labels span { width: 104px !important; }

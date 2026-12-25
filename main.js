@@ -3364,8 +3364,7 @@ function ytLive() {
 })();
 
 /* ── Leaving the site: a clear "you're going to YouTube / Google Forms / …" sheet before any
-   link that opens another website. Shows where you are going (brand icon + name), one short line
-   in English and Urdu, and Open / Stay buttons. Booking/payment links (Cal.com, Stripe) and
+   link that opens another website. Shows where you are going (brand icon + name), one short line, and Open / Stay buttons. Booking/payment links (Cal.com, Stripe) and
    Ctrl/Cmd-clicks are left alone. ── */
 (function leaveNotice() {
   const OWN = /(^|\.)sobanattari\.com$|^localhost$|^127\.0\.0\.1$/;
@@ -3406,14 +3405,13 @@ function ytLive() {
       '<div class="lv-card" role="dialog" aria-modal="true" aria-labelledby="lv-title" aria-describedby="lv-text">' +
         '<button type="button" class="lv-x" data-lv-close aria-label="Close">&times;</button>' +
         '<div class="lv-route" aria-hidden="true">' +
-          '<span class="lv-tile lv-from"><b>SA</b></span>' +
+          '<span class="lv-site"><span class="lv-site-bar"><i></i><i></i><i></i></span><img src="/brand_assets/Logo_white.png" alt="" width="398" height="224" /></span>' +
           '<span class="lv-path"><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>' +
           '<span class="lv-tile lv-to"></span>' +
         '</div>' +
-        '<div class="lv-labels" aria-hidden="true"><span>This website</span><span class="lv-to-name"></span></div>' +
+        '<div class="lv-labels" aria-hidden="true"><span>sobanattari.com</span><span class="lv-to-name"></span></div>' +
         '<h2 class="lv-title" id="lv-title"></h2>' +
         '<p class="lv-text" id="lv-text"></p>' +
-        '<p class="lv-ur" lang="ur" dir="rtl"></p>' +
         '<p class="lv-note"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span></span></p>' +
         '<div class="lv-actions"><button type="button" class="lv-stay" data-lv-close>Stay here</button><button type="button" class="lv-go"></button></div>' +
       '</div>';
@@ -3444,7 +3442,6 @@ function ytLive() {
     sheet.querySelector('.lv-to-name').textContent = d.name;
     sheet.querySelector('.lv-title').textContent = d.title;
     sheet.querySelector('.lv-text').textContent = d.text;
-    sheet.querySelector('.lv-ur').textContent = d.ur;
     sheet.querySelector('.lv-note span').textContent = blank ? 'Opens in a new tab · this page stays open' : 'You are leaving sobanattari.com';
     sheet.querySelector('.lv-go').innerHTML = svg(d.mark, 18).replace('aria-hidden="true">', 'aria-hidden="true" class="lv-go-mark">') + '<span>' + d.cta + '</span>';
     pending = { href: link.href, blank: blank };
