@@ -7441,3 +7441,13 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
   .app-dock .is-on svg:not(.ic-yt) { filter: none; }
 }
 @media (max-width: 360px) { .app-dock-ind::after { width: auto; margin: 0; } }
+
+/* PHONE DOCK v9 — active tab = tilted lavender sticker with an ink border (replaces peach + star) */
+@media (max-width: 880px) {
+  .app-dock-ind::before {
+    left: 3px; right: 5px; bottom: 3px; border-radius: 12px;
+    background: #e3d7ff; border: 2px solid #2a1d05; box-shadow: 3px 3px 0 #2a1d05; transform: rotate(4deg);
+  }
+  .app-dock-ind::after { content: none; }
+  .app-dock .is-on { color: #2a1d05; font-weight: 900; }
+}
