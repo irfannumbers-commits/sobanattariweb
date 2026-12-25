@@ -983,20 +983,22 @@
       modal.setAttribute('aria-labelledby', cfg.modalId + '-title');
       modal.setAttribute('aria-hidden', 'true');
       modal.style.display = 'none';
+      modal.classList.add('ch-pop', 'ch-' + cfg.theme);
       modal.innerHTML = `
         <div class="terms-modal-box channels-modal-box">
           <button type="button" class="bk-close" aria-label="Close">&times;</button>
-          <div class="terms-modal-header">
-            <span class="terms-badge">${cfg.badge}</span>
+          <div class="ch-head">
+            <span class="ch-blob ch-blob-1" aria-hidden="true"></span><span class="ch-blob ch-blob-2" aria-hidden="true"></span>
+            <span class="ch-logo" aria-hidden="true">${cfg.icon}</span>
             <h2 id="${cfg.modalId}-title">${cfg.title}</h2>
-            <p class="terms-intro">${cfg.intro}</p>
+            <p class="ch-intro">${cfg.intro}</p>
           </div>
           <div class="channels-list">
-            ${cfg.channels.map(function (c) { return `
-            <a class="channels-row" href="${c.href}" target="_blank" rel="noopener">
-              <span class="channels-icon">${c.icon || cfg.icon}</span>
-              <span class="channels-info"><b>${c.name}</b><small>${c.count} ${cfg.unit || 'followers'}</small></span>
-              <span class="channels-arrow" aria-hidden="true">&rarr;</span>
+            ${cfg.channels.map(function (c, i) { return `
+            <a class="channels-row" href="${c.href}" target="_blank" rel="noopener" data-i="${i}">
+              <span class="ch-av" aria-hidden="true">${c.emoji || ''}</span>
+              <span class="channels-info"><b>${c.name}</b><small><strong>${c.count}</strong> ${cfg.unit || 'followers'}${c.tag ? '<span class="ch-tag">' + c.tag + '</span>' : ''}</small></span>
+              <span class="ch-go">${cfg.cta || 'Open'}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
             </a>`; }).join('')}
           </div>
         </div>`;
@@ -1033,13 +1035,15 @@
     unit: 'subscribers',
     modalId: 'yt-modal',
     badge: 'YouTube',
-    title: 'Our YouTube Channels',
-    intro: 'Lectures, shorts &amp; speeches &mdash; three channels, one message.',
+    theme: 'yt',
+    cta: 'Watch',
+    title: 'Pick a YouTube channel',
+    intro: 'Three channels, one message. Tap one to watch.',
     icon: YT_ICON,
     channels: (window.YT_POPUP_CHANNELS = [   // counts refreshed from /api/youtube (see "Live YouTube numbers")
-      { name: 'Soban Attari', count: '1M', href: 'https://www.youtube.com/@SobanAttari26' },
-      { name: 'Soban Attari Shorts', count: '140K', href: 'https://www.youtube.com/@sobanattarishorts26' },
-      { name: 'Soban Attari Speeches', count: '69K', href: 'https://www.youtube.com/@SobanAttariSpeeches26' }
+      { name: 'Soban Attari', count: '1M', tag: 'Full talks', emoji: '🎙️', href: 'https://www.youtube.com/@SobanAttari26' },
+      { name: 'Soban Attari Shorts', count: '140K', tag: '1-min clips', emoji: '⚡', href: 'https://www.youtube.com/@sobanattarishorts26' },
+      { name: 'Soban Attari Speeches', count: '69K', tag: 'Short speeches', emoji: '🎤', href: 'https://www.youtube.com/@SobanAttariSpeeches26' }
     ])
   });
 
@@ -1048,12 +1052,14 @@
     triggerId: 'ig-combined-card',
     modalId: 'ig-modal',
     badge: 'Instagram',
-    title: 'Our Instagram Accounts',
-    intro: 'Daily reminders &amp; reflections &mdash; two accounts, one message.',
+    theme: 'ig',
+    cta: 'Follow',
+    title: 'Pick an Instagram account',
+    intro: 'Daily reminders and reflections. Tap one to follow.',
     icon: IG_ICON,
     channels: [
-      { name: 'Soban Attari', count: '545K', href: 'https://www.instagram.com/sobanattari26/' },
-      { name: 'Youth Talk', count: '24.3K', href: 'https://www.instagram.com/youthtalk.official/' }
+      { name: 'Soban Attari', count: '545K', tag: 'Daily posts', emoji: '📸', href: 'https://www.instagram.com/sobanattari26/' },
+      { name: 'Youth Talk', count: '24.3K', tag: 'For the youth', emoji: '🌱', href: 'https://www.instagram.com/youthtalk.official/' }
     ]
   });
 

@@ -8314,3 +8314,44 @@ body.lv-open { overflow: hidden; }
 .lv-site img { flex: 1; min-height: 0; width: 100%; object-fit: contain; padding: 6px 10px 8px; }
 .lv-labels { gap: 40px !important; }
 .lv-labels span { width: 104px !important; }
+
+/* ── YouTube / Instagram channel picker (Platforms That Connect): brand-gradient header,
+   sticker-style logo, chunky rounded rows with an emoji avatar, tag chip and pill button ── */
+.ch-pop { --ch1: #ff0033; --ch2: #ff5f6d; --ch-soft: #fff1f2; padding: 16px; background: rgba(10, 10, 10, 0.55) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.ch-pop.ch-ig { --ch1: #833ab4; --ch2: #fd1d1d; --ch3: #fcb045; --ch-soft: #fdf2f8; }
+.ch-pop .channels-modal-box { max-width: 420px; padding: 0; overflow: hidden auto; border: 0; border-radius: 28px; background: #ffffff; box-shadow: 0 2px 8px rgba(17, 17, 17, 0.08), 0 40px 80px -24px rgba(17, 17, 17, 0.55); animation: chIn .34s cubic-bezier(.22, 1, .36, 1); }
+@keyframes chIn { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+.ch-pop .bk-close { top: 12px; right: 12px; width: 34px; height: 34px; border: 0; background: rgba(255, 255, 255, 0.25); color: #ffffff; font-size: 22px; box-shadow: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ch-pop .bk-close:hover { background: #ffffff; color: #111111; }
+.ch-head { position: relative; overflow: hidden; padding: 30px 24px 26px; text-align: center; color: #ffffff; background: linear-gradient(135deg, var(--ch1), var(--ch2)); }
+.ch-ig .ch-head { background: linear-gradient(135deg, var(--ch1) 0%, var(--ch2) 60%, var(--ch3) 100%); }
+.ch-blob { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.16); pointer-events: none; }
+.ch-blob-1 { width: 160px; height: 160px; top: -70px; left: -50px; }
+.ch-blob-2 { width: 110px; height: 110px; bottom: -50px; right: -20px; background: rgba(255, 255, 255, 0.12); }
+.ch-logo { position: relative; display: inline-grid; place-items: center; width: 68px; height: 68px; margin-bottom: 12px; border-radius: 22px; background: #ffffff; transform: rotate(-6deg); box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.45); }
+.ch-logo svg { width: 38px; height: 38px; }
+.ch-head h2 { position: relative; margin: 0 0 6px; font-size: 24px; line-height: 1.15; color: #ffffff !important; }
+.ch-intro { position: relative; margin: 0; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.92) !important; }
+.ch-pop .channels-list { gap: 10px; padding: 18px 16px 20px; }
+.ch-pop .channels-row { gap: 12px; padding: 12px; border: 1.5px solid #f0f0f0; border-radius: 20px; background: #ffffff; opacity: 0; animation: chRow .4s cubic-bezier(.22, 1, .36, 1) .08s forwards; transition: border-color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.ch-pop .channels-row[data-i="1"] { animation-delay: .15s; }
+.ch-pop .channels-row[data-i="2"] { animation-delay: .22s; }
+@keyframes chRow { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.ch-pop .channels-row:hover { border-color: color-mix(in srgb, var(--ch1) 35%, #fff); background: var(--ch-soft); transform: translateY(-2px); box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--ch1) 60%, transparent); }
+.ch-pop .channels-row:active { transform: scale(0.98); }
+.ch-pop .channels-row:focus-visible { outline: 2px solid var(--ch1); outline-offset: 2px; }
+.ch-av { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; font-size: 24px; line-height: 1; background: var(--ch-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ch1) 14%, #fff); }
+.ch-pop .channels-info b { gap: 6px; font-size: 15px; color: #111111; }
+.ch-pop .channels-info small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--text-muted); }
+.ch-pop .channels-info small strong { color: #111111; font-weight: 800; margin-right: -4px; }
+.ch-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.3px; color: var(--ch1); background: var(--ch-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ch1) 20%, #fff); }
+.ch-go { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 9px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, var(--ch1), var(--ch2)); box-shadow: 0 8px 16px -8px var(--ch1); transition: transform .2s ease; }
+.ch-pop .channels-row:hover .ch-go { transform: translateX(2px); }
+@keyframes chUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 600px) {
+  .ch-pop { padding: 0; align-items: flex-end !important; }
+  .ch-pop .channels-modal-box { max-width: none; border-radius: 28px 28px 0 0; max-height: 88svh; animation-name: chUp; }
+  .ch-pop .channels-list { padding-bottom: max(20px, calc(env(safe-area-inset-bottom) + 14px)); }
+}
+@media (max-width: 380px) { .ch-go { padding: 9px 10px; } .ch-av { width: 42px; height: 42px; font-size: 21px; } }
+@media (prefers-reduced-motion: reduce) { .ch-pop .channels-modal-box, .ch-pop .channels-row { animation: none; opacity: 1; } }
