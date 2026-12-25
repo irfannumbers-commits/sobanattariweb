@@ -1042,9 +1042,9 @@
     intro: 'Three channels, one message. Tap one to watch.',
     icon: YT_ICON,
     channels: (window.YT_POPUP_CHANNELS = [   // counts refreshed from /api/youtube (see "Live YouTube numbers")
-      { name: 'Soban Attari', count: '1M', tag: 'Full talks', emoji: '🎙️', href: 'https://www.youtube.com/@SobanAttari26' },
-      { name: 'Soban Attari Shorts', count: '140K', tag: '1-min clips', emoji: '⚡', href: 'https://www.youtube.com/@sobanattarishorts26' },
-      { name: 'Soban Attari Speeches', count: '69K', tag: 'Short speeches', emoji: '🎤', href: 'https://www.youtube.com/@SobanAttariSpeeches26' }
+      { name: 'Soban Attari', count: '1.03M', tag: 'Full talks', emoji: '🎙️', href: 'https://www.youtube.com/@SobanAttari26' },
+      { name: 'Soban Attari Shorts', count: '158K', tag: '1-min clips', emoji: '⚡', href: 'https://www.youtube.com/@sobanattarishorts26' },
+      { name: 'Soban Attari Speeches', count: '76.9K', tag: 'Short speeches', emoji: '🎤', href: 'https://www.youtube.com/@SobanAttariSpeeches26' }
     ])
   });
 
@@ -3344,7 +3344,7 @@ function ytLive() {
     const subs = live.channels.map(function (c) { return c.subs || 0; });
     const total = subs.reduce(function (a, b) { return a + b; }, 0);
     if (!total) return;
-    const text = ytFmt(total, 1);
+    const text = ytFmt(total, 2);
     const count = card.querySelector('.social-card-count');
     if (count) count.textContent = text;
     // the popup builds on first open, so updating its list is enough
@@ -3361,12 +3361,25 @@ function ytLive() {
         s.setAttribute('data-target', String(total)); s.setAttribute('data-display', text); s.textContent = text;
       }
     });
-    // combined audience = sum of all platform cards
+    // combined audience = YouTube's exact live total + the other platform cards, rounded down (it reads "N+")
     const parse = function (s) { const m = /([\d.]+)\s*([KM]?)/.exec(s || ''); return m ? parseFloat(m[1]) * (m[2] === 'M' ? 1e6 : m[2] === 'K' ? 1e3 : 1) : 0; };
-    const cards = document.querySelectorAll('#social-platforms .social-card:not(.total) .social-card-count');
-    const all = Array.prototype.reduce.call(cards, function (a, el) { return a + parse(el.textContent); }, 0);
+    const cards = document.querySelectorAll('#social-platforms .social-card:not(.total):not(#yt-combined-card) .social-card-count');
+    if (!cards.length) return;
+    const all = Array.prototype.reduce.call(cards, function (a, el) { return a + parse(el.textContent); }, total);
+    const down = Math.floor(all / 1e4) / 100;
+    const sumText = down.toFixed(2).replace(/\.?0+$/, '') + 'M+';
     const sum = document.querySelector('#social-platforms .social-card.total .social-card-count');
-    if (sum && all) sum.textContent = ytFmt(all, 2) + '+';
+    if (sum) sum.textContent = sumText;
+    // the same total everywhere else on the page
+    const badge = document.querySelector('.badge-total');
+    if (badge) badge.textContent = sumText + ' Total Audience';
+    const aboutNum = document.querySelector('#about .about-badge .num');
+    if (aboutNum) aboutNum.textContent = sumText;
+    document.querySelectorAll('.stat-number').forEach(function (s) {
+      if (s.nextElementSibling && /Total Audience/.test(s.nextElementSibling.textContent)) {
+        s.setAttribute('data-target', String(Math.floor(all / 1e4) * 1e4)); s.setAttribute('data-display', sumText); s.textContent = sumText;
+      }
+    });
   });
 })();
 
