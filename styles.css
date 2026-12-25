@@ -7476,3 +7476,6 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
   .nm-sheet .nm-sheet-grid a.nm-grow small { background: #e3d7ff; color: #2a1d05; }
   .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: #2a1d05; background: none; }
 }
+/* Dock: colourful static 3D icons */
+.app-dock img.dock-3d { display: block; width: 26px; height: 26px; object-fit: contain; filter: none; pointer-events: none; }
+@media (max-width: 360px) { .app-dock img.dock-3d { width: 23px; height: 23px; } }
