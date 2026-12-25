@@ -7667,7 +7667,7 @@ body.vl-page, .vl-page .vl-app { background: #0f0f0f !important; }
   body.vl-page .app-dock > a, body.vl-page .app-dock > button { color: #aaaaaa !important; }
   body.vl-page .app-dock .is-on { color: #ffffff !important; }
   body.vl-page .app-dock-ind::before { background: #3f3f3f !important; border: 0 !important; box-shadow: none !important; transform: none !important; }
-  body.vl-page.vl-watching .dock-fab {
+  body.vl-page.dock-fold .dock-fab {
     display: grid; place-items: center; position: fixed; z-index: 1200;
     right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
@@ -7679,6 +7679,7 @@ body.vl-page, .vl-page .vl-app { background: #0f0f0f !important; }
   body.vl-page .dock-fab:hover { background: rgba(63, 63, 63, .95); }
   body.vl-page .dock-fab:active { transform: scale(.92); }
   body.vl-page .dock-fab:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
-  body.vl-page.vl-watching.dock-open .dock-fab { opacity: 0; transform: scale(.6); pointer-events: none; }
-  body.vl-page.vl-watching.dock-open:not(.menu-open) .app-dock { transform: translate(-50%, 0); opacity: 1; }
+  body.vl-page.vl-watching:not(.dock-fold) .app-dock { transform: translate(-50%, 0); opacity: 1; }
+  body.vl-page.dock-fold:not(.menu-open) .app-dock { transform: translate(-50%, 140%); opacity: 0; pointer-events: none; }
+  body.vl-page.menu-open .dock-fab { opacity: 0; pointer-events: none; }
 }

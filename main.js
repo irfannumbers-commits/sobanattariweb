@@ -573,8 +573,9 @@
     document.body.appendChild(dock);
     document.body.classList.add('has-dock');
 
-    /* ---- Videos page: while a video plays the dock folds into a small round
-            button in the corner; a tap opens it, and it folds again after 5 s. ---- */
+    /* ---- Videos page: the dock folds into a small round button in the corner
+            when a video opens, or after 5 s without a tap. A tap on the button
+            opens it again; it folds again after 5 s without a tap. ---- */
     if (document.body.classList.contains('vl-page')) {
       const fab = document.createElement('button');
       fab.type = 'button';
@@ -582,14 +583,20 @@
       fab.setAttribute('aria-label', 'Open menu');
       fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>';
       document.body.appendChild(fab);
-      let fabT = 0;
-      const fold = function () { document.body.classList.remove('dock-open'); };
-      const arm = function () { clearTimeout(fabT); fabT = setTimeout(fold, 5000); };
-      fab.addEventListener('click', function () { document.body.classList.add('dock-open'); arm(); });
-      dock.addEventListener('pointerdown', function () { if (document.body.classList.contains('dock-open')) arm(); });
+      const bodyCls = document.body.classList;
+      let foldT = 0, wasWatching = false;
+      const fold = function () { clearTimeout(foldT); if (!bodyCls.contains('menu-open')) bodyCls.add('dock-fold'); else arm(); };
+      const arm = function () { clearTimeout(foldT); foldT = setTimeout(fold, 5000); };
+      fab.addEventListener('click', function () { bodyCls.remove('dock-fold'); arm(); });
+      ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (t) {
+        document.addEventListener(t, function () { if (!bodyCls.contains('dock-fold')) arm(); }, { passive: true });
+      });
       new MutationObserver(function () {
-        if (!document.body.classList.contains('vl-watching') && document.body.classList.contains('dock-open')) { clearTimeout(fabT); fold(); }
+        const w = bodyCls.contains('vl-watching');
+        if (w && !wasWatching) fold();   // a video just opened
+        wasWatching = w;
       }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      arm();
     }
 
     /* ---- Mobile drawer: brand header, numbered links, pinned CTA + socials ---- */
