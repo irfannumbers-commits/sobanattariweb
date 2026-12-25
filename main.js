@@ -984,6 +984,7 @@
       modal.setAttribute('aria-hidden', 'true');
       modal.style.display = 'none';
       modal.classList.add('ch-pop', 'ch-' + cfg.theme);
+      modal.setAttribute('data-no-leave', '');   // the popup already says where each row goes, so skip the leaving-the-site sheet
       modal.innerHTML = `
         <div class="terms-modal-box channels-modal-box">
           <button type="button" class="bk-close" aria-label="Close">&times;</button>
