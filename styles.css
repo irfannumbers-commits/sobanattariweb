@@ -8055,3 +8055,11 @@ html body #social-platforms .social-card:nth-child(3) .social-card-icon { backgr
 html body #social-platforms .social-card:nth-child(4) .social-card-icon { background: #000000 !important; }
 html body #social-platforms .social-card:nth-child(5) .social-card-icon { background: #25D366 !important; }
 html body #social-platforms .social-card:nth-child(6) .social-card-icon { background: #0A66C2 !important; }
+
+/* ── HOME Reviews: sponsor review card + logo avatars ── */
+#testimonials.tst-warm .testimonial-card.tst-sponsor { margin: 0; }
+#testimonials .tst-sponsor-line { margin: 0; font-size: 14px; line-height: 1.55; font-style: italic; color: #3d3220; }
+#testimonials .tst-sponsor-by { font-size: 12.5px; color: #6b5a2e; }
+#testimonials .tst-sponsor-by b { color: #1a1a1a; font-weight: 700; }
+#testimonials .testimonial-avatar.tst-logo { background: #ffffff !important; box-shadow: 0 0 0 1px #eee6cf !important; padding: 4px; overflow: hidden; }
+#testimonials .testimonial-avatar.tst-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
