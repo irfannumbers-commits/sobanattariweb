@@ -7707,3 +7707,31 @@ html body #about .about-role img { width: 26px !important; height: 26px !importa
 html body #about .about-text > p:first-of-type { font-size: 17px !important; color: #1a1a1a !important; }
 html body #about mark.about-hl { font-weight: 700; color: #8a6a00; }
 @media (min-width: 900px) { html body #about .about-roles { grid-template-columns: repeat(3, 1fr); } }
+
+/* ── UPDATES: to-the-point top — short heading, then a swipeable row of small posters (tap → detailed card below) ── */
+.ued-page:not(.vl-page):not(.prj-page) .ue-hero { padding-top: 70px !important; padding-bottom: 0 !important; }
+/* No breadcrumb on Updates or Projects: the page starts with its own content */
+.ued-page:not(.vl-page) .ue-hero .hero-breadcrumb { display: none; }
+.prj-page .ue-hero { padding-top: 70px !important; padding-bottom: 0 !important; }
+.prj-page .ue-hero h1 { font-size: clamp(30px, 7.6vw, 52px); margin: 0 0 14px; }
+.prj-page .ue-hero .ue-hero-sub { display: none; }
+.ued-page:not(.vl-page):not(.prj-page) .ue-hero h1 { font-size: clamp(30px, 7.6vw, 52px); margin: 0 0 12px; }
+.ued-page:not(.vl-page):not(.prj-page) #ue-book { padding-top: 14px; }
+.ue-rail { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 16px; max-width: none; margin: 0 -16px; padding: 2px 16px 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ue-rail::-webkit-scrollbar { display: none; }
+.ue-rail[hidden] { display: none; }
+.ue-rail-item { position: relative; flex: 0 0 104px; scroll-snap-align: start; text-decoration: none; color: #1a1a1a; border-radius: 14px; outline: none; }
+.ue-rail-pic { display: block; padding: 3px; border-radius: 14px; background: linear-gradient(150deg, #F5C518, var(--c2, #d4a000)); box-shadow: 0 10px 20px -14px rgba(0, 0, 0, 0.45); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.ue-rail-pic img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 11px; border: 2px solid #ffffff; background: #eee; }
+.ue-rail-item small { display: block; margin-top: 7px; font: 800 10.5px/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: #8a6a00; }
+.ue-rail-item b { display: block; margin-top: 4px; font: 700 12.5px/1.25 var(--font-body); color: #1a1a1a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ue-rail-item.is-soon .ue-rail-pic { background: #d9d6cc; }
+.ue-rail-item.is-soon small { color: #888888; }
+.ue-rail-item:hover .ue-rail-pic { transform: translateY(-3px); box-shadow: 0 16px 26px -14px rgba(0, 0, 0, 0.5); }
+.ue-rail-item:focus-visible .ue-rail-pic { box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #1a1a1a; }
+.ue-rail-item:active .ue-rail-pic { transform: scale(0.96); }
+@media (min-width: 760px) { .ue-rail-item { flex-basis: 128px; } .ue-rail { margin: 0; padding: 2px 0 16px; } }
+.ued-page .ued-hero-card, .ued-page .ued-ev { scroll-margin-top: 84px; }
+.ued-page .ue-flash { animation: ue-flash 1.6s ease; }
+@keyframes ue-flash { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.02); } 45% { transform: scale(0.995); } }
+@media (prefers-reduced-motion: reduce) { .ued-page .ue-flash { animation: none; } .ue-rail-pic { transition: none; } }
