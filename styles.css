@@ -8063,3 +8063,13 @@ html body #social-platforms .social-card:nth-child(6) .social-card-icon { backgr
 #testimonials .tst-sponsor-by b { color: #1a1a1a; font-weight: 700; }
 #testimonials .testimonial-avatar.tst-logo { background: #ffffff !important; box-shadow: 0 0 0 1px #eee6cf !important; padding: 4px; overflow: hidden; }
 #testimonials .testimonial-avatar.tst-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* ── HOME Books: bigger book, Urdu title only, Register + Details ── */
+#books .hbk-title { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#books .hbk-info .bkp-new, #books .hbk-meta { display: none !important; }
+#books .hbk-book { width: 270px !important; max-width: 72vw !important; }
+#books .hbk-book img { width: 100% !important; height: auto !important; }
+@media (min-width: 900px) { #books .hbk-book { width: 330px !important; } }
+#books .hbk-ur { font-size: clamp(26px, 6vw, 36px) !important; line-height: 1.7 !important; margin-bottom: 14px !important; }
+@media (min-width: 900px) { #books .hbk-book-wrap { flex: 0 0 340px !important; width: 340px !important; max-width: none !important; } #books .hbk-book { width: 320px !important; max-width: none !important; } }
+@media (min-width: 900px) { #books .hbk-feature { grid-template-columns: 340px 1fr !important; column-gap: 56px !important; } }
