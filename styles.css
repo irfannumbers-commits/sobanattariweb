@@ -7451,3 +7451,28 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
   .app-dock-ind::after { content: none; }
   .app-dock .is-on { color: #2a1d05; font-weight: 900; }
 }
+
+/* PHONE "MORE" POPUP v3 — lavender sticker style to match the dock */
+@media (max-width: 880px) {
+  .nav-mobile-menu.nm-sheet {
+    padding: 10px; border-radius: 16px; background: #fbf8f1;
+    border: 2px solid #2a1d05; box-shadow: 4px 4px 0 #2a1d05;
+  }
+  .nm-sheet .nm-sheet-grid { gap: 8px; }
+  .nm-sheet .nm-sheet-grid a, .nm-sheet.open .nm-sheet-grid a {
+    background: #fbf8f1; border: 2px solid #2a1d05; border-radius: 12px; color: #2a1d05; font-weight: 800;
+    box-shadow: 2px 2px 0 #2a1d05; transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+  }
+  .nm-sheet .nm-sheet-grid a:hover, .nm-sheet .nm-sheet-grid a:focus-visible { background: #f1ebff; border-color: #2a1d05; }
+  .nm-sheet .nm-sheet-grid a:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #2a1d05; }
+  .nm-sheet .nm-sheet-ico { color: #2a1d05; }
+  .nm-sheet .nm-sheet-grid a.active { background: #e3d7ff; color: #2a1d05; border-color: #2a1d05; }
+  .nm-sheet .nm-sheet-grid a.is-gold { background: #e3d7ff; border-color: #2a1d05; color: #2a1d05; transform: rotate(-2deg); }
+  .nm-sheet .nm-sheet-grid a.is-gold .nm-sheet-ico { color: #2a1d05; }
+  .nm-sheet .nm-sheet-grid a.is-gold:hover, .nm-sheet .nm-sheet-grid a.is-gold:focus-visible { background: #d6c6ff; border-color: #2a1d05; }
+  .nm-sheet .nm-sheet-grid a.is-gold:active { transform: rotate(-2deg) translate(2px, 2px); }
+  .nm-sheet .nm-sheet-grid a.nm-grow { background: #2a1d05; border-color: #2a1d05; color: #fbf8f1; box-shadow: 2px 2px 0 #9b8bd6; }
+  .nm-sheet .nm-sheet-grid a.nm-grow:hover, .nm-sheet .nm-sheet-grid a.nm-grow:focus-visible { background: #3a2a0c; }
+  .nm-sheet .nm-sheet-grid a.nm-grow small { background: #e3d7ff; color: #2a1d05; }
+  .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: #2a1d05; background: none; }
+}
