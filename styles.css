@@ -7910,3 +7910,11 @@ html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-
 @media (max-width: 380px) { .ovs-tour-mail-btn { font-size: 15px; padding: 12px 18px; } }
 @media (prefers-reduced-motion: reduce) { .ovs-tour-poster, .ovs-tour-mail-btn { transition: none; } }
 @media (max-width: 860px) { .ovs-tour-poster { transform: rotate(-1deg); max-width: 360px; } }
+
+/* ── VIDEOS page: no folding dock / corner button. List view keeps the normal dock; while a video plays nothing else shows (no dock, no top navbar) ── */
+.dock-fab { display: none !important; }
+body.vl-page:not(.vl-watching) .app-dock { transform: translate(-50%, 0) !important; opacity: 1 !important; }
+body.vl-page.vl-watching .app-dock,
+body.vl-page.vl-watching.dock-fold .app-dock,
+body.vl-page.vl-watching:not(.dock-fold) .app-dock { transform: translate(-50%, 140%) !important; opacity: 0 !important; pointer-events: none !important; }
+body.vl-page.vl-watching #navbar { transform: translateY(-110%) !important; opacity: 0 !important; pointer-events: none !important; }
