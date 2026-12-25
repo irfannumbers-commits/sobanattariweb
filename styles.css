@@ -7683,3 +7683,74 @@ body.vl-page, .vl-page .vl-app { background: #0f0f0f !important; }
   body.vl-page.dock-fold:not(.menu-open) .app-dock { transform: translate(-50%, 140%); opacity: 0; pointer-events: none; }
   body.vl-page.menu-open .dock-fab { opacity: 0; pointer-events: none; }
 }
+
+/* ── HOME PAGE — KRAFT PAPER + TERRACOTTA (cream kraft page, white cards, brown ink, terracotta accent) ── */
+  body.home-kraft {--accent: #c2410c; --accent-dark: #9a330a; --accent-hover: #9a330a; --accent-text: #c2410c; --accent-dim: rgba(194,65,12,.10);
+  --bg-light: #f3ead8; --bg-page: #f3ead8; --bg-off-white: #faf4e8; --text-dark: #2b1d14; --text-heading: #2b1d14; --text-body: #5a4636; --text-muted: #7a6552; --border-light: #dccbb0; }
+  body.home-kraft {background: #f3ead8 !important; }
+  body.home-kraft #quote-strip, body.home-kraft #stats, body.home-kraft #about, body.home-kraft #institutions, body.home-kraft #courses, body.home-kraft #contact {background: #f3ead8 !important; }
+  body.home-kraft #what-we-offer, body.home-kraft #books, body.home-kraft #testimonials {background: #faf4e8 !important; }
+  body.home-kraft #quote-strip, body.home-kraft #stats, body.home-kraft #about, body.home-kraft #what-we-offer, body.home-kraft #institutions, body.home-kraft #books, body.home-kraft #courses, body.home-kraft #testimonials, body.home-kraft #contact {border-top: 2px solid #2b1d14; }
+  body.home-kraft #social-platforms {background: #2b1d14 !important; }
+  body.home-kraft h1, body.home-kraft h2, body.home-kraft h3, body.home-kraft h4 {color: #2b1d14; }
+  body.home-kraft #social-platforms h2, body.home-kraft #social-platforms h3, body.home-kraft #hero h1 {color: #ffffff; }
+  body.home-kraft .label, body.home-kraft .section-label, body.home-kraft [class*="eyebrow"] {color: #c2410c !important; }
+  body.home-kraft #social-platforms .label, body.home-kraft #social-platforms [class*="eyebrow"] {color: #ffb58a !important; }
+  body.home-kraft .purpose-bar {background: #2b1d14 !important; }
+  body.home-kraft .purpose-bar .purpose-label, body.home-kraft .purpose-bar .purpose-text {color: #ffffff !important; }
+  body.home-kraft .purpose-bar .purpose-label {color: #ffb58a !important; }
+  body.home-kraft .purpose-bar .purpose-divider {background: rgba(255,255,255,.35) !important; }
+  body.home-kraft #ticker {background: #c2410c !important; border-top: 2px solid #2b1d14; border-bottom: 2px solid #2b1d14; }
+  body.home-kraft #ticker span {color: #ffffff !important; }
+  body.home-kraft #platform-badges {background: #ffffff !important; border-bottom: 2px solid #2b1d14; }
+  body.home-kraft #platform-badges .badge-total {color: #c2410c !important; }
+  body.home-kraft #quote-strip .quote-text em {color: #c2410c !important; }
+  body.home-kraft .stat-item, body.home-kraft .offer-card, body.home-kraft .about-image-wrap, body.home-kraft .about-pullquote, body.home-kraft .recap-card, body.home-kraft .hbk-feature, body.home-kraft .course-card, body.home-kraft .testimonial-card, body.home-kraft .contact-card, body.home-kraft .cnt-home-form, body.home-kraft .contact-form, body.home-kraft .rating-summary {background: #ffffff !important; border: 2px solid #2b1d14 !important; border-radius: 16px !important; box-shadow: 4px 4px 0 #2b1d14 !important; }
+  body.home-kraft .stat-item {padding: 18px 10px !important; }
+  body.home-kraft .stats-grid {gap: 14px !important; }
+  body.home-kraft .stat-item .stat-number, body.home-kraft .stat-number {color: #2b1d14 !important; -webkit-text-fill-color: #2b1d14; background: none !important; }
+  body.home-kraft .stat-number span, body.home-kraft .stat-item .stat-suffix {color: #c2410c !important; -webkit-text-fill-color: #c2410c; }
+  body.home-kraft .offer-card:hover, body.home-kraft .course-card:hover, body.home-kraft .recap-card:hover, body.home-kraft .testimonial-card:hover {transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #2b1d14 !important; }
+  body.home-kraft .offer-card-number {color: #c2410c !important; }
+  body.home-kraft .about-badge {background: #c2410c !important; color: #fff !important; border: 2px solid #2b1d14 !important; box-shadow: 3px 3px 0 #2b1d14 !important; }
+  body.home-kraft .about-badge * {color: #fff !important; }
+  body.home-kraft .about-role {background: #ffffff !important; border: 2px solid #2b1d14 !important; box-shadow: 2px 2px 0 #2b1d14; color: #2b1d14 !important; }
+  body.home-kraft .about-text strong, body.home-kraft .about-text b, body.home-kraft .about-text a {color: #c2410c !important; }
+  body.home-kraft .about-pullquote {border-left: 6px solid #c2410c !important; }
+  body.home-kraft .about-pullquote * {color: #2b1d14 !important; }
+  body.home-kraft .btn, body.home-kraft .btn-primary, body.home-kraft .bkp-btn, body.home-kraft .gws-strip-go, body.home-kraft a[class*="btn"], body.home-kraft button[class*="btn"], body.home-kraft .recap-more a, body.home-kraft .hero-cta {background: #c2410c !important; color: #ffffff !important; border: 2px solid #2b1d14 !important; border-radius: 12px !important; box-shadow: 3px 3px 0 #2b1d14 !important; }
+  body.home-kraft .btn:active, body.home-kraft .bkp-btn:active {transform: translate(2px,2px); box-shadow: none !important; }
+  body.home-kraft .social-card {background: #3a2a1f !important; border: 2px solid #ffb58a33 !important; border-radius: 16px !important; }
+  body.home-kraft .social-card * {color: #ffffff; }
+  body.home-kraft .testimonial-stars, body.home-kraft .rating-summary-stars {color: #c2410c !important; }
+  body.home-kraft .marquee-row span, body.home-kraft .marquee-track > * {background: #ffffff !important; border: 2px solid #2b1d14 !important; color: #2b1d14 !important; border-radius: 999px; }
+  body.home-kraft .contact-form input, body.home-kraft .contact-form textarea, body.home-kraft .contact-form select {background: #fdf9f1 !important; border: 2px solid #dccbb0 !important; border-radius: 10px !important; }
+  body.home-kraft .contact-form input:focus, body.home-kraft .contact-form textarea:focus {border-color: #c2410c !important; }
+  body.home-kraft #navbar.scrolled {background: rgba(243,234,216,.96) !important; box-shadow: 0 2px 0 #2b1d14 !important; }
+  body.home-kraft #navbar .nav-cta, body.home-kraft #navbar a[href*="book-session"] {background: #c2410c !important; color: #fff !important; }
+  body.home-kraft .logo-line-2, body.home-kraft .vl-home .g {color: #F5C518 !important; }
+  body.home-kraft #navbar.scrolled .logo-line-2 {color: #b8890a !important; }
+  body.home-kraft .cnt-home-more a {color: #c2410c !important; font-weight: 700; }
+  body.home-kraft .about-image-wrap {border-color: #2b1d14 !important; }
+  body.home-kraft .about-image-wrap::before, body.home-kraft .about-image-wrap::after {border-color: #c2410c !important; background-color: transparent; }
+  body.home-kraft .about-text mark, body.home-kraft .about-text .hl, body.home-kraft .about-text u, body.home-kraft .about-text span[class*="hl"] {background: #f6dcc8 !important; color: #2b1d14 !important; text-decoration-color: #c2410c !important; }
+  body.home-kraft .about-pullquote::before, body.home-kraft .about-pullquote::after, body.home-kraft .about-pullquote [class*="quote"] {color: #c2410c !important; }
+  body.home-kraft .course-card [class*="tag"], body.home-kraft .course-card [class*="kicker"], body.home-kraft .course-card [class*="eyebrow"], body.home-kraft .hbk-meta, body.home-kraft .hbk-meta * {color: #c2410c !important; }
+  body.home-kraft .gws-strip-go, body.home-kraft .social-card .btn {background: #c2410c !important; color: #fff !important; }
+  body.home-kraft .social-card {opacity: 1 !important; }
+  body.home-kraft .recap-uni, body.home-kraft .section-label {color: #c2410c !important; }
+  body.home-kraft .quote-text .ed-q {color: #2b1d14 !important; }
+  body.home-kraft .quote-text em .ed-q, body.home-kraft .quote-text em {color: #c2410c !important; }
+  body.home-kraft #social-platforms .section-label {color: #ffb58a !important; }
+  body.home-kraft .hero-headline em, body.home-kraft #hero em {color: #ffb58a !important; -webkit-text-fill-color: #ffb58a; }
+  body.home-kraft .social-card.total {background: #c2410c !important; }
+  body.home-kraft .social-card.total * {color: #ffffff !important; }
+  body.home-kraft .gws-strip {background: #3a2a1f !important; border: 2px solid #ffb58a55 !important; }
+  body.home-kraft .gws-strip * {color: #ffffff; }
+  body.home-kraft #quote-strip .quote-text {color: #2b1d14 !important; }
+@media (min-width: 900px) {
+  body.home-kraft #stats .stats-grid {gap: 22px !important; }
+  body.home-kraft #stats .stat-item {padding: 22px 8px !important; border-right: 2px solid #2b1d14 !important; }
+  body.home-kraft #stats .stat-number {font-size: clamp(30px, 3vw, 44px) !important; }
+}
+  body.home-kraft footer h4, body.home-kraft footer h3 { color: #ffb58a !important; }
