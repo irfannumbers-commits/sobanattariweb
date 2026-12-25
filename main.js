@@ -35,6 +35,7 @@
   // Each entry links to /blog/<slug>/ and uses brand_assets/sessions/<slug>-1-opt.webp.
   const HOME_RECAPS = [
     { slug: 'youth-talks-karachi', short: '800+ students and professionals', uni: 'Youth Talks · Karachi', title: 'Youth Talks Karachi with 800+ Students and Professionals', text: 'A full hall at Sadabahar Banquet for an evening on motivation, career and character.' },
+    { slug: 'salim-habib-university', short: 'Noor-e-Risalat special session', uni: 'Salim Habib University · Karachi', title: 'Noor-e-Risalat Session at Salim Habib University', text: 'A special guest session in Auditorium A.' },
     { slug: 'uet-lahore', short: 'Seerat Seminar & Ilm-o-Iftar', uni: 'UET Lahore', title: 'Seerat Seminar and Ilm-o-Iftar at UET Lahore', text: 'A packed main auditorium of professors and students.' },
     { slug: 'bahria-university-karachi', short: 'Seerah Conference: Confusion to Clarity', uni: 'Bahria University Karachi', title: 'International Seerah Conference and “Confusion to Clarity”', text: 'Finding your purpose in life, with future doctors and faculty.' },
     { slug: 'arid-university-gujrat', short: 'Istiqbal-e-Ramadan Seminar', uni: 'Arid University Gujrat', title: 'Istiqbal-e-Ramadan Seminar at Arid University', text: 'Welcoming the holy month with professors and students.' },
