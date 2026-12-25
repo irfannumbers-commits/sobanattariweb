@@ -2246,7 +2246,7 @@
   const DEFAULT_C = ['#F5C518', '#fa7e1e'];
   const TABS = [
     { k: '', label: 'Home' }, { k: 'playlists', label: 'Playlists' }, { k: 'topics', label: 'Topics' },
-    { k: 'clips', label: 'Short clips' }
+    { k: 'clips', label: 'Short clips' }, { k: 'favs', label: '♥ Favourites' }
   ];
   const POPULAR = ['Marriage', 'Success', 'AI', 'Ramadan', 'Parents', 'Youth', 'Seerat', 'Health'];
   // 10 videos at a time (12 on wide screens so the 3/4-column grid stays even); more only on tap
@@ -2265,6 +2265,7 @@
     share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13M3 11h13M3 16h8M17 14v7l5-3.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     shuffle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.6 0 2.8-1.2 3.8-2.8M14 9.6C15 8 16.2 7 17.5 7H21M18.5 4.5L21 7l-2.5 2.5M18.5 14.5L21 17l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
     left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
@@ -2280,6 +2281,15 @@
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } }
   let hist = load('vl-hist', {});      // id -> [seconds, duration, timestamp]
   let recent = load('vl-recent', []);  // searches
+  let favs = load('vl-favs', []);      // favourite video ids, newest first
+  function isFav(id) { return favs.indexOf(id) !== -1; }
+  function toggleFav(id) {
+    if (isFav(id)) { favs = favs.filter(function (x) { return x !== id; }); toast('Removed from favourites'); }
+    else { favs = [id].concat(favs).slice(0, 300); toast('Added to favourites'); }
+    store('vl-favs', favs);
+    document.querySelectorAll('[data-fav="' + id + '"]').forEach(function (b) { b.setAttribute('aria-pressed', isFav(id) ? 'true' : 'false'); const l = b.querySelector('span'); if (l) l.textContent = isFav(id) ? 'Saved' : 'Favourite'; });
+  }
+  function favList() { return favs.map(function (id) { return BY_ID[id]; }).filter(Boolean); }
 
   let ALL = [], BY_ID = {}, PLAYLISTS = [], PL_BY_ID = {};
 
@@ -2351,11 +2361,10 @@
   function hideToast() { els.toast.classList.remove('is-on'); setTimeout(function () { els.toast.hidden = true; }, 250); }
 
   function share(v) {
-    const site = location.origin + watchUrl(v.id), yt = 'https://www.youtube.com/watch?v=' + v.id;
-    // YouTube link first: WhatsApp/Facebook build the preview from the first link, so it shows the YouTube thumbnail
-    const text = v.t + '\n\n▶ Watch on YouTube:\n' + yt + '\n\nAlso on the website:\n' + site;
-    if (navigator.share) { navigator.share({ title: v.t, text: text }).catch(function () {}); return; }
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Links copied'); }, function () { toast(yt); });
+    // Only the YouTube link is shared, so the preview shows the YouTube video
+    const yt = 'https://www.youtube.com/watch?v=' + v.id;
+    if (navigator.share) { navigator.share({ title: v.t, text: v.t, url: yt }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(yt) : Promise.reject()).then(function () { toast('YouTube link copied'); }, function () { toast(yt); });
   }
 
   // ---------- cards ----------
@@ -2448,6 +2457,8 @@
     html += '<section class="vl-chipbar" aria-label="Topics"><div class="container"><div class="vl-chips">' +
       TOPICS.map(function (t) { return '<a class="vl-chip" href="' + url({ topic: t.k }) + '" style="--c1:' + t.c[0] + ';--c2:' + t.c[1] + '"><span aria-hidden="true">' + t.icon + '</span>' + esc(t.label) + '</a>'; }).join('') + '</div></div></section>';
 
+    const fl = favList();
+    if (fl.length) html += row('♥ Your favourites', 'Videos you saved', fl.slice(0, 12).map(function (v) { return card(v); }).join(''), url({ tab: 'favs' }), 'vl-s-favs');
     if (cont.length) html += row('Continue watching', 'Pick up where you left off', cont.map(function (v) { return card(v); }).join(''), '', 'vl-s-cont');
     html += row('Latest uploads', 'New talks from Soban Attari', latest.slice(0, 12).map(function (v) { return card(v); }).join(''), url({ tab: 'all' }), 'vl-s-latest');
     html += row('Explore by topic', 'What do you want to learn today?', TOPICS.map(topicTile).join(''), url({ tab: 'topics' }), 'vl-s-topics', 'vl-row-tiles');
@@ -2602,6 +2613,7 @@
         else if (r.tab === 'playlists') viewPlaylists();
         else if (r.tab === 'topics') viewTopics();
         else if (r.tab === 'clips') listView('Library', 'Short clips', 'Quick reminders, most under 6 minutes', ['#5ab0ff', '#4f5bd5'], ALL.filter(function (v) { return v.ch === 2; }), r);
+        else if (r.tab === 'favs') { listView('Library', '♥ Your favourites', 'Tap ♥ Favourite on any video to save it here', ['#5ab0ff', '#2557c7'], favList(), r, 'No favourites yet. Open a video and tap ♥ Favourite.'); if (!r.sort) { els.view.querySelector('[data-grid]').innerHTML = ''; mountGrid(favList()); } }
         else if (r.tab === 'all') listView('Library', 'All videos', 'Every talk, speech and clip in one place', DEFAULT_C, ALL, r);
         else viewHome();
         lastRouteKey = key;
@@ -2649,8 +2661,9 @@
     // Kept simple: short title and two buttons. No channel row, views/date or "more" box.
     els.info.innerHTML = '<h2 class="vl-w-t">' + esc(v.t) + '</h2>' +
       '<div class="vl-w-acts">' +
+        '<button type="button" class="vl-pill vl-fav" data-fav="' + id + '" aria-pressed="' + (isFav(id) ? 'true' : 'false') + '">' + ICON.heart + '<span>' + (isFav(id) ? 'Saved' : 'Favourite') + '</span></button>' +
+        (next ? '<button type="button" class="vl-pill" data-next>' + ICON.next + '<span>Next video</span></button>' : '') +
         '<button type="button" class="vl-pill" data-share="' + id + '">' + ICON.share + '<span>Share</span></button>' +
-        '<a class="vl-pill" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + ICON.yt + '<span>View on YouTube</span></a>' +
       '</div>';
 
     let side = '';
@@ -2773,6 +2786,8 @@
     else if (e.data === 0) {
       const d = player.yt.getDuration();
       hist[player.id] = [d, d, Date.now()]; store('vl-hist', hist);
+      const nx = BY_ID[watchCtx.next];
+      if (nx) { els.next.innerHTML = '<p class="vp-next-k">Up next</p><p class="vp-next-t">' + esc(nx.t) + '</p><button type="button" class="vl-btn vl-btn-play" data-next>' + ICON.next + 'Play next video</button>'; els.next.hidden = false; }
     }
   }
   function onError() { hidePoster(); els.next.innerHTML = '<p class="vp-next-err">This video can’t be played here. Please pick another video.</p>'; els.next.hidden = false; }
@@ -2800,6 +2815,8 @@
   // ---------- global clicks (save / share / shuffle / row arrows) ----------
   app.addEventListener('click', function (e) {
     const sh = e.target.closest('[data-share]'); if (sh) { share(BY_ID[sh.dataset.share]); return; }
+    const fv = e.target.closest('[data-fav]'); if (fv) { toggleFav(fv.dataset.fav); return; }
+    if (e.target.closest('[data-next]')) { playNext(); return; }
     const shuf = e.target.closest('[data-shuffle]');
     if (shuf) { const p = PL_BY_ID[shuf.dataset.shuffle]; go({ v: p.ids[Math.floor(Math.random() * p.ids.length)], list: p.id }); return; }
     const ar = e.target.closest('[data-scroll]');

@@ -7618,3 +7618,61 @@ body.ued-page:not(.vl-page)::before, body.ued-page:not(.vl-page)::after { displa
 .ued-page:not(.vl-page) .ued-rings span { background: conic-gradient(#2557c7 var(--p), #cfdcf0 0) !important; }
 .prj-page .event-type-cta-arrow, .prj-page .event-type-card:hover .event-type-cta-arrow { background: #2557c7 !important; color: #fff !important; }
 .ued-page:not(.vl-page) .ued-ticket-body p, .ued-page:not(.vl-page) .ued-hero-card p { font-weight: 500; }
+
+/* =========================================================
+   VIDEOS PAGE — SKY PAPER STYLE (matches Updates + Projects)
+   ========================================================= */
+body.vl-page { background: #e6eef8; }
+.vl-page { --vl-bg: #e6eef8; --vl-s1: #ffffff; --vl-s2: #dce8fb; --vl-s3: #c3d3ea; --vl-text: #14213d; --vl-dim: #3d4b66; --vl-mute: #5a6886; --vl-acc: #2557c7; --vl-line: rgba(20, 33, 61, 0.14); }
+.vp-next-k { flex-basis: 100%; margin: 0; font: 800 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--vl-acc); }
+.vp-next-t { flex: 1 1 220px; margin: 0; font-weight: 700; color: var(--vl-text); }
+.vl-fav[aria-pressed="true"] { color: #e11d48 !important; }
+.vl-fav[aria-pressed="true"] svg path { fill: #e11d48; stroke: #e11d48; }
+/* text + surfaces that were hard-coded for the old black page */
+.vl-page .vl-back, .vl-page .vl-home, .vl-page .vl-sug-i, .vl-page .vl-tabs a:hover, .vl-page .vl-chip, .vl-page .vl-bb-t, .vl-page .vl-btn, .vl-page .vl-pill,
+.vl-page .vl-h2, .vl-page .vl-see, .vl-page .vl-card, .vl-page .vl-pl, .vl-page .vl-sort select, .vl-page .vl-li, .vl-page .vl-phead-t, .vl-page .vl-w-t,
+.vl-page .vl-side-h, .vl-page .vl-queue-h a, .vl-page .vp-back, .vl-page .vp-next-err, .vl-page .vp-next-card, .vl-page .vl-clear:hover { color: #14213d; }
+.vl-page .vl-home .g { color: #b8890a; }
+.vl-page .vl-search input { color: #14213d; background: #ffffff; border: 2px solid #14213d; box-shadow: none; }
+.vl-page .vl-search input::placeholder { color: #5a6886; }
+.vl-page .vl-search:focus-within .vl-search-ico { color: #2557c7; }
+.vl-page .vl-s-go { color: #ffffff; background: #2557c7; border: 2px solid #14213d; }
+.vl-page .vl-suggest { background: #ffffff; border: 2px solid #14213d; box-shadow: 4px 4px 0 #14213d; }
+.vl-page .vl-tabs a { background: #ffffff; color: #3d4b66; border: 2px solid #14213d; box-shadow: 2px 2px 0 #14213d; }
+.vl-page .vl-tabs a[aria-current="page"] { background: #2557c7; color: #ffffff; }
+.vl-page .vl-chip { background: #ffffff !important; border: 2px solid #14213d !important; box-shadow: 2px 2px 0 #14213d; font-weight: 700; }
+.vl-page .vl-bb-img { border: 2px solid #14213d; box-shadow: 4px 4px 0 #14213d; }
+.vl-page .vl-bb-kick { color: #2557c7; }
+.vl-page .vl-bb-m { color: #3d4b66; }
+.vl-page .vl-bb-dots button { background: #c3d3ea; }
+.vl-page .vl-bb-dots button[aria-current="true"] { background: #2557c7; }
+.vl-page .vl-btn { border: 2px solid #14213d; background: #ffffff; box-shadow: 3px 3px 0 #14213d; }
+.vl-page .vl-btn-play, .vl-page .vl-btn-play:hover { background: #2557c7; color: #ffffff; }
+.vl-page .vl-btn:active, .vl-page .vl-pill:active { transform: translate(2px, 2px); box-shadow: none; }
+.vl-page .vl-pill { background: #ffffff; border: 2px solid #14213d; box-shadow: 2px 2px 0 #14213d; }
+.vl-page .vl-see { color: #2557c7; }
+.vl-page .vl-m, .vl-page .vl-li-m, .vl-page .vl-shelf-sub, .vl-page .vl-phead-s, .vl-page .vl-count { color: #3d4b66; }
+.vl-page .vl-thumb, .vl-page .vl-li-img, .vl-page .vl-pl-img { border: 2px solid #14213d; box-shadow: 3px 3px 0 #14213d; }
+.vl-page .vl-play { background: #2557c7; color: #ffffff; }
+.vl-page .vl-tile { background: #ffffff !important; border: 2px solid #14213d !important; box-shadow: 3px 3px 0 #14213d !important; color: #14213d !important; }
+.vl-page .vl-tile::before, .vl-page .vl-tile::after { opacity: .18; }
+.vl-page .vl-tile-t { color: #14213d !important; }
+.vl-page .vl-tile-n { color: #3d4b66 !important; }
+.vl-page .vl-more { background: #2557c7; color: #ffffff; border: 2px solid #14213d; box-shadow: 3px 3px 0 #14213d; }
+.vl-page .vl-more small { color: #ffffff; background: rgba(255, 255, 255, .18); }
+.vl-page .vl-sort select { background: #ffffff; border: 2px solid #14213d; }
+.vl-page .vl-li.is-current { background: #dce8fb; }
+.vl-page .vl-phead { background: transparent !important; }
+.vl-page .vl-phead-k { color: #2557c7; }
+.vl-page .vl-plhead::after { background: linear-gradient(0deg, #e6eef8 20%, rgba(230, 238, 248, .6)); }
+.vl-page .vl-plhead .vl-phead-t { color: #14213d; }
+.vl-page .vl-plhead-cover { border: 2px solid #14213d; }
+.vl-page .vp-wrap, .vl-page .vp-top { background: #e6eef8; }
+.vl-page .vp-next { background: #ffffff; border: 2px solid #14213d; box-shadow: 3px 3px 0 #14213d; }
+.vl-page .vl-toast { background: #14213d; color: #ffffff; }
+.vl-page .vl-toast button { color: #9cc0ff; }
+.vl-page .vl-arrow { background: #ffffff; color: #14213d; border: 2px solid #14213d; box-shadow: 2px 2px 0 #14213d; }
+@media (min-width: 900px) {
+  .vl-page .vl-bar { background: rgba(230, 238, 248, .94); box-shadow: 0 2px 0 #14213d; }
+  .vl-page .vl-bb-slide::after { background: linear-gradient(90deg, #e6eef8 30%, rgba(230, 238, 248, .75) 50%, rgba(230, 238, 248, 0) 75%); }
+}
