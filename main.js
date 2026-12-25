@@ -41,7 +41,7 @@
     { slug: 'arid-university-gujrat', short: 'Istiqbal-e-Ramadan Seminar', uni: 'Arid University Gujrat', title: 'Istiqbal-e-Ramadan Seminar at Arid University', text: 'Welcoming the holy month with professors and students.' },
     { slug: 'punjab-university', short: 'Seerah & Business Seminar', uni: 'Punjab University · Lahore', title: 'Seerah & Business Seminar, Milaad and Plantation Drive', text: 'Sessions across departments, from HCBF to Space Science.' }
   ];
-  // Home "Recent Session Recaps": latest first, then the clearest photos (LUMS, FAST, COMSATS, UCP, IUB and UoG stay on the Sessions page only)
+  // Home "Session Highlights": latest first, then the clearest photos (LUMS, FAST, COMSATS, UCP, IUB and UoG stay on the Sessions page only)
   const HOME_RAIL = [
     { slug: 'youth-talks-karachi', mono: 'YT', uni: 'Youth Talks · Karachi', title: '800+ students and professionals' },
     { slug: 'bahria-university-karachi', img: '/brand_assets/sessions/bahria-university-karachi-2-opt.webp', logo: 'BAHRIA_logo-opt.webp', uni: 'Bahria University · Karachi', title: 'Seerah Conference: Confusion to Clarity' },

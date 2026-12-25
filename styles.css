@@ -8516,3 +8516,11 @@ html body #social-platforms .social-grid .social-card.total .social-card-name { 
   html body #social-platforms .social-grid .social-card.total::after { right: 30px; width: 118px; height: 76px; }
   html body #social-platforms .social-grid .social-card.total .social-card-count { font-size: clamp(44px, 6vw, 88px) !important; }
 }
+
+/* ── HOME Session Highlights: "Explore All Sessions" — black pill with a gold arrow circle (matches the Meet Soban Attari button) ── */
+html body .recap-all .recap-all-btn { display: inline-flex; align-items: center; gap: 16px; min-height: 58px; padding: 8px 8px 8px 28px; border: 0; border-radius: 999px; background: #111111; color: #ffffff; font-size: 13px; letter-spacing: 1.8px; box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.6); transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+html body .recap-all .recap-all-btn::after { content: "\2192"; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #F5C518; color: #111111; font-size: 18px; transition: transform .2s ease; }
+html body .recap-all .recap-all-btn:hover { opacity: 1; transform: translateY(-2px); background: #000000; color: #ffffff; box-shadow: 0 20px 34px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(245, 197, 24, 0.45); }
+html body .recap-all .recap-all-btn:hover::after { transform: translateX(3px); }
+html body .recap-all .recap-all-btn:active { transform: translateY(0); }
+html body .recap-all .recap-all-btn:focus-visible { outline: 2px solid #F5C518; outline-offset: 3px; }
