@@ -37,31 +37,25 @@
     { slug: 'youth-talks-karachi', short: '800+ students and professionals', uni: 'Youth Talks · Karachi', title: 'Youth Talks Karachi with 800+ Students and Professionals', text: 'A full hall at Sadabahar Banquet for an evening on motivation, career and character.' },
     { slug: 'salim-habib-university', short: 'Noor-e-Risalat special session', uni: 'Salim Habib University · Karachi', title: 'Noor-e-Risalat Session at Salim Habib University', text: 'A special guest session in Auditorium A.' },
     { slug: 'uet-lahore', short: 'Seerat Seminar & Ilm-o-Iftar', uni: 'UET Lahore', title: 'Seerat Seminar and Ilm-o-Iftar at UET Lahore', text: 'A packed main auditorium of professors and students.' },
-    { slug: 'bahria-university-karachi', short: 'Seerah Conference: Confusion to Clarity', uni: 'Bahria University Karachi', title: 'International Seerah Conference and “Confusion to Clarity”', text: 'Finding your purpose in life, with future doctors and faculty.' },
+    { slug: 'bahria-university-karachi', img: '/brand_assets/sessions/bahria-university-karachi-2-opt.webp', short: 'Seerah Conference: Confusion to Clarity', uni: 'Bahria University Karachi', title: 'International Seerah Conference and “Confusion to Clarity”', text: 'Finding your purpose in life, with future doctors and faculty.' },
     { slug: 'arid-university-gujrat', short: 'Istiqbal-e-Ramadan Seminar', uni: 'Arid University Gujrat', title: 'Istiqbal-e-Ramadan Seminar at Arid University', text: 'Welcoming the holy month with professors and students.' },
     { slug: 'punjab-university', short: 'Seerah & Business Seminar', uni: 'Punjab University · Lahore', title: 'Seerah & Business Seminar, Milaad and Plantation Drive', text: 'Sessions across departments, from HCBF to Space Science.' }
   ];
-  // Home "Recent Session Recaps": famous universities first, with companies mixed in
+  // Home "Recent Session Recaps": latest first, then the clearest photos (LUMS, FAST, COMSATS, UCP, IUB and UoG stay on the Sessions page only)
   const HOME_RAIL = [
-    { slug: 'lums', logo: 'LUMS_logo.png', uni: 'LUMS · Lahore', title: 'Mehfil-e-Milaad & Seerat Seminar' },
-    { slug: 'uet-lahore', logo: 'UET_logo-opt.webp', uni: 'UET Lahore · Lahore', title: 'Seerat Seminar & Ilm-o-Iftar' },
-    { slug: 'punjab-university', logo: 'PU_logo-opt.webp', uni: 'Punjab University · Lahore', title: 'Seerah & Business Seminar' },
-    { href: '/events/suzuki-seerat-conference-nov-2026/', img: '/brand_assets/suzuki-seerat-conference-card.webp', logo: 'SUZUKI_logo-opt.webp', uni: 'Suzuki Motors · Karachi', title: 'Seerat Conference' },
-    { slug: 'comsats-lahore', logo: 'COMSATS_logo.jpg', uni: 'COMSATS Lahore · Lahore', title: 'Istiqbal-e-Ramadan & Seerat Seminar' },
-    { slug: 'fast-lahore', logo: 'FAST_logo-opt.webp', uni: 'FAST-NUCES · Lahore', title: 'Milaad & Professional Ethics' },
     { slug: 'youth-talks-karachi', mono: 'YT', uni: 'Youth Talks · Karachi', title: '800+ students and professionals' },
-    { slug: 'kemu', logo: 'KEMU_logo-opt.webp', uni: 'King Edward Medical University · Lahore', title: 'Seerat-un-Nabi Conference' },
-    { slug: 'bahria-university-karachi', logo: 'BAHRIA_logo-opt.webp', uni: 'Bahria University · Karachi', title: 'Seerah Conference: Confusion to Clarity' },
-    { slug: 'ucp', logo: 'UCP_logo-opt.webp', uni: 'UCP Lahore · Lahore', title: 'Istiqbal-e-Ramadan & a Session on Hope' },
-    { slug: 'islamia-university-bahawalpur', logo: 'IUB_logo-opt.webp', uni: 'Islamia University · Bahawalpur', title: 'Talk on Islamic Finance' },
-    { slug: 'university-of-gujrat', logo: 'UOG_logo-opt.webp', uni: 'University of Gujrat · Gujrat', title: 'Islam & Science Seminar' },
-    { slug: 'university-of-education', logo: 'UE_logo-opt.webp', uni: 'University of Education · Lahore', title: 'Time Management Seminar' },
-    { slug: 'lahore-garrison-university', logo: 'LGU_logo.jpeg', uni: 'Lahore Garrison University · Lahore', title: 'Milaad & How to Stop Overthinking' },
-    { slug: 'university-of-south-asia', logo: 'USA_logo-opt.webp', uni: 'University of South Asia · Lahore', title: 'Student Training Session' },
     { slug: 'salim-habib-university', logo: 'SHU_logo-opt.webp', uni: 'Salim Habib University · Karachi', title: 'Noor-e-Risalat Session' },
+    { href: '/events/suzuki-seerat-conference-nov-2026/', img: '/brand_assets/suzuki-seerat-conference-card.webp', logo: 'SUZUKI_logo-opt.webp', uni: 'Suzuki Motors · Karachi', title: 'Seerat Conference' },
+    { slug: 'uet-lahore', logo: 'UET_logo-opt.webp', uni: 'UET Lahore · Lahore', title: 'Seerat Seminar & Ilm-o-Iftar' },
+    { slug: 'lahore-garrison-university', logo: 'LGU_logo.jpeg', uni: 'Lahore Garrison University · Lahore', title: 'Milaad & How to Stop Overthinking' },
+    { slug: 'university-of-education', logo: 'UE_logo-opt.webp', uni: 'University of Education · Lahore', title: 'Time Management Seminar' },
+    { slug: 'bahria-university-karachi', img: '/brand_assets/sessions/bahria-university-karachi-2-opt.webp', logo: 'BAHRIA_logo-opt.webp', uni: 'Bahria University · Karachi', title: 'Seerah Conference: Confusion to Clarity' },
+    { slug: 'punjab-university', logo: 'PU_logo-opt.webp', uni: 'Punjab University · Lahore', title: 'Seerah & Business Seminar' },
+    { slug: 'kemu', logo: 'KEMU_logo-opt.webp', uni: 'King Edward Medical University · Lahore', title: 'Seerat-un-Nabi Conference' },
+    { slug: 'university-of-south-asia', logo: 'USA_logo-opt.webp', uni: 'University of South Asia · Lahore', title: 'Student Training Session' },
+    { slug: 'punjab-university-of-technology-mandi-bahauddin', mono: 'PUT', uni: 'PUT Mandi Bahauddin · Mandi Bahauddin', title: 'Mehfil-e-Milaad' },
     { slug: 'ucp-gujrat', logo: 'UCP_logo-opt.webp', uni: 'UCP Gujrat · Gujrat', title: 'Youth Development Session' },
-    { slug: 'arid-university-gujrat', mono: 'AU', uni: 'Arid University · Gujrat', title: 'Istiqbal-e-Ramadan Seminar' },
-    { slug: 'punjab-university-of-technology-mandi-bahauddin', mono: 'PUT', uni: 'PUT Mandi Bahauddin · Mandi Bahauddin', title: 'Mehfil-e-Milaad' }
+    { slug: 'arid-university-gujrat', mono: 'AU', uni: 'Arid University · Gujrat', title: 'Istiqbal-e-Ramadan Seminar' }
   ];
   (function renderHomeRecaps() {
     const rail = document.getElementById('home-recaps');
@@ -455,7 +449,7 @@
     if (recent.length) {
       document.getElementById('ue-recent-list').innerHTML = recent.map(function (r) {
         return '<li><a class="ue-recent-item" href="/blog/' + esc(r.slug) + '/">' +
-          '<img src="/brand_assets/sessions/' + esc(r.slug) + '-1-opt.webp" alt="Soban Attari at ' + esc(r.uni) + '" loading="lazy" width="600" height="450" />' +
+          '<img src="' + esc(r.img || '/brand_assets/sessions/' + r.slug + '-1-opt.webp') + '" alt="Soban Attari at ' + esc(r.uni) + '" loading="lazy" width="600" height="450" />' +
           '<span class="ue-recent-uni">' + esc(r.uni) + '</span>' +
           '<span class="ue-recent-title">' + esc(r.title) + '</span></a></li>';
       }).join('');
