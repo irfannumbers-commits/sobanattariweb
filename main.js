@@ -3164,3 +3164,48 @@
   });
 })();
 
+// Projects page: cards rise in as they scroll into view, then tilt in 3D
+// toward the finger or mouse with a soft glare (styles in styles.css).
+(function () {
+  if (!document.body.classList.contains('prj-page')) return;
+  const cards = Array.prototype.slice.call(document.querySelectorAll('.event-type-grid .event-type-card'));
+  if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cols = window.innerWidth < 760 ? 1 : window.innerWidth < 1100 ? 2 : 3;
+  cards.forEach(function (c, i) { c.style.setProperty('--i', i % cols); c.classList.add('pc-anim'); });
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      const c = e.target;
+      c.classList.add('pc-in');
+      io.unobserve(c);
+      setTimeout(function () { c.classList.add('pc-done'); }, 1000);
+    });
+  }, { threshold: 0.12 });
+  cards.forEach(function (c) { io.observe(c); });
+  cards.forEach(function (c) {
+    let raf = 0;
+    function move(ev) {
+      const r = c.getBoundingClientRect();
+      const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        c.style.setProperty('--ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
+        c.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg');
+        c.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        c.style.setProperty('--sh', '1');
+      });
+    }
+    function reset() {
+      cancelAnimationFrame(raf);
+      c.style.setProperty('--rx', '0deg');
+      c.style.setProperty('--ry', '0deg');
+      c.style.setProperty('--sh', '0');
+    }
+    c.addEventListener('pointermove', move);
+    c.addEventListener('pointerdown', move);
+    c.addEventListener('pointerleave', reset);
+    c.addEventListener('pointerup', reset);
+    c.addEventListener('pointercancel', reset);
+  });
+})();
