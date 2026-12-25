@@ -8381,3 +8381,75 @@ body.lv-open { overflow: hidden; }
   html body #what-we-offer .offer-card h3 { grid-area: title; align-self: center; max-width: none; margin: 0; font-size: 19px; line-height: 1.2; }
   html body #what-we-offer .offer-card p { grid-area: desc; margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--text-body); }
 }
+
+/* ── HOME Quote + Stats + Meet Soban Attari: "Midnight Gold" (same text and structure; photo shown whole, uncropped) ── */
+/* Quote: big outlined gold quote mark, left-aligned text, highlighted key words */
+html body #quote-strip { padding: 46px 0 26px; border: 0; background: #ffffff; }
+html body #quote-strip .container { position: relative; max-width: 900px; }
+html body #quote-strip .container::before { content: "\201C"; position: absolute; left: 14px; top: -30px; font: italic 700 170px/1 'Playfair Display', Georgia, serif; color: transparent; -webkit-text-stroke: 1.5px #F5C518; opacity: .7; pointer-events: none; }
+html body #quote-strip .quote-text { position: relative; max-width: none; margin: 0; padding-top: 58px; text-align: left; font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.42; letter-spacing: -0.01em; color: #111111; }
+html body #quote-strip .quote-text em { font-style: normal; color: #111111; background: linear-gradient(transparent 64%, rgba(245, 197, 24, 0.55) 64%); }
+html body #quote-strip .quote-author { display: flex; align-items: center; gap: 10px; margin-top: 16px; text-align: left; font-size: 11px; letter-spacing: 2.5px; color: #777777; }
+html body #quote-strip .quote-author::before { content: ""; width: 30px; height: 2px; flex: none; background: #F5C518; }
+
+/* Stats: one black panel with gold numbers and small gold icons */
+html body #stats { padding: 6px 0 30px; border: 0; background: #ffffff; overflow: visible; }
+html body #stats::before { content: none; }
+html body #stats .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; border-radius: 28px; background: #0e0e0e radial-gradient(120% 80% at 100% 0%, rgba(245, 197, 24, 0.18), transparent 60%); box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.7); }
+html body #stats .stat-item { padding: 18px 10px; border: 0; border-bottom: 1px solid #222222; text-align: center; }
+html body #stats .stat-item:nth-child(odd) { border-right: 1px solid #2a2a2a; }
+html body #stats .stat-item:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+html body #stats .stat-item:hover { background: rgba(245, 197, 24, 0.05); }
+html body #stats .stat-item::before { content: ""; display: block; width: 30px; height: 30px; margin: 0 auto 8px; border-radius: 50%; background: rgba(245, 197, 24, 0.12) center / 16px 16px no-repeat; }
+html body #stats .stat-item:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5C518' stroke-width='2' stroke-linecap='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3'/%3E%3C/svg%3E"); }
+html body #stats .stat-item:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5C518' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'/%3E%3C/svg%3E"); }
+html body #stats .stat-item:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5C518' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18'/%3E%3C/svg%3E"); }
+html body #stats .stat-item:nth-child(4)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5C518' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z'/%3E%3C/svg%3E"); }
+html body #stats .stat-item:nth-child(5)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5C518' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='4'/%3E%3Cpath d='M10 9l5 3-5 3z'/%3E%3C/svg%3E"); }
+html body #stats .stat-number { margin-bottom: 7px; font-size: clamp(28px, 8vw, 34px); font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; background: none; -webkit-text-fill-color: #F5C518; color: #F5C518; }
+html body #stats .stat-label { font-size: 10px; letter-spacing: 1.6px; color: #a9a9a9; }
+@media (max-width: 640px) { html body #stats .container { padding-left: 14px; padding-right: 14px; } }
+@media (min-width: 641px) {
+  html body #stats { padding: 10px 0 60px; }
+  html body #stats .stats-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 14px 10px; }
+  html body #stats .stat-item, html body #stats .stat-item:nth-child(odd), html body #stats .stat-item:last-child { grid-column: auto; padding: 18px 8px; border: 0; }
+  html body #stats .stat-item + .stat-item { border-left: 1px solid #2a2a2a; }
+  html body #stats .stat-number { font-size: clamp(26px, 3.2vw, 44px); }
+  html body #stats .stat-label { font-size: 10.5px; }
+}
+@media (min-width: 769px) {
+  html body #quote-strip { padding: 100px 0 40px; }
+  html body #quote-strip .container::before { left: 0; top: -46px; font-size: 220px; }
+  html body #quote-strip .quote-text { padding: 0 0 0 120px; font-size: 34px; }
+  html body #quote-strip .quote-author { padding-left: 120px; }
+}
+
+/* Meet Soban Attari: whole photo (no crop) with a black badge, black role chips, black quote card, black button */
+html body #about { padding: 16px 0 50px; }
+html body #about .about-image-wrap { margin-left: 0; }
+html body #about .about-image-wrap::before { content: none; display: none; }
+html body #about .about-image-wrap > img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 0; border-radius: 24px; box-shadow: 0 28px 50px -28px rgba(0, 0, 0, 0.6); }
+html body #about .about-badge { left: auto; right: 14px; bottom: -20px; max-width: calc(100% - 28px); padding: 10px 16px 10px 12px; gap: 10px; border: 0; border-radius: 18px; background: #111111; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 3px #ffffff, 0 16px 30px -12px rgba(0, 0, 0, 0.55); }
+html body #about .about-badge .num { font-size: 24px; color: #F5C518; }
+html body #about .about-badge .lbl { color: #bbbbbb; }
+html body #about .about-image-wrap .about-badge .about-badge-ic { width: 36px; height: 36px; }
+html body #about .about-roles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; margin: 0 0 20px !important; }
+html body #about .about-role { min-height: 42px; gap: 7px; padding: 6px 9px !important; background: #111111 !important; border: 0 !important; border-radius: 12px !important; font: 600 12.5px/1.2 var(--font-body) !important; color: #ffffff !important; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease !important; }
+html body #about .about-role:hover { transform: translateY(-2px) !important; background: #1f1f1f !important; box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.55), 0 10px 18px -10px rgba(0, 0, 0, 0.6) !important; }
+html body #about .about-role img { width: 22px !important; height: 22px !important; padding: 2px; background: #ffffff; border-radius: 6px !important; }
+html body #about .about-text .about-pullquote { position: relative !important; margin: 20px 0 24px !important; padding: 20px 18px 18px 52px !important; border: 0 !important; border-radius: 20px !important; background: #111111 !important; }
+html body #about .about-text .about-pullquote::before { content: "\201C" !important; display: block !important; position: absolute; left: 14px; top: 8px; font: italic 700 52px/1 'Playfair Display', Georgia, serif; color: #F5C518; }
+html body #about .about-text .about-pullquote p { font-size: 16px !important; color: #eeeeee !important; }
+html body #about .about-text .btn-primary { min-height: 54px; gap: 14px; padding: 7px 7px 7px 24px; border-radius: 999px !important; background: #111111; color: #ffffff; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.6); transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+html body #about .about-text .btn-primary::after { content: "\2192"; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #F5C518; color: #111111; font-size: 18px; transition: transform .2s ease; }
+html body #about .about-text .btn-primary:hover { opacity: 1; filter: none; transform: translateY(-2px); background: #000000; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(245, 197, 24, 0.45); }
+html body #about .about-text .btn-primary:hover::after { transform: translateX(3px); }
+html body #about .about-text .btn-primary:active { transform: translateY(0); }
+html body #about .about-text .btn-primary:focus-visible { outline: 2px solid #F5C518; outline-offset: 3px; }
+@media (max-width: 768px) { html body #about .about-grid { gap: 40px; } }
+@media (max-width: 350px) { html body #about .about-roles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (min-width: 769px) {
+  html body #about { padding: 10px 0 100px; }
+  html body #about .about-grid { gap: 64px; }
+  html body #about .about-text .about-pullquote p { font-size: 17px !important; }
+}
