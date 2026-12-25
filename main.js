@@ -41,17 +41,42 @@
     { slug: 'arid-university-gujrat', short: 'Istiqbal-e-Ramadan Seminar', uni: 'Arid University Gujrat', title: 'Istiqbal-e-Ramadan Seminar at Arid University', text: 'Welcoming the holy month with professors and students.' },
     { slug: 'punjab-university', short: 'Seerah & Business Seminar', uni: 'Punjab University · Lahore', title: 'Seerah & Business Seminar, Milaad and Plantation Drive', text: 'Sessions across departments, from HCBF to Space Science.' }
   ];
+  // Home "Recent Session Recaps": famous universities first, with companies mixed in
+  const HOME_RAIL = [
+    { slug: 'lums', logo: 'LUMS_logo.png', uni: 'LUMS · Lahore', title: 'Mehfil-e-Milaad & Seerat Seminar' },
+    { slug: 'uet-lahore', logo: 'UET_logo-opt.webp', uni: 'UET Lahore · Lahore', title: 'Seerat Seminar & Ilm-o-Iftar' },
+    { slug: 'punjab-university', logo: 'PU_logo-opt.webp', uni: 'Punjab University · Lahore', title: 'Seerah & Business Seminar' },
+    { href: '/events/suzuki-seerat-conference-nov-2026/', img: '/brand_assets/suzuki-seerat-conference-card.webp', logo: 'SUZUKI_logo-opt.webp', uni: 'Suzuki Motors · Karachi', title: 'Seerat Conference' },
+    { slug: 'comsats-lahore', logo: 'COMSATS_logo.jpg', uni: 'COMSATS Lahore · Lahore', title: 'Istiqbal-e-Ramadan & Seerat Seminar' },
+    { slug: 'fast-lahore', logo: 'FAST_logo-opt.webp', uni: 'FAST-NUCES · Lahore', title: 'Milaad & Professional Ethics' },
+    { slug: 'youth-talks-karachi', mono: 'YT', uni: 'Youth Talks · Karachi', title: '800+ students and professionals' },
+    { slug: 'kemu', logo: 'KEMU_logo-opt.webp', uni: 'King Edward Medical University · Lahore', title: 'Seerat-un-Nabi Conference' },
+    { slug: 'bahria-university-karachi', logo: 'BAHRIA_logo-opt.webp', uni: 'Bahria University · Karachi', title: 'Seerah Conference: Confusion to Clarity' },
+    { slug: 'ucp', logo: 'UCP_logo-opt.webp', uni: 'UCP Lahore · Lahore', title: 'Istiqbal-e-Ramadan & a Session on Hope' },
+    { slug: 'islamia-university-bahawalpur', logo: 'IUB_logo-opt.webp', uni: 'Islamia University · Bahawalpur', title: 'Talk on Islamic Finance' },
+    { slug: 'university-of-gujrat', logo: 'UOG_logo-opt.webp', uni: 'University of Gujrat · Gujrat', title: 'Islam & Science Seminar' },
+    { slug: 'university-of-education', logo: 'UE_logo-opt.webp', uni: 'University of Education · Lahore', title: 'Time Management Seminar' },
+    { slug: 'lahore-garrison-university', logo: 'LGU_logo.jpeg', uni: 'Lahore Garrison University · Lahore', title: 'Milaad & How to Stop Overthinking' },
+    { slug: 'university-of-south-asia', logo: 'USA_logo-opt.webp', uni: 'University of South Asia · Lahore', title: 'Student Training Session' },
+    { slug: 'salim-habib-university', logo: 'SHU_logo-opt.webp', uni: 'Salim Habib University · Karachi', title: 'Noor-e-Risalat Session' },
+    { slug: 'ucp-gujrat', logo: 'UCP_logo-opt.webp', uni: 'UCP Gujrat · Gujrat', title: 'Youth Development Session' },
+    { slug: 'arid-university-gujrat', mono: 'AU', uni: 'Arid University · Gujrat', title: 'Istiqbal-e-Ramadan Seminar' },
+    { slug: 'punjab-university-of-technology-mandi-bahauddin', mono: 'PUT', uni: 'PUT Mandi Bahauddin · Mandi Bahauddin', title: 'Mehfil-e-Milaad' }
+  ];
   (function renderHomeRecaps() {
     const rail = document.getElementById('home-recaps');
     if (!rail) return;
-    // Small cards: photo with a short glass caption; the row slides by itself (autoRail below)
+    // Cards: photo, the host's logo, name and topic; the row slides by itself (autoRail below)
     rail.classList.add('auto-rail');
-    rail.innerHTML = '<div class="auto-track">' + HOME_RECAPS.map(function (r) {
-      const img = '/brand_assets/sessions/' + r.slug + '-1-opt.webp';
-      return '<a class="recap-card" role="listitem" href="/blog/' + r.slug + '/">' +
+    rail.innerHTML = '<div class="auto-track">' + HOME_RAIL.map(function (r) {
+      const img = r.img || '/brand_assets/sessions/' + r.slug + '-1-opt.webp';
+      const logo = r.logo
+        ? '<span class="rc-logo"><img src="/brand_assets/' + r.logo + '" alt="" width="40" height="40" loading="lazy" draggable="false" /></span>'
+        : '<span class="rc-logo is-mono" aria-hidden="true">' + r.mono + '</span>';
+      return '<a class="recap-card" role="listitem" href="' + (r.href || '/blog/' + r.slug + '/') + '">' +
         '<span class="recap-media"><img src="' + img + '" alt="Soban Attari at ' + r.uni + '" loading="lazy" draggable="false" /></span>' +
-        '<span class="recap-body"><span class="recap-uni">' + r.uni + '</span>' +
-        '<span class="recap-title">' + (r.short || r.title) + '</span></span></a>';
+        '<span class="recap-body">' + logo + '<span class="recap-uni">' + r.uni + '</span>' +
+        '<span class="recap-title">' + r.title + '</span></span></a>';
     }).join('') + '</div>';
   })();
 
