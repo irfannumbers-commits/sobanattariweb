@@ -8427,7 +8427,7 @@ html body #stats .stat-label { max-width: 16ch; text-align: right; font-size: 10
   html body #quote-strip .quote-author { padding-left: 120px; }
 }
 
-/* Meet Soban Attari: the whole portrait (head, beard and both shoulders, his outstretched arm fading out at the right),
+/* Meet Soban Attari: the whole portrait (head, beard and both shoulders, his outstretched arm cut off at the picture's right edge),
    cut out from its background, in front of his name ("SOBAN" in huge soft-gold letters, the head covering the middle
    of the word), fading into the page at the bottom; on phones the picture runs to the screen edges,
    with a "laurel" badge: gold leaves either side of the number on a black card; role list, black quote card, black button */
@@ -8435,15 +8435,15 @@ html body #about { padding: 16px 0 50px; }
 html body #about .about-image-wrap { position: relative; width: 100%; max-width: 520px; margin: 8px auto 0; padding: 0; aspect-ratio: 4 / 3.5; background: none; border-radius: 0; transform: none; box-shadow: none; container-type: inline-size; isolation: isolate; }
 html body #about .about-image-wrap::before { content: "SOBAN"; content: "SOBAN" / ""; display: block; position: absolute; z-index: 0; inset: 0 0 auto; width: auto; height: auto; border-radius: 0; background: none !important; box-shadow: none; transform: none; text-align: center; white-space: nowrap; font: 700 33cqi/0.8 var(--font-display); letter-spacing: -0.04em; color: #f3e2a0; pointer-events: none; }
 html body #about .about-image-wrap::after { content: none; display: none; }
-html body #about .about-image-wrap > img { position: absolute; z-index: 1; left: 0; bottom: 0; width: 100%; height: auto; aspect-ratio: 1400 / 1064; object-fit: contain; object-position: 50% 100%; border: 0; border-radius: 0; box-shadow: none; -webkit-mask: linear-gradient(180deg, #000 86%, transparent); mask: linear-gradient(180deg, #000 86%, transparent); }
+html body #about .about-image-wrap > img { position: absolute; z-index: 1; left: 0; bottom: 0; width: 100%; height: auto; aspect-ratio: 1130 / 1064; object-fit: contain; object-position: 50% 100%; border: 0; border-radius: 0; box-shadow: none; -webkit-mask: linear-gradient(180deg, #000 86%, transparent); mask: linear-gradient(180deg, #000 86%, transparent); }
 @media (max-width: 560px) {
-  html body #about .about-image-wrap { aspect-ratio: 4 / 3.75; }
+  html body #about .about-image-wrap { aspect-ratio: 1 / 1.16; }
   html body #about .about-image-wrap > img { left: -16px; width: calc(100% + 32px); max-width: none; }
 }
-/* wider screens: the picture is a little wider than its column, so the shoulders and the fading arm reach past its edges */
+/* wider screens: the left shoulder reaches a little past the column; the arm's cut lines up with the column's right edge */
 @media (min-width: 561px) {
-  html body #about .about-image-wrap { aspect-ratio: 1 / 1; }
-  html body #about .about-image-wrap > img { left: -8%; width: 116%; max-width: none; }
+  html body #about .about-image-wrap { aspect-ratio: 1 / 1.17; }
+  html body #about .about-image-wrap > img { left: -10%; width: 110%; max-width: none; }
 }
 html body #about .about-badge { z-index: 4; left: 50%; right: auto; top: auto; bottom: -28px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 10px 14px; gap: 6px; border: 0; border-radius: 20px; background: #111111; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; box-shadow: 0 0 0 3px #ffffff, 0 18px 30px -12px rgba(0, 0, 0, 0.55); }
 html body #about .about-badge::before,
