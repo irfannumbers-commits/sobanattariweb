@@ -3555,7 +3555,8 @@ function ytLive() {
   });
 })();
 
-// ---- Home Books: cinematic entrance. The stage lights come up, the book swings in and a light sweeps its cover. ----
+// ---- Home Books: a light entrance. The stage lights come up and the book turns gently into place the moment it
+//      comes into view, and a light sweeps its cover. A tap or click on the cover opens the book's page. ----
 (function booksCinema() {
   const sec = document.getElementById('books');
   if (!sec) return;
@@ -3565,12 +3566,18 @@ function ytLive() {
     shine.className = 'hbk-shine'; shine.setAttribute('aria-hidden', 'true');
     book.appendChild(shine);
   }
+  const more = sec.querySelector('.hbk-more');
+  if (book && more) {
+    book.classList.add('hbk-tap');
+    book.addEventListener('click', function () { location.href = more.href; });
+  }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   sec.classList.add('bk-cine');
+  // starts as soon as the top of the book comes up into the screen
   const io = new IntersectionObserver(function (entries) {
     if (!entries[entries.length - 1].isIntersecting) return;
     sec.classList.add('bk-lit'); io.disconnect();
-  }, { threshold: 0.35 });
+  }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
   io.observe(sec.querySelector('.hbk-book-wrap') || sec);
 })();
 
