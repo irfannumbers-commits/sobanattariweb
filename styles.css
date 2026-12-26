@@ -8631,48 +8631,45 @@ html body #books .hbk-next { white-space: nowrap; }
   html body #books .hbk-next::before, html body #books .hbk-next::after { width: 28px; }
 }
 
-/* ── HOME: loading screen, once per visit. The name shows on a dark stage and a fine gold line under it fills from left
-      to right while the hero video and the top of the page load (main.js moves it with the real loading: at least about
-      2s, at most about 6s). Then html.film-go: an edge of light sweeps the same way and the page is there, its video
-      gliding forward and the hero text rising. ── */
+/* ── HOME: loading screen, once per visit. Two dark halves meet between the two words of the name, cut on a slight
+      slant. Above the name "Official Website", under it the three roles, and a fine line with a 0–100% count that
+      main.js fills with the real loading (at least about 2s, at most about 6s). Then html.film-go: a gold seam draws
+      along the cut and the two halves part, and the page is there, its video gliding forward and the hero text rising.
+      Each half is a full-screen layer cut to its side, so the text is split exactly at the seam. ── */
 .film-intro { display: none; }
-html.film .film-intro { --m: min(1vw, 0.62vh); display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; animation: filmGone 0.01s linear 15s forwards; }
+html.film .film-intro { --m: min(1vw, 0.8vh); display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; container-type: size; animation: filmGone 0.01s linear 15s forwards; }
 @keyframes filmGone { to { visibility: hidden; } }
-/* the dark panel sweeps away to the right while what is on it stays in place, so the page appears from left to right */
-html.film .film-pan { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse 70% 55% at 50% 48%, #17120a, #0b0907 70%); }
-html.film .film-pan::before { content: ""; position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; width: 2px; background: #F5C518; box-shadow: 0 0 18px 3px rgba(245, 197, 24, 0.55); opacity: 0; }
-html.film .film-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--m) * 3.4); }
-html.film.film-go .film-pan { animation: filmSweep 1.05s cubic-bezier(.77, 0, .18, 1) forwards; }
-html.film.film-go .film-pan::before { animation: filmEdge 0.25s ease forwards; }
-html.film.film-go .film-in { animation: filmStay 1.05s cubic-bezier(.77, 0, .18, 1) forwards; }
-@keyframes filmSweep { to { transform: translateX(100%); } }
-@keyframes filmStay { to { transform: translateX(-100%); } }
-@keyframes filmEdge { to { opacity: 1; } }
-
-/* the name, letter by letter */
-html.film .film-mark { white-space: nowrap; padding-left: 0.26em; font-family: var(--font-display); font-weight: 700; font-size: calc(var(--m) * 6); line-height: 1; letter-spacing: 0.26em; color: #f4efe4; }
-html.film .film-word { display: inline-block; }
-html.film .film-word i { display: inline-block; font-style: normal; animation: filmLetter 0.9s cubic-bezier(.16, 1, .3, 1) backwards; }
-html.film .film-word-gold i { color: #F5C518; }
-@keyframes filmLetter { from { opacity: 0; transform: translateY(0.3em); } }
-html.film .film-word i:nth-child(1) { animation-delay: 0.25s; }
-html.film .film-word i:nth-child(2) { animation-delay: 0.31s; }
-html.film .film-word i:nth-child(3) { animation-delay: 0.37s; }
-html.film .film-word i:nth-child(4) { animation-delay: 0.43s; }
-html.film .film-word i:nth-child(5) { animation-delay: 0.49s; }
-html.film .film-word-gold i:nth-child(1) { animation-delay: 0.58s; }
-html.film .film-word-gold i:nth-child(2) { animation-delay: 0.64s; }
-html.film .film-word-gold i:nth-child(3) { animation-delay: 0.70s; }
-html.film .film-word-gold i:nth-child(4) { animation-delay: 0.76s; }
-html.film .film-word-gold i:nth-child(5) { animation-delay: 0.82s; }
-html.film .film-word-gold i:nth-child(6) { animation-delay: 0.88s; }
-
-/* the loading line: main.js fills it (scaleX) and carries the bright point at its tip along with it */
-html.film .film-track { position: relative; width: calc(var(--m) * 58); height: max(2px, calc(var(--m) * 0.55)); border-radius: 99px; background: rgba(245, 197, 24, 0.24); animation: filmFadeIn 0.6s ease 0.2s backwards; }
-html.film .film-fill { position: absolute; inset: 0; border-radius: 99px; background: linear-gradient(90deg, rgba(245, 197, 24, 0.5), #F5C518 55%, #fff3c4); box-shadow: 0 0 8px rgba(255, 214, 80, 0.95), 0 0 24px rgba(245, 197, 24, 0.55); transform-origin: 0 50%; transform: scaleX(0); }
-html.film .film-run { position: absolute; inset: 0; transform: translateX(-100%); }
-html.film .film-tip { position: absolute; right: calc(var(--m) * -1); top: calc(50% - var(--m) * 1); width: calc(var(--m) * 2); height: calc(var(--m) * 2); background: #fff6cf; transform: rotate(45deg); box-shadow: 0 0 calc(var(--m) * 1.2) calc(var(--m) * 0.3) rgba(255, 226, 120, 0.95), 0 0 calc(var(--m) * 4) calc(var(--m) * 1) rgba(245, 197, 24, 0.7); }
-html.film .film-sub { font-family: var(--font-body); font-size: calc(var(--m) * 2.5); font-weight: 600; line-height: 1; letter-spacing: 0.42em; padding-left: 0.42em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); animation: filmFadeIn 0.9s ease 0.9s backwards; }
+html.film .film-half { position: absolute; inset: 0; background: #0b0b0b; }
+html.film .film-half-a { clip-path: polygon(0 0, 54% 0, 46% 100%, 0 100%); }
+html.film .film-half-b { clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%); background: #1a1a1a; }
+html.film.film-go .film-half-a { animation: filmPartA 0.95s cubic-bezier(.77, 0, .18, 1) 0.3s forwards; }
+html.film.film-go .film-half-b { animation: filmPartB 0.95s cubic-bezier(.77, 0, .18, 1) 0.3s forwards; }
+@keyframes filmPartA { to { transform: translateX(-54%); } }
+@keyframes filmPartB { to { transform: translateX(54%); } }
+html.film .film-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+html.film .film-label,
+html.film .film-roles,
+html.film .film-count { font-family: var(--font-body); font-size: max(9px, calc(var(--m) * 2.15)); font-weight: 500; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+html.film .film-label { margin-bottom: calc(var(--m) * 3.2); padding-left: 0.3em; letter-spacing: 0.3em; color: rgba(255, 255, 255, 0.45); animation: filmFadeIn 0.7s ease 0.15s backwards; }
+/* the name: SOBAN ends and ATTARI starts at the middle, so the cut passes between the two words; each word rises into view */
+html.film .film-name { display: grid; grid-template-columns: 1fr 1fr; width: 100%; font-family: var(--font-display); font-weight: 700; font-size: calc(var(--m) * 8.4); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
+html.film .film-name > span { overflow: hidden; }
+html.film .film-name .film-w1 { padding: 0.04em 0.17em 0.08em 0; text-align: right; color: #f2f2f2; }
+html.film .film-name .film-w2 { padding: 0.04em 0 0.08em 0.17em; text-align: left; color: #F5C518; }
+html.film .film-name b { display: inline-block; font-weight: inherit; animation: filmWordUp 0.95s cubic-bezier(.16, 1, .3, 1) 0.2s backwards; }
+html.film .film-w2 b { animation-delay: 0.3s; }
+@keyframes filmWordUp { from { transform: translateY(110%); } }
+html.film .film-roles { margin-top: calc(var(--m) * 2.8); padding-left: 0.2em; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.45); animation: filmFadeIn 0.7s ease 0.45s backwards; }
+/* the loading line and its count: main.js fills the line (scaleX) and writes the percent */
+html.film .film-bar { display: flex; align-items: center; gap: calc(var(--m) * 2.2); width: calc(var(--m) * 66); max-width: 86vw; margin-top: calc(var(--m) * 4.6); animation: filmFadeIn 0.6s ease 0.3s backwards; }
+html.film .film-track { position: relative; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.13); }
+html.film .film-fill { position: absolute; inset: 0; background: #F5C518; transform-origin: 0 50%; transform: scaleX(0); }
+html.film .film-count { min-width: 4.2ch; text-align: right; letter-spacing: 0.06em; color: #f2f2f2; font-variant-numeric: tabular-nums; }
+/* the seam: a fine gold line draws out from the middle along the slanted cut just before the halves part */
+html.film .film-seam { position: absolute; z-index: 3; left: 50%; top: 50%; width: 1px; height: 100%; height: hypot(8cqw, 100cqh); background: #F5C518; box-shadow: 0 0 8px rgba(245, 197, 24, 0.45); translate: -50% -50%; rotate: 4.6deg; rotate: atan2(8cqw, 100cqh); scale: 1 0; }
+html.film.film-go .film-seam { animation: filmSeam 0.4s cubic-bezier(.6, 0, .3, 1) forwards, filmSeamOut 0.35s ease 0.6s forwards; }
+@keyframes filmSeam { to { scale: 1 1; } }
+@keyframes filmSeamOut { to { opacity: 0; } }
 @keyframes filmFadeIn { from { opacity: 0; } }
 
 /* behind the screen the hero waits; as it opens the video glides forward and the hero text rises */

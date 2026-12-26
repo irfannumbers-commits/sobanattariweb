@@ -3589,9 +3589,10 @@ function ytLive() {
   io.observe(sec.querySelector('.hbk-book-wrap') || sec);
 })();
 
-// ---- Home: loading screen. While the hero video and the top of the page load, the gold line under the name fills
-//      from left to right with the real loading: at least about 2s so the name can be read, at most about 6s on a slow
-//      line. When it is full, html.film-go starts the sweep that opens the page (CSS) and the screen is then removed.
+// ---- Home: loading screen. While the hero video and the top of the page load, the line under the name fills from
+//      left to right and the count goes up to 100% with the real loading: at least about 2s so the name can be read, at
+//      most about 6s on a slow line. When it is full, html.film-go draws the seam and parts the two halves (CSS) and
+//      the screen is then removed.
 //      'sa:go' tells the hero video to start; 'sa:opened' tells everything that waits for the page to be open. ----
 (function grandOpening() {
   const root = document.documentElement;
@@ -3601,7 +3602,9 @@ function ytLive() {
   // main.js is running, so the head's safety net is not needed; times count from now, when the screen is up
   clearTimeout(window.SA_SAFETY);
   const MIN_MS = 2000, MAX_MS = 6000, t0 = performance.now();
-  const fill = intro.querySelector('.film-fill'), run = intro.querySelector('.film-run');
+  // the same line and count sit in both halves of the screen
+  const fills = intro.querySelectorAll('.film-fill'), counts = intro.querySelectorAll('.film-count');
+  let pct = 0;
   // what the page waits for, and how much of the line each one is worth
   const ready = { fonts: false, video: false, page: false };
   const WEIGHT = { fonts: 0.2, video: 0.5, page: 0.3 };
@@ -3627,8 +3630,10 @@ function ytLive() {
     target = Math.min(target, t / MIN_MS);
     shown += (target - shown) * (1 - Math.exp(-dt / 180));
     if (all && t >= MIN_MS && 1 - shown < 0.004) shown = 1;
-    if (fill) fill.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
-    if (run) run.style.transform = 'translateX(' + ((shown - 1) * 100).toFixed(2) + '%)';
+    const sx = 'scaleX(' + shown.toFixed(4) + ')';
+    fills.forEach(function (f) { f.style.transform = sx; });
+    const p = Math.round(shown * 100);
+    if (p !== pct) { pct = p; counts.forEach(function (n) { n.textContent = p + '%'; }); }
     if (shown < 1) requestAnimationFrame(frame); else setTimeout(go, 180);
   }
   function go() {
@@ -3638,7 +3643,7 @@ function ytLive() {
     window.SA_GO = true;
     document.dispatchEvent(new Event('sa:go'));
     setTimeout(function () { if (window.SA_UNHOLD) window.SA_UNHOLD(); }, 600);
-    setTimeout(finish, 1150);
+    setTimeout(finish, 1300);
   }
   function finish() {
     if (gone) return;
