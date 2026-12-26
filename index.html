@@ -27,17 +27,32 @@
         var force = /[?&]intro\b/.test(location.search), internal = false;
         try { internal = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
         if (!force && (location.hash || internal || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-        var MS = 3600;
-        window.SA_OPENING = MS;
-        document.documentElement.classList.add('film');
+        // MS: the opening's length once it starts; WAIT: the longest it waits for the name's font (Inter 900)
+        var MS = 4400, WAIT = 1200, t0 = Date.now(), root = document.documentElement, started = false;
+        window.SA_OPENING = MS + WAIT;
+        root.classList.add('film');
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         var keys = { ' ': 1, PageDown: 1, PageUp: 1, ArrowDown: 1, ArrowUp: 1, Home: 1, End: 1 };
         var hold = function (e) { if (e.type !== 'keydown' || keys[e.key]) { e.preventDefault(); e.stopPropagation(); } };
         var opts = { passive: false, capture: true };
         ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.addEventListener(t, hold, opts); });
-        setTimeout(function () {
-          ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.removeEventListener(t, hold, opts); });
-        }, MS - 400);
+        // the timeline starts (html.film-go) once the font is ready, so the letters never change shape midway
+        var go = function () {
+          if (started) return;
+          started = true;
+          window.SA_OPENING = MS + (Date.now() - t0);
+          root.classList.add('film-go');
+          setTimeout(function () {
+            ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.removeEventListener(t, hold, opts); });
+          }, MS - 400);
+        };
+        setTimeout(go, WAIT);
+        (function waitFont() {
+          if (started) return;
+          var face = false;
+          try { document.fonts.forEach(function (f) { if (/Inter/.test(f.family)) face = true; }); } catch (e) { return go(); }
+          if (face) document.fonts.load('900 1em Inter').then(go, go); else setTimeout(waitFont, 40);
+        })();
       } catch (e) {}
     })();
   </script>
@@ -120,19 +135,17 @@
 </head>
 <body>
 
-<!-- GRAND OPENING (shown only when <html> has .film): a heavy ivory silk curtain with gold stars that swings open at once, light pouring out, and SOBAN ATTARI landing big over the stage -->
+<!-- GRAND OPENING (shown only when <html> has .film): SOBAN ATTARI rises on a heavy ivory silk curtain with gold stars, rests, then the curtain glides open onto the hero -->
 <div class="film-intro" aria-hidden="true">
-  <span class="film-scrim"></span>
   <span class="film-burst"></span>
   <span class="film-cur film-cur-l"><i></i></span>
   <span class="film-cur film-cur-r"><i></i></span>
   <span class="film-val"></span>
-  <span class="film-seam"></span>
+  <span class="film-spot"></span>
   <span class="film-title">
     <span class="film-mark"><span class="film-word"><i>S</i><i>O</i><i>B</i><i>A</i><i>N</i></span><span class="film-word film-word-gold"><i>A</i><i>T</i><i>T</i><i>A</i><i>R</i><i>I</i><b class="film-glint"><b><i>A</i><i>T</i><i>T</i><i>A</i><i>R</i><i>I</i></b></b></span></span>
     <span class="film-sub">Talks for Real Life</span>
   </span>
-  <span class="film-blk"></span>
 </div>
 
 <!-- NAV -->
