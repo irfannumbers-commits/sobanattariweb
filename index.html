@@ -20,14 +20,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
-    // Grand opening: once per visit (sessionStorage), never for reduced motion or a link to a section; ?intro replays it
+    // Grand opening: plays every time the site is opened on Home (not when coming from another page of this site,
+    // not for a link to a section, not for reduced motion; ?intro always plays it). The page stays still until the doors open.
     (function () {
       try {
-        var force = /[?&]intro\b/.test(location.search);
-        if (force || (!location.hash && !sessionStorage.getItem('sa-film') && !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-          document.documentElement.classList.add('film');
-          sessionStorage.setItem('sa-film', '1');
-        }
+        var force = /[?&]intro\b/.test(location.search), internal = false;
+        try { internal = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
+        if (!force && (location.hash || internal || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+        var MS = 5600;
+        window.SA_OPENING = MS;
+        document.documentElement.classList.add('film');
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var keys = { ' ': 1, PageDown: 1, PageUp: 1, ArrowDown: 1, ArrowUp: 1, Home: 1, End: 1 };
+        var hold = function (e) { if (e.type !== 'keydown' || keys[e.key]) { e.preventDefault(); e.stopPropagation(); } };
+        var opts = { passive: false, capture: true };
+        ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.addEventListener(t, hold, opts); });
+        setTimeout(function () {
+          ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.removeEventListener(t, hold, opts); });
+        }, MS - 400);
       } catch (e) {}
     })();
   </script>
@@ -122,7 +132,6 @@
     <span class="film-line"></span>
     <span class="film-sub">Talks for Real Life</span>
   </span>
-  <span class="film-hint">Tap to skip</span>
 </div>
 
 <!-- NAV -->
@@ -757,10 +766,11 @@
     if (!el) return;
     let i = 0;
     const FADE_MS = 550, HOLD_MS = 2600;
-    setInterval(() => {
+    // on Home's grand opening the first line holds until the doors have opened
+    setTimeout(() => setInterval(() => {
       el.classList.remove('visible');
       setTimeout(() => { i = (i + 1) % lines.length; el.textContent = lines[i]; el.classList.add('visible'); }, FADE_MS);
-    }, HOLD_MS + FADE_MS);
+    }, HOLD_MS + FADE_MS), window.SA_OPENING || 0);
   })();
 
   // Stats — eased count-up on scroll into view

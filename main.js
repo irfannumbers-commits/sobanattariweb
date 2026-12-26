@@ -1930,7 +1930,7 @@
       if (document.querySelector('.terms-modal-overlay')) { setTimeout(whenReady, 4000); return; }
       showCards(eligible);
     }
-    setTimeout(whenReady, preview ? 600 : SHOW_DELAY_MS);
+    setTimeout(whenReady, preview ? 600 : SHOW_DELAY_MS + (window.SA_OPENING || 0));   // after Home's grand opening
   })();
 
 
@@ -2050,7 +2050,7 @@
       if (logo && window.matchMedia('(max-width: 768px)').matches) { root.classList.add('bkb--nav'); logo.parentNode.appendChild(root); }
       else document.body.appendChild(root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
-      setTimeout(function () { if (!root.classList.contains('is-away')) open(); }, BOOK_BUBBLE.openAfterMs);
+      setTimeout(function () { if (!root.classList.contains('is-away')) open(); }, BOOK_BUBBLE.openAfterMs + (window.SA_OPENING || 0));
       // The button shows at the top of the page and hides once "Meet Soban
       // Attari" comes up; it comes back when the visitor scrolls up again.
       const about = document.getElementById('about');
@@ -3515,29 +3515,14 @@ function ytLive() {
   io.observe(sec.querySelector('.hbk-book-wrap') || sec);
 })();
 
-// ---- Home: grand opening. The look is all CSS (html.film); this only lets a tap, key or wheel skip it
-//      and removes it from the page when it is done. ----
+// ---- Home: grand opening. The look is all CSS (html.film) and it always plays to the end;
+//      this only removes it from the page once the doors have opened. ----
 (function grandOpening() {
-  const root = document.documentElement;
   const intro = document.querySelector('.film-intro');
   if (!intro) return;
-  if (!root.classList.contains('film')) { intro.remove(); return; }
-  const types = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+  if (!document.documentElement.classList.contains('film')) { intro.remove(); return; }
   let done = false;
-  function finish() {
-    if (done) return;
-    done = true;
-    intro.remove();
-    types.forEach(function (t) { window.removeEventListener(t, skip, { passive: true }); });
-  }
-  function skip() {
-    if (done || root.classList.contains('film-skip')) return;
-    // the hero text starts rising at ~2.25s; skipped before that, it comes in straight away instead of waiting
-    if (performance.now() < 2150) root.classList.add('film-quick');
-    root.classList.add('film-skip');
-    setTimeout(finish, 380);
-  }
-  types.forEach(function (t) { window.addEventListener(t, skip, { passive: true }); });
+  function finish() { if (!done) { done = true; intro.remove(); } }
   intro.addEventListener('animationend', function (e) { if (e.animationName === 'filmGone') finish(); });
-  setTimeout(finish, Math.max(400, 3450 - performance.now()));
+  setTimeout(finish, Math.max(400, (window.SA_OPENING || 5600) + 300 - performance.now()));
 })();
