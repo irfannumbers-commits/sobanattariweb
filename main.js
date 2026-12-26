@@ -3514,3 +3514,89 @@ function ytLive() {
   }, { threshold: 0.35 });
   io.observe(sec.querySelector('.hbk-book-wrap') || sec);
 })();
+
+// ---- Home hero: film-style opening. The look is all CSS (html.film); this only lets a tap, key or wheel skip it
+//      and removes the curtain when it is done. ----
+(function heroFilm() {
+  const root = document.documentElement;
+  const intro = document.querySelector('.film-intro');
+  if (!intro) return;
+  if (!root.classList.contains('film')) { intro.remove(); return; }
+  const types = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+  let done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    intro.remove();
+    types.forEach(function (t) { window.removeEventListener(t, skip, { passive: true }); });
+  }
+  function skip() {
+    if (done || root.classList.contains('film-skip')) return;
+    // the hero text starts rising at ~1.75s; skipped before that, it comes in straight away instead of waiting
+    if (performance.now() < 1650) root.classList.add('film-quick');
+    root.classList.add('film-skip');
+    setTimeout(finish, 380);
+  }
+  types.forEach(function (t) { window.addEventListener(t, skip, { passive: true }); });
+  intro.addEventListener('animationend', function (e) { if (e.animationName === 'filmGone') finish(); });
+  setTimeout(finish, Math.max(400, 3300 - performance.now()));
+})();
+
+// ---- Home hero "Watch a Talk": plays a talk with sound in a full-screen cinema player.
+//      It picks the newest 4–30 minute talk from /api/youtube; if that is slow or down it plays a saved one. ----
+(function heroWatch() {
+  const btn = document.getElementById('hero-watch');
+  if (!btn) return;
+  let pick = { id: 'lLQyoAHZC1s', title: "Don't Waste the First 13 Years of Your Child's Life!" };
+  let modal, lastFocused, closeT;
+  function minutes(d) {
+    const p = String(d || '').split(':').map(Number);
+    return p.length === 3 ? p[0] * 60 + p[1] + p[2] / 60 : (p[0] || 0) + (p[1] || 0) / 60;
+  }
+  if (typeof ytLive === 'function') ytLive().then(function (d) {
+    if (!d) return;
+    const v = d.v.find(function (x) { return Array.isArray(x) && x[0] && !x[6] && minutes(x[2]) >= 4 && minutes(x[2]) <= 30; });
+    if (v) pick = { id: v[0], title: String(v[1]).split(' | ')[0] };
+  });
+  function build() {
+    modal = document.createElement('div');
+    modal.className = 'hw-modal';
+    modal.hidden = true;
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Watch a talk by Soban Attari');
+    modal.setAttribute('data-no-leave', '');
+    modal.innerHTML =
+      '<button type="button" class="hw-close" aria-label="Close video"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<div class="hw-stage"><div class="hw-frame"></div>' +
+      '<div class="hw-meta"><div><span class="hw-kicker">Now playing</span><p class="hw-title"></p></div>' +
+      '<a class="hw-more" href="https://www.youtube.com/@SobanAttari26" target="_blank" rel="noopener">More talks on YouTube</a></div></div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.hw-close')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) close(); });
+  }
+  function open() {
+    if (!modal) build();
+    clearTimeout(closeT);
+    lastFocused = document.activeElement;
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(pick.id) + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+    f.title = pick.title;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    modal.querySelector('.hw-frame').replaceChildren(f);
+    modal.querySelector('.hw-title').textContent = pick.title;
+    modal.hidden = false;
+    void modal.offsetWidth;
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.hw-close').focus();
+  }
+  function close() {
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+    closeT = setTimeout(function () { modal.hidden = true; modal.querySelector('.hw-frame').replaceChildren(); }, 360);
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+  btn.addEventListener('click', open);
+})();

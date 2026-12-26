@@ -19,6 +19,18 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Film-style opening: once per visit (sessionStorage), never for reduced motion or a link to a section; ?intro replays it
+    (function () {
+      try {
+        var force = /[?&]intro\b/.test(location.search);
+        if (force || (!location.hash && !sessionStorage.getItem('sa-film') && !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          document.documentElement.classList.add('film');
+          sessionStorage.setItem('sa-film', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta name="color-scheme" content="light" />
   <link rel="icon" type="image/svg+xml" href="/brand_assets/favicon.svg" />
   <title>Soban Attari: Best Pakistani Motivational Speaker &amp; Trainer</title>
@@ -97,6 +109,18 @@
 </head>
 <body>
 
+<!-- FILM OPENING (shown only when <html> has .film) -->
+<div class="film-intro" aria-hidden="true">
+  <span class="film-bar film-bar-top"></span>
+  <span class="film-bar film-bar-bottom"></span>
+  <span class="film-title">
+    <span class="film-mark">SOBAN <b>ATTARI</b></span>
+    <span class="film-line"></span>
+    <span class="film-sub">Talks for Real Life</span>
+  </span>
+  <span class="film-hint">Tap to skip</span>
+</div>
+
 <!-- NAV -->
 <nav id="navbar">
   <div class="nav-inner">
@@ -142,6 +166,10 @@
     <span class="hero-label hero-label-chips hero-step"><span>Speaker</span><span>Trainer</span><span>Educator</span></span>
     <h1 class="hero-headline hero-step" aria-live="polite"><span class="hero-cycle-text visible" id="hero-cycle-text">Talks for Real Life.</span></h1>
     <p class="hero-subtext hero-step"><span class="hero-sub-long">From a better breakfast to a calmer marriage, from raising kids to quieting an overthinking mind, Soban Attari talks about the everyday things that decide how life actually feels.</span><span class="hero-sub-short">Where millions found hope, peace and purpose.</span></p>
+    <div class="hero-cta-row hero-step">
+      <button type="button" class="hero-watch" id="hero-watch" aria-haspopup="dialog"><span class="hero-watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Watch a Talk</span></button>
+      <a href="/#book-session" class="hero-book">Book a Session</a>
+    </div>
   </div>
   <a href="#about" class="hero-scroll-indicator" aria-label="Scroll to content">
     <span class="hero-scroll-text">Scroll</span><span class="hero-scroll-line" aria-hidden="true"></span>
