@@ -3495,3 +3495,22 @@ function ytLive() {
     open(link, url);
   });
 })();
+
+// ---- Home Books: cinematic entrance. The stage lights come up, the book swings in and a light sweeps its cover. ----
+(function booksCinema() {
+  const sec = document.getElementById('books');
+  if (!sec) return;
+  const book = sec.querySelector('.hbk-book');
+  if (book && !book.querySelector('.hbk-shine')) {
+    const shine = document.createElement('span');
+    shine.className = 'hbk-shine'; shine.setAttribute('aria-hidden', 'true');
+    book.appendChild(shine);
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  sec.classList.add('bk-cine');
+  const io = new IntersectionObserver(function (entries) {
+    if (!entries[entries.length - 1].isIntersecting) return;
+    sec.classList.add('bk-lit'); io.disconnect();
+  }, { threshold: 0.35 });
+  io.observe(sec.querySelector('.hbk-book-wrap') || sec);
+})();
