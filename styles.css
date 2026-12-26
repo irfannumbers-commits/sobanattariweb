@@ -8604,83 +8604,65 @@ html body #books .hbk-next { white-space: nowrap; }
   html body #books .hbk-next::before, html body #books .hbk-next::after { width: 28px; }
 }
 
-/* ── HOME: grand opening, once per visit — a dark hall with gold dust, the name rises letter by letter in 3D and a light
-      sweeps across it, a seam of light splits the centre and two tall doors swing open inward onto the hero, letting the
-      light flood in while the video glides forward. All CSS (html.film); it always plays to the end (about 5.5s). ── */
+/* ── HOME: grand opening — a maroon velvet stage curtain with a gold fringe and valance. A spotlight finds the name, the
+      name rises letter by letter, then the curtain gathers to both sides like a stage opening onto the hero and the valance
+      lifts away. All CSS (html.film); it always plays to the end (about 4.8s). ── */
 .film-intro { display: none; }
-html.film .film-intro { display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; perspective: 1300px; animation: filmGone 0.01s linear 5.55s forwards; }
+html.film .film-intro { --m: min(1vw, 0.46vh); display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; pointer-events: none; animation: filmIntroOut 0.45s ease 4.35s forwards, filmGone 0.01s linear 4.8s forwards; }
+@media (min-width: 769px) { html.film .film-intro { --m: min(0.62vh, 1.1vw); } }
+@keyframes filmIntroOut { to { opacity: 0; } }
 @keyframes filmGone { to { visibility: hidden; } }
-
-/* light that pours through as the doors part (sits under the doors) */
-html.film .film-flood { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 38% 75% at 50% 50%, rgba(255, 252, 240, 0.92), rgba(255, 226, 140, 0.55) 35%, rgba(245, 197, 24, 0.18) 60%, rgba(245, 197, 24, 0) 80%); opacity: 0; animation: filmFlood 2.1s ease-out 3.25s forwards; }
-@keyframes filmFlood { 0% { opacity: 0; transform: scale(0.25, 1); } 38% { opacity: 1; transform: scale(0.9, 1.05); } 100% { opacity: 0; transform: scale(1.6, 1.15); } }
-
-/* the two doors */
-html.film .film-door { position: absolute; top: 0; bottom: 0; z-index: 2; width: 50.3%; background-color: #0a0805; background-size: 72px 72px, auto; will-change: transform; }
-html.film .film-door-l { left: 0; transform-origin: 0 50%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23F5C518' stroke-opacity='.13' stroke-width='1'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h16M56 36h16M36 0v16M36 56v16'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(90deg, #040302 0%, #0c0906 62%, #17110a 100%); background-position: right center, 0 0; box-shadow: inset -1px 0 0 rgba(245, 197, 24, 0.2), inset -16px 0 0 -15px rgba(245, 197, 24, 0.14), inset 0 0 120px rgba(0, 0, 0, 0.8); animation: filmDoorL 2.3s cubic-bezier(.6, .02, .2, 1) 3.2s forwards; }
-html.film .film-door-r { right: 0; transform-origin: 100% 50%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23F5C518' stroke-opacity='.13' stroke-width='1'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h16M56 36h16M36 0v16M36 56v16'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(270deg, #040302 0%, #0c0906 62%, #17110a 100%); background-position: left center, 0 0; box-shadow: inset 1px 0 0 rgba(245, 197, 24, 0.2), inset 16px 0 0 -15px rgba(245, 197, 24, 0.14), inset 0 0 120px rgba(0, 0, 0, 0.8); animation: filmDoorR 2.3s cubic-bezier(.6, .02, .2, 1) 3.2s forwards; }
-@keyframes filmDoorL { 0% { transform: rotateY(0); opacity: 1; } 78% { opacity: 1; } 100% { transform: rotateY(86deg); opacity: 0; } }
-@keyframes filmDoorR { 0% { transform: rotateY(0); opacity: 1; } 78% { opacity: 1; } 100% { transform: rotateY(-86deg); opacity: 0; } }
-
-/* gold dust drifting up and a warm halo behind the name */
-html.film .film-dust { position: absolute; top: 0; left: 0; right: 0; height: calc(100% + 300px); z-index: 3; pointer-events: none; background-image: radial-gradient(2px 2px at 43% 21%, rgba(255, 226, 140, 0.85), transparent 70%), radial-gradient(1.5px 1.5px at 8% 11%, rgba(255, 226, 140, 0.7), transparent 70%), radial-gradient(1.5px 1.5px at 76% 9%, rgba(255, 226, 140, 0.55), transparent 70%), radial-gradient(2px 2px at 13% 57%, rgba(255, 226, 140, 0.55), transparent 70%), radial-gradient(2px 2px at 32% 13%, rgba(255, 226, 140, 0.55), transparent 70%), radial-gradient(1.5px 1.5px at 74% 17%, rgba(255, 226, 140, 0.85), transparent 70%), radial-gradient(1.5px 1.5px at 82% 76%, rgba(255, 226, 140, 0.85), transparent 70%), radial-gradient(1.5px 1.5px at 76% 52%, rgba(255, 226, 140, 0.55), transparent 70%), radial-gradient(1.5px 1.5px at 7% 73%, rgba(255, 226, 140, 0.7), transparent 70%); background-size: 300px 300px; opacity: 0.65; animation: filmDust 14s linear infinite, filmFadeOut 0.6s ease 2.8s forwards; }
-@keyframes filmDust { from { transform: translateY(0); } to { transform: translateY(-300px); } }
-html.film .film-halo { position: absolute; z-index: 3; left: 50%; top: 50%; width: 96vmin; height: 96vmin; margin: -48vmin 0 0 -48vmin; border-radius: 50%; background: radial-gradient(circle, rgba(245, 197, 24, 0.22), rgba(245, 197, 24, 0.06) 40%, rgba(245, 197, 24, 0) 64%); pointer-events: none; animation: filmHaloIn 1.6s ease 0.1s backwards, filmFadeOut 0.6s ease 2.75s forwards; }
-@keyframes filmHaloIn { from { opacity: 0; transform: scale(0.6); } }
-@keyframes filmFadeOut { to { opacity: 0; } }
-
-/* the seam of light where the doors meet */
-html.film .film-seam { position: absolute; z-index: 4; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: linear-gradient(180deg, rgba(255, 243, 200, 0), #fff3c8 28%, #ffffff 50%, #fff3c8 72%, rgba(255, 243, 200, 0)); box-shadow: 0 0 22px 5px rgba(245, 197, 24, 0.6), 0 0 70px 22px rgba(245, 197, 24, 0.22); transform: scaleY(0); pointer-events: none; animation: filmSeam 1.5s ease 2.85s forwards; }
-@keyframes filmSeam { 0% { transform: scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.2, .8, .2, 1); } 42% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
-
-/* the name, letter by letter, with a light sweeping across it */
-html.film .film-title { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; pointer-events: none; animation: filmTitleOut 0.7s cubic-bezier(.5, 0, .75, 0) 2.75s forwards; }
-@keyframes filmTitleOut { to { opacity: 0; transform: scale(1.12); } }
-html.film .film-mark { position: relative; display: inline-block; white-space: nowrap; padding-left: 0.3em; font-family: var(--font-display); font-weight: 700; font-size: clamp(25px, 7.2vw, 66px); line-height: 1; letter-spacing: 0.3em; color: #f4efe4; }
-html.film .film-word { display: inline-block; perspective: 600px; }
-html.film .film-word i { display: inline-block; font-style: normal; transform-origin: 50% 100%; animation: filmLetter 0.95s cubic-bezier(.16, 1, .3, 1) backwards; }
-html.film .film-word-gold i { color: #F5C518; }
-@keyframes filmLetter { from { opacity: 0; transform: translateY(0.4em) rotateX(-80deg); } }
-html.film .film-word i:nth-child(1) { animation-delay: 0.3s; }
-html.film .film-word i:nth-child(2) { animation-delay: 0.36s; }
-html.film .film-word i:nth-child(3) { animation-delay: 0.42s; }
-html.film .film-word i:nth-child(4) { animation-delay: 0.48s; }
-html.film .film-word i:nth-child(5) { animation-delay: 0.54s; }
-html.film .film-word-gold i:nth-child(1) { animation-delay: 0.66s; }
-html.film .film-word-gold i:nth-child(2) { animation-delay: 0.72s; }
-html.film .film-word-gold i:nth-child(3) { animation-delay: 0.78s; }
-html.film .film-word-gold i:nth-child(4) { animation-delay: 0.84s; }
-html.film .film-word-gold i:nth-child(5) { animation-delay: 0.9s; }
-html.film .film-word-gold i:nth-child(6) { animation-delay: 0.96s; }
-/* the sweep: a window moves across while the white copy of the name inside it moves back, so the copy stays in place */
-html.film .film-shine { position: absolute; left: 0; top: 0; bottom: 0; width: 34%; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%, #000 58%, transparent); mask-image: linear-gradient(90deg, transparent, #000 42%, #000 58%, transparent); transform: translateX(-110%); animation: filmShineWin 1s cubic-bezier(.45, 0, .3, 1) 1.75s forwards; }
-html.film .film-shine > span { position: absolute; left: 0; top: 0; box-sizing: border-box; width: 294.12%; padding-left: 0.3em; white-space: nowrap; color: #ffffff; text-shadow: 0 0 18px rgba(255, 230, 150, 0.95), 0 0 4px rgba(255, 255, 255, 0.9); transform: translateX(37.4%); animation: filmShineText 1s cubic-bezier(.45, 0, .3, 1) 1.75s forwards; }
-@keyframes filmShineWin { to { transform: translateX(300%); } }
-@keyframes filmShineText { to { transform: translateX(-102%); } }
-html.film .film-line { display: block; width: min(64vw, 480px); height: 1px; background: linear-gradient(90deg, rgba(245, 197, 24, 0), #F5C518 50%, rgba(245, 197, 24, 0)); box-shadow: 0 0 16px rgba(245, 197, 24, 0.75); animation: filmLineIn 1.1s cubic-bezier(.65, 0, .35, 1) 0.8s backwards; }
-@keyframes filmLineIn { from { opacity: 0; transform: scaleX(0); } }
-html.film .film-sub { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 5px; padding-left: 5px; text-transform: uppercase; color: rgba(255, 255, 255, 0.66); animation: filmFadeUp 0.9s ease 1.3s backwards; }
-@keyframes filmFadeUp { from { opacity: 0; transform: translateY(8px); } }
 @keyframes filmFadeIn { from { opacity: 0; } }
 
-/* behind the doors: the video glides forward and the hero text rises as the doors open */
-html.film #hero .hero-video { animation: filmPush 4.2s cubic-bezier(.2, .7, .2, 1) 3.2s backwards; }
+/* the two curtain halves: velvet folds, darker at the top and bottom, gold fringe along the hem */
+html.film .film-cur { position: absolute; top: 0; bottom: 0; z-index: 1; width: 51%; will-change: transform; background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 76%, rgba(0, 0, 0, 0.5)), repeating-linear-gradient(90deg, #3a0910 0, #6d1420 calc(var(--m) * 2), #a52b3d calc(var(--m) * 3.1), #711623 calc(var(--m) * 4.4), #3a0910 calc(var(--m) * 6.2)); }
+html.film .film-cur-l { left: 0; transform-origin: 0 0; animation: filmCurL 2.1s cubic-bezier(.62, 0, .25, 1) 2.35s forwards; }
+html.film .film-cur-r { right: 0; transform-origin: 100% 0; animation: filmCurR 2.1s cubic-bezier(.62, 0, .25, 1) 2.35s forwards; }
+@keyframes filmCurL { 0% { transform: none; } 20% { transform: scaleX(1.02); } 100% { transform: translateX(-3%) scaleX(0.15); } }
+@keyframes filmCurR { 0% { transform: none; } 20% { transform: scaleX(1.02); } 100% { transform: translateX(3%) scaleX(0.15); } }
+html.film .film-cur > i { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--m) * 7); background: linear-gradient(#efc65a, #a87b22) top / 100% 24% no-repeat, repeating-linear-gradient(90deg, #e5b84c 0 2px, #7d5915 2px 4px) bottom / 100% 76% no-repeat; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+
+/* the valance across the top: scalloped edge with a gold band, lifts away once the curtain has opened */
+html.film .film-val { position: absolute; left: -2%; right: -2%; top: 0; z-index: 2; height: calc(var(--m) * 22); background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 40%), linear-gradient(#e5b84c, #e5b84c) 0 78% / 100% calc(var(--m) * 0.7) no-repeat, repeating-linear-gradient(90deg, #5e1019 0, #8e1f2e calc(var(--m) * 3), #5e1019 calc(var(--m) * 6)); -webkit-mask: radial-gradient(circle at 50% 0, #000 70%, transparent 71%) 0 100% / calc(var(--m) * 14) calc(var(--m) * 7) repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - var(--m) * 6.9) no-repeat; mask: radial-gradient(circle at 50% 0, #000 70%, transparent 71%) 0 100% / calc(var(--m) * 14) calc(var(--m) * 7) repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - var(--m) * 6.9) no-repeat; animation: filmValUp 0.9s cubic-bezier(.6, 0, .4, 1) 3.75s forwards; }
+@keyframes filmValUp { to { transform: translateY(-105%); } }
+
+/* the spotlight on the curtain, and the name inside it */
+html.film .film-spot { position: absolute; inset: 0; z-index: 3; background: radial-gradient(ellipse calc(var(--m) * 52) calc(var(--m) * 40) at 50% 47%, rgba(255, 232, 180, 0.55), rgba(255, 226, 165, 0.2) 48%, rgba(255, 226, 165, 0.05) 66%, transparent 72%); opacity: 0; animation: filmSpot 2.7s ease 0.2s forwards; }
+@keyframes filmSpot { 0% { opacity: 0; transform: scale(0.6); } 30%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+html.film .film-title { position: absolute; left: 0; right: 0; top: 47%; z-index: 4; text-align: center; transform: translateY(-50%); animation: filmTitleOut 0.5s ease 2.05s forwards; }
+@keyframes filmTitleOut { to { opacity: 0; transform: translateY(-58%); } }
+html.film .film-mark { display: block; white-space: nowrap; padding-left: 0.12em; font-family: var(--font-display); font-weight: 700; font-size: calc(var(--m) * 8.6); line-height: 1; letter-spacing: 0.12em; color: #fff6e0; text-shadow: 0 calc(var(--m) * 0.4) calc(var(--m) * 2) rgba(0, 0, 0, 0.6); }
+html.film .film-word i { display: inline-block; font-style: normal; animation: filmLetter 0.8s cubic-bezier(.2, .7, .2, 1) backwards; }
+html.film .film-word-gold i { color: #f5c84a; }
+@keyframes filmLetter { from { opacity: 0; transform: translateY(0.35em); } }
+html.film .film-word i:nth-child(1) { animation-delay: 0.55s; }
+html.film .film-word i:nth-child(2) { animation-delay: 0.6s; }
+html.film .film-word i:nth-child(3) { animation-delay: 0.65s; }
+html.film .film-word i:nth-child(4) { animation-delay: 0.7s; }
+html.film .film-word i:nth-child(5) { animation-delay: 0.75s; }
+html.film .film-word-gold i:nth-child(1) { animation-delay: 0.85s; }
+html.film .film-word-gold i:nth-child(2) { animation-delay: 0.9s; }
+html.film .film-word-gold i:nth-child(3) { animation-delay: 0.95s; }
+html.film .film-word-gold i:nth-child(4) { animation-delay: 1s; }
+html.film .film-word-gold i:nth-child(5) { animation-delay: 1.05s; }
+html.film .film-word-gold i:nth-child(6) { animation-delay: 1.1s; }
+html.film .film-sub { display: block; margin-top: 0.6em; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: calc(var(--m) * 4.6); line-height: 1; color: #f6ead2; animation: filmFadeIn 0.8s ease 1.2s backwards; }
+
+/* the opening fades in from black */
+html.film .film-blk { position: absolute; inset: 0; z-index: 5; background: #000; animation: filmIntroOut 0.8s ease forwards; }
+
+/* behind the curtain: the video glides forward and the hero text rises as it opens */
+html.film #hero .hero-video { animation: filmPush 3.6s cubic-bezier(.2, .7, .2, 1) 2.35s backwards; }
 @keyframes filmPush { from { scale: 1.2; } to { scale: 1; } }
 html.film #hero .hero-step { animation: filmRise 1.2s cubic-bezier(.16, 1, .3, 1) forwards; }
-html.film #hero .hero-step:nth-child(1) { animation-delay: 4.3s; }
-html.film #hero .hero-step:nth-child(3) { animation-delay: 4.5s; }
-html.film #hero .hero-step:nth-child(4) { animation-delay: 4.6s; }
+html.film #hero .hero-step:nth-child(1) { animation-delay: 3.05s; }
+html.film #hero .hero-step:nth-child(3) { animation-delay: 3.25s; }
+html.film #hero .hero-step:nth-child(4) { animation-delay: 3.35s; }
 /* the headline never fades (it is the LCP text); it only rises and settles */
-html.film #hero .hero-headline.hero-step { animation: filmHeadIn 1.5s cubic-bezier(.16, 1, .3, 1) 4.05s both; }
+html.film #hero .hero-headline.hero-step { animation: filmHeadIn 1.5s cubic-bezier(.16, 1, .3, 1) 2.8s both; }
 @keyframes filmRise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes filmHeadIn { from { transform: translateY(46px) scale(0.94); } to { transform: translateY(0) scale(1); } }
-html.film #navbar, html.film #hero .hero-scroll-indicator { animation: filmFadeIn 0.9s ease 4.9s backwards; }
-
-@media (max-width: 768px) {
-  html.film .film-intro { perspective: 700px; }
-  html.film .film-title { gap: 14px; }
-  html.film .film-sub { font-size: 10px; letter-spacing: 4px; }
-}
+html.film #navbar, html.film #hero .hero-scroll-indicator { animation: filmFadeIn 0.9s ease 3.9s backwards; }
 
 /* ── HOME hero on phones: the vertical cut is already framed (no zoom needed to hide the caption), and its poster
       matches its first frame ── */

@@ -1474,8 +1474,8 @@
       return m ? d.srcMobile : d.src;
     }
 
-    // During the grand opening the video downloads behind the doors and waits on its first frame;
-    // it starts playing, from the beginning, the moment the doors begin to open.
+    // During the grand opening the video downloads behind the curtain and waits on its first frame;
+    // it starts playing, from the beginning, the moment the curtain begins to open.
     const film = document.documentElement.classList.contains('film');
 
     videos.forEach(function (video) {
@@ -1536,8 +1536,8 @@
         play();
       }
       if (held) {
-        document.addEventListener('animationstart', function (e) { if (e.animationName === 'filmDoorL') reveal(); });
-        setTimeout(reveal, (window.SA_OPENING || 5600) + 200);
+        document.addEventListener('animationstart', function (e) { if (e.animationName === 'filmCurL') reveal(); });
+        setTimeout(reveal, (window.SA_OPENING || 5000) + 200);
       }
       // Let the headline fonts land first (they're small) so the video never
       // delays them on a slow line; capped so the video is never held back long.
@@ -3568,5 +3568,5 @@ function ytLive() {
   let done = false;
   function finish() { if (!done) { done = true; intro.remove(); } }
   intro.addEventListener('animationend', function (e) { if (e.animationName === 'filmGone') finish(); });
-  setTimeout(finish, Math.max(400, (window.SA_OPENING || 5600) + 300 - performance.now()));
+  setTimeout(finish, Math.max(400, (window.SA_OPENING || 5000) + 300 - performance.now()));
 })();
