@@ -1,4 +1,10 @@
 (function () {
+  // Home's loading screen: run something a while after it has gone (on every other page or visit, a while after now)
+  function afterOpening(fn, ms) {
+    if (!document.documentElement.classList.contains('film') || window.SA_OPEN_DONE) { setTimeout(fn, ms); return; }
+    document.addEventListener('sa:opened', function () { setTimeout(fn, ms); }, { once: true });
+  }
+
   // Absolute clean URLs (Vercel rewrites map these to the underlying .html
   // files) — they work identically no matter how deep the current page is,
   // so there's no more "root"/relative-path calculation needed.
@@ -1474,8 +1480,8 @@
       return m ? d.srcMobile : d.src;
     }
 
-    // During the grand opening the video downloads behind the doors and waits on its first frame;
-    // it starts playing, from the beginning, the moment the doors begin to open.
+    // During Home's loading screen the video downloads behind it and waits on its first frame;
+    // it starts playing, from the beginning, the moment the screen opens (main.js sends 'sa:go').
     const film = document.documentElement.classList.contains('film');
 
     videos.forEach(function (video) {
@@ -1536,8 +1542,8 @@
         play();
       }
       if (held) {
-        document.addEventListener('animationstart', function (e) { if (e.animationName === 'filmDoorL') reveal(); });
-        setTimeout(reveal, (window.SA_OPENING || 5600) + 200);
+        if (window.SA_GO) reveal(); else document.addEventListener('sa:go', reveal, { once: true });
+        setTimeout(reveal, 9500);
       }
       // Let the headline fonts land first (they're small) so the video never
       // delays them on a slow line; capped so the video is never held back long.
@@ -1974,7 +1980,7 @@
       if (document.querySelector('.terms-modal-overlay')) { setTimeout(whenReady, 4000); return; }
       showCards(eligible);
     }
-    setTimeout(whenReady, preview ? 600 : SHOW_DELAY_MS + (window.SA_OPENING || 0));   // after Home's grand opening
+    if (preview) setTimeout(whenReady, 600); else afterOpening(whenReady, SHOW_DELAY_MS);   // after Home's loading screen
   })();
 
 
@@ -2109,7 +2115,7 @@
       if (logo && window.matchMedia('(max-width: 768px)').matches) { root.classList.add('bkb--nav'); logo.parentNode.appendChild(root); }
       else document.body.appendChild(root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
-      setTimeout(showFirst, BOOK_BUBBLE.openAfterMs + (window.SA_OPENING || 0));
+      afterOpening(showFirst, BOOK_BUBBLE.openAfterMs);
       // The button shows at the top of the page and hides once "Meet Soban
       // Attari" comes up; it comes back when the visitor scrolls up again.
       const about = document.getElementById('about');
@@ -3581,14 +3587,65 @@ function ytLive() {
   io.observe(sec.querySelector('.hbk-book-wrap') || sec);
 })();
 
-// ---- Home: grand opening. The look is all CSS (html.film) and it always plays to the end;
-//      this only removes it from the page once the doors have opened. ----
+// ---- Home: loading screen. While the hero video and the top of the page load, the gold line under the name fills
+//      from left to right with the real loading: at least about 2s so the name can be read, at most about 6s on a slow
+//      line. When it is full, html.film-go starts the sweep that opens the page (CSS) and the screen is then removed.
+//      'sa:go' tells the hero video to start; 'sa:opened' tells everything that waits for the page to be open. ----
 (function grandOpening() {
+  const root = document.documentElement;
   const intro = document.querySelector('.film-intro');
   if (!intro) return;
-  if (!document.documentElement.classList.contains('film')) { intro.remove(); return; }
-  let done = false;
-  function finish() { if (!done) { done = true; intro.remove(); } }
-  intro.addEventListener('animationend', function (e) { if (e.animationName === 'filmGone') finish(); });
-  setTimeout(finish, Math.max(400, (window.SA_OPENING || 5600) + 300 - performance.now()));
+  if (!root.classList.contains('film')) { intro.remove(); return; }
+  // main.js is running, so the head's safety net is not needed; times count from now, when the screen is up
+  clearTimeout(window.SA_SAFETY);
+  const MIN_MS = 2000, MAX_MS = 6000, t0 = performance.now();
+  const fill = intro.querySelector('.film-fill'), run = intro.querySelector('.film-run');
+  // what the page waits for, and how much of the line each one is worth
+  const ready = { fonts: false, video: false, page: false };
+  const WEIGHT = { fonts: 0.2, video: 0.5, page: 0.3 };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ready.fonts = true; });
+  else ready.fonts = true;
+  const video = document.querySelector('#hero .hero-video');
+  if (!video || !video.dataset.src || video.readyState >= 3) ready.video = true;
+  else video.addEventListener('canplay', function () { ready.video = true; }, { once: true });
+  if (document.readyState === 'complete') ready.page = true;
+  else window.addEventListener('load', function () { ready.page = true; }, { once: true });
+
+  let shown = 0, last = performance.now(), going = false, gone = false;
+  function frame(now) {
+    const dt = Math.min(64, Math.max(0, now - last));
+    last = now;
+    const t = now - t0;
+    const all = (ready.fonts && ready.video && ready.page) || t >= MAX_MS;
+    let got = 0;
+    Object.keys(ready).forEach(function (k) { if (ready[k]) got += WEIGHT[k]; });
+    // a slow creep keeps the line moving while something is still on its way
+    const creep = 0.9 * (1 - Math.exp(-t / 2600));
+    let target = all ? 1 : Math.min(0.94, Math.max(got * 0.94, creep));
+    target = Math.min(target, t / MIN_MS);
+    shown += (target - shown) * (1 - Math.exp(-dt / 180));
+    if (all && t >= MIN_MS && 1 - shown < 0.004) shown = 1;
+    if (fill) fill.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
+    if (run) run.style.transform = 'translateX(' + ((shown - 1) * 100).toFixed(2) + '%)';
+    if (shown < 1) requestAnimationFrame(frame); else setTimeout(go, 180);
+  }
+  function go() {
+    if (going) return;
+    going = true;
+    root.classList.add('film-go');
+    window.SA_GO = true;
+    document.dispatchEvent(new Event('sa:go'));
+    setTimeout(function () { if (window.SA_UNHOLD) window.SA_UNHOLD(); }, 600);
+    setTimeout(finish, 1150);
+  }
+  function finish() {
+    if (gone) return;
+    gone = true;
+    intro.remove();
+    window.SA_OPEN_DONE = true;
+    document.dispatchEvent(new Event('sa:opened'));
+  }
+  requestAnimationFrame(frame);
+  // a tab opened in the background does not draw frames: never keep the page back longer than this
+  setTimeout(go, MAX_MS + 1500);
 })();

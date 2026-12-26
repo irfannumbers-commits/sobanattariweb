@@ -20,24 +20,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
-    // Grand opening: plays every time the site is opened on Home (not when coming from another page of this site,
-    // not for a link to a section, not for reduced motion; ?intro always plays it). The page stays still until the doors open.
+    // Loading screen: shows every time the site is opened on Home (not when coming from another page of this site,
+    // not for a link to a section, not for reduced motion; ?intro always shows it). It stays while the page loads
+    // (main.js: at least about 2s, at most about 6s) and the page stays still until it opens.
     (function () {
       try {
         var force = /[?&]intro\b/.test(location.search), internal = false;
         try { internal = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
         if (!force && (location.hash || internal || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-        var MS = 5600;
-        window.SA_OPENING = MS;
-        document.documentElement.classList.add('film');
+        var root = document.documentElement;
+        root.classList.add('film');
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         var keys = { ' ': 1, PageDown: 1, PageUp: 1, ArrowDown: 1, ArrowUp: 1, Home: 1, End: 1 };
         var hold = function (e) { if (e.type !== 'keydown' || keys[e.key]) { e.preventDefault(); e.stopPropagation(); } };
         var opts = { passive: false, capture: true };
         ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.addEventListener(t, hold, opts); });
-        setTimeout(function () {
+        window.SA_UNHOLD = function () {
           ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.removeEventListener(t, hold, opts); });
-        }, MS - 400);
+        };
+        // a safety net if main.js never runs (main.js clears it): open the page anyway
+        window.SA_SAFETY = setTimeout(function () { root.classList.add('film-go'); window.SA_UNHOLD(); }, 12000);
       } catch (e) {}
     })();
   </script>
@@ -120,19 +122,15 @@
 </head>
 <body>
 
-<!-- GRAND OPENING (shown only when <html> has .film): the name on a marble plaque, then two jaali doors open onto the hero -->
+<!-- LOADING SCREEN (shown only when <html> has .film): the name and a gold line that fills while the page loads -->
 <div class="film-intro" aria-hidden="true">
-  <span class="film-flood"></span>
-  <span class="film-door film-door-l"><span class="film-lattice"></span><span class="film-shade"></span></span>
-  <span class="film-door film-door-r"><span class="film-lattice"></span><span class="film-shade"></span></span>
-  <span class="film-seam"></span>
-  <span class="film-title">
-    <span class="film-plate">
+  <div class="film-pan">
+    <div class="film-in">
       <span class="film-mark"><span class="film-word"><i>S</i><i>O</i><i>B</i><i>A</i><i>N</i></span> <span class="film-word film-word-gold"><i>A</i><i>T</i><i>T</i><i>A</i><i>R</i><i>I</i></span></span>
-      <span class="film-line"></span>
+      <span class="film-track"><span class="film-fill"></span><span class="film-run"><span class="film-tip"></span></span></span>
       <span class="film-sub">Talks for Real Life</span>
-    </span>
-  </span>
+    </div>
+  </div>
 </div>
 
 <!-- NAV -->
@@ -767,11 +765,20 @@
     if (!el) return;
     let i = 0;
     const FADE_MS = 550, HOLD_MS = 2600;
-    // on Home's grand opening the first line holds until the doors have opened
-    setTimeout(() => setInterval(() => {
-      el.classList.remove('visible');
-      setTimeout(() => { i = (i + 1) % lines.length; el.textContent = lines[i]; el.classList.add('visible'); }, FADE_MS);
-    }, HOLD_MS + FADE_MS), window.SA_OPENING || 0);
+    // on Home's loading screen the first line holds until the screen has gone (main.js sends 'sa:opened')
+    let cycling = false;
+    const begin = () => {
+      if (cycling) return;
+      cycling = true;
+      setInterval(() => {
+        el.classList.remove('visible');
+        setTimeout(() => { i = (i + 1) % lines.length; el.textContent = lines[i]; el.classList.add('visible'); }, FADE_MS);
+      }, HOLD_MS + FADE_MS);
+    };
+    if (document.documentElement.classList.contains('film')) {
+      document.addEventListener('sa:opened', begin, { once: true });
+      setTimeout(begin, 11000);
+    } else begin();
   })();
 
   // Stats — eased count-up on scroll into view
