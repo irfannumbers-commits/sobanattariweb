@@ -8427,19 +8427,22 @@ html body #stats .stat-label { max-width: 16ch; text-align: right; font-size: 10
   html body #quote-strip .quote-author { padding-left: 120px; }
 }
 
-/* Meet Soban Attari: the photo as a polaroid print (white border, slight tilt, gold tape, handwritten name),
-   with a black badge, black role chips, black quote card, black button */
+/* Meet Soban Attari: a big portrait print stuck on the wall (thin white border, slight tilt, gold tape on top)
+   with a "laurel" badge: gold leaves either side of the number on a black card; black role chips, black quote card, black button */
 html body #about { padding: 16px 0 50px; }
-html body #about .about-image-wrap { width: min(92%, 470px); margin: 0 auto; padding: 14px 14px 64px; background: #ffffff; border-radius: 6px; transform: rotate(-2.5deg); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 30px 50px -24px rgba(60, 40, 0, 0.45); transition: transform 0.5s ease; }
-html body #about .about-image-wrap::before { content: ""; display: block; position: absolute; z-index: 3; inset: auto; top: -14px; left: 50%; width: 120px; height: 30px; border-radius: 0; background: rgba(245, 197, 24, 0.55) !important; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); transform: translateX(-50%) rotate(3deg); }
-html body #about .about-image-wrap::after { content: "Soban Attari"; position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font: 600 30px/1 'Caveat', cursive; color: #2b2b2b; pointer-events: none; }
-html body #about .about-image-wrap > img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 48% 0%; border: 0; border-radius: 2px; box-shadow: none; }
+html body #about .about-image-wrap { width: min(90%, 520px); margin: 16px auto 0; padding: 10px; background: #ffffff; border-radius: 6px; transform: rotate(-2deg); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 34px 60px -30px rgba(60, 40, 0, 0.5); transition: transform 0.5s ease; }
+html body #about .about-image-wrap::before { content: ""; display: block; position: absolute; z-index: 3; inset: auto; top: -15px; left: 50%; width: 130px; height: 32px; border-radius: 0; background: rgba(245, 197, 24, 0.55) !important; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); transform: translateX(-50%) rotate(3deg); }
+html body #about .about-image-wrap::after { content: none; display: none; }
+html body #about .about-image-wrap > img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 48% 0%; border: 0; border-radius: 3px; box-shadow: none; }
 @media (hover: hover) { html body #about .about-image-wrap:hover { transform: rotate(-1deg) translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { html body #about .about-image-wrap { transition: none; } }
-html body #about .about-badge { left: auto; right: -10px; top: auto; bottom: 50px; transform: rotate(5deg); max-width: calc(100% - 28px); padding: 10px 16px 10px 12px; gap: 10px; border: 0; border-radius: 18px; background: #111111; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 3px #ffffff, 0 16px 30px -12px rgba(0, 0, 0, 0.55); }
-html body #about .about-badge .num { font-size: 24px; color: #F5C518; }
-html body #about .about-badge .lbl { color: #bbbbbb; }
-html body #about .about-image-wrap .about-badge .about-badge-ic { width: 36px; height: 36px; }
+html body #about .about-badge { left: 50%; right: auto; top: auto; bottom: -28px; transform: translateX(-50%) rotate(3deg); width: max-content; max-width: calc(100% - 24px); padding: 10px 14px; gap: 6px; border: 0; border-radius: 20px; background: #111111; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; box-shadow: 0 0 0 3px #ffffff, 0 18px 30px -12px rgba(0, 0, 0, 0.55); }
+html body #about .about-badge::before,
+html body #about .about-badge::after { content: ""; flex: none; width: 22px; height: 44px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 48'%3E%3Cpath d='M19 46C9 39 5 25 9 5' fill='none' stroke='%23F5C518' stroke-width='1.6' stroke-linecap='round'/%3E%3Cg fill='%23F5C518'%3E%3Cellipse cx='9.5' cy='40' rx='4.6' ry='1.9' transform='rotate(-40 9.5 40)'/%3E%3Cellipse cx='6.2' cy='32' rx='4.6' ry='1.9' transform='rotate(-28 6.2 32)'/%3E%3Cellipse cx='4.6' cy='24' rx='4.4' ry='1.8' transform='rotate(-14 4.6 24)'/%3E%3Cellipse cx='4.8' cy='16' rx='4.2' ry='1.8' transform='rotate(2 4.8 16)'/%3E%3Cellipse cx='6.8' cy='8.6' rx='3.8' ry='1.7' transform='rotate(18 6.8 8.6)'/%3E%3Cellipse cx='15.4' cy='37' rx='4.4' ry='1.8' transform='rotate(42 15.4 37)'/%3E%3Cellipse cx='12.6' cy='29' rx='4.2' ry='1.8' transform='rotate(36 12.6 29)'/%3E%3Cellipse cx='11.4' cy='21' rx='4' ry='1.7' transform='rotate(26 11.4 21)'/%3E%3Cellipse cx='11.6' cy='13' rx='3.6' ry='1.6' transform='rotate(14 11.6 13)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+html body #about .about-badge::after { transform: scaleX(-1); }
+html body #about .about-badge > div { padding: 0 4px; }
+html body #about .about-badge .num { font-size: 27px; color: #F5C518; }
+html body #about .about-badge .lbl { margin-top: 5px; font-size: 9px; letter-spacing: 2px; color: #c9c9c9; }
 html body #about .about-roles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; margin: 0 0 20px !important; }
 html body #about .about-role { min-height: 42px; gap: 7px; padding: 6px 9px !important; background: #111111 !important; border: 0 !important; border-radius: 12px !important; font: 600 12.5px/1.2 var(--font-body) !important; color: #ffffff !important; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease !important; }
 html body #about .about-role:hover { transform: translateY(-2px) !important; background: #1f1f1f !important; box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.55), 0 10px 18px -10px rgba(0, 0, 0, 0.6) !important; }
@@ -8459,9 +8462,12 @@ html body #about .about-text .btn-primary:focus-visible { outline: 2px solid #F5
   html body #about { padding: 10px 0 100px; }
   html body #about .about-grid { gap: 64px; }
   html body #about .about-text .about-pullquote p { font-size: 17px !important; }
-  html body #about .about-image-wrap { padding: 16px 16px 70px; }
-  html body #about .about-image-wrap::after { bottom: 18px; font-size: 32px; }
-  html body #about .about-badge { right: -22px; top: 46px; bottom: auto; }
+  html body #about .about-image-wrap { width: 100%; max-width: 540px; padding: 12px; }
+  html body #about .about-badge { bottom: -32px; padding: 12px 18px; gap: 8px; }
+  html body #about .about-badge::before,
+  html body #about .about-badge::after { width: 26px; height: 50px; }
+  html body #about .about-badge .num { font-size: 32px; }
+  html body #about .about-badge .lbl { font-size: 10px; }
 }
 
 /* ── HOME Platforms That Connect: "Brand Blocks" — each card in its brand colour, big numbers, logo watermark, black total card ── */
