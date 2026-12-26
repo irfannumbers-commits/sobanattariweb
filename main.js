@@ -1453,13 +1453,25 @@
   (function heroVideo() {
     const videos = document.querySelectorAll('video[data-src]');
     if (!videos.length) return;
+    // Phones get their own vertical cut of the hero video (framed shot by shot on the speaker and the crowd)
+    // and its matching poster; computers keep the original.
+    const phone = window.matchMedia('(max-width: 768px)');
+    const usesPhoneCut = function (v) { return !!v.dataset.srcMobile && phone.matches; };
+    videos.forEach(function (v) {
+      v.dataset.posterDesktop = v.getAttribute('poster') || '';
+      if (!usesPhoneCut(v)) return;
+      v.classList.add('is-phone-cut');
+      if (v.dataset.posterMobile) v.poster = v.dataset.posterMobile;
+    });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const probe = document.createElement('video');
     const plays = function (type) { return !!probe.canPlayType && probe.canPlayType(type) === 'probably'; };
     function pickSource(v) {
-      if (v.dataset.srcAv1 && plays('video/mp4; codecs="av01.0.05M.08"')) return v.dataset.srcAv1;
-      if (v.dataset.srcHevc && plays('video/mp4; codecs="hvc1.1.6.L93.B0"')) return v.dataset.srcHevc;
-      return v.dataset.src;
+      const m = usesPhoneCut(v), d = v.dataset;
+      const av1 = m ? d.srcMobileAv1 : d.srcAv1, hevc = m ? d.srcMobileHevc : d.srcHevc;
+      if (av1 && plays('video/mp4; codecs="av01.0.05M.08"')) return av1;
+      if (hevc && plays('video/mp4; codecs="hvc1.1.6.L93.B0"')) return hevc;
+      return m ? d.srcMobile : d.src;
     }
 
     videos.forEach(function (video) {
@@ -1491,10 +1503,19 @@
         source.src = pickSource(video);
         source.type = 'video/mp4';
         video.appendChild(source);
-        video.removeAttribute('data-src');
         video.preload = 'auto';
         video.load();
         play();
+        // turning a tablet or resizing across the phone size swaps to the other cut
+        if (video.dataset.srcMobile && phone.addEventListener) phone.addEventListener('change', function () {
+          const src = pickSource(video);
+          if (source.src.indexOf(src) !== -1) return;
+          video.classList.toggle('is-phone-cut', phone.matches);
+          if (video.dataset.posterMobile) video.poster = phone.matches ? video.dataset.posterMobile : video.dataset.posterDesktop;
+          source.src = src;
+          video.load();
+          play();
+        });
       }
       // Let the headline fonts land first (they're small) so the video never
       // delays them on a slow line; capped so the video is never held back long.

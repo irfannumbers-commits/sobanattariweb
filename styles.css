@@ -8681,3 +8681,10 @@ html.film #navbar, html.film #hero .hero-scroll-indicator { animation: filmFadeI
   html.film .film-title { gap: 14px; }
   html.film .film-sub { font-size: 10px; letter-spacing: 4px; }
 }
+
+/* ── HOME hero on phones: the vertical cut is already framed (no zoom needed to hide the caption), and its poster
+      matches its first frame ── */
+@media (max-width: 768px) {
+  html body #hero .hero-video.is-phone-cut { transform: none; object-position: 50% 28%; }
+  html body #hero:has(.hero-video.is-phone-cut) { background-image: url('brand_assets/hero-poster-mobile.jpg'); background-position: 50% 28%; }
+}
