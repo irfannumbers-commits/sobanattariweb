@@ -1984,7 +1984,9 @@
   // card, stays a few seconds, then folds back into the button. Tapping the
   // button opens it again; it folds back by itself after a while. The card
   // has a clear ✕. It waits while the visitor is hovering or touching it.
-  // It opens by itself on every Home page load.
+  // It opens by itself on every Home page load, and every visitor sees it at
+  // least once: if they have already scrolled down, the top bar and the button
+  // come back for that first showing, then hide again.
   const BOOK_BUBBLE = {
     cover: '/brand_assets/seerat-e-mustafa-book-title-opt.webp',
     title: 'Seerat & Modern Science',
@@ -2030,6 +2032,7 @@
     const fab = root.querySelector('.bkb-fab');
     const timer = root.querySelector('.bkb-timer');
     let closeTimer = null, paused = false, remaining = 0, startedAt = 0;
+    let shownOnce = false, forced = false, away = false;
 
     function scheduleClose(ms) {
       clearTimeout(closeTimer);
@@ -2039,6 +2042,7 @@
       closeTimer = setTimeout(close, ms);
     }
     function open() {
+      shownOnce = true;
       root.classList.add('is-open');
       fab.setAttribute('aria-expanded', 'true');
       panel.setAttribute('aria-hidden', 'false');
@@ -2049,6 +2053,17 @@
       root.classList.remove('is-open');
       fab.setAttribute('aria-expanded', 'false');
       panel.setAttribute('aria-hidden', 'true');
+      if (forced) { forced = false; setAway(away); }   // the first showing is over: hide again if still scrolled down
+    }
+    function setAway(on) {
+      root.classList.toggle('is-away', on);
+      document.body.classList.toggle('nav-away', on); // phones: the top bar hides with it (CSS)
+    }
+    // The first showing happens wherever the visitor is on the page
+    function showFirst() {
+      if (shownOnce) return;
+      if (away) { forced = true; setAway(false); }
+      open();
     }
     function pause() {
       if (!root.classList.contains('is-open') || paused) return;
@@ -2094,17 +2109,17 @@
       if (logo && window.matchMedia('(max-width: 768px)').matches) { root.classList.add('bkb--nav'); logo.parentNode.appendChild(root); }
       else document.body.appendChild(root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
-      setTimeout(function () { if (!root.classList.contains('is-away')) open(); }, BOOK_BUBBLE.openAfterMs + (window.SA_OPENING || 0));
+      setTimeout(showFirst, BOOK_BUBBLE.openAfterMs + (window.SA_OPENING || 0));
       // The button shows at the top of the page and hides once "Meet Soban
       // Attari" comes up; it comes back when the visitor scrolls up again.
       const about = document.getElementById('about');
       if (about && 'IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
           const e = entries[entries.length - 1];
-          const away = e.isIntersecting || e.boundingClientRect.top < 0;
+          away = e.isIntersecting || e.boundingClientRect.top < 0;
+          if (forced) return;   // the first showing stays its full time; close() hides things afterwards
           if (away && root.classList.contains('is-open')) close();
-          root.classList.toggle('is-away', away);
-          document.body.classList.toggle('nav-away', away); // phones: the top bar hides with it (CSS)
+          setAway(away);
         }, { rootMargin: '1000000px 0px -20% 0px' }).observe(about);
       }
     }
