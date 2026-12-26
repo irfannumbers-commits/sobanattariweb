@@ -415,3 +415,21 @@ The user approved this design (Dec 2026). Do **not** redesign it; new events mus
   - no horizontal scroll
 - Show the user screenshots: Updates, the new event page(s), and any program page that changed.
 - **Push to `main` only when the user says "push" / "push to main" / "kr du live".** Until then, commit to the dev branch only.
+
+---
+
+## Removed Content — Kept for Later (may be restored)
+
+### Home "Meet Soban Attari" pull-quote (removed Dec 2026, at the user's request)
+It sat in `index.html` → `#about .about-text`, right after the second paragraph and just before the
+"Explore Full Biography" link. To restore it, paste this back in that spot:
+
+```html
+      <div class="about-pullquote">
+        <p>With his laser-sharp logic, crystal-clear explanation, and easy-to-understand talks, Soban Attari has become a source of inspiration and motivation among the youth.</p>
+      </div>
+```
+
+Its styles were left in `styles.css`, so no CSS is needed to bring it back. The last look (black rounded
+card, gold opening quote mark, light italic text) comes from the rules starting
+`html body #about .about-text .about-pullquote` in the "Meet Soban Attari" block.
