@@ -1474,9 +1474,14 @@
       return m ? d.srcMobile : d.src;
     }
 
+    // During the grand opening the video downloads behind the doors and waits on its first frame;
+    // it starts playing, from the beginning, the moment the doors begin to open.
+    const film = document.documentElement.classList.contains('film');
+
     videos.forEach(function (video) {
       const host = video.parentElement;
       video.addEventListener('playing', function () { host.classList.add('video-ready'); });
+      let held = film && host.id === 'hero';
 
       let retryArmed = false;
       function play() {
@@ -1505,7 +1510,7 @@
         video.appendChild(source);
         video.preload = 'auto';
         video.load();
-        play();
+        if (held) warm(); else play();
         // turning a tablet or resizing across the phone size swaps to the other cut
         if (video.dataset.srcMobile && phone.addEventListener) phone.addEventListener('change', function () {
           const src = pickSource(video);
@@ -1514,20 +1519,38 @@
           if (video.dataset.posterMobile) video.poster = phone.matches ? video.dataset.posterMobile : video.dataset.posterDesktop;
           source.src = src;
           video.load();
-          play();
+          if (!held) play();
         });
+      }
+      // a muted play-then-pause makes every browser (iPhone too) start buffering now, not when it is shown
+      function warm() {
+        const stop = function () { if (held) { video.pause(); try { video.currentTime = 0; } catch (e) {} } };
+        const p = video.play();
+        if (p && p.then) p.then(stop, function () {}); else stop();
+      }
+      function reveal() {
+        if (!held) return;
+        held = false;
+        startOnce();
+        try { video.currentTime = 0; } catch (e) {}
+        play();
+      }
+      if (held) {
+        document.addEventListener('animationstart', function (e) { if (e.animationName === 'filmDoorL') reveal(); });
+        setTimeout(reveal, (window.SA_OPENING || 5600) + 200);
       }
       // Let the headline fonts land first (they're small) so the video never
       // delays them on a slow line; capped so the video is never held back long.
       let started = false;
       function startOnce() { if (!started) { started = true; start(); } }
+      if (held) startOnce();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(startOnce);
       setTimeout(startOnce, 1200);
 
       // pause while scrolled out of view — saves battery and data on phones
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
-          if (!started) return;
+          if (!started || held) return;
           if (entries[0].isIntersecting) { if (video.paused) play(); }
           else if (!video.paused) video.pause();
         }).observe(host);
