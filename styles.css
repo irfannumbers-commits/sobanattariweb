@@ -8646,10 +8646,10 @@ html.film .film-word-gold i:nth-child(5) { animation-delay: 0.82s; }
 html.film .film-word-gold i:nth-child(6) { animation-delay: 0.88s; }
 
 /* the loading line: main.js fills it (scaleX) and carries the bright point at its tip along with it */
-html.film .film-track { position: relative; width: calc(var(--m) * 58); height: 1px; background: rgba(245, 197, 24, 0.2); animation: filmFadeIn 0.6s ease 0.2s backwards; }
-html.film .film-fill { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(245, 197, 24, 0.25), #F5C518); box-shadow: 0 0 10px rgba(245, 197, 24, 0.6); transform-origin: 0 50%; transform: scaleX(0); }
+html.film .film-track { position: relative; width: calc(var(--m) * 58); height: max(2px, calc(var(--m) * 0.55)); border-radius: 99px; background: rgba(245, 197, 24, 0.24); animation: filmFadeIn 0.6s ease 0.2s backwards; }
+html.film .film-fill { position: absolute; inset: 0; border-radius: 99px; background: linear-gradient(90deg, rgba(245, 197, 24, 0.5), #F5C518 55%, #fff3c4); box-shadow: 0 0 8px rgba(255, 214, 80, 0.95), 0 0 24px rgba(245, 197, 24, 0.55); transform-origin: 0 50%; transform: scaleX(0); }
 html.film .film-run { position: absolute; inset: 0; transform: translateX(-100%); }
-html.film .film-tip { position: absolute; right: calc(var(--m) * -0.75); top: calc(var(--m) * -0.75 + 0.5px); width: calc(var(--m) * 1.5); height: calc(var(--m) * 1.5); background: #ffe58a; transform: rotate(45deg); box-shadow: 0 0 calc(var(--m) * 2.4) calc(var(--m) * 0.5) rgba(245, 197, 24, 0.75); }
+html.film .film-tip { position: absolute; right: calc(var(--m) * -1); top: calc(50% - var(--m) * 1); width: calc(var(--m) * 2); height: calc(var(--m) * 2); background: #fff6cf; transform: rotate(45deg); box-shadow: 0 0 calc(var(--m) * 1.2) calc(var(--m) * 0.3) rgba(255, 226, 120, 0.95), 0 0 calc(var(--m) * 4) calc(var(--m) * 1) rgba(245, 197, 24, 0.7); }
 html.film .film-sub { font-family: var(--font-body); font-size: calc(var(--m) * 2.5); font-weight: 600; line-height: 1; letter-spacing: 0.42em; padding-left: 0.42em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); animation: filmFadeIn 0.9s ease 0.9s backwards; }
 @keyframes filmFadeIn { from { opacity: 0; } }
 
