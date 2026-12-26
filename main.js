@@ -3442,7 +3442,9 @@ function ytLive() {
     if (aboutNum) aboutNum.textContent = sumText;
     document.querySelectorAll('.stat-number').forEach(function (s) {
       if (s.nextElementSibling && /Total Audience/.test(s.nextElementSibling.textContent)) {
-        s.setAttribute('data-target', String(Math.floor(all / 1e4) * 1e4)); s.setAttribute('data-display', sumText); s.textContent = sumText;
+        // the home stats strip draws its gold "+" in CSS (data-plus), so it gets the number without it
+        const shown = s.hasAttribute('data-plus') ? sumText.replace(/\+$/, '') : sumText;
+        s.setAttribute('data-target', String(Math.floor(all / 1e4) * 1e4)); s.setAttribute('data-display', shown); s.textContent = shown;
       }
     });
   });
