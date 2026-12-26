@@ -8427,12 +8427,16 @@ html body #stats .stat-label { max-width: 16ch; text-align: right; font-size: 10
   html body #quote-strip .quote-author { padding-left: 120px; }
 }
 
-/* Meet Soban Attari: whole photo (no crop) with a black badge, black role chips, black quote card, black button */
+/* Meet Soban Attari: the photo as a polaroid print (white border, slight tilt, gold tape, handwritten name),
+   with a black badge, black role chips, black quote card, black button */
 html body #about { padding: 16px 0 50px; }
-html body #about .about-image-wrap { margin-left: 0; }
-html body #about .about-image-wrap::before { content: none; display: none; }
-html body #about .about-image-wrap > img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 0; border-radius: 24px; box-shadow: 0 28px 50px -28px rgba(0, 0, 0, 0.6); }
-html body #about .about-badge { left: auto; right: 14px; bottom: -20px; max-width: calc(100% - 28px); padding: 10px 16px 10px 12px; gap: 10px; border: 0; border-radius: 18px; background: #111111; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 3px #ffffff, 0 16px 30px -12px rgba(0, 0, 0, 0.55); }
+html body #about .about-image-wrap { width: min(92%, 470px); margin: 0 auto; padding: 14px 14px 64px; background: #ffffff; border-radius: 6px; transform: rotate(-2.5deg); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 30px 50px -24px rgba(60, 40, 0, 0.45); transition: transform 0.5s ease; }
+html body #about .about-image-wrap::before { content: ""; display: block; position: absolute; z-index: 3; inset: auto; top: -14px; left: 50%; width: 120px; height: 30px; border-radius: 0; background: rgba(245, 197, 24, 0.55) !important; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); transform: translateX(-50%) rotate(3deg); }
+html body #about .about-image-wrap::after { content: "Soban Attari"; position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font: 600 30px/1 'Caveat', cursive; color: #2b2b2b; pointer-events: none; }
+html body #about .about-image-wrap > img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 48% 0%; border: 0; border-radius: 2px; box-shadow: none; }
+@media (hover: hover) { html body #about .about-image-wrap:hover { transform: rotate(-1deg) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { html body #about .about-image-wrap { transition: none; } }
+html body #about .about-badge { left: auto; right: -10px; top: auto; bottom: 50px; transform: rotate(5deg); max-width: calc(100% - 28px); padding: 10px 16px 10px 12px; gap: 10px; border: 0; border-radius: 18px; background: #111111; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 3px #ffffff, 0 16px 30px -12px rgba(0, 0, 0, 0.55); }
 html body #about .about-badge .num { font-size: 24px; color: #F5C518; }
 html body #about .about-badge .lbl { color: #bbbbbb; }
 html body #about .about-image-wrap .about-badge .about-badge-ic { width: 36px; height: 36px; }
@@ -8455,6 +8459,9 @@ html body #about .about-text .btn-primary:focus-visible { outline: 2px solid #F5
   html body #about { padding: 10px 0 100px; }
   html body #about .about-grid { gap: 64px; }
   html body #about .about-text .about-pullquote p { font-size: 17px !important; }
+  html body #about .about-image-wrap { padding: 16px 16px 70px; }
+  html body #about .about-image-wrap::after { bottom: 18px; font-size: 32px; }
+  html body #about .about-badge { right: -22px; top: 46px; bottom: auto; }
 }
 
 /* ── HOME Platforms That Connect: "Brand Blocks" — each card in its brand colour, big numbers, logo watermark, black total card ── */
