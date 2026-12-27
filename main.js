@@ -87,7 +87,7 @@
   // Computers: a still grid of 4 x 2. Phones and tablets: one row that slides by itself and can be swiped (autoRail below).
   const EXPERTISE = [
     { k: 'science',  t: 'Islam & Science',            s: 'Faith meets facts, explained with logic.' },
-    { k: 'youth-v2',    t: 'Youth & Gen Z',              s: 'Purpose and direction for young minds.' },
+    { k: 'youth-v3',    t: 'Youth & Gen Z',              s: 'Purpose and direction for young minds.' },
     { k: 'skills-v2',   t: 'Soft Skills & Success',      s: 'Skills that turn effort into success.' },
     { k: 'family-v2',   t: 'Parenting & Family',         s: 'Confident kids and happy homes.' },
     { k: 'marriage-v2', t: 'Relationships & Marriage',   s: 'Love, trust and respect that lasts.' },
@@ -99,15 +99,14 @@
     const rail = document.getElementById('xp-rail');
     if (!rail) return;
     const esc = function (x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-    const total = String(EXPERTISE.length).padStart(2, '0');
     rail.innerHTML = '<div class="auto-track">' + EXPERTISE.map(function (x, i) {
       const img = function (n, h) {
         return '<img src="/brand_assets/xp-' + x.k + '-' + n + '.webp" alt="" width="400" height="' + h + '" loading="lazy" decoding="async" draggable="false" />';
       };
       return '<div class="xp-card" role="listitem">' +
         '<div class="xp-mo">' + img(1, 500) + img(2, 276) + img(3, 276) + '</div>' +
-        '<div class="xp-tx"><span class="xp-num">' + String(i + 1).padStart(2, '0') + ' / ' + total + '</span>' +
-        '<h3>' + esc(x.t) + '</h3><p>' + esc(x.s) + '</p></div></div>';
+        '<div class="xp-tx"><span class="xp-num" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<div class="xp-say"><h3>' + esc(x.t) + '</h3><p>' + esc(x.s) + '</p></div></div></div>';
     }).join('') + '</div>';
   })();
 

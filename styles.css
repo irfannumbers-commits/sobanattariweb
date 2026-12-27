@@ -8903,10 +8903,13 @@ html body #what-we-offer .xp-mo img { display: block; width: 100%; height: 100%;
 html body #what-we-offer .xp-mo img:first-child { grid-row: span 2; border-radius: 15px 9px 9px 15px; }
 html body #what-we-offer .xp-mo img:nth-child(2) { border-top-right-radius: 15px; }
 html body #what-we-offer .xp-mo img:nth-child(3) { border-bottom-right-radius: 15px; }
-html body #what-we-offer .xp-tx { padding: 13px 8px 7px; text-align: left; }
-html body #what-we-offer .xp-num { display: block; margin: 0 0 6px; font-family: var(--font-display); font-weight: 700; font-size: 11px; line-height: 1; letter-spacing: 0.08em; color: var(--accent); }
-html body #what-we-offer .xp-card h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.12; letter-spacing: -0.01em; color: #ffffff; }
-html body #what-we-offer .xp-card p { margin: 5px 0 0; font-family: var(--font-body); font-size: 13px; line-height: 1.45; color: #c3c6d4; }
+/* a big gold number, a thin line, then the title and its sentence */
+html body #what-we-offer .xp-tx { display: flex; align-items: center; gap: 11px; padding: 14px 4px 8px 6px; text-align: left; }
+html body #what-we-offer .xp-num { flex: none; display: flex; align-items: center; align-self: stretch; margin: 0; padding-right: 11px; border-right: 1px solid rgba(245, 197, 24, 0.32);
+  font-family: var(--font-display); font-weight: 700; font-size: 29px; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: var(--accent); }
+html body #what-we-offer .xp-say { flex: 1; min-width: 0; }
+html body #what-we-offer .xp-card h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1.15; letter-spacing: -0.025em; color: #ffffff; }
+html body #what-we-offer .xp-card p { margin: 4px 0 0; font-family: var(--font-body); font-size: 12.5px; line-height: 1.42; color: #c3c6d4; text-wrap: balance; }
 @media (hover: hover) {
   html body #what-we-offer .xp-card:hover { transform: translateY(-4px); box-shadow: 0 26px 40px -24px rgba(16, 20, 46, 0.85), 0 4px 10px rgba(245, 197, 24, 0.12); }
   html body #what-we-offer .xp-card:hover::after { opacity: 1; }
@@ -8923,7 +8926,6 @@ html body #what-we-offer .xp-card p { margin: 5px 0 0; font-family: var(--font-b
   html body #what-we-offer .xp-rail .auto-track > [aria-hidden="true"] { display: flex; }
   html body #what-we-offer .xp-card { flex: 0 0 268px; width: 268px; border-radius: 20px; }
   html body #what-we-offer .xp-mo { height: 156px; }
-  html body #what-we-offer .xp-card h3 { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html body #what-we-offer .xp-card, html body #what-we-offer .xp-card::after { transition: none; }
