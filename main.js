@@ -3590,9 +3590,9 @@ function ytLive() {
 })();
 
 // ---- Home: loading screen. While the hero video and the top of the page load, the line under the name fills from
-//      left to right and the count goes up to 100% with the real loading: at least about 2s so the name can be read, at
-//      most about 6s on a slow line. When it is full, html.film-go zooms the words through and melts the cream away
-//      (CSS), and the screen is then removed.
+//      left to right and the count goes up to 100% with the real loading: at least 2.5s, so the numbers and then the
+//      name have landed, at most about 6s on a slow line. When it is full, html.film-go sends the name out and the
+//      cream screen cracks and falls away in pieces (CSS), and the screen is then removed.
 //      'sa:go' tells the hero video to start; 'sa:opened' tells everything that waits for the page to be open. ----
 (function grandOpening() {
   const root = document.documentElement;
@@ -3601,7 +3601,7 @@ function ytLive() {
   if (!root.classList.contains('film')) { intro.remove(); return; }
   // main.js is running, so the head's safety net is not needed; times count from now, when the screen is up
   clearTimeout(window.SA_SAFETY);
-  const MIN_MS = 2000, MAX_MS = 6000, t0 = performance.now();
+  const MIN_MS = 2500, MAX_MS = 6000, t0 = performance.now();
   const fills = intro.querySelectorAll('.film-fill'), counts = intro.querySelectorAll('.film-count');
   let pct = 0;
   // what the page waits for, and how much of the line each one is worth
@@ -3642,7 +3642,7 @@ function ytLive() {
     window.SA_GO = true;
     document.dispatchEvent(new Event('sa:go'));
     setTimeout(function () { if (window.SA_UNHOLD) window.SA_UNHOLD(); }, 600);
-    setTimeout(finish, 1450);
+    setTimeout(finish, 1900);
   }
   function finish() {
     if (gone) return;
