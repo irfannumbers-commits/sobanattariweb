@@ -3467,6 +3467,13 @@ function ytLive() {
   }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   sec.classList.add('bk-cine');
+  // a soft light that keeps flowing down onto the book once it is lit (CSS: .hbk-rays)
+  const wrap = sec.querySelector('.hbk-book-wrap');
+  if (wrap && !wrap.querySelector('.hbk-rays')) {
+    const rays = document.createElement('i');
+    rays.className = 'hbk-rays'; rays.setAttribute('aria-hidden', 'true');
+    wrap.insertBefore(rays, wrap.firstChild);
+  }
   // starts as soon as the top of the book comes up into the screen
   const io = new IntersectionObserver(function (entries) {
     if (!entries[entries.length - 1].isIntersecting) return;
