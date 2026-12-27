@@ -374,6 +374,9 @@ Add an object to `UPDATES.events` in `main.js`, sorted by date:
   - Register button (form from the QR)
   - the "more events" teasers
 - Add the URL to `sitemap.xml`.
+- Keep the correct `"endDate"` (Pakistan time, `+05:00`) in the page's Event JSON-LD. Once it passes, `main.js` turns the
+  page into "Event Ended" by itself: the Register / Directions buttons go and a strip at the top leads to the next event.
+  "More Upcoming Events" also fills itself from `UPDATES.events`. Nothing needs editing by hand after an event.
 - If the event belongs to a program, also update that program page's **Upcoming** section, for example `programs/youth-talks/` or `programs/female-session/`.
 
 ### 5. Updates page design — LOCKED, keep this look

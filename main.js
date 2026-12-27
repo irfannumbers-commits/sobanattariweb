@@ -18,9 +18,11 @@
   // ---- Upcoming events: when each one ENDS (Pakistan time, +05:00) ----
   // Once that moment passes, every card linking to the event (Updates page,
   // "More Upcoming Events" strips, course spotlights) is removed on page
-  // load and the remaining cards close up. Add a line here for every new
-  // event; events without an entry (e.g. dates not announced yet) never expire.
+  // load and the remaining cards close up. Events listed in UPDATES.events
+  // (below) are picked up from there by themselves: this list is only for
+  // older events that are not in it. Events without a date never expire.
   const EVENT_ENDS = {
+    '/events/youth-talks-lahore-sep-2026/':  '2026-09-23T21:30:00+05:00',
     '/events/females-session-oct-2026/':    '2026-11-06T23:00:00+05:00',
     '/events/deeni-tulba-mega-session-nov-2026/': '2026-11-22T23:00:00+05:00',
     '/events/youth-talks-faisalabad-nov-2026/': '2026-11-27T22:00:00+05:00',
@@ -109,68 +111,6 @@
     }).join('') + '</div>';
   })();
 
-  (function removeEndedEvents() {
-    const now = Date.now();
-    const ended = Object.keys(EVENT_ENDS).filter(function (path) {
-      return Date.parse(EVENT_ENDS[path]) <= now;
-    });
-    const grids = new Set();
-
-    document.querySelectorAll('[data-event-end]').forEach(function (card) {
-      if (Date.parse(card.dataset.eventEnd) <= now) {
-        if (card.parentElement) grids.add(card.parentElement);
-        card.remove();
-      }
-    });
-
-    ended.forEach(function (path) {
-      // Plain event cards are the link itself; a course spotlight holds the
-      // link inside it, and may sit in a wrapper that only exists for it.
-      document.querySelectorAll('a.event-teaser-link[href="' + path + '"]').forEach(function (card) {
-        if (card.parentElement) grids.add(card.parentElement);
-        card.remove();
-      });
-      document.querySelectorAll('.course-spotlight-media[href="' + path + '"]').forEach(function (link) {
-        const card = link.closest('.course-spotlight');
-        const wrap = card.closest('[data-event-wrap]');
-        if (card.parentElement) grids.add(card.parentElement);
-        (wrap || card).remove();
-      });
-    });
-
-    // Close up the grids that lost cards
-    grids.forEach(function (grid) {
-      if (!grid.classList.contains('event-teasers') || !document.contains(grid)) return;
-      const left = grid.children.length;
-      if (left === 0) {
-        if (grid.closest('.updates-section')) {
-          grid.outerHTML = '<p class="updates-empty">No upcoming events right now &mdash; check back soon.</p>';
-        } else {
-          // "More Upcoming Events" strip with nothing left to show
-          const section = grid.closest('section');
-          if (section) section.remove();
-        }
-      } else if (left === 1) {
-        grid.classList.remove('event-teasers-2up');
-        grid.classList.add('event-teasers-1up');
-      } else if (left === 2 && !grid.classList.contains('event-teasers-1up')) {
-        grid.classList.add('event-teasers-2up');
-      }
-    });
-
-    // e.g. "1 upcoming · 9 coming soon" — cards with no date yet are "coming soon"
-    const cards = document.querySelectorAll('.updates-section .event-teasers > :not(.is-book)');
-    const soon = document.querySelectorAll('.updates-section .event-teasers > .is-disabled, .updates-section .event-teasers > .is-soon').length;
-    const upcoming = cards.length - soon;
-    const parts = [];
-    if (upcoming) parts.push(upcoming + ' upcoming');
-    if (soon) parts.push(soon + ' coming soon');
-    document.querySelectorAll('[data-upcoming-count]').forEach(function (el) {
-      el.textContent = parts.join(' \u00b7 ') || 'No upcoming events';
-    });
-  })();
-
-
   // ---- Updates page: every event lives here; the page builds itself ----
   // Dated events are sorted by start time, grouped by month, and drop off
   // once `end` passes. `soon` holds confirmed events with no date yet.
@@ -204,6 +144,149 @@
       details: '/seerat-mustafa-modern-science/'
     }
   };
+
+  // ---- Events that are over: their cards go from every page, and their own page leads to the next event ----
+  (function removeEndedEvents() {
+    const now = Date.now();
+    const ends = Object.assign({}, EVENT_ENDS);
+    UPDATES.events.forEach(function (e) { if (e.href) ends[e.href] = e.end; });
+    const ended = Object.keys(ends).filter(function (path) {
+      return Date.parse(ends[path]) <= now;
+    });
+    const grids = new Set();
+
+    // What is still to come, nearest first
+    const coming = UPDATES.events
+      .filter(function (e) { return e.href && Date.parse(e.end) > now; })
+      .sort(function (a, c) { return Date.parse(a.start) - Date.parse(c.start); });
+    const path = location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+    const onEventPage = path.indexOf('/events/') === 0 && path !== '/events/';
+    const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+    const when = function (e) {
+      const d = new Date(e.start), tz = { timeZone: 'Asia/Karachi' };
+      return new Intl.DateTimeFormat('en-GB', Object.assign({ weekday: 'short', day: 'numeric', month: 'short' }, tz)).format(d) +
+        ' \u00b7 ' + new Intl.DateTimeFormat('en-US', Object.assign({ hour: 'numeric', minute: '2-digit', hour12: true }, tz)).format(d) + ' PKT';
+    };
+
+    document.querySelectorAll('[data-event-end]').forEach(function (card) {
+      if (Date.parse(card.dataset.eventEnd) <= now) {
+        if (card.parentElement) grids.add(card.parentElement);
+        card.remove();
+      }
+    });
+
+    ended.forEach(function (path) {
+      // Plain event cards are the link itself; a course spotlight holds the
+      // link inside it, and may sit in a wrapper that only exists for it.
+      document.querySelectorAll('a.event-teaser-link[href="' + path + '"]').forEach(function (card) {
+        if (card.parentElement) grids.add(card.parentElement);
+        card.remove();
+      });
+      document.querySelectorAll('.course-spotlight-media[href="' + path + '"]').forEach(function (link) {
+        const card = link.closest('.course-spotlight');
+        const wrap = card.closest('[data-event-wrap]');
+        if (card.parentElement) grids.add(card.parentElement);
+        (wrap || card).remove();
+      });
+    });
+
+    // Event pages: "More Upcoming Events" always shows what is really coming, up to two cards
+    const more = onEventPage && document.querySelector('.event-more-heading + .event-teasers');
+    if (more) {
+      const fresh = coming.filter(function (e) { return e.href !== path && !more.querySelector('a[href="' + e.href + '"]'); });
+      const dated = more.querySelectorAll('.event-teaser-link:not(.is-soon)').length;
+      const cards = fresh.slice(0, Math.max(0, 2 - dated)).map(function (e) {
+        return '<a href="' + e.href + '" class="event-teaser-link"><article class="event-teaser">' +
+          '<div class="event-teaser-image" style="background-image:url(\'' + e.image + '\')"></div>' +
+          '<div class="event-teaser-body"><h3>' + esc(e.title) + '</h3>' +
+          '<div class="event-teaser-time"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>' +
+          esc(when(e) + ' \u00b7 ' + (e.city || e.mode)) + '</div><span class="event-teaser-cta">View Full Details</span></div></article></a>';
+      }).join('');
+      if (cards) {
+        const soonCard = more.querySelector('.is-soon');
+        if (soonCard) soonCard.insertAdjacentHTML('beforebegin', cards); else more.insertAdjacentHTML('beforeend', cards);
+        while (more.children.length > 2) more.lastElementChild.remove();
+        grids.add(more);
+      }
+    }
+
+    // Close up the grids that lost or gained cards
+    grids.forEach(function (grid) {
+      if (!grid.classList.contains('event-teasers') || !document.contains(grid)) return;
+      const left = grid.children.length;
+      if (left === 0) {
+        if (grid.closest('.updates-section')) {
+          grid.outerHTML = '<p class="updates-empty">No upcoming events right now &mdash; check back soon.</p>';
+        } else {
+          // "More Upcoming Events" strip with nothing left to show
+          const section = grid.closest('section');
+          if (section) section.remove();
+        }
+      } else if (left === 1) {
+        grid.classList.remove('event-teasers-2up');
+        grid.classList.add('event-teasers-1up');
+      } else if (left === 2 && (grid === more || !grid.classList.contains('event-teasers-1up'))) {
+        grid.classList.remove('event-teasers-1up');
+        grid.classList.add('event-teasers-2up');
+      }
+    });
+
+    // The page of an event that is over: it says so, its Register / Directions buttons go, and it leads to the next
+    // event. The end time comes from the lists above, else from the page's own event data (JSON-LD "endDate"), so
+    // every new event page does this by itself.
+    const header = onEventPage && document.querySelector('.event-header');
+    if (header) {
+      let end = ends[path];
+      if (!end) {
+        document.querySelectorAll('script[type="application/ld+json"]').forEach(function (j) {
+          const m = /"endDate"\s*:\s*"([^"]+)"/.exec(j.textContent);
+          if (m) end = m[1];
+        });
+      }
+      if (end && Date.parse(end) <= now) {
+        // sessions for women lead to the next session for women, all others to the next open event
+        const forWomen = function (x) { return /khawateen|females/i.test(x); };
+        const next = coming.find(function (e) { return forWomen(e.href + ' ' + (e.note || '')) === forWomen(path); });
+        const label = header.querySelector('.section-label');
+        header.classList.add('is-ended');
+        if (label) label.textContent = 'Event Ended';
+        const OLD = /forms\.gle|docs\.google\.com\/forms|google\.[a-z.]+\/maps|maps\.app\.goo\.gl|share\.google/;
+        document.querySelectorAll('.event-hero-actions a, .event-info-body a.btn').forEach(function (a) {
+          if (OLD.test(a.href)) a.remove(); else if (a.classList.contains('btn-primary')) a.classList.replace('btn-primary', 'btn-outline-dark');
+        });
+        document.querySelectorAll('.event-poster a').forEach(function (a) { if (OLD.test(a.href)) a.replaceWith.apply(a, a.childNodes); });
+        header.querySelectorAll('.event-meta-pill').forEach(function (p) { if (/registration/i.test(p.textContent)) p.remove(); });
+        // sentences that ask people to register make no sense any more
+        const lede = header.querySelector('.event-lede');
+        if (lede) {
+          const kept = lede.innerHTML.replace(/[^.!?]*(please register|registration is required|registration required)[^.!?]*[.!?]/gi, '').trim();
+          if (kept.replace(/<[^>]*>/g, '').trim()) lede.innerHTML = kept;
+        }
+        const actions = header.querySelector('.event-hero-actions');
+        if (actions) {
+          actions.insertAdjacentHTML('afterbegin', '<a href="' + (next ? next.href : '/updates/') + '" class="btn btn-primary">' + (next ? 'See Next Event' : 'See All Updates') + '</a>');
+        }
+        const grid = document.querySelector('.event-hero-grid');
+        if (grid) {
+          grid.insertAdjacentHTML('beforebegin', '<a class="event-ended" href="' + (next ? next.href : '/updates/') + '">' +
+            (next ? '<picture>' + (next.poster ? '<source media="(max-width: 768px)" srcset="' + next.poster + '" />' : '') + '<img src="' + next.image + '" alt="" decoding="async" /></picture>' : '') +
+            '<span class="event-ended-tx"><small>This event has ended</small><b>' + (next ? 'Next: ' + esc(next.title) : 'See what is coming next') + '</b>' +
+            (next ? '<span>' + esc(when(next) + ' \u00b7 ' + (next.city || next.mode)) + '</span>' : '') + '</span><i aria-hidden="true">\u2192</i></a>');
+        }
+      }
+    }
+
+    // e.g. "1 upcoming · 9 coming soon" — cards with no date yet are "coming soon"
+    const cards = document.querySelectorAll('.updates-section .event-teasers > :not(.is-book)');
+    const soon = document.querySelectorAll('.updates-section .event-teasers > .is-disabled, .updates-section .event-teasers > .is-soon').length;
+    const upcoming = cards.length - soon;
+    const parts = [];
+    if (upcoming) parts.push(upcoming + ' upcoming');
+    if (soon) parts.push(soon + ' coming soon');
+    document.querySelectorAll('[data-upcoming-count]').forEach(function (el) {
+      el.textContent = parts.join(' \u00b7 ') || 'No upcoming events';
+    });
+  })();
 
   (function updatesPage() {
     const nextEl = document.getElementById('ue-next');
@@ -1328,6 +1411,7 @@
             function (m) { return m.slice(0, 3); });
       })
       .join(' · ');
+    const over = !!document.querySelector('.event-header.is-ended');
 
     const bar = document.createElement('div');
     bar.className = 'event-sticky-cta';
@@ -1335,7 +1419,7 @@
     bar.setAttribute('aria-label', 'Event quick action');
     bar.innerHTML = '<div class="event-sticky-info"><strong></strong><span></span></div>';
     bar.querySelector('strong').textContent = title.textContent.trim();
-    bar.querySelector('span').textContent = facts;
+    bar.querySelector('span').textContent = over ? 'This event has ended' : facts;
 
     const cta = primary.cloneNode(true);
     cta.classList.add('event-sticky-btn');
