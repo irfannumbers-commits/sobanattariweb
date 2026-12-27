@@ -39,6 +39,9 @@
     { "source": "/events/deeni-tulba-ai-oct-2026", "destination": "/programs/deeni-tulba-and-ai/", "permanent": false },
     { "source": "/events/deeni-tulba-ai-oct-2026/", "destination": "/programs/deeni-tulba-and-ai/", "permanent": false },
     { "source": "/events/deeni-tulba-ai-oct-2026/index.html", "destination": "/programs/deeni-tulba-and-ai/", "permanent": false },
+    { "source": "/events/youth-talks-karachi-oct-2026", "destination": "/events/grand-youth-talks-karachi-jan-2027/", "permanent": false },
+    { "source": "/events/youth-talks-karachi-oct-2026/", "destination": "/events/grand-youth-talks-karachi-jan-2027/", "permanent": false },
+    { "source": "/events/youth-talks-karachi-oct-2026/index.html", "destination": "/events/grand-youth-talks-karachi-jan-2027/", "permanent": false },
     { "source": "/contact", "destination": "/contact/", "permanent": true },
 
     { "source": "/welfare-activities", "destination": "/activities/", "permanent": true },
