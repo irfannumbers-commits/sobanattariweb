@@ -3539,9 +3539,30 @@ function ytLive() {
 
 // ---- Home Books: a light entrance. The stage lights come up and the book turns gently into place the moment it
 //      comes into view, and a light sweeps its cover. A tap or click on the cover opens the book's page. ----
+const HOME_BOOK = {
+  line: 'The beautiful life of our Prophet <span class="bkp-saw" lang="ar">&#xFDFA;</span>, read side by side with today&rsquo;s research.',
+  topics: [
+    { t: 'Sleep', i: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>' },
+    { t: 'Health', i: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>' },
+    { t: 'Connection', i: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>' },
+    { t: 'Leadership', i: '<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>' },
+    { t: 'Society', i: '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.6 3.8 6 3.8 9.5s-1.3 6.9-3.8 9.5c-2.5-2.6-3.8-6-3.8-9.5s1.3-6.9 3.8-9.5z"/>' }
+  ],
+  facts: ['By Soban Attari', '154 pages', 'Simple Urdu']
+};
 (function booksCinema() {
   const sec = document.getElementById('books');
   if (!sec) return;
+  // the details under the Urdu title
+  const actions = sec.querySelector('.hbk-actions');
+  if (actions && !sec.querySelector('.hbk-lede')) {
+    actions.insertAdjacentHTML('beforebegin',
+      '<p class="hbk-lede">' + HOME_BOOK.line + '</p>' +
+      '<ul class="hbk-topics" aria-label="Topics inside">' + HOME_BOOK.topics.map(function (x) {
+        return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.i + '</svg><span>' + x.t + '</span></li>';
+      }).join('') + '</ul>' +
+      '<p class="hbk-facts">' + HOME_BOOK.facts.join(' &middot; ') + '</p>');
+  }
   const book = sec.querySelector('.hbk-book');
   if (book && !book.querySelector('.hbk-shine')) {
     const shine = document.createElement('span');
@@ -3555,7 +3576,7 @@ function ytLive() {
   }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   sec.classList.add('bk-cine');
-  // a soft light that keeps flowing down onto the book once it is lit (CSS: .hbk-rays)
+  // a soft light that keeps moving inside the arch behind the book once it is lit (CSS: .hbk-rays)
   const wrap = sec.querySelector('.hbk-book-wrap');
   if (wrap && !wrap.querySelector('.hbk-rays')) {
     const rays = document.createElement('i');
