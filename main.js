@@ -653,10 +653,6 @@
             <span class="nm-sheet-ico" aria-hidden="true">${l.icon}</span><b>${l.label}</b>
           </a>`;
         }).join('')}
-        <a href="/grow/" data-nav="grow" class="nm-grow" onclick="closeMenu()">
-          <span class="nm-grow-logos" aria-hidden="true"><img src="/brand_assets/grow/instagram.webp" alt="" width="20" height="20" loading="lazy" /><img src="/brand_assets/grow/youtube.webp" alt="" width="20" height="20" loading="lazy" /></span>
-          <b>Grow With Soban</b><small>In English</small>
-        </a>
       </nav>`;
 
     /* ---- Pages that open on a light breadcrumb bar (no dark hero) start
@@ -1988,8 +1984,7 @@
     panel.addEventListener('focusout', resume);
     panel.addEventListener('touchstart', function () { pause(); setTimeout(resume, 2500); }, { passive: true });
 
-    // Starts once the Grow pill is in its corner (it sends 'gwb:done'); the
-    // fallback covers pages where that pill never runs.
+    // Starts a moment after the page shows (BOOK_BUBBLE.showAfterMs).
     let started = false;
     function start() {
       if (started) return;
@@ -2019,27 +2014,7 @@
   })();
 
 
-  // ---- Home page: small "Grow With Soban" pill ----
-  // A pill in the bottom-right corner (the book button is bottom-left) that
-  // opens /grow/. It shows with the page, then the book card opens.
-  (function growPill() {
-    const path = location.pathname;
-    if (path !== '/' && path !== '/index.html') return;
-    const pill = document.createElement('a');
-    pill.className = 'gwf';
-    pill.href = '/grow/';
-    pill.setAttribute('aria-label', 'Grow With Soban: English channels');
-    pill.innerHTML =
-      '<span class="gwf-logos" aria-hidden="true">' + ['instagram', 'youtube'].map(function (n) {
-        return '<img src="/brand_assets/grow/' + n + '.webp" alt="" width="22" height="22" />';
-      }).join('') + '</span>' +
-      '<span class="gwf-text"><small><i aria-hidden="true"></i>In English</small><b>Grow With Soban</b></span>';
-    setTimeout(function () {
-      document.body.appendChild(pill);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { pill.classList.add('is-in'); }); });
-      document.dispatchEvent(new Event('gwb:done'));
-    }, 600);
-  })();
+  // (The "Grow With Soban" corner pill was taken off for now in Dec 2026, at the user's request; its place is still to be decided.)
 
   // ---- /grow/: app tiles — tap feedback and sharing ----
   // Each tile opens its app in a new tab. Tapping gives a ripple and a short
