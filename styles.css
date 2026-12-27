@@ -8784,3 +8784,43 @@ html.film.film-go #navbar, html.film.film-go #hero .hero-scroll-indicator { anim
   html body #what-we-offer.offer-photos .offer-card:nth-child(7) { --photo: url('/brand_assets/expertise-mind.webp'); }
   html body #what-we-offer.offer-photos .offer-card:nth-child(8) { --photo: url('/brand_assets/expertise-creation.webp'); }
 }
+
+/* ── HOME Books: cream stage (Dec 2026). Same warm cream as the reviews section, no falling dust, and a softer,
+      brighter spotlight that switches on over the book like a lamp, then gently breathes. Overrides the dark stage above. ── */
+html body #books { background: linear-gradient(175deg, #ffefc6 0%, #ffe3a3 45%, #fff3d9 100%); box-shadow: none; }
+html body #books::before { background: radial-gradient(420px 420px at 0% 0%, rgba(255, 180, 90, 0.38), rgba(255, 180, 90, 0) 70%), radial-gradient(380px 380px at 100% 100%, rgba(255, 120, 160, 0.22), rgba(255, 120, 160, 0) 70%), radial-gradient(50% 36% at 50% 36%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%); }
+html body #books::after { display: none; animation: none; }
+html body #books .section-header .section-label { color: #c68f00; }
+html body #books .section-header h2 { color: var(--text-heading, #1a1a1a); }
+
+/* the spotlight: a hot lamp at the top, a white core with golden edges, fading towards the floor */
+html body #books .hbk-book-wrap::before { top: -170px; width: 560px; height: calc(100% + 140px); transform-origin: 50% 0;
+  background: radial-gradient(30% 10% at 50% 0%, #ffffff, rgba(255, 255, 255, 0) 100%), linear-gradient(90deg, rgba(255, 186, 50, 0) 2%, rgba(255, 190, 60, 0.55) 20%, rgba(255, 226, 140, 0.8) 36%, rgba(255, 255, 250, 1) 50%, rgba(255, 226, 140, 0.8) 64%, rgba(255, 190, 60, 0.55) 80%, rgba(255, 186, 50, 0) 98%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.9) 50%, rgba(0, 0, 0, 0.35) 85%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.9) 50%, rgba(0, 0, 0, 0.35) 85%, transparent 100%);
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter: blur(7px); }
+/* the pool of light on the floor under the book, with a soft warm shadow */
+html body #books .hbk-book-wrap::after { bottom: 10px; width: 96%; height: 62px; background: radial-gradient(closest-side, rgba(120, 70, 0, 0.32), rgba(120, 70, 0, 0) 75%), radial-gradient(closest-side, rgba(255, 214, 110, 0.75), rgba(255, 214, 110, 0) 100%); }
+html body #books .hbk-book img { box-shadow: 0 34px 50px -24px rgba(110, 60, 0, 0.55), 0 0 0 1px rgba(80, 50, 0, 0.06), 0 0 70px -12px rgba(255, 190, 60, 0.55); }
+html body #books.bk-cine.bk-lit .hbk-book-wrap::before { animation: bkBeamOn 1.1s ease-out both, bkBeamBreath 6s ease-in-out 1.2s infinite alternate; }
+@keyframes bkBeamOn { 0% { opacity: 0; transform: translateX(-50%) scaleY(.82); } 30% { opacity: .95; } 40% { opacity: .45; } 55% { opacity: 1; } 100% { opacity: 1; transform: translateX(-50%) scaleY(1); } }
+@keyframes bkBeamBreath { from { opacity: 1; } to { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { html body #books .hbk-book-wrap::before { animation: none !important; } }
+
+/* text and buttons on cream */
+html body #books .hbk-ur { background: linear-gradient(180deg, #a06a00, #5e3c00 80%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+html body #books .hbk-btn { box-shadow: 0 0 0 6px rgba(245, 197, 24, 0.18), 0 18px 30px -14px rgba(190, 120, 0, 0.6); }
+html body #books .hbk-btn:hover { box-shadow: 0 0 0 8px rgba(245, 197, 24, 0.24), 0 22px 34px -14px rgba(190, 120, 0, 0.7); }
+html body #books .hbk-btn:focus-visible { outline: 3px solid #1a1a1a; }
+html body #books .hbk-more { color: #1a1a1a; border-color: rgba(150, 100, 0, 0.45); background-color: rgba(255, 255, 255, 0.45); }
+html body #books .hbk-more:hover { color: #1a1a1a; border-color: #d4a800; background-color: rgba(245, 197, 24, 0.22); }
+html body #books .hbk-more:active { background-color: rgba(245, 197, 24, 0.32); }
+html body #books .hbk-more:focus-visible { outline-color: #1a1a1a; }
+
+/* coming soon shelf on cream */
+html body #books .hbk-next { color: #a87400; }
+html body #books .hbk-next::before { background: linear-gradient(90deg, transparent, rgba(200, 140, 0, 0.7)); }
+html body #books .hbk-next::after { background: linear-gradient(90deg, rgba(200, 140, 0, 0.7), transparent); }
+html body #books .hbk-cover { box-shadow: 16px 24px 30px -16px rgba(110, 60, 0, 0.55), 0 0 0 1px rgba(80, 50, 0, 0.06); }
+html body #books .hbk-card:hover .hbk-cover { box-shadow: 0 28px 40px -18px rgba(110, 60, 0, 0.6), 0 0 0 2px #F5C518, 0 0 40px -8px rgba(245, 197, 24, 0.55); }
+html body #books .hbk-card h4 { color: var(--text-heading, #1a1a1a); }
+html body #books .section-header { position: relative; z-index: 3; }
