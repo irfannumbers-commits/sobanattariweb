@@ -8696,3 +8696,23 @@ html.film.film-go #navbar, html.film.film-go #hero .hero-scroll-indicator { anim
   html body #hero .hero-video.is-phone-cut { transform: none; object-position: 50% 28%; }
   html body #hero:has(.hero-video.is-phone-cut) { background-image: url('brand_assets/hero-poster-mobile.jpg'); background-position: 50% 28%; }
 }
+
+/* ── Areas of Expertise on phones (Dec 2026): short and quick to read, so people keep scrolling. Each subject is one
+      row: a clean line icon in a soft tile, the title and one short line. The longer text, the 3D icons and the
+      numbers stay for desktop only; the intro line is gone. ── */
+.offer-card .offer-sum,
+.offer-ic .offer-line { display: none; }
+@media (max-width: 768px) {
+  html body #what-we-offer { padding: 56px 0 44px; }
+  html body #what-we-offer .offer-grid { margin-top: 18px; border-top: 1px solid var(--border-light); }
+  html body #what-we-offer .offer-card { grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "icon title" "icon sum"; column-gap: 14px; row-gap: 0; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-light); }
+  html body #what-we-offer .offer-card-number { display: none; }
+  html body #what-we-offer .offer-ic { grid-area: icon; align-self: center; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #fbf3dc; box-shadow: inset 0 0 0 1px rgba(199, 122, 0, 0.16); color: #1a1a1a; }
+  /* the 3D picture is hidden here, so it never loads: drop its grey loading shimmer too, or it covers the line icon */
+  html body #what-we-offer .offer-ic img,
+  html body #what-we-offer .offer-ic .img-skeleton { display: none; }
+  html body #what-we-offer .offer-ic .offer-line { display: block; width: 22px; height: 22px; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  html body #what-we-offer .offer-card h3 { grid-area: title; align-self: end; margin: 0; font-size: 16px; line-height: 1.25; }
+  html body #what-we-offer .offer-card p { display: none; }
+  html body #what-we-offer .offer-card p.offer-sum { display: block; grid-area: sum; align-self: start; margin: 2px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--text-body); }
+}
