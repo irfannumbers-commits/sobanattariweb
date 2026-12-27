@@ -80,6 +80,35 @@
     }).join('') + '</div>';
   })();
 
+  // ---- Home "Areas of Expertise": photo-collage cards (Dec 2026) ----
+  // Each card shows three photos (brand_assets/xp-<k>-1/2/3.webp: one tall, two wide), its number, title and one short line.
+  // Computers: a still grid of 4 x 2. Phones and tablets: one row that slides by itself and can be swiped (autoRail below).
+  const EXPERTISE = [
+    { k: 'science',  t: 'Islam & Science',            s: 'Faith meets facts, explained with logic.' },
+    { k: 'youth',    t: 'Youth & Gen Z',              s: 'Purpose and direction for young minds.' },
+    { k: 'skills',   t: 'Soft Skills & Success',      s: 'Skills that turn effort into success.' },
+    { k: 'family',   t: 'Parenting & Family',         s: 'Confident kids and happy homes.' },
+    { k: 'marriage', t: 'Relationships & Marriage',   s: 'Love, trust and respect that lasts.' },
+    { k: 'peace',    t: 'Spirituality & Inner Peace', s: 'A calm heart and a stronger soul.' },
+    { k: 'mind',     t: 'Psychology & the Mind',      s: 'Understand your mind, beat overthinking.' },
+    { k: 'creation', t: 'Wonders of Creation',        s: 'Signs of the Creator all around us.' }
+  ];
+  (function renderExpertise() {
+    const rail = document.getElementById('xp-rail');
+    if (!rail) return;
+    const esc = function (x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    const total = String(EXPERTISE.length).padStart(2, '0');
+    rail.innerHTML = '<div class="auto-track">' + EXPERTISE.map(function (x, i) {
+      const img = function (n, h) {
+        return '<img src="/brand_assets/xp-' + x.k + '-' + n + '.webp" alt="" width="400" height="' + h + '" loading="lazy" decoding="async" draggable="false" />';
+      };
+      return '<div class="xp-card" role="listitem">' +
+        '<div class="xp-mo">' + img(1, 500) + img(2, 276) + img(3, 276) + '</div>' +
+        '<div class="xp-tx"><span class="xp-num">' + String(i + 1).padStart(2, '0') + ' / ' + total + '</span>' +
+        '<h3>' + esc(x.t) + '</h3><p>' + esc(x.s) + '</p></div></div>';
+    }).join('') + '</div>';
+  })();
+
   (function removeEndedEvents() {
     const now = Date.now();
     const ended = Object.keys(EVENT_ENDS).filter(function (path) {
@@ -1215,9 +1244,9 @@
     const track = rail.querySelector('.hbk-track, .auto-track');
     if (!track) return;
     const originals = Array.prototype.slice.call(track.children);
-    // Courses: when every card already fits on screen (computers), the row
-    // stays still; it only slides on small screens.
-    if (rail.classList.contains('crs-rail') && track.scrollWidth <= rail.clientWidth + 4) {
+    // Courses and Areas of Expertise: when every card already fits on screen
+    // (computers), the row stays still; it only slides on small screens.
+    if ((rail.classList.contains('crs-rail') || rail.classList.contains('xp-rail')) && track.scrollWidth <= rail.clientWidth + 4) {
       rail.classList.add('is-static');
       return;
     }
@@ -3553,14 +3582,4 @@ function ytLive() {
   setTimeout(start, 5000);
 })();
 
-// ---- Areas of Expertise on phones: the stacked cards show a photo each. Fetch them only when the section comes
-//      near, so they never compete with the opening of the page (CSS: #what-we-offer.offer-photos). ----
-(function offerPhotos() {
-  const sec = document.getElementById('what-we-offer');
-  if (!sec) return;
-  if (!('IntersectionObserver' in window)) { sec.classList.add('offer-photos'); return; }
-  const io = new IntersectionObserver(function (entries) {
-    if (entries.some(function (e) { return e.isIntersecting; })) { sec.classList.add('offer-photos'); io.disconnect(); }
-  }, { rootMargin: '900px 0px' });
-  io.observe(sec);
-})();
+// (The phone-only stacked photo cards of Areas of Expertise were replaced in Dec 2026 by the collage cards: renderExpertise.)
