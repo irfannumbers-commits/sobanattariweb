@@ -21,8 +21,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
     // Loading screen: shows every time the site is opened on Home (not when coming from another page of this site,
-    // not for a link to a section, not for reduced motion; ?intro always shows it). It stays while the page loads
-    // (main.js: at least about 2s, at most about 6s) and the page stays still until it opens.
+    // not for a link to a section, not for reduced motion; ?intro always shows it). It is short (main.js: about 2s,
+    // at most about 3s) and the page stays still until it opens.
     (function () {
       try {
         var force = /[?&]intro\b/.test(location.search), internal = false;
@@ -39,7 +39,7 @@
           ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.removeEventListener(t, hold, opts); });
         };
         // a safety net if main.js never runs (main.js clears it): open the page anyway
-        window.SA_SAFETY = setTimeout(function () { root.classList.add('film-go'); window.SA_UNHOLD(); }, 12000);
+        window.SA_SAFETY = setTimeout(function () { root.classList.add('film-go'); window.SA_UNHOLD(); }, 7000);
       } catch (e) {}
     })();
   </script>
@@ -122,26 +122,22 @@
 </head>
 <body>
 
-<!-- LOADING SCREEN (shown only when <html> has .film): on a cream screen the site's numbers land one by one with a
-     small jolt (5,000+ lectures, 1M+ lives, 3.9M+ audience), then the name; the line and count at the bottom fill while
-     the page loads. Then the name flies out towards the viewer, a gold line flashes down the middle of the empty screen
-     and its two halves slam open like doors. -->
+<!-- LOADING SCREEN (shown only when <html> has .film): on a cream screen the name SOBAN ATTARI slams in with a small
+     jolt while a fine line at the bottom fills. Then the name flies out towards the viewer, a gold line flashes down the
+     middle of the empty screen and its two halves slam open like doors. About 2 seconds in all. -->
 <div class="film-intro" aria-hidden="true">
-  <div class="film-k0"><div class="film-k1"><div class="film-k2"><div class="film-k3"><div class="film-k4">
+  <div class="film-jolt">
     <div class="film-glass">
       <i class="film-door film-door-l"></i><i class="film-door film-door-r"></i>
       <i class="film-seam"></i>
     </div>
-    <div class="film-stat film-stat-1"><b>5,000<i>+</i></b><span>Lectures Delivered</span></div>
-    <div class="film-stat film-stat-2"><b>1M<i>+</i></b><span>Lives Impacted</span></div>
-    <div class="film-stat film-stat-3"><b>3.9M<i>+</i></b><span>Total Audience</span></div>
     <div class="film-in">
       <span class="film-label">Official Website</span>
       <span class="film-name"><span class="film-w1"><b>SOBAN</b></span><span class="film-w2"><b>ATTARI</b></span></span>
       <span class="film-roles">Motivational Speaker · Trainer · Educator</span>
     </div>
-    <span class="film-bar"><span class="film-track"><span class="film-fill"></span></span><span class="film-count">0%</span></span>
-  </div></div></div></div></div>
+    <span class="film-track"><span class="film-fill"></span></span>
+  </div>
 </div>
 
 <!-- NAV -->

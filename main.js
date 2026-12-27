@@ -3486,10 +3486,10 @@ function ytLive() {
   io.observe(sec.querySelector('.hbk-book-wrap') || sec);
 })();
 
-// ---- Home: loading screen. While the hero video and the top of the page load, the line under the name fills from
-//      left to right and the count goes up to 100% with the real loading: at least 2.5s, so the numbers and then the
-//      name have landed, at most about 6s on a slow line. The show itself waits for a calm page (start() below). When it is full, html.film-go sends the name out and the
-//      cream screen opens from the middle like two doors (CSS), and the screen is then removed.
+// ---- Home: loading screen. The name SOBAN ATTARI slams in, the line under it fills, and the page opens: about 2s in
+//      all. If the fonts, the hero video or the page are still on their way it waits a little for them, but it never
+//      takes more than about 3s. When the line is full, html.film-go sends the name out and the cream screen opens from
+//      the middle like two doors (CSS), and the screen is then removed.
 //      'sa:go' tells the hero video to start; 'sa:opened' tells everything that waits for the page to be open. ----
 (function grandOpening() {
   const root = document.documentElement;
@@ -3499,10 +3499,9 @@ function ytLive() {
   // main.js is running, so the head's safety net is not needed
   clearTimeout(window.SA_SAFETY);
   // times count from the start of the show (html.film-run), not from now: see start() below
-  const MIN_MS = 2500, MAX_MS = 6000;
-  let t0 = performance.now();
-  const fills = intro.querySelectorAll('.film-fill'), counts = intro.querySelectorAll('.film-count');
-  let pct = 0;
+  const MIN_MS = 1000, MAX_MS = 1800, born = performance.now();
+  let t0 = born, maxMs = MAX_MS;
+  const fill = intro.querySelector('.film-fill');
   // what the page waits for, and how much of the line each one is worth
   const ready = { fonts: false, video: false, page: false };
   const WEIGHT = { fonts: 0.2, video: 0.5, page: 0.3 };
@@ -3519,20 +3518,17 @@ function ytLive() {
     const dt = Math.min(64, Math.max(0, now - last));
     last = now;
     const t = now - t0;
-    const all = (ready.fonts && ready.video && ready.page) || t >= MAX_MS;
+    const all = (ready.fonts && ready.video && ready.page) || t >= maxMs;
     let got = 0;
     Object.keys(ready).forEach(function (k) { if (ready[k]) got += WEIGHT[k]; });
     // a slow creep keeps the line moving while something is still on its way
-    const creep = 0.9 * (1 - Math.exp(-t / 2600));
+    const creep = 0.9 * (1 - Math.exp(-t / 900));
     let target = all ? 1 : Math.min(0.94, Math.max(got * 0.94, creep));
     target = Math.min(target, t / MIN_MS);
-    shown += (target - shown) * (1 - Math.exp(-dt / 180));
+    shown += (target - shown) * (1 - Math.exp(-dt / 60));
     if (all && t >= MIN_MS && 1 - shown < 0.004) shown = 1;
-    const sx = 'scaleX(' + shown.toFixed(4) + ')';
-    fills.forEach(function (f) { f.style.transform = sx; });
-    const p = Math.round(shown * 100);
-    if (p !== pct) { pct = p; counts.forEach(function (n) { n.textContent = p + '%'; }); }
-    if (shown < 1) requestAnimationFrame(frame); else setTimeout(go, 180);
+    fill.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
+    if (shown < 1) requestAnimationFrame(frame); else setTimeout(go, 60);
   }
   function go() {
     if (going) return;
@@ -3540,8 +3536,8 @@ function ytLive() {
     root.classList.add('film-go');
     window.SA_GO = true;
     document.dispatchEvent(new Event('sa:go'));
-    setTimeout(function () { if (window.SA_UNHOLD) window.SA_UNHOLD(); }, 600);
-    setTimeout(finish, 1250);
+    setTimeout(function () { if (window.SA_UNHOLD) window.SA_UNHOLD(); }, 450);
+    setTimeout(finish, 900);
   }
   function finish() {
     if (gone) return;
@@ -3550,22 +3546,25 @@ function ytLive() {
     window.SA_OPEN_DONE = true;
     document.dispatchEvent(new Event('sa:opened'));
   }
-  // The show (numbers, then the name) starts only once the page is calm: the loader's fonts are in and a few frames in
-  // a row came on time. On a first visit the phone is still building the page when this runs, and a show started
-  // straight away would stutter and skip parts. Until then the cream screen shows only the line at 0%. It never
-  // waits more than about 2.5s for the fonts and 2s for calm frames.
+  // the head's safety net has already opened the page (main.js came very late): nothing to show any more
+  if (root.classList.contains('film-go')) { window.SA_GO = true; document.dispatchEvent(new Event('sa:go')); finish(); return; }
+  // The show starts only once the page is calm: the loader's fonts are in and a few frames in a row came on time. On a
+  // first visit the phone is still building the page when this runs, and a show started straight away would stutter.
+  // Until then the cream screen shows only the empty line. It waits at most about 0.7s for the fonts and 0.4s for calm
+  // frames, and that wait is taken off the time the show may last.
   let started = false;
   function start() {
     if (started) return;
     started = true;
     t0 = last = performance.now();
+    maxMs = Math.max(MIN_MS, MAX_MS - (t0 - born));
     root.classList.add('film-run');
     requestAnimationFrame(frame);
     // a tab opened in the background does not draw frames: never keep the page back longer than this
-    setTimeout(go, MAX_MS + 1500);
+    setTimeout(go, MAX_MS + 700);
   }
   function whenCalm(cb) {
-    const limit = performance.now() + 2000;
+    const limit = performance.now() + 400;
     let prev = 0, calm = 0;
     (function tick(now) {
       calm = prev && now - prev < 40 ? calm + 1 : 0;
@@ -3577,9 +3576,9 @@ function ytLive() {
   if (document.fonts && document.fonts.load) {
     fontsIn = Promise.all([document.fonts.load('700 40px "Space Grotesk"'), document.fonts.load('500 12px Inter')]).catch(function () {});
   }
-  Promise.race([fontsIn, new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { whenCalm(start); });
+  Promise.race([fontsIn, new Promise(function (r) { setTimeout(r, 700); })]).then(function () { whenCalm(start); });
   // a background tab never draws frames, so the waits above never end: start anyway after a while
-  setTimeout(start, 5000);
+  setTimeout(start, 1800);
 })();
 
 // (The phone-only stacked photo cards of Areas of Expertise were replaced in Dec 2026 by the collage cards: renderExpertise.)
