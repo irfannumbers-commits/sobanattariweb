@@ -3537,9 +3537,10 @@ function ytLive() {
   });
 })();
 
-// ---- Home Books: a light entrance. The stage lights come up and the book turns gently into place the moment it
-//      comes into view, and a light sweeps its cover. A tap or click on the cover opens the book's page. ----
+// ---- Home Books: the details under the title, and a light entrance: the book turns gently into place the moment it
+//      comes into view. A tap or click on the cover opens the book's page. ----
 const HOME_BOOK = {
+  by: 'by Soban Attari',
   line: 'The beautiful life of our Prophet <span class="bkp-saw" lang="ar">&#xFDFA;</span>, read side by side with today&rsquo;s research.',
   topics: [
     { t: 'Sleep', i: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>' },
@@ -3548,7 +3549,7 @@ const HOME_BOOK = {
     { t: 'Leadership', i: '<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>' },
     { t: 'Society', i: '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.6 3.8 6 3.8 9.5s-1.3 6.9-3.8 9.5c-2.5-2.6-3.8-6-3.8-9.5s1.3-6.9 3.8-9.5z"/>' }
   ],
-  facts: ['By Soban Attari', '154 pages', 'Simple Urdu']
+  facts: ['New book', '154 pages', 'Simple Urdu']
 };
 (function booksCinema() {
   const sec = document.getElementById('books');
@@ -3557,18 +3558,13 @@ const HOME_BOOK = {
   const actions = sec.querySelector('.hbk-actions');
   if (actions && !sec.querySelector('.hbk-lede')) {
     actions.insertAdjacentHTML('beforebegin',
-      '<p class="hbk-lede">' + HOME_BOOK.line + '</p>' +
+      '<p class="hbk-by">' + HOME_BOOK.by + '</p><p class="hbk-lede">' + HOME_BOOK.line + '</p>' +
       '<ul class="hbk-topics" aria-label="Topics inside">' + HOME_BOOK.topics.map(function (x) {
         return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.i + '</svg><span>' + x.t + '</span></li>';
       }).join('') + '</ul>' +
       '<p class="hbk-facts">' + HOME_BOOK.facts.join(' &middot; ') + '</p>');
   }
   const book = sec.querySelector('.hbk-book');
-  if (book && !book.querySelector('.hbk-shine')) {
-    const shine = document.createElement('span');
-    shine.className = 'hbk-shine'; shine.setAttribute('aria-hidden', 'true');
-    book.appendChild(shine);
-  }
   const more = sec.querySelector('.hbk-more');
   if (book && more) {
     book.classList.add('hbk-tap');
@@ -3576,13 +3572,6 @@ const HOME_BOOK = {
   }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   sec.classList.add('bk-cine');
-  // a soft light that keeps moving inside the arch behind the book once it is lit (CSS: .hbk-rays)
-  const wrap = sec.querySelector('.hbk-book-wrap');
-  if (wrap && !wrap.querySelector('.hbk-rays')) {
-    const rays = document.createElement('i');
-    rays.className = 'hbk-rays'; rays.setAttribute('aria-hidden', 'true');
-    wrap.insertBefore(rays, wrap.firstChild);
-  }
   // starts as soon as the top of the book comes up into the screen
   const io = new IntersectionObserver(function (entries) {
     if (!entries[entries.length - 1].isIntersecting) return;
