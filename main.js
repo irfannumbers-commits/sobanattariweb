@@ -89,7 +89,7 @@
     { k: 'science',  t: 'Islam & Science',            s: 'Faith meets facts, explained with logic.' },
     { k: 'youth-v4',    t: 'Youth & Gen Z',              s: 'Purpose and direction for young minds.' },
     { k: 'skills-v2',   t: 'Soft Skills & Success',      s: 'Skills that turn effort into success.' },
-    { k: 'family-v3',   t: 'Parenting & Family',         s: 'Confident kids and happy homes.' },
+    { k: 'family-v4',   t: 'Parenting & Family',         s: 'Confident kids and happy homes.' },
     { k: 'marriage-v2', t: 'Relationships & Marriage',   s: 'Love, trust and respect that lasts.' },
     { k: 'peace',    t: 'Spirituality & Inner Peace', s: 'A calm heart and a stronger soul.' },
     { k: 'mind',     t: 'Psychology & the Mind',      s: 'Understand your mind, beat overthinking.' },
