@@ -8633,29 +8633,28 @@ html body #books .hbk-next { white-space: nowrap; }
   html body #books .hbk-next::before, html body #books .hbk-next::after { width: 28px; }
 }
 
-/* ── HOME: loading screen, once per visit. A warm cream screen (colours from the user's reference: cream, deep navy
-      text, amber accents). It is two halves meeting between the two words of the name on a slight slant, but both
-      halves are the same cream, so it reads as one whole screen and the cut only shows when it opens. Above the name "Official Website", under it the three roles, and a fine line with a 0–100% count that
-      main.js fills with the real loading (at least about 2s, at most about 6s). Then html.film-go: a gold seam draws
-      along the cut and the two halves part, and the page is there, its video gliding forward and the hero text rising.
-      Each half is a full-screen layer cut to its side, so the text is split exactly at the seam. ── */
+/* ── HOME: loading screen, once per visit. A warm cream screen (cream, deep navy text, amber accents): above the name
+      "Official Website", under it the three roles, and a fine line with a 0–100% count that main.js fills with the
+      real loading (at least about 2s, at most about 6s). Then html.film-go: the words fly towards the viewer and
+      through ("zoom through"), whole and never split, as the cream melts away and the page is there, its video gliding
+      forward and the hero text rising. Only transform and opacity move. ── */
 .film-intro { display: none; }
 html.film .film-intro { --m: min(1vw, 0.8vh); display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; container-type: size; animation: filmGone 0.01s linear 15s forwards; }
 @keyframes filmGone { to { visibility: hidden; } }
-html.film .film-half { position: absolute; inset: 0; background: radial-gradient(130% 60% at 50% 104%, #f7efdf 0%, #f5ecdb 55%, rgba(245, 236, 219, 0) 56%), linear-gradient(180deg, #faf5e8 0%, #f3e9d7 52%, #f1e7d4 100%); }
-html.film .film-half-a { clip-path: polygon(0 0, 54% 0, 46% 100%, 0 100%); }
-/* the right half reaches 2px past the cut, over the left half (same colour, same content), so no hairline shows along it */
-html.film .film-half-b { clip-path: polygon(calc(54% - 2px) 0, 100% 0, 100% 100%, calc(46% - 2px) 100%); }
-html.film.film-go .film-half-a { animation: filmPartA 0.95s cubic-bezier(.77, 0, .18, 1) 0.3s forwards; }
-html.film.film-go .film-half-b { animation: filmPartB 0.95s cubic-bezier(.77, 0, .18, 1) 0.3s forwards; }
-@keyframes filmPartA { to { transform: translateX(-54%); } }
-@keyframes filmPartB { to { transform: translateX(54%); } }
+html.film .film-bg { position: absolute; inset: 0; background: radial-gradient(130% 60% at 50% 104%, #f7efdf 0%, #f5ecdb 55%, rgba(245, 236, 219, 0) 56%), linear-gradient(180deg, #faf5e8 0%, #f3e9d7 52%, #f1e7d4 100%); }
 html.film .film-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+/* the opening: the words zoom towards the viewer and through (from the gap between the two words, at the middle of the
+   screen) and fade, while the cream fades and swells a little, uncovering the page */
+html.film.film-go .film-in { animation: filmZoom 0.85s cubic-bezier(.6, 0, .35, 1) forwards; }
+html.film.film-go .film-bg { animation: filmMelt 0.75s cubic-bezier(.5, 0, .5, 1) 0.15s forwards; }
+@keyframes filmZoom { 55% { opacity: 1; } to { opacity: 0; transform: scale(7); } }
+@keyframes filmMelt { to { opacity: 0; transform: scale(1.12); } }
 html.film .film-label,
 html.film .film-roles,
 html.film .film-count { font-family: var(--font-body); font-size: max(9px, calc(var(--m) * 2.15)); font-weight: 500; line-height: 1; text-transform: uppercase; white-space: nowrap; }
 html.film .film-label { margin-bottom: calc(var(--m) * 3.2); padding-left: 0.3em; letter-spacing: 0.3em; color: rgba(90, 74, 31, 0.62); animation: filmFadeIn 0.7s ease 0.15s backwards; }
-/* the name: SOBAN ends and ATTARI starts at the middle, so the cut passes between the two words; each word rises into view */
+/* the name: SOBAN ends and ATTARI starts at the middle, so the zoom flies through the gap between the two words; each
+   word rises into view */
 html.film .film-name { display: grid; grid-template-columns: 1fr 1fr; width: 100%; font-family: var(--font-display); font-weight: 700; font-size: calc(var(--m) * 8.4); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
 html.film .film-name > span { overflow: hidden; }
 html.film .film-name .film-w1 { padding: 0.04em 0.17em 0.08em 0; text-align: right; color: #10142e; }
@@ -8669,11 +8668,6 @@ html.film .film-bar { display: flex; align-items: center; gap: calc(var(--m) * 2
 html.film .film-track { position: relative; flex: 1; height: 2px; border-radius: 2px; background: #e0d3b8; }
 html.film .film-fill { position: absolute; inset: 0; border-radius: 2px; background: #c77a00; transform-origin: 0 50%; transform: scaleX(0); }
 html.film .film-count { min-width: 4.2ch; text-align: right; letter-spacing: 0.06em; color: #10142e; font-variant-numeric: tabular-nums; }
-/* the seam: a fine amber line draws out from the middle along the slanted cut just before the halves part */
-html.film .film-seam { position: absolute; z-index: 3; left: 50%; top: 50%; width: 1px; height: 100%; height: hypot(8cqw, 100cqh); background: #c77a00; box-shadow: 0 0 8px rgba(199, 122, 0, 0.4); translate: -50% -50%; rotate: 4.6deg; rotate: atan2(8cqw, 100cqh); scale: 1 0; }
-html.film.film-go .film-seam { animation: filmSeam 0.4s cubic-bezier(.6, 0, .3, 1) forwards, filmSeamOut 0.35s ease 0.6s forwards; }
-@keyframes filmSeam { to { scale: 1 1; } }
-@keyframes filmSeamOut { to { opacity: 0; } }
 @keyframes filmFadeIn { from { opacity: 0; } }
 
 /* behind the screen the hero waits; as it opens the video glides forward and the hero text rises */
