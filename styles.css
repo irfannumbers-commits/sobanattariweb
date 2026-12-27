@@ -8871,3 +8871,16 @@ html body #books .hbk-rays::before { content: ""; position: absolute; left: 0; r
   animation: hbkFlow 5.5s linear infinite; }
 @keyframes hbkFlow { from { transform: translateY(0); } to { transform: translateY(220px); } }
 @media (prefers-reduced-motion: reduce) { html body #books .hbk-rays { display: none; } }
+
+/* ── HOME stats on phones (Dec 2026): each number sits in the middle with its label right under it, so the two read
+      together instead of sitting at opposite edges. ── */
+@media (max-width: 640px) {
+  html body #stats .section-label { text-align: center; margin-bottom: 8px; }
+  html body #stats .stats-grid { max-width: 340px; margin: 0 auto; border-top: 0; }
+  html body #stats .stat-item,
+  html body #stats .stat-item:nth-child(odd),
+  html body #stats .stat-item:last-child { flex-direction: column; justify-content: center; gap: 7px; padding: 15px 0 14px; text-align: center; }
+  html body #stats .stat-item:last-child { border-bottom: 0; }
+  html body #stats .stat-number { font-size: 42px; }
+  html body #stats .stat-label { max-width: none; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #6b6b6b; }
+}
