@@ -85,10 +85,10 @@
   // Computers: a still grid of 4 x 2. Phones and tablets: one row that slides by itself and can be swiped (autoRail below).
   const EXPERTISE = [
     { k: 'science',  t: 'Islam & Science',            s: 'Faith meets facts, explained with logic.' },
-    { k: 'youth',    t: 'Youth & Gen Z',              s: 'Purpose and direction for young minds.' },
-    { k: 'skills',   t: 'Soft Skills & Success',      s: 'Skills that turn effort into success.' },
-    { k: 'family',   t: 'Parenting & Family',         s: 'Confident kids and happy homes.' },
-    { k: 'marriage', t: 'Relationships & Marriage',   s: 'Love, trust and respect that lasts.' },
+    { k: 'youth-v2',    t: 'Youth & Gen Z',              s: 'Purpose and direction for young minds.' },
+    { k: 'skills-v2',   t: 'Soft Skills & Success',      s: 'Skills that turn effort into success.' },
+    { k: 'family-v2',   t: 'Parenting & Family',         s: 'Confident kids and happy homes.' },
+    { k: 'marriage-v2', t: 'Relationships & Marriage',   s: 'Love, trust and respect that lasts.' },
     { k: 'peace',    t: 'Spirituality & Inner Peace', s: 'A calm heart and a stronger soul.' },
     { k: 'mind',     t: 'Psychology & the Mind',      s: 'Understand your mind, beat overthinking.' },
     { k: 'creation', t: 'Wonders of Creation',        s: 'Signs of the Creator all around us.' }
