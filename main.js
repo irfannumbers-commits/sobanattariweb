@@ -3684,3 +3684,15 @@ function ytLive() {
   // a background tab never draws frames, so the waits above never end: start anyway after a while
   setTimeout(start, 5000);
 })();
+
+// ---- Areas of Expertise on phones: the stacked cards show a photo each. Fetch them only when the section comes
+//      near, so they never compete with the opening of the page (CSS: #what-we-offer.offer-photos). ----
+(function offerPhotos() {
+  const sec = document.getElementById('what-we-offer');
+  if (!sec) return;
+  if (!('IntersectionObserver' in window)) { sec.classList.add('offer-photos'); return; }
+  const io = new IntersectionObserver(function (entries) {
+    if (entries.some(function (e) { return e.isIntersecting; })) { sec.classList.add('offer-photos'); io.disconnect(); }
+  }, { rootMargin: '900px 0px' });
+  io.observe(sec);
+})();

@@ -8731,18 +8731,56 @@ html.film.film-go #navbar, html.film.film-go #hero .hero-scroll-indicator { anim
   html body #hero:has(.hero-video.is-phone-cut) { background-image: url('brand_assets/hero-poster-mobile.jpg'); background-position: 50% 28%; }
 }
 
-/* ── Areas of Expertise on phones (Dec 2026): short and quick to read, so people keep scrolling. Each subject is one
-      row with no icon: the title and one short line under it. The longer text, the 3D icons and the numbers stay for
-      desktop only; the intro line is gone. ── */
+/* ── Areas of Expertise on phones (Dec 2026): "Duotone" stacked cards. Each subject is a navy card with its own photo
+      turned navy and gold, the subject's big outlined word behind, and the number, title and one short line at the
+      bottom. The cards stick near the top one after another, each a little lower, so they pile up as the page scrolls.
+      The photos load only when the section comes near (main.js adds .offer-photos). The longer text, the 3D icons and
+      the desktop cards stay for desktop only. ── */
 .offer-card .offer-sum { display: none; }
 @media (max-width: 768px) {
   html body #what-we-offer { padding: 56px 0 44px; }
-  html body #what-we-offer .offer-grid { margin-top: 18px; border-top: 1px solid var(--border-light); }
-  html body #what-we-offer .offer-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "sum"; column-gap: 0; row-gap: 0; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-light); }
-  html body #what-we-offer .offer-card-number { display: none; }
-  /* no icons on phones: the 3D picture is hidden with its box, so it never loads */
-  html body #what-we-offer .offer-ic { display: none; }
-  html body #what-we-offer .offer-card h3 { grid-area: title; align-self: end; margin: 0; font-size: 16px; line-height: 1.25; }
+  html body #what-we-offer .offer-grid { display: block; margin-top: 22px; border-top: 0; }
+  html body #what-we-offer .offer-card {
+    position: sticky; top: calc(66px + var(--i, 0) * 9px); display: flex; flex-direction: column; justify-content: flex-end;
+    height: 320px; margin: 0 0 22px; padding: 20px; border: 0; border-radius: 26px; overflow: hidden; isolation: isolate; text-align: left;
+    background-color: #10142e;
+    background-image: linear-gradient(160deg, rgba(245, 197, 24, 0.55), rgba(16, 20, 46, 0) 55%), linear-gradient(0deg, rgba(16, 20, 46, 0.95), rgba(16, 20, 46, 0.2) 70%), linear-gradient(rgba(16, 20, 46, 0.45), rgba(16, 20, 46, 0.45)), var(--photo, none);
+    background-size: cover; background-position: var(--pos, 50% 50%); background-repeat: no-repeat;
+    background-blend-mode: normal, normal, normal, luminosity;
+    box-shadow: 0 -10px 30px -14px rgba(8, 10, 25, 0.5);
+  }
+  html body #what-we-offer .offer-card:last-child { margin-bottom: 0; }
+  html body #what-we-offer .offer-card:hover { transform: none; box-shadow: 0 -10px 30px -14px rgba(8, 10, 25, 0.5); }
+  html body #what-we-offer .offer-card::after { display: none; }
+  /* the subject's big outlined word, behind the text */
+  html body #what-we-offer .offer-card::before {
+    content: var(--word, ""); position: absolute; top: 14px; right: -6px; z-index: 0; pointer-events: none;
+    font-family: var(--font-display); font-weight: 700; font-size: 92px; line-height: 0.9; letter-spacing: -0.04em;
+    text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.4px rgba(245, 197, 24, 0.75);
+  }
+  html body #what-we-offer .offer-ic,
   html body #what-we-offer .offer-card p { display: none; }
-  html body #what-we-offer .offer-card p.offer-sum { display: block; grid-area: sum; align-self: start; margin: 2px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--text-body); }
+  html body #what-we-offer .offer-card-number {
+    display: block; position: relative; top: auto; right: auto; z-index: 1; margin: 0 0 10px; opacity: 1;
+    font-family: var(--font-display); font-weight: 700; font-size: 13px; line-height: 1; letter-spacing: 0.06em; color: #F5C518;
+  }
+  html body #what-we-offer .offer-card-number::after { content: " / 08"; }
+  html body #what-we-offer .offer-card h3 { margin: 0; max-width: none; text-align: left; font-size: 27px; line-height: 1.06; letter-spacing: -0.01em; color: #fff; }
+  html body #what-we-offer .offer-card p.offer-sum { display: block; margin: 8px 0 0; text-align: left; font-size: 14.5px; line-height: 1.45; color: #c3c6d4; }
+  html body #what-we-offer .offer-card:nth-child(1) { --i: 0; --word: "Science"; --pos: 50% 55%; }
+  html body #what-we-offer .offer-card:nth-child(2) { --i: 1; --word: "Youth"; --pos: 50% 45%; }
+  html body #what-we-offer .offer-card:nth-child(3) { --i: 2; --word: "Success"; --pos: 35% 50%; }
+  html body #what-we-offer .offer-card:nth-child(4) { --i: 3; --word: "Family"; --pos: 50% 40%; }
+  html body #what-we-offer .offer-card:nth-child(5) { --i: 4; --word: "Love"; --pos: 50% 50%; }
+  html body #what-we-offer .offer-card:nth-child(6) { --i: 5; --word: "Peace"; --pos: 50% 60%; }
+  html body #what-we-offer .offer-card:nth-child(7) { --i: 6; --word: "Mind"; --pos: 50% 30%; }
+  html body #what-we-offer .offer-card:nth-child(8) { --i: 7; --word: "Creation"; --pos: 50% 45%; }
+  html body #what-we-offer.offer-photos .offer-card:nth-child(1) { --photo: url('/brand_assets/expertise-science.webp'); }
+  html body #what-we-offer.offer-photos .offer-card:nth-child(2) { --photo: url('/brand_assets/expertise-youth.webp'); }
+  html body #what-we-offer.offer-photos .offer-card:nth-child(3) { --photo: url('/brand_assets/expertise-skills.webp'); }
+  html body #what-we-offer.offer-photos .offer-card:nth-child(4) { --photo: url('/brand_assets/expertise-family.webp'); }
+  html body #what-we-offer.offer-photos .offer-card:nth-child(5) { --photo: url('/brand_assets/expertise-marriage.webp'); }
+  html body #what-we-offer.offer-photos .offer-card:nth-child(6) { --photo: url('/brand_assets/expertise-peace.webp'); }
+  html body #what-we-offer.offer-photos .offer-card:nth-child(7) { --photo: url('/brand_assets/expertise-mind.webp'); }
+  html body #what-we-offer.offer-photos .offer-card:nth-child(8) { --photo: url('/brand_assets/expertise-creation.webp'); }
 }
