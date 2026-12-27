@@ -8645,8 +8645,8 @@ html.film .film-bg { position: absolute; inset: 0; background: radial-gradient(1
 html.film .film-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 /* the opening: the words zoom towards the viewer and through (from the gap between the two words, at the middle of the
    screen) and fade, while the cream fades and swells a little, uncovering the page */
-html.film.film-go .film-in { animation: filmZoom 0.85s cubic-bezier(.6, 0, .35, 1) forwards; }
-html.film.film-go .film-bg { animation: filmMelt 0.75s cubic-bezier(.5, 0, .5, 1) 0.15s forwards; }
+html.film.film-go .film-in { animation: filmZoom 1.3s cubic-bezier(.5, 0, .3, 1) forwards; }
+html.film.film-go .film-bg { animation: filmMelt 1.1s cubic-bezier(.5, 0, .5, 1) 0.2s forwards; }
 @keyframes filmZoom { 55% { opacity: 1; } to { opacity: 0; transform: scale(7); } }
 @keyframes filmMelt { to { opacity: 0; transform: scale(1.12); } }
 html.film .film-label,

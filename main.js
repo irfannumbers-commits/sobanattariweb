@@ -3642,7 +3642,7 @@ function ytLive() {
     window.SA_GO = true;
     document.dispatchEvent(new Event('sa:go'));
     setTimeout(function () { if (window.SA_UNHOLD) window.SA_UNHOLD(); }, 600);
-    setTimeout(finish, 1000);
+    setTimeout(finish, 1450);
   }
   function finish() {
     if (gone) return;
