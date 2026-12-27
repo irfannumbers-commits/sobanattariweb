@@ -8640,18 +8640,20 @@ html body #books .hbk-next { white-space: nowrap; }
       the name flies out towards the viewer, a gold line flashes down the middle of the empty cream screen and its two
       halves slam open like doors, uncovering the page, its video gliding forward and the hero text rising. Only transform and opacity move. ── */
 .film-intro { display: none; }
-html.film .film-intro { --m: min(1vw, 0.8vh); display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; container-type: size; animation: filmGone 0.01s linear 15s forwards; }
+html.film .film-intro { --m: min(1vw, 0.8vh); display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; container-type: size; animation: filmGone 0.01s linear 30s forwards; }
 @keyframes filmGone { to { visibility: hidden; } }
 html.film .film-k0,
 html.film .film-k1,
 html.film .film-k2,
 html.film .film-k3,
 html.film .film-k4 { position: absolute; inset: 0; }
+/* the show waits for html.film-run, which main.js adds once the page is calm (script run, fonts in, smooth frames):
+   on a first visit the phone is still busy building the page, and a show started then would stutter and skip */
 /* a small jolt as each number and the name land (k1–k4) */
-html.film .film-k1 { animation: filmJolt 0.34s linear 0.45s; }
-html.film .film-k2 { animation: filmJolt 0.34s linear 1.1s; }
-html.film .film-k3 { animation: filmJolt 0.34s linear 1.75s; }
-html.film .film-k4 { animation: filmJolt 0.34s linear 2.4s; }
+html.film.film-run .film-k1 { animation: filmJolt 0.34s linear 0.45s; }
+html.film.film-run .film-k2 { animation: filmJolt 0.34s linear 1.1s; }
+html.film.film-run .film-k3 { animation: filmJolt 0.34s linear 1.75s; }
+html.film.film-run .film-k4 { animation: filmJolt 0.34s linear 2.4s; }
 @keyframes filmJolt {
   0%, 100% { transform: none; }
   15% { transform: translate(calc(var(--m) * -0.9), calc(var(--m) * 0.5)); }
@@ -8680,15 +8682,16 @@ html.film .film-stat { position: absolute; inset: 0; display: flex; flex-directi
 html.film .film-stat b { font-family: var(--font-display); font-weight: 700; font-size: calc(var(--m) * 21); line-height: 1; letter-spacing: -0.03em; color: #10142e; }
 html.film .film-stat b i { font-style: normal; color: #c77a00; }
 html.film .film-stat span { margin-top: calc(var(--m) * 3); padding-left: 0.24em; font-family: var(--font-body); font-size: max(9px, calc(var(--m) * 2.15)); font-weight: 500; line-height: 1; letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; color: #5a4a1f; }
-html.film .film-stat-1 { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) 0.15s forwards, filmDrop 0.18s ease 0.72s forwards; }
-html.film .film-stat-2 { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) 0.8s forwards, filmDrop 0.18s ease 1.37s forwards; }
-html.film .film-stat-3 { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) 1.45s forwards, filmDrop 0.18s ease 2.02s forwards; }
+html.film.film-run .film-stat-1 { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) 0.15s forwards, filmDrop 0.18s ease 0.72s forwards; }
+html.film.film-run .film-stat-2 { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) 0.8s forwards, filmDrop 0.18s ease 1.37s forwards; }
+html.film.film-run .film-stat-3 { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) 1.45s forwards, filmDrop 0.18s ease 2.02s forwards; }
 @keyframes filmSlam { 0% { opacity: 0; transform: scale(2.7); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 @keyframes filmDrop { from { opacity: 1; } to { opacity: 0; transform: scale(0.86); } }
 @keyframes filmPunch { from { opacity: 1; } to { opacity: 0; transform: scale(1.4); } }
 /* the name lands last and stays until the page is ready, then flies out towards the viewer */
-html.film .film-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) 2.1s forwards; }
-html.film.film-go .film-in { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) 2.1s forwards, filmPunch 0.36s cubic-bezier(.5, 0, .6, 1) forwards; }
+html.film .film-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+html.film.film-run .film-in { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) 2.1s forwards; }
+html.film.film-run.film-go .film-in { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) 2.1s forwards, filmPunch 0.36s cubic-bezier(.5, 0, .6, 1) forwards; }
 html.film .film-label,
 html.film .film-roles,
 html.film .film-count { font-family: var(--font-body); font-size: max(9px, calc(var(--m) * 2.15)); font-weight: 500; line-height: 1; text-transform: uppercase; white-space: nowrap; }

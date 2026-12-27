@@ -3591,7 +3591,7 @@ function ytLive() {
 
 // ---- Home: loading screen. While the hero video and the top of the page load, the line under the name fills from
 //      left to right and the count goes up to 100% with the real loading: at least 2.5s, so the numbers and then the
-//      name have landed, at most about 6s on a slow line. When it is full, html.film-go sends the name out and the
+//      name have landed, at most about 6s on a slow line. The show itself waits for a calm page (start() below). When it is full, html.film-go sends the name out and the
 //      cream screen opens from the middle like two doors (CSS), and the screen is then removed.
 //      'sa:go' tells the hero video to start; 'sa:opened' tells everything that waits for the page to be open. ----
 (function grandOpening() {
@@ -3599,9 +3599,11 @@ function ytLive() {
   const intro = document.querySelector('.film-intro');
   if (!intro) return;
   if (!root.classList.contains('film')) { intro.remove(); return; }
-  // main.js is running, so the head's safety net is not needed; times count from now, when the screen is up
+  // main.js is running, so the head's safety net is not needed
   clearTimeout(window.SA_SAFETY);
-  const MIN_MS = 2500, MAX_MS = 6000, t0 = performance.now();
+  // times count from the start of the show (html.film-run), not from now: see start() below
+  const MIN_MS = 2500, MAX_MS = 6000;
+  let t0 = performance.now();
   const fills = intro.querySelectorAll('.film-fill'), counts = intro.querySelectorAll('.film-count');
   let pct = 0;
   // what the page waits for, and how much of the line each one is worth
@@ -3651,7 +3653,34 @@ function ytLive() {
     window.SA_OPEN_DONE = true;
     document.dispatchEvent(new Event('sa:opened'));
   }
-  requestAnimationFrame(frame);
-  // a tab opened in the background does not draw frames: never keep the page back longer than this
-  setTimeout(go, MAX_MS + 1500);
+  // The show (numbers, then the name) starts only once the page is calm: the loader's fonts are in and a few frames in
+  // a row came on time. On a first visit the phone is still building the page when this runs, and a show started
+  // straight away would stutter and skip parts. Until then the cream screen shows only the line at 0%. It never
+  // waits more than about 2.5s for the fonts and 2s for calm frames.
+  let started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    t0 = last = performance.now();
+    root.classList.add('film-run');
+    requestAnimationFrame(frame);
+    // a tab opened in the background does not draw frames: never keep the page back longer than this
+    setTimeout(go, MAX_MS + 1500);
+  }
+  function whenCalm(cb) {
+    const limit = performance.now() + 2000;
+    let prev = 0, calm = 0;
+    (function tick(now) {
+      calm = prev && now - prev < 40 ? calm + 1 : 0;
+      prev = now;
+      if (calm >= 4 || now > limit) cb(); else requestAnimationFrame(tick);
+    })(0);
+  }
+  let fontsIn = Promise.resolve();
+  if (document.fonts && document.fonts.load) {
+    fontsIn = Promise.all([document.fonts.load('700 40px "Space Grotesk"'), document.fonts.load('500 12px Inter')]).catch(function () {});
+  }
+  Promise.race([fontsIn, new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { whenCalm(start); });
+  // a background tab never draws frames, so the waits above never end: start anyway after a while
+  setTimeout(start, 5000);
 })();
