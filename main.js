@@ -3592,7 +3592,7 @@ function ytLive() {
 // ---- Home: loading screen. While the hero video and the top of the page load, the line under the name fills from
 //      left to right and the count goes up to 100% with the real loading: at least 2.5s, so the numbers and then the
 //      name have landed, at most about 6s on a slow line. When it is full, html.film-go sends the name out and the
-//      cream screen cracks and falls away in pieces (CSS), and the screen is then removed.
+//      cream screen opens from the middle like two doors (CSS), and the screen is then removed.
 //      'sa:go' tells the hero video to start; 'sa:opened' tells everything that waits for the page to be open. ----
 (function grandOpening() {
   const root = document.documentElement;
@@ -3642,7 +3642,7 @@ function ytLive() {
     window.SA_GO = true;
     document.dispatchEvent(new Event('sa:go'));
     setTimeout(function () { if (window.SA_UNHOLD) window.SA_UNHOLD(); }, 600);
-    setTimeout(finish, 1900);
+    setTimeout(finish, 1250);
   }
   function finish() {
     if (gone) return;

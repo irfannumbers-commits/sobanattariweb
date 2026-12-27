@@ -8637,8 +8637,8 @@ html body #books .hbk-next { white-space: nowrap; }
       the page loads, the site's numbers land one by one with a small jolt (5,000+ lectures, 1M+ lives, 3.9M+ audience),
       then the name with "Official Website" and the three roles; at the bottom a fine line with a 0–100% count that
       main.js fills with the real loading (at least 2.5s, so the name has landed; at most about 6s). Then html.film-go:
-      the name flies out towards the viewer, cracks run across the empty cream screen and it falls away in pieces,
-      uncovering the page, its video gliding forward and the hero text rising. Only transform and opacity move. ── */
+      the name flies out towards the viewer, a gold line flashes down the middle of the empty cream screen and its two
+      halves slam open like doors, uncovering the page, its video gliding forward and the hero text rising. Only transform and opacity move. ── */
 .film-intro { display: none; }
 html.film .film-intro { --m: min(1vw, 0.8vh); display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; container-type: size; animation: filmGone 0.01s linear 15s forwards; }
 @keyframes filmGone { to { visibility: hidden; } }
@@ -8647,12 +8647,11 @@ html.film .film-k1,
 html.film .film-k2,
 html.film .film-k3,
 html.film .film-k4 { position: absolute; inset: 0; }
-/* a small jolt as each number and the name land (k1–k4), and one as the screen cracks (k0) */
+/* a small jolt as each number and the name land (k1–k4) */
 html.film .film-k1 { animation: filmJolt 0.34s linear 0.45s; }
 html.film .film-k2 { animation: filmJolt 0.34s linear 1.1s; }
 html.film .film-k3 { animation: filmJolt 0.34s linear 1.75s; }
 html.film .film-k4 { animation: filmJolt 0.34s linear 2.4s; }
-html.film.film-go .film-k0 { animation: filmJolt 0.32s linear 0.16s; }
 @keyframes filmJolt {
   0%, 100% { transform: none; }
   15% { transform: translate(calc(var(--m) * -0.9), calc(var(--m) * 0.5)); }
@@ -8661,32 +8660,20 @@ html.film.film-go .film-k0 { animation: filmJolt 0.32s linear 0.16s; }
   60% { transform: translate(calc(var(--m) * 0.4), calc(var(--m) * 0.4)); }
   80% { transform: translate(calc(var(--m) * -0.2), 0); }
 }
-/* the glass: the cream screen cut into twelve pieces that sit edge to edge, a little larger than the screen so a jolt
-   never shows its edge; one whole cream layer under them hides the seams until the pieces fall */
-html.film .film-glass { position: absolute; inset: -3%; }
-html.film .film-bg,
-html.film .film-sd { position: absolute; inset: 0; background: radial-gradient(130% 60% at 50% 104%, #f7efdf 0%, #f5ecdb 55%, rgba(245, 236, 219, 0) 56%), linear-gradient(180deg, #faf5e8 0%, #f3e9d7 52%, #f1e7d4 100%); }
-html.film.film-go .film-bg { animation: filmOff 0.01s linear 0.42s forwards; }
-html.film.film-go .film-sd { animation: filmFall var(--du) cubic-bezier(.45, 0, .9, .45) calc(0.42s + var(--dl)) forwards; }
-@keyframes filmOff { to { opacity: 0; } }
-@keyframes filmFall { to { transform: translate(var(--x), 125vh) rotate(var(--rt)); } }
-html.film .film-sd:nth-child(2) { clip-path: polygon(50.0% 47.0%, 54.4% 0.0%, 74.1% 0.0%); transform-origin: 59.5% 15.7%; --x: 13vw; --rt: -2deg; --dl: 0.11s; --du: 1.2s; }
-html.film .film-sd:nth-child(3) { clip-path: polygon(50.0% 47.0%, 74.1% 0.0%, 100.0% 0.0%, 100.0% 15.8%); transform-origin: 81.0% 15.7%; --x: 24vw; --rt: 12deg; --dl: 0.07s; --du: 1.18s; }
-html.film .film-sd:nth-child(4) { clip-path: polygon(50.0% 47.0%, 100.0% 15.8%, 100.0% 41.5%); transform-origin: 83.3% 34.8%; --x: 38vw; --rt: -13deg; --dl: 0.13s; --du: 1.16s; }
-html.film .film-sd:nth-child(5) { clip-path: polygon(50.0% 47.0%, 100.0% 41.5%, 100.0% 88.6%); transform-origin: 83.3% 59.0%; --x: 23vw; --rt: -9deg; --dl: 0.1s; --du: 0.85s; }
-html.film .film-sd:nth-child(6) { clip-path: polygon(50.0% 47.0%, 100.0% 88.6%, 100.0% 100.0%, 83.7% 100.0%); transform-origin: 83.4% 83.9%; --x: 37vw; --rt: 7deg; --dl: 0.1s; --du: 1.16s; }
-html.film .film-sd:nth-child(7) { clip-path: polygon(50.0% 47.0%, 83.7% 100.0%, 50.3% 100.0%); transform-origin: 61.3% 82.3%; --x: 2vw; --rt: -9deg; --dl: 0.07s; --du: 1.19s; }
-html.film .film-sd:nth-child(8) { clip-path: polygon(50.0% 47.0%, 50.3% 100.0%, 23.4% 100.0%); transform-origin: 41.2% 82.3%; --x: -8vw; --rt: 5deg; --dl: 0.11s; --du: 1.19s; }
-html.film .film-sd:nth-child(9) { clip-path: polygon(50.0% 47.0%, 23.4% 100.0%, 0.0% 100.0%, 0.0% 88.1%); transform-origin: 18.4% 83.8%; --x: -25vw; --rt: 14deg; --dl: 0.07s; --du: 1.24s; }
-html.film .film-sd:nth-child(10) { clip-path: polygon(50.0% 47.0%, 0.0% 88.1%, 0.0% 48.9%); transform-origin: 16.7% 61.3%; --x: -26vw; --rt: 32deg; --dl: 0.11s; --du: 0.87s; }
-html.film .film-sd:nth-child(11) { clip-path: polygon(50.0% 47.0%, 0.0% 48.9%, 0.0% 22.8%); transform-origin: 16.7% 39.6%; --x: -23vw; --rt: -11deg; --dl: 0.08s; --du: 0.97s; }
-html.film .film-sd:nth-child(12) { clip-path: polygon(50.0% 47.0%, 0.0% 22.8%, 0.0% 0.0%, 8.3% 0.0%); transform-origin: 14.6% 17.4%; --x: -30vw; --rt: -8deg; --dl: 0.11s; --du: 0.92s; }
-html.film .film-sd:nth-child(13) { clip-path: polygon(50.0% 47.0%, 8.3% 0.0%, 54.4% 0.0%); transform-origin: 37.6% 15.7%; --x: -6vw; --rt: 19deg; --dl: 0.01s; --du: 1.01s; }
-/* the cracks: they flash across the screen just before it falls */
-html.film .film-crack { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-html.film .film-crack path { fill: none; stroke: #3a2f18; stroke-width: 1.2; stroke-opacity: 0.55; vector-effect: non-scaling-stroke; }
-html.film.film-go .film-crack { animation: filmOn 0.06s linear 0.16s forwards, filmOut 0.12s ease 0.44s forwards; }
-@keyframes filmOn { to { opacity: 1; } }
+/* the doors: the cream screen in two halves that meet in the middle, a little larger than the screen so a jolt never
+   shows its edge. Each half shows its own half of one cream background, so together they look like one screen. */
+html.film .film-glass { position: absolute; inset: -3%; overflow: hidden; }
+html.film .film-door { position: absolute; top: 0; bottom: 0; width: 50.5%; background: radial-gradient(130% 60% at 50% 104%, #f7efdf 0%, #f5ecdb 55%, rgba(245, 236, 219, 0) 56%), linear-gradient(180deg, #faf5e8 0%, #f3e9d7 52%, #f1e7d4 100%); background-size: 200% 100%; }
+html.film .film-door-l { left: 0; background-position: 0 0; }
+html.film .film-door-r { right: 0; background-position: 100% 0; }
+html.film.film-go .film-door-l { animation: filmDoorL 0.55s cubic-bezier(.7, 0, .2, 1) 0.42s forwards; }
+html.film.film-go .film-door-r { animation: filmDoorR 0.55s cubic-bezier(.7, 0, .2, 1) 0.42s forwards; }
+@keyframes filmDoorL { to { transform: translateX(-102%); } }
+@keyframes filmDoorR { to { transform: translateX(102%); } }
+/* the gold line: it flashes down the middle once the name has gone, then the doors open from it */
+html.film .film-seam { position: absolute; top: 0; bottom: 0; left: 50%; width: calc(var(--m) * 0.5); margin-left: calc(var(--m) * -0.25); background: linear-gradient(180deg, #f5c518, #c77a00); transform: scaleY(0); }
+html.film.film-go .film-seam { animation: filmSeam 0.2s cubic-bezier(.3, 0, .2, 1) 0.2s forwards, filmOut 0.2s ease 0.5s forwards; }
+@keyframes filmSeam { to { transform: none; } }
 @keyframes filmOut { from { opacity: 1; } to { opacity: 0; } }
 /* the numbers: each lands big and hard, holds, then drops away for the next */
 html.film .film-stat { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
