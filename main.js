@@ -125,7 +125,7 @@
       { title: 'Youth Talks Karachi · Saddar', href: '/events/youth-talks-karachi-saddar-dec-2026/', image: '/brand_assets/youth-talks-karachi-saddar-card.webp', poster: '/brand_assets/youth-talks-karachi-saddar-poster.webp', start: '2026-12-20T20:45:00+05:00', end: '2026-12-20T23:00:00+05:00', mode: 'Onsite', city: 'Karachi', place: 'Cutchi Memon Community Hall, Saddar, Karachi', venue: 'Cutchi Memon Community Hall, Saddar', maps: 'https://share.google/boK6meyZCG5Nkofct', note: 'By Cutchi Memon Students Federation, Saddar Ward' },
       { title: 'Youth Qirat Competition · Grand Final', href: '/events/youth-qirat-competition/', image: '/brand_assets/youth-qirat-competition-card-v2.webp', poster: '/brand_assets/youth-qirat-competition-poster.webp', start: '2026-12-27T10:00:00+05:00', end: '2026-12-27T15:00:00+05:00', mode: 'Onsite', city: 'Lahore', place: 'Auditorium, Jamia Masjid Sakina Siddique, Qaddafi Stadium, Lahore', venue: 'Jamia Masjid Sakina Siddique, Lahore', note: 'Only for males · Registration closed' },
       { title: 'Grand Youth Talks · Karachi', href: '/events/grand-youth-talks-karachi-jan-2027/', image: '/brand_assets/grand-youth-talks-karachi-jan2027-card-v2.webp', poster: '/brand_assets/grand-youth-talks-karachi-jan2027-poster-v2.webp', start: '2027-01-07T20:45:00+05:00', end: '2027-01-07T23:00:00+05:00', showEnd: true, mode: 'Onsite', city: 'Karachi', place: 'Faysal Marquee, Main Shahrah-e-Faisal, Karachi', venue: 'Faysal Marquee, Karachi', maps: 'https://maps.app.goo.gl/Fyi6Z3yb4xkSVC9f8', note: 'Only for males · Free entry' },
-      { title: 'Khawateen Session · Part 6', href: '/events/khawateen-session-6-jan-2027/', image: '/brand_assets/khawateen-session-6-card.webp', poster: '/brand_assets/khawateen-session-6-poster.webp', start: '2027-01-08T21:00:00+05:00', end: '2027-01-08T23:00:00+05:00', mode: 'Online', note: 'Only for females · Registration required', colour: ['#ffe4ef', '#fbc4dc'] },
+      { title: 'Khawateen Session · Part 6', href: '/events/khawateen-session-6-jan-2027/', image: '/brand_assets/khawateen-session-6-card.webp', poster: '/brand_assets/khawateen-session-6-poster.webp', start: '2027-01-08T21:00:00+05:00', end: '2027-01-08T23:00:00+05:00', mode: 'Online', register: 'https://forms.gle/ig3CTybRmLhkQSV8A', note: 'Only for females · Registration required', colour: ['#ffe4ef', '#fbc4dc'] },
     ],
     soon: [
       { title: 'Youth Night Karachi', image: '/brand_assets/youth-night-karachi-card.webp', city: 'Karachi' },
@@ -143,6 +143,7 @@
       details: '/seerat-mustafa-modern-science/'
     }
   };
+  window.SITE_UPDATES = UPDATES;   // the link popup (leaveNotice, below) takes event and book details from here
 
   // ---- Events that are over: their cards go from every page, and their own page leads to the next event ----
   (function removeEndedEvents() {
@@ -3423,9 +3424,52 @@ function ytLive() {
   });
 })();
 
-/* ── Leaving the site: a clear "you're going to YouTube / Google Forms / …" sheet before any
-   link that opens another website. Shows where you are going (brand icon + name), one short line, and Open / Stay buttons. Booking/payment links (Cal.com, Stripe) and
-   Ctrl/Cmd-clicks are left alone. ── */
+/* ── Leaving the site: a small popup in the middle of the screen before any link that opens another website. It says
+   SOBAN ATTARI, shows a picture of the very thing that was tapped (event poster, book cover, app icon), what it is, one
+   short Urdu line, and No / Open buttons. All the words are in LINK_POPUPS. Events need nothing here: their name, date,
+   place and poster come from UPDATES.events (optional there: `register` = the event's form, `ur` = its own Urdu line).
+   Booking/payment links (Cal.com, Stripe) and Ctrl/Cmd-clicks are left alone. ── */
+// n: what it is · i: short detail (\n starts a new line) · ur: Urdu line · p: picture (none = the app's icon) · cta: button
+const LINK_POPUPS = {
+  // Links with their own words. `at` is how the address starts, without https:// and www.
+  links: [
+    { at: 'forms.gle/5jdV6iNP5XoudCB8A', n: 'Invite Soban Attari', i: 'For your university, company or organization', ur: 'اپنے ادارے میں سیشن کے لیے فارم فل کریں۔', p: '/brand_assets/popup-university-session.webp' },
+    { at: 'docs.google.com/forms/d/e/1FAIpQLSfjGSWqk7OAE5QlgaxEwdH8t97kVZ-r6TQqhbsRsA3mMc57wQ', n: 'Start an FOS chapter', i: 'For your institute or community', ur: 'ایف او ایس چیپٹر کے لیے فارم فل کریں۔' },
+    { at: 'whatsapp.com/channel/0029VaCXU29CxoB2JMf6Py1u', n: 'Soban Attari’s WhatsApp channel', i: 'Daily reminders, good content and event dates', ur: 'روزانہ ریمائنڈرز اور اچھی باتیں پائیں۔' },
+    { at: 'whatsapp.com/channel/0029VbE1uko7oQhbpzwqcD1Z', n: 'Grow With Soban on WhatsApp', i: 'Soban Attari in English', ur: 'انگریزی میں اچھی باتیں واٹس ایپ پر پائیں۔' },
+    { at: 'wa.me/', n: 'Share on WhatsApp', i: 'Send it to family and friends', ur: 'گھر والوں اور دوستوں کو بھیجیں۔' },
+    { at: 'facebook.com/profile.php?id=61596654652304', n: 'Grow With Soban on Facebook', i: 'Soban Attari in English', ur: 'انگریزی والا فیس بک پیج دیکھیں۔' },
+    { at: 'youtube.com/@growwithsoban', n: 'Grow With Soban on YouTube', i: 'Soban Attari in English', ur: 'انگریزی والا یوٹیوب چینل دیکھیں۔' },
+    { at: 'youtube.com/watch', n: 'This video on YouTube', i: 'From Soban Attari’s channel', ur: 'یہ ویڈیو یوٹیوب پر دیکھیں۔' },
+    { at: 'youtube.com/shorts/', n: 'This clip on YouTube', i: 'From Soban Attari’s channel', ur: 'یہ ویڈیو یوٹیوب پر دیکھیں۔' },
+    { at: 'instagram.com/grow.withsoban', n: 'Grow With Soban on Instagram', i: 'Soban Attari in English', ur: 'انگریزی والا انسٹاگرام پیج دیکھیں۔' },
+    { at: 'tribune.com.pk', n: 'The Express Tribune', i: 'News about the blood donation drive', ur: 'یہ خبر اخبار کی ویب سائٹ پر پڑھیں۔' },
+    { at: 'pakistantoday.com.pk', n: 'Pakistan Today', i: 'News about this session', ur: 'یہ خبر اخبار کی ویب سائٹ پر پڑھیں۔' },
+    { at: 'lahore.comsats.edu.pk', n: 'COMSATS University Lahore', i: 'Their page about this session', ur: 'تفصیل یونیورسٹی کی ویب سائٹ پر دیکھیں۔' },
+    { at: 'shu.edu.pk', n: 'Salim Habib University', i: 'Their page about this session', ur: 'تفصیل یونیورسٹی کی ویب سائٹ پر دیکھیں۔' },
+    { at: 'lrs.lums.edu.pk', n: 'LUMS Religious Society', i: 'Their list of events', ur: 'تفصیل یونیورسٹی کی ویب سائٹ پر دیکھیں۔' }
+  ],
+  // Every other link, by website
+  sites: [
+    { re: /^(forms\.gle|docs\.google\.com)$/, mark: 'form', name: 'Google Forms', cta: 'Open form', n: 'Registration form', i: 'Fill in your details to register', ur: 'رجسٹریشن کے لیے فارم فل کریں۔' },
+    { re: /^(maps\.app\.goo\.gl|maps\.google\.com|goo\.gl|share\.google|(www\.)?google\.com)$/, mark: 'map', name: 'Google Maps', cta: 'Open Maps', n: 'Event venue', i: 'See the way on the map', ur: 'پروگرام کی جگہ کا راستہ نقشے پر دیکھیں۔' },
+    { re: /(^|\.)(whatsapp\.com|wa\.me)$/, mark: 'wa', name: 'WhatsApp', cta: 'Open WhatsApp', n: 'WhatsApp', i: 'Opens in your WhatsApp', ur: 'واٹس ایپ کھولیں۔' },
+    { re: /(^|\.)facebook\.com$/, mark: 'fb', name: 'Facebook', cta: 'Open Facebook', n: 'Soban Attari’s Facebook page', i: 'Photos and new updates', ur: 'ثوبان عطاری کا فیس بک پیج دیکھیں۔' },
+    { re: /(^|\.)(youtube\.com|youtu\.be)$/, mark: 'yt', name: 'YouTube', cta: 'Open YouTube', n: 'Soban Attari’s YouTube channel', i: 'Full talks and short clips', ur: 'مکمل بیانات یوٹیوب پر دیکھیں۔' },
+    { re: /(^|\.)instagram\.com$/, mark: 'ig', name: 'Instagram', cta: 'Open Instagram', n: 'Soban Attari’s Instagram', i: 'Daily posts and short clips', ur: 'روزانہ نئی پوسٹس انسٹاگرام پر دیکھیں۔' },
+    { re: /(^|\.)(twitter\.com|x\.com)$/, mark: 'x', name: 'X (Twitter)', cta: 'Open X', n: 'Soban Attari on X', i: 'Short posts and updates', ur: 'ثوبان عطاری کو ایکس (ٹوئٹر) پر دیکھیں۔' },
+    { re: /(^|\.)linkedin\.com$/, mark: 'in', name: 'LinkedIn', cta: 'Open LinkedIn', n: 'Soban Attari on LinkedIn', i: 'Professional profile and updates', ur: 'ثوبان عطاری کی لنکڈ اِن پروفائل دیکھیں۔' },
+    { re: /(^|\.)tiktok\.com$/, mark: 'tt', name: 'TikTok', cta: 'Open TikTok', n: 'Grow With Soban on TikTok', i: 'Short clips in English', ur: 'انگریزی میں مختصر ویڈیوز دیکھیں۔' }
+  ],
+  // Facebook posts and videos (the links under "sources" on session and activity pages)
+  fbPost: { i: 'See the full post', ur: 'یہ پوسٹ فیس بک پر دیکھیں۔' },
+  fbVideo: { i: 'Watch the full video', ur: 'یہ ویڈیو فیس بک پر دیکھیں۔' },
+  // An event's own form, and the book's form
+  eventForm: { ur: 'پروگرام میں شرکت کے لیے فارم فل کریں۔', urWomen: 'خواتین سیشن میں شرکت کے لیے فارم فل کریں۔' },
+  book: { ur: 'کتاب خریدنے کے لیے فارم فل کریں۔' },
+  // Any website not listed above
+  other: { mark: 'web', cta: 'Open website', i: 'This link opens another website', ur: 'یہ لنک ایک دوسری ویب سائٹ کھولے گا۔' }
+};
 (function leaveNotice() {
   const OWN = /(^|\.)sobanattari\.com$|^localhost$|^127\.0\.0\.1$/;
   const SKIP = /(^|\.)(cal\.com|stripe\.com)$/;
@@ -3442,80 +3486,132 @@ function ytLive() {
     tt: '<rect x="2" y="2" width="20" height="20" rx="5" fill="#111"/><path d="M13.5 6v8.3a2.6 2.6 0 1 1-2.3-2.6" stroke="#25f4ee" stroke-width="2" fill="none" transform="translate(-.6 .4)"/><path d="M13.5 6v8.3a2.6 2.6 0 1 1-2.3-2.6M13.5 6c.4 1.9 1.9 3.1 3.8 3.1" stroke="#fff" stroke-width="2" fill="none"/>',
     web: '<circle cx="12" cy="12" r="10" fill="#3b4a5a"/><path d="M2.5 12h19M12 2.2c3 3.2 3 16.4 0 19.6M12 2.2c-3 3.2-3 16.4 0 19.6" stroke="#fff" stroke-width="1.4" fill="none"/>'
   };
-  const DEST = [
-    { re: /^(forms\.gle|docs\.google\.com)$/, mark: 'form', name: 'Google Forms', c: '#7248b9', title: 'Opening the registration form', text: 'Fill in the form on Google Forms to register.', ur: 'رجسٹریشن فارم گوگل فارمز پر کھلے گا', cta: 'Open form' },
-    { re: /(^|\.)(youtube\.com|youtu\.be)$/, mark: 'yt', name: 'YouTube', c: '#ff0000', title: 'Opening YouTube', text: 'Watch Soban Attari’s full talks on YouTube.', ur: 'مکمل بیانات یوٹیوب پر دیکھیں', cta: 'Open YouTube' },
-    { re: /(^|\.)(whatsapp\.com|wa\.me)$/, mark: 'wa', name: 'WhatsApp', c: '#1fa855', title: 'Opening WhatsApp', text: 'Join the channel, or share with family and friends.', ur: 'واٹس ایپ کھل رہا ہے', cta: 'Open WhatsApp' },
-    { re: /^(maps\.app\.goo\.gl|maps\.google\.com|goo\.gl|share\.google|www\.google\.com)$/, mark: 'map', name: 'Google Maps', c: '#ea4335', title: 'Opening Google Maps', text: 'See the venue on the map and get directions.', ur: 'جگہ اور راستہ گوگل میپس پر دیکھیں', cta: 'Open Maps' },
-    { re: /(^|\.)facebook\.com$/, mark: 'fb', name: 'Facebook', c: '#1877f2', title: 'Opening Facebook', text: 'Photos and updates on Soban Attari’s Facebook page.', ur: 'فیس بک پیج کھل رہا ہے', cta: 'Open Facebook' },
-    { re: /(^|\.)instagram\.com$/, mark: 'ig', name: 'Instagram', c: '#d62976', title: 'Opening Instagram', text: 'Short clips and updates on Instagram.', ur: 'انسٹاگرام کھل رہا ہے', cta: 'Open Instagram' },
-    { re: /(^|\.)(twitter\.com|x\.com)$/, mark: 'x', name: 'X', c: '#111111', title: 'Opening X (Twitter)', text: 'Updates from Soban Attari on X.', ur: 'ایکس (ٹوئٹر) کھل رہا ہے', cta: 'Open X' },
-    { re: /(^|\.)linkedin\.com$/, mark: 'in', name: 'LinkedIn', c: '#0a66c2', title: 'Opening LinkedIn', text: 'Soban Attari’s profile on LinkedIn.', ur: 'لنکڈ اِن کھل رہا ہے', cta: 'Open LinkedIn' },
-    { re: /(^|\.)tiktok\.com$/, mark: 'tt', name: 'TikTok', c: '#111111', title: 'Opening TikTok', text: 'Short clips on TikTok.', ur: 'ٹک ٹاک کھل رہا ہے', cta: 'Open TikTok' }
-  ];
-  let sheet = null, lastFocus = null, pending = null;
+  let pop = null, lastFocus = null, pending = null, urduReady = false;
   const svg = function (m, size) { return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">' + MARK[m] + '</svg>'; };
+  const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  const $ = function (sel) { return pop.querySelector(sel); };
+
+  // The event a link belongs to: the card it sits in, the event page it is on, or the event's own form / map link
+  function eventOf(link) {
+    const up = window.SITE_UPDATES;
+    if (!up) return null;
+    const card = link.closest('[data-href]');
+    const near = link.parentElement && link.parentElement.querySelector('a[href^="/events/"]');
+    const here = location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+    const at = card ? card.dataset.href : near ? near.getAttribute('href') : here;
+    return up.events.find(function (e) { return e.href === at; }) ||
+      up.events.filter(function (e) { return Date.parse(e.end) > Date.now() && (e.register === link.href || e.maps === link.href); })
+        .sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); })[0] || null;
+  }
+  function when(e) {
+    const f = function (loc, o) { return new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'Asia/Karachi' }, o)).format(new Date(e.start)); };
+    return f('en-GB', { weekday: 'short' }) + ', ' + f('en-GB', { day: 'numeric', month: 'long' }) + ' \u00b7 ' + f('en-US', { hour: 'numeric', minute: '2-digit' });
+  }
+  // Everything the popup says for one link
+  function wordsFor(link, url) {
+    const host = url.hostname.replace(/^www\./, '');
+    const key = host + url.pathname + url.search;
+    const site = LINK_POPUPS.sites.find(function (x) { return x.re.test(url.hostname); }) || Object.assign({ name: host, n: host }, LINK_POPUPS.other);
+    const own = LINK_POPUPS.links.find(function (x) { return key.indexOf(x.at) === 0; });
+    const w = Object.assign({}, site, own);
+    const book = window.SITE_UPDATES && window.SITE_UPDATES.book;
+    if (site.mark === 'form' && book && link.href === book.register) {
+      return Object.assign(w, LINK_POPUPS.book, { n: book.title, i: book.facts.concat(book.price).join(' \u00b7 '), p: book.cover });
+    }
+    if (site.mark === 'fb' && /\/(posts|videos)\//.test(url.pathname)) {
+      const video = url.pathname.indexOf('/videos/') > 0;
+      const mine = /^\/sobanattari/.test(url.pathname);
+      return Object.assign(w, video ? LINK_POPUPS.fbVideo : LINK_POPUPS.fbPost, { n: (mine ? 'Soban Attari’s ' : '') + 'Facebook ' + (video ? 'video' : 'post') });
+    }
+    const e = (site.mark === 'form' && !own) || site.mark === 'map' || host === 'wa.me' ? eventOf(link) : null;
+    if (!e) return w;
+    w.p = e.poster;
+    const name = e.title.split(' \u00b7 ')[0];
+    if (site.mark === 'form') {
+      const extra = (e.note || '').split(' \u00b7 ')[0];
+      w.n = e.title;
+      w.i = when(e) + '\n' + [e.mode === 'Online' ? 'Online' : e.city, /^registration/i.test(extra) ? '' : extra].filter(Boolean).join(' \u00b7 ');
+      w.ur = e.ur || (/female|women/i.test(e.note || '') ? LINK_POPUPS.eventForm.urWomen : LINK_POPUPS.eventForm.ur);
+    } else if (site.mark === 'map') {
+      w.n = e.venue || e.place;
+      w.i = name + '\n' + when(e);
+    } else {
+      w.i = name + '\n' + when(e);
+    }
+    return w;
+  }
+
+  // The Nastaliq font for the Urdu line, only the letters used, fetched quietly once the page has finished loading
+  function loadUrdu() {
+    if (urduReady) return;
+    urduReady = true;
+    const all = JSON.stringify(LINK_POPUPS) + JSON.stringify((window.SITE_UPDATES || { events: [] }).events.map(function (e) { return e.ur || ''; }));
+    const letters = Array.from(new Set(all.match(/[\u0600-\u06ff]/g))).sort().join('');
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500&text=' + encodeURIComponent(letters + ' ()') + '&display=swap';
+    css.onload = function () { if (document.fonts && document.fonts.load) document.fonts.load('500 15px "Noto Nastaliq Urdu"', letters); };
+    document.head.appendChild(css);
+  }
+  // (on slow or data-saving connections it waits for the first popup)
+  const net = navigator.connection;
+  if (!(net && (net.saveData || /2g/.test(net.effectiveType || '')))) window.addEventListener('load', function () { setTimeout(loadUrdu, 3500); });
 
   function build() {
-    sheet = document.createElement('div');
-    sheet.className = 'lv-wrap';
-    sheet.hidden = true;
-    sheet.innerHTML =
+    pop = document.createElement('div');
+    pop.className = 'lv-wrap';
+    pop.hidden = true;
+    pop.innerHTML =
       '<div class="lv-backdrop" data-lv-close></div>' +
-      '<div class="lv-card" role="dialog" aria-modal="true" aria-labelledby="lv-title" aria-describedby="lv-text">' +
-        '<button type="button" class="lv-x" data-lv-close aria-label="Close">&times;</button>' +
-        '<div class="lv-route" aria-hidden="true">' +
-          '<span class="lv-site"><span class="lv-site-bar"><i></i><i></i><i></i></span><img src="/brand_assets/Logo_white.png" alt="" width="398" height="224" /></span>' +
-          '<span class="lv-path"><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>' +
-          '<span class="lv-tile lv-to"></span>' +
+      '<div class="lv-card" role="dialog" aria-modal="true" aria-labelledby="lv-title" aria-describedby="lv-where lv-text">' +
+        '<p class="lv-name">SOBAN <b>ATTARI</b></p>' +
+        '<div class="lv-row">' +
+          '<div class="lv-pic" aria-hidden="true"></div>' +
+          '<div><p class="lv-where" id="lv-where"></p><h2 class="lv-title" id="lv-title"></h2><p class="lv-text" id="lv-text"></p></div>' +
         '</div>' +
-        '<div class="lv-labels" aria-hidden="true"><span>sobanattari.com</span><span class="lv-to-name"></span></div>' +
-        '<h2 class="lv-title" id="lv-title"></h2>' +
-        '<p class="lv-text" id="lv-text"></p>' +
-        '<p class="lv-note"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span></span></p>' +
-        '<div class="lv-actions"><button type="button" class="lv-stay" data-lv-close>Stay here</button><button type="button" class="lv-go"></button></div>' +
+        '<p class="lv-ur" lang="ur" dir="rtl"></p>' +
+        '<div class="lv-actions"><button type="button" class="lv-stay" data-lv-close>No</button><button type="button" class="lv-go"></button></div>' +
       '</div>';
-    document.body.appendChild(sheet);
-    sheet.addEventListener('click', function (e) {
+    document.body.appendChild(pop);
+    pop.addEventListener('click', function (e) {
       if (e.target.closest('[data-lv-close]')) close();
       else if (e.target.closest('.lv-go')) go();
     });
+    // first in line (capture), so Esc closes this popup only and not the one it may have been opened from
     document.addEventListener('keydown', function (e) {
-      if (sheet.hidden) return;
-      if (e.key === 'Escape') { e.preventDefault(); close(); }
-      if (e.key === 'Tab') {   // keep focus inside the sheet
-        const btns = sheet.querySelectorAll('button');
-        const first = btns[0], last = btns[btns.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    });
+      if (pop.hidden || (e.key !== 'Escape' && e.key !== 'Tab')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.key === 'Escape') close();
+      else (document.activeElement === $('.lv-go') ? $('.lv-stay') : $('.lv-go')).focus();
+    }, true);
   }
   function open(link, url) {
-    if (!sheet) build();
-    const host = url.hostname.replace(/^www\./, '');
-    const d = DEST.find(function (x) { return x.re.test(url.hostname); }) ||
-      { mark: 'web', name: host, c: '#3b4a5a', title: 'Opening another website', text: 'This link takes you to ' + host + '.', ur: 'آپ دوسری ویب سائٹ پر جا رہے ہیں', cta: 'Continue' };
+    if (!pop) build();
+    loadUrdu();
+    const w = wordsFor(link, url);
     const blank = link.target === '_blank';
-    sheet.style.setProperty('--lv-c', d.c);
-    sheet.querySelector('.lv-to').innerHTML = svg(d.mark, 34);
-    sheet.querySelector('.lv-to-name').textContent = d.name;
-    sheet.querySelector('.lv-title').textContent = d.title;
-    sheet.querySelector('.lv-text').textContent = d.text;
-    sheet.querySelector('.lv-note span').textContent = blank ? 'Opens in a new tab · this page stays open' : 'You are leaving sobanattari.com';
-    sheet.querySelector('.lv-go').innerHTML = svg(d.mark, 18).replace('aria-hidden="true">', 'aria-hidden="true" class="lv-go-mark">') + '<span>' + d.cta + '</span>';
+    const pic = $('.lv-pic');
+    pic.classList.toggle('has-img', !!w.p);
+    pic.innerHTML = w.p ? '<img src="' + esc(w.p) + '" alt="" width="92" height="115" />' : svg(w.mark, 48);
+    $('.lv-where').innerHTML = (w.p ? svg(w.mark, 17) : '') + '<span>Opens ' + esc(w.name) + '</span>';
+    $('.lv-title').innerHTML = esc(w.n).replace(' \u00b7 ', '<br>').replace(/\ufdfa/g, '<span class="lv-saw">&#xFDFA;</span>');
+    $('.lv-text').innerHTML = esc(w.i).replace(/\n/g, '<br>');
+    $('.lv-ur').textContent = w.ur;
+    $('.lv-go').textContent = w.cta;
+    $('.lv-go').setAttribute('aria-label', w.cta + (blank ? ' (opens in a new tab)' : ''));
     pending = { href: link.href, blank: blank };
     lastFocus = link;
-    sheet.hidden = false;
+    pop.hidden = false;
     document.body.classList.add('lv-open');
-    requestAnimationFrame(function () { sheet.classList.add('is-in'); sheet.querySelector('.lv-go').focus(); });
+    requestAnimationFrame(function () { pop.classList.add('is-in'); $('.lv-go').focus({ preventScroll: true }); });
   }
   function close() {
-    sheet.classList.remove('is-in');
+    pop.classList.remove('is-in');
     document.body.classList.remove('lv-open');
-    sheet.hidden = true;
+    pop.hidden = true;
     pending = null;
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   function go() {
     if (!pending) return;

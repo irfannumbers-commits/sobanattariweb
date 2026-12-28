@@ -356,9 +356,13 @@ Add an object to `UPDATES.events` in `main.js`, sorted by date:
 { title, href, image: '/brand_assets/<slug>-card.webp', poster: '/brand_assets/<slug>-poster.webp',
   start: 'YYYY-MM-DDTHH:MM:00+05:00', end: '…', mode: 'Onsite'|'Online', city, place, venue,
   maps: '<maps link from QR, optional>', note: 'Only for males · Free entry',
+  register: '<registration form link, if there is one>',
   colour: ['#ffe4ef', '#fbc4dc'] /* optional, light pastel cards (e.g. Khawateen pink) */ }
 ```
 - Events with no date yet go in `UPDATES.soon`.
+- The popup shown before a link leaves the site (`LINK_POPUPS` in `main.js`) fills itself from this object: poster, title,
+  date, place, and a ready Urdu line. An optional `ur: '…'` gives the event its own Urdu line (write "فارم فل کریں", not
+  "فارم بھریں"). Links that are not events get their words in `LINK_POPUPS.links`.
 - Past events drop off automatically, so do not delete them.
 
 ### 4. Event page (only when the user asks for one)
