@@ -2619,7 +2619,6 @@ function videoSearch() {
     mute: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     fs: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     replay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8H8M8 1L4.5 4 8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    yt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.6 2.6 0 00-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 001.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8z" fill="#ff0033"/><path d="M10 15.5v-7l6 3.5z" fill="#ffffff"/></svg>',
     share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13M3 11h13M3 16h8M17 14v7l5-3.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     shuffle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.6 0 2.8-1.2 3.8-2.8M14 9.6C15 8 16.2 7 17.5 7H21M18.5 4.5L21 7l-2.5 2.5M18.5 14.5L21 17l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -2630,9 +2629,9 @@ function videoSearch() {
 
   const $ = function (id) { return document.getElementById(id); };
   const els = {
-    bar: $('vl-bar'), back: $('vl-back'), form: $('vl-search'), q: $('vl-q'), clear: $('vl-clear'), suggest: $('vl-suggest'),
+    bar: $('vl-bar'), cancel: $('vl-cancel'), form: $('vl-search'), q: $('vl-q'), clear: $('vl-clear'), suggest: $('vl-suggest'),
     tabs: $('vl-tabs'), watch: $('vl-watch'), view: $('vl-view'), info: $('vl-winfo'), side: $('vl-side'), toast: $('vl-toast'),
-    vp: $('vp'), poster: $('vp-poster'), posterImg: $('vp-poster-img'), playBtn: $('vp-play'), vpBack: $('vp-back'), msg: $('vp-msg'), next: $('vp-next')
+    vp: $('vp'), poster: $('vp-poster'), posterImg: $('vp-poster-img'), playBtn: $('vp-play'), msg: $('vp-msg'), next: $('vp-next')
   };
 
   function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -2687,14 +2686,13 @@ function videoSearch() {
   }
   function watchUrl(id, list) { return url({ v: id, list: list }); }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  function depth() { return (history.state && history.state.vlDepth) || 0; }
   function go(r, replace) {
+    if (history.state && history.state.vlSearch) replace = true;   // the search screen makes way for what was picked in it
     if (!replace) history.replaceState(Object.assign({}, history.state, { vlY: window.scrollY }), '');
-    const st = { vlDepth: replace ? depth() : depth() + 1, vlY: 0 };
-    history[replace ? 'replaceState' : 'pushState'](st, '', url(r));
+    history[replace ? 'replaceState' : 'pushState']({ vlY: 0 }, '', url(r));
     render(false);
   }
-  window.addEventListener('popstate', function (e) { if (closeReelsOnBack()) return; render(true, e.state && e.state.vlY); });
+  window.addEventListener('popstate', function (e) { if (searchClosedOnBack() || closeReelsOnBack()) return; render(true, e.state && e.state.vlY); });
 
   // SPA navigation for every in-page link (real hrefs keep "open in new tab" and sharing working)
   app.addEventListener('click', function (e) {
@@ -2901,15 +2899,11 @@ function videoSearch() {
     const reels = foundReels = res.list.filter(function (v) { return v.reel; });
     const none = !res.list.length;
     if (none) vids = ALL.slice().sort(byViews).slice(0, 24);
-    // The topic most of the best results share
-    const count = {}, best = vids.slice(0, 10);
-    best.forEach(function (v) { v.tp.forEach(function (k) { count[k] = (count[k] || 0) + 1; }); });
-    const topic = none ? null : TOPICS.filter(function (t) { return best.length > 2 && count[t.k] >= best.length * 0.6; }).sort(function (a, b) { return count[b.k] - count[a.k]; })[0];
     const chips = '<div class="vl-chips vl-chips-sm">' + POPULAR.map(function (p) { return '<a class="vl-chip" href="' + url({ q: p }) + '">' + esc(p) + '</a>'; }).join('') + '</div>';
     const total = [vids.length ? vids.length.toLocaleString('en') + (vids.length === 1 ? ' video' : ' videos') : '', reels.length ? '<a href="#vl-s-qreels" data-to-reels>' + reels.length.toLocaleString('en') + (reels.length === 1 ? ' reel' : ' reels') + '</a>' : ''].filter(Boolean).join(' · ');
     let html = none ? header('Search', 'No video for “<bdi>' + esc(r.q) + '</bdi>”', 'Try another word, in Urdu, Roman Urdu or English. Or start with one of these:', DEFAULT_C, chips)
-      : header('Search', '“<bdi>' + esc(r.q) + '</bdi>”', (res.fixed ? 'Showing results for “<bdi>' + esc(res.fixed) + '</bdi>”. ' : '') + (topic ? 'More on this topic: <a href="' + url({ topic: topic.k }) + '">' + esc(topic.label) + '</a>' : ''), DEFAULT_C);
-    if (vids.length) html += '<section class="vl-shelf"><div class="container"><div class="vl-tools">' + (none ? '<p class="vl-count">Most watched videos</p>' : '<p class="vl-count">' + total + '</p>' + sortSelect(r)) + '</div>' + grid(vids) + '</div></section>';
+      : '<h2 class="evf-sr">Results for “' + esc(r.q) + '”</h2>';   // the words are in the search box above, so the videos start at once
+    if (vids.length) html += '<section class="vl-shelf"><div class="container"><div class="vl-tools">' + (none ? '<p class="vl-count">Most watched videos</p>' : '<p class="vl-count">' + total + (res.fixed ? '<small>Showing results for “<bdi>' + esc(res.fixed) + '</bdi>”</small>' : '') + '</p>' + sortSelect(r)) + '</div>' + grid(vids) + '</div></section>';
     if (reels.length) html += row('Reels', vids.length ? '' : 'Short reminders on “' + esc(r.q) + '”', reels.slice(0, 24).map(reelCard).join(''), '', 'vl-s-qreels', 'vl-row-reels');
     // Only a few matches: add more on the same topics
     if (!none && vids.length < 8) {
@@ -2970,7 +2964,6 @@ function videoSearch() {
     const watching = !!(r.v && BY_ID[r.v]);
     app.classList.toggle('is-watching', watching);
     document.body.classList.toggle('vl-watching', watching); // phones: dock steps aside while a video is open
-    els.back.hidden = !(r.v || r.list || r.topic || r.q || r.tab);
     els.tabs.querySelectorAll('a').forEach(function (a) {
       const on = !r.v && !r.q && !r.list && !r.topic && (a.dataset.tab === r.tab || (a.dataset.tab === '' && r.tab === 'all'));
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -3066,7 +3059,8 @@ function videoSearch() {
       if (at > 0) prev = ids[at - 1];
     }
     watchCtx = { id: id, list: list, next: next, prev: prev };
-    if (player.id !== id) player.play(id);
+    if (player.id !== id) player.play(id); else playOn();
+    pausedBySearch = false;
 
     const c = colours(v);
     els.info.style.setProperty('--c1', c[0]); els.info.style.setProperty('--c2', c[1]);
@@ -3189,6 +3183,7 @@ function videoSearch() {
     player.state = e.data;
     clearInterval(player.saveT);
     // while a new video is loading, the old one's pause/end events must not uncover a black player
+    if (e.data === 1 && fullSearch) { pausedBySearch = true; player.yt.pauseVideo(); }   // started behind the search screen
     if (e.data === 1) { player.awaiting = false; hidePoster(); }
     else if ((e.data === 2 || e.data === 0) && !player.awaiting) hidePoster();
     if (e.data === 1) {
@@ -3251,6 +3246,7 @@ function videoSearch() {
   // The page itself only changes on Enter or a tap, so a playing video is never cut off by typing.
   const finder = videoSearch();
   let indexed = '', popTimer = 0, optAt = -1;
+  let fullSearch = false, pausedBySearch = false, ownBack = false, searchY = 0;
   function searchList() {
     return ALL.concat(REELS).map(function (v) {
       const w = (WORDS && WORDS[v.id]) || ['', ''];
@@ -3268,12 +3264,12 @@ function videoSearch() {
   }
   function runSearch(q) {
     q = (q || els.q.value).trim();
-    closeSuggest();
-    els.q.blur();
-    if (!q) return;
+    if (!q) { els.q.focus(); return; }
     rememberSearch(q);
     const r = readRoute();
-    if (r.q === q && !r.v) return;
+    if (r.q === q && !r.v) { els.q.value = q; leaveSearch(); return; }
+    closeSuggest();
+    els.q.blur();
     go({ q: q });
     els.q.value = q; els.clear.hidden = false;
   }
@@ -3281,16 +3277,18 @@ function videoSearch() {
   const SUG_FIND = '<svg class="vl-sug-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M19.5 19.5L16 16"/></svg>';
   const SUG_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
   let optId = 0;
-  function sugRow(q, ico, html, x) {
+  const SUG_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 18L7 7M7 15V7h8"/></svg>';
+  function sugRow(q, ico, html, x) {   // x: a recent search can be removed; any other one can be put into the box to write on
     return '<li><a class="vl-sug-i" role="option" id="vl-opt-' + (optId++) + '" tabindex="-1" href="' + url({ q: q }) + '" data-q="' + esc(q) + '">' + ico + '<span dir="auto">' + (html || esc(q)) + '</span></a>' +
-      (x ? '<button type="button" class="vl-sug-x" tabindex="-1" data-forget="' + esc(q) + '" aria-label="Remove ' + esc(q) + ' from recent searches">' + SUG_X + '</button>' : '') + '</li>';
+      (x ? '<button type="button" class="vl-sug-x" tabindex="-1" data-forget="' + esc(q) + '" aria-label="Remove ' + esc(q) + ' from recent searches">' + SUG_X + '</button>'
+        : '<button type="button" class="vl-sug-x vl-sug-up" tabindex="-1" data-fill="' + esc(q) + '" aria-label="Write on from ' + esc(q) + '">' + SUG_UP + '</button>') + '</li>';
   }
   function bolder(text, q) {   // what is still to be typed stands out, like on YouTube
     const at = text.toLowerCase().indexOf(q.toLowerCase());
     return at === -1 ? '<b>' + esc(text) + '</b>' : (at ? '<b>' + esc(text.slice(0, at)) + '</b>' : '') + esc(text.slice(at, at + q.length)) + (at + q.length < text.length ? '<b>' + esc(text.slice(at + q.length)) + '</b>' : '');
   }
   function renderSuggest() {
-    if (document.activeElement !== els.q) return;
+    if (!fullSearch && document.activeElement !== els.q) return;
     const q = els.q.value.trim();
     optAt = -1; optId = 0;
     els.q.removeAttribute('aria-activedescendant');
@@ -3324,8 +3322,43 @@ function videoSearch() {
     els.suggest.hidden = !html;
     els.q.setAttribute('aria-expanded', html ? 'true' : 'false');
   }
+  // Phones: the search opens as its own screen (as in the YouTube app). A playing video waits meanwhile, and
+  // Cancel or the phone's Back button returns to exactly where the visitor was.
+  const PHONE = window.matchMedia('(max-width: 767px), (max-width: 999px) and (max-height: 540px)');   // same as in styles.css
+  function playOn() { if (pausedBySearch && player.ready && player.id) player.yt.playVideo(); }
+  function openFullSearch() {
+    fullSearch = true;
+    searchY = window.scrollY;
+    if (!(history.state && history.state.vlSearch)) {
+      history.replaceState(Object.assign({}, history.state, { vlY: window.scrollY }), '');
+      history.pushState(Object.assign({}, history.state, { vlSearch: 1 }), '');
+    }
+    if (player.ready && player.id && player.state === 1) { pausedBySearch = true; player.yt.pauseVideo(); }
+  }
+  function leaveSearch() {
+    const own = history.state && history.state.vlSearch;
+    endSearch();
+    if (own) { ownBack = true; history.back(); }
+  }
+  function endSearch() {
+    const y = fullSearch ? searchY : -1;   // phones move the page when the keyboard opens
+    closeSuggest();
+    els.q.blur();
+    if (y > -1) window.scrollTo({ top: y, behavior: 'instant' });
+    if (!els.q.value.trim() || PHONE.matches) els.q.value = readRoute().q;
+    els.clear.hidden = !els.q.value;
+    playOn();
+    pausedBySearch = false;
+  }
+  function searchClosedOnBack() {
+    if (ownBack) { ownBack = false; window.scrollTo({ top: searchY, behavior: 'instant' }); return true; }
+    if (!fullSearch) return false;
+    endSearch();
+    return true;
+  }
   function openSuggest() {
     loadLibrary();
+    if (PHONE.matches && !fullSearch) openFullSearch();
     document.body.classList.add('vl-searching');
     renderSuggest();
     // build the search list before the first letter is typed
@@ -3333,6 +3366,7 @@ function videoSearch() {
   }
   function closeSuggest() {
     clearTimeout(popTimer);
+    fullSearch = false;
     els.suggest.hidden = true;
     els.q.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('vl-searching');
@@ -3360,14 +3394,19 @@ function videoSearch() {
   });
   els.q.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pointAt(e.key === 'ArrowDown' ? 1 : -1); }
-    else if (e.key === 'Escape') { e.preventDefault(); closeSuggest(); els.q.blur(); }
+    else if (e.key === 'Escape') { e.preventDefault(); leaveSearch(); }
     else if (e.key === 'Enter' && optAt > -1) { const on = els.suggest.querySelector('.is-on'); if (on) { e.preventDefault(); on.click(); } }
   });
-  els.q.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== els.q) closeSuggest(); }, 150); });
+  els.q.addEventListener('blur', function () { setTimeout(function () { if (!fullSearch && document.activeElement !== els.q) closeSuggest(); }, 150); });
+  // scrolling through the suggestions puts the phone's keyboard away
+  els.suggest.addEventListener('touchmove', function () { if (fullSearch) els.q.blur(); }, { passive: true });
+  els.cancel.addEventListener('click', leaveSearch);
   els.suggest.addEventListener('mousedown', function (e) { e.preventDefault(); });
   els.suggest.addEventListener('click', function (e) {
     const x = e.target.closest('[data-forget]');
     if (x) { recent = recent.filter(function (q) { return q !== x.dataset.forget; }); store('vl-recent', recent); renderSuggest(); return; }
+    const up = e.target.closest('[data-fill]');
+    if (up) { els.q.value = up.dataset.fill + ' '; els.clear.hidden = false; els.q.focus(); renderSuggest(); return; }
     const a = e.target.closest('a'); if (!a) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
@@ -3378,13 +3417,10 @@ function videoSearch() {
   });
   // A tap beside the popup only closes it
   let shutTap = false;
-  document.addEventListener('pointerdown', function (e) { shutTap = !els.suggest.hidden && !els.form.contains(e.target); if (shutTap) { els.q.blur(); closeSuggest(); } }, true);
+  document.addEventListener('pointerdown', function (e) { shutTap = !fullSearch && !els.suggest.hidden && !els.form.contains(e.target); if (shutTap) { els.q.blur(); closeSuggest(); } }, true);
   document.addEventListener('click', function (e) { if (shutTap && els.view.contains(e.target)) { e.preventDefault(); e.stopPropagation(); } shutTap = false; }, true);
   els.form.addEventListener('submit', function (e) { e.preventDefault(); runSearch(); });
   els.clear.addEventListener('click', function () { els.q.value = ''; els.clear.hidden = true; els.q.focus(); renderSuggest(); });
-  function goBackToList() { if (depth() > 0) history.back(); else go({}); }
-  els.back.addEventListener('click', goBackToList);
-  els.vpBack.addEventListener('click', goBackToList);
 
   els.tabs.innerHTML = TABS.map(function (t) { return '<a href="' + url({ tab: t.k }) + '" data-tab="' + t.k + '">' + t.label + '</a>'; }).join('');
   els.tabs.addEventListener('click', function (e) { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go({ tab: a.dataset.tab }); });
@@ -3427,8 +3463,7 @@ function videoSearch() {
     return '<section class="vl-reel" data-i="' + i + '" data-id="' + v.id + '"><div class="vl-reel-frame">' +
       '<img class="vl-reel-img" src="' + reelThumb(v.id) + '" data-reel-img="' + v.id + '" alt="" ' + (i ? 'loading="lazy" ' : '') + 'decoding="async" />' +
       '<button type="button" class="vl-reel-go" aria-label="Play">' + ICON.play + '</button>' +
-      '<div class="vl-reel-info"><p class="vl-reel-ch">' + avatar(v.ch, 28) + esc(CH_NAME[v.ch]) + '</p><p class="vl-reel-title">' + esc(v.t) + '</p>' +
-      '<a class="vl-reel-yt" href="https://www.youtube.com/shorts/' + v.id + '" target="_blank" rel="noopener">' + ICON.yt + 'Open on YouTube</a></div>' +
+      '<div class="vl-reel-info"><p class="vl-reel-ch">' + avatar(v.ch, 28) + esc(CH_NAME[v.ch]) + '</p><p class="vl-reel-title">' + esc(v.t) + '</p></div>' +
       '</div></section>';
   }
   function reelPlay(slide) {
@@ -3465,7 +3500,7 @@ function videoSearch() {
     document.body.appendChild(reelsBox);
     reelImgFix(reelsBox);
     document.body.classList.add('vl-reels-open');
-    history.pushState(Object.assign({}, history.state, { vlReels: 1, vlY: window.scrollY }), '');
+    history[history.state && history.state.vlSearch ? 'replaceState' : 'pushState']({ vlReels: 1, vlY: window.scrollY }, '');
     const feed = reelsBox.querySelector('.vl-reels-feed');
     feed.scrollTop = start * feed.clientHeight;
     const grow = function (i) {
@@ -3544,7 +3579,7 @@ function videoSearch() {
       finder.addSlowly(searchList(), function () {
         indexed = 'all';
         const r = readRoute();
-        if (document.activeElement === els.q && els.q.value.trim() && optAt === -1) renderSuggest();
+        if ((fullSearch || document.activeElement === els.q) && els.q.value.trim() && optAt === -1) renderSuggest();
         // results already on screen get the extra matches, unless the visitor has started to scroll through them
         if (r.q && !r.v && window.scrollY < 260) viewSearch(r);
       });
@@ -3564,7 +3599,7 @@ function videoSearch() {
     takeIn(data.v);
     PLAYLISTS.forEach(function (p) { p.ids = p.ids.filter(function (id) { return BY_ID[id]; }); });
     PLAYLISTS = PLAYLISTS.filter(function (p) { return p.ids.length; });
-    history.replaceState(Object.assign({ vlDepth: 0 }, history.state), '');
+    if (history.state && history.state.vlSearch) history.replaceState({ vlY: history.state.vlY }, '');
     render(false);
     if (document.activeElement === els.q) openSuggest();
   });
