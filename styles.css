@@ -9011,7 +9011,7 @@ html body .event-header.is-ended .section-label { color: #9b1c1c; }
   .vl-page .vl-app.is-watching .vl-bar { padding-bottom: 12px; }
   .vl-page .vl-app.is-watching .vl-bar > .container, .vl-page .vl-app.is-watching .vl-watch > .container { max-width: 1760px; }
   /* as wide as the window allows, but title and buttons stay in view */
-  .vl-page .vl-app.is-watching .vl-watch-grid { grid-template-columns: minmax(0, calc((100vh - 210px) * 16 / 9)) minmax(320px, 402px); justify-content: center; }
+  .vl-page .vl-app.is-watching .vl-watch-grid { grid-template-columns: minmax(0, calc((100vh - 222px) * 16 / 9)) minmax(320px, 402px); justify-content: center; }
   .vl-page .vl-app.is-watching .vl-w-t { font-size: 20px; }
 }
 

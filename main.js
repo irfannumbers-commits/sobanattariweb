@@ -2301,9 +2301,9 @@
 // "_" joins the words of a phrase. Spelling differences (shadi / shaadi) need no entry: those are matched by sound.
 const SEARCH_WORDS = {
   same: [
-    'نماز نمازیں صلاۃ صلوۃ namaz salah salat prayer pray', 'فجر تہجد fajr tahajjud', 'روزہ روزے roza roze rozay fasting fast', 'رمضان ramadan ramzan ramazan ramadhan',
+    'نماز نمازیں صلاۃ namaz salah prayer pray salat', 'فجر تہجد fajr tahajjud', 'روزہ روزے roza roze rozay fasting fast', 'رمضان ramadan ramzan ramazan ramadhan',
     'سحری sehri suhoor', 'افطار افطاری iftar iftari', 'حج عمرہ hajj umrah umra', 'قربانی qurbani sacrifice bakra', 'عید eid', 'زکوۃ صدقہ خیرات zakat sadqa sadaqah charity khairat',
-    'قرآن قران quran koran', 'سورہ سورت سورۃ surah surat sura', 'دعا دعائیں dua duain duaen supplication', 'درود darood durood salawat', 'وظیفہ وظیفے وظائف wazifa wazaif wazeefa', 'ذکر zikr dhikr', 'اللہ خدا allah khuda god', 'توبہ استغفار tauba taubah tawbah istighfar repentance forgiveness maghfirat مغفرت معافی',
+    'قرآن قران quran koran', 'سورہ سورت سورۃ surah surat sura', 'دعا دعائیں dua duain duaen supplication', 'درود darood durood salawat salat_o_salam salaat_o_salaam', 'وظیفہ وظیفے وظائف wazifa wazaif wazeefa', 'ذکر zikr dhikr', 'اللہ خدا allah khuda god', 'توبہ استغفار tauba taubah tawbah istighfar repentance forgiveness maghfirat مغفرت معافی',
     'جنت jannat jannah paradise heaven', 'جہنم دوزخ jahannam dozakh hell', 'موت مرنا قبر آخرت death die dying maut mout grave qabar akhirat', 'قیامت qayamat judgement_day doomsday', 'دجال dajjal', 'شیطان ابلیس shaitan shaytan satan iblees iblis', 'جن جنات jinn jinnat', 'جادو نظر jadu nazar magic evil_eye',
     'گناہ گناہوں gunah sin sins', 'اسلام اسلامی islam islamic', 'مسلمان مسلمانوں muslim musalman', 'ایمان عقیدہ iman emaan faith aqeedah belief', 'سیرت seerat seerah sirat', 'نبی رسول نبیوں nabi prophet rasool rasul paighambar پیغمبر', 'محمد مصطفی muhammad mustafa', 'صحابہ صحابی sahaba sahabi companion', 'سنت سنتیں sunnah sunnat', 'حدیث hadith hadees',
     'میلاد ربیع milad mawlid rabi', 'معراج meraj miraj mairaj', 'محرم عاشورہ muharram ashura', 'کربلا karbala', 'حسین امام_حسین hussain husain hussein', 'علی ali maula', 'فاطمہ fatima', 'عائشہ ayesha aisha', 'ابوبکر abu_bakr abubakr', 'عمر umar', 'جمعہ juma jumma friday', 'خطبہ khutba khutbah sermon', 'بیان bayan', 'نعت naat', 'اولیاء ولی auliya wali saint', 'تصوف روحانیت روحانی tasawwuf sufism spirituality spiritual roohani', 'مدینہ madina madinah medina', 'مکہ کعبہ makkah mecca kaaba kaba tawaf طواف',
@@ -2312,7 +2312,7 @@ const SEARCH_WORDS = {
     'لڑائی جھگڑا جھگڑے larai jhagra fight fights argument arguments conflict',
     'کامیابی کامیاب kamyabi kamyab success successful succeed', 'ناکامی ناکام nakami nakam failure fail failed', 'کیریئر career', 'نوکری ملازمت naukri nokri job jobs employment', 'انٹرویو interview', 'کاروبار بزنس karobar business tijarat تجارت entrepreneur startup', 'پیسہ پیسے دولت امیر paisa paise dolat ameer money rich wealth wealthy', 'رزق روزی rizq rizk rozi provision', 'کمائی kamai earning earn income online_earning', 'قرض qarz karz loan debt', 'غربت غریب gharib ghareeb poverty poor',
     'مقصد مقاصد maqsad goal goals purpose aim', 'خواب khwab khuwab dream dreams', 'محنت mehnat hard_work hardwork', 'وقت waqt time', 'ٹائم_مینجمنٹ time_management', 'منصوبہ planning plan mansuba', 'نظم_و_ضبط ڈسپلن discipline', 'سستی کاہلی susti kahili lazy laziness procrastination productivity productive', 'عادت عادتیں عادات adat aadat adatein aadatein habit habits', 'صبح subah subha morning', 'رات raat night', 'لیڈر قیادت leader leadership qayadat', 'فیصلہ فیصلے faisla faisle decision decisions', 'موٹیویشن motivation motivational motivate حوصلہ ہمت hosla himmat courage', 'مہارت سکلز skill skills maharat hunar ہنر',
-    'دماغ ذہن دماغی ذہنی dimagh dimag zehn zehan zehen brain mind mental', 'یادداشت حافظہ yaddasht hafza memory', 'توجہ فوکس tawajjo tawajju focus concentration', 'سوچ سوچنا سوچیں soch sochna thinking thought thoughts mindset', 'اوور_تھنکنگ اوورتھنکنگ overthinking over_thinking overthink', 'ڈپریشن اداسی مایوسی udasi mayusi mayoosi depression depressed sad sadness hopeless', 'پریشانی پریشان ٹینشن بے_چینی اینگزائٹی pareshani pareshan tension anxiety anxious worry worried stress stressed', 'سکون اطمینان sukoon sukun itminan peace calm relax', 'خوشی خوش khushi khush happy happiness joy', 'غصہ ghussa gussa anger angry', 'خوف ڈر khauf khof dar fear afraid scared', 'اعتماد خود_اعتمادی aitmad etmad khud_aitmadi confidence confident self_confidence', 'احساس_کمتری ehsas_e_kamtri inferiority inferiority_complex', 'تنہائی اکیلا tanhai akela lonely loneliness alone', 'جذبات احساسات jazbat ehsasat emotion emotions feelings', 'شخصیت shakhsiyat shaksiyat personality grooming', 'موازنہ مقابلہ muqabla mawazna compare comparing comparison', 'ماضی mazi past regret پچھتاوا pachtawa', 'غلطی غلطیاں ghalti ghaltiyan galti mistake mistakes', 'صبر sabr patience', 'شکر shukar shukr gratitude grateful', 'جھوٹ jhoot jhut lie lies lying', 'غیبت حسد gheebat hasad jealousy envy backbiting', 'تکبر غرور takabbur ghuroor ego pride arrogance', 'زندگی حیات zindagi zindgi life', 'خودکشی khudkushi suicide',
+    'دماغ ذہن دماغی ذہنی dimagh dimag zehn zehan zehen brain mind mental', 'یادداشت حافظہ yaddasht hafza memory', 'توجہ فوکس tawajjo tawajju focus concentration', 'سوچ سوچنا سوچیں soch sochna thinking thought thoughts mindset', 'اوور_تھنکنگ اوورتھنکنگ overthinking over_thinking overthink', 'ڈپریشن اداسی مایوسی udasi mayusi mayoosi depression depressed sad sadness hopeless', 'پریشانی پریشان ٹینشن بے_چینی اینگزائٹی pareshani pareshan tension anxiety anxious worry worried stress stressed', 'سکون اطمینان sukoon sukun itminan peace calm relax', 'خوشی خوش khushi khush happy happiness joy', 'غصہ ghussa gussa anger angry', 'خوف ڈر khauf khof dar fear afraid scared', 'اعتماد خود_اعتمادی aitmad etmad khud_aitmadi confidence confident self_confidence', 'احساس_کمتری ehsas_e_kamtri inferiority inferiority_complex', 'تنہائی اکیلا tanhai akela lonely loneliness alone', 'درد dard pain ache', 'زنا zina adultery', 'جذبات احساسات jazbat ehsasat emotion emotions feelings', 'شخصیت shakhsiyat shaksiyat personality grooming', 'موازنہ مقابلہ muqabla mawazna compare comparing comparison', 'ماضی mazi past regret پچھتاوا pachtawa', 'غلطی غلطیاں ghalti ghaltiyan galti mistake mistakes', 'صبر sabr patience', 'شکر shukar shukr gratitude grateful', 'جھوٹ jhoot jhut lie lies lying', 'غیبت حسد gheebat hasad jealousy envy backbiting', 'تکبر غرور takabbur ghuroor ego pride arrogance', 'زندگی حیات zindagi zindgi life', 'خودکشی khudkushi suicide',
     'صحت تندرستی sehat tandrusti health healthy', 'بیماری بیماریاں مرض bimari bemari disease diseases illness sick', 'علاج ilaj treatment cure', 'کھانا کھانے غذا غذائیں khana khane ghiza food foods eat eating diet', 'پانی pani water drink', 'گوشت gosht meat beef', 'پھل سبزی phal sabzi fruit fruits vegetable vegetables', 'نیند سونا neend nind sleep sleeping insomnia', 'ورزش warzish exercise workout gym fitness', 'وزن موٹاپا wazan motapa weight obesity fat', 'شوگر ذیابیطس sugar shugar diabetes diabetic insulin', 'بلڈ_پریشر blood_pressure', 'دل dil heart', 'جگر jigar liver', 'معدہ پیٹ meda pait stomach digestion', 'بال baal hair', 'جلد skin skincare jild', 'فائدہ فائدے فوائد faida fayda fayde faide fawaid benefit benefits advantages', 'نقصان نقصانات nuqsan nuqsanat harm harms side_effects dangers', 'سردی سردیوں sardi winter cold', 'گرمی گرمیوں garmi summer heat', 'ڈاکٹر doctor',
     'سائنس سائنسی science scientific physics chemistry biology', 'کائنات تخلیق kainat universe creation takhleeq', 'خلا چاند سیارہ khala chand space moon planet mars astronaut nasa', 'زمین zameen earth', 'سورج suraj sun', 'زلزلہ زلزلے zalzala earthquake', 'سیلاب selab sailab flood floods', 'بارش barish rain', 'موسم mausam weather climate', 'جانور janwar animal animals', 'پرندے پرندہ parinda parinde bird birds', 'مچھلی machli whale fish', 'سمندر samundar ocean sea', 'جنگ jang war', 'ایران iran', 'فلسطین غزہ falasteen palestine gaza', 'پاکستان pakistan', 'کراچی karachi', 'لاہور lahore', 'پٹرول پیٹرول petrol fuel', 'مہنگائی معیشت mehngai mehangai inflation economy crisis',
     'اے_آئی مصنوعی_ذہانت ai artificial_intelligence chatgpt', 'روبوٹ robot robots', 'ٹیکنالوجی technology tech', 'موبائل فون سکرین mobile phone smartphone screen', 'سوشل_میڈیا social_media facebook instagram tiktok', 'انٹرنیٹ internet online', 'لت نشہ lat nasha addiction addicted drugs smoking', 'فحش فحاشی porn fahash nofap', 'گیم گیمز game games gaming',
@@ -2321,7 +2321,7 @@ const SEARCH_WORDS = {
   ],
   // small words that say nothing about the topic
   skip: 'the a an of in on to for is are was be it its this that these those and or with from by at as your you my me we our us i he she they them his her do does did how what why when who which will can if so not no ' +
-    'ka ki ke kay kaa ko se say sey mein mai main me hai hain he hy ho hota hoti hon hun aur or ya jo wo woh yeh ye kya kia kaise kese kaisay kyun kiyun kyu kab kahan par pe per tak bhi hi nahi nahin na ne karna karne karen karein kare karo kar liye lie apna apni apne ap aap hum tum un us is in un sab ' +
+    'ka ki ke kay kaa ko se say sey mein mai main me hai hain he hy ha ho hota hoti hon hun aur or ya jo wo woh yeh ye kya kia kaise kese kaisay kyun kiyun kyu kab kahan par pe per tak bhi hi nahi nahin na ne karna karne karen karein kare karo kar liye lie apna apni apne ap aap hum tum un us is in un sab ' +
     'کا کی کے کو سے میں ہے ہیں ہو ہوتا ہوتی اور یا جو وہ یہ کیا کیسے کیوں کب کہاں پر پہ تک بھی ہی نہیں نہ نے کرنا کرنے کریں کرے کرو کر لیے لئے اپنا اپنی اپنے آپ ہم تم ان اس سب ایک ' +
     'video videos vedio soban sobaan attari atari ثوبان عطاری ویڈیو ویڈیوز full new latest best'
 };
@@ -2368,43 +2368,68 @@ function videoSearch() {
     return out.replace(/(.)\1+/g, '$1');
   }
   const SKIP = new Set(words(SEARCH_WORDS.skip));
+  const isNamePart = function (w) { return w === 'soban' || w === 'attari'; };
   const GROUPS = SEARCH_WORDS.same.map(function (line) { return line.split(' ').map(function (x) { return words(x.replace(/_/g, ' ')); }); });
   const groupsOf = new Map();
   function into(map, k, v) { const a = map.get(k); if (!a) map.set(k, [v]); else if (a[a.length - 1] !== v) a.push(v); }
   GROUPS.forEach(function (g, i) { g.forEach(function (p) { if (p.length === 1) new Set([p[0], stem(p[0]), sound(p[0])]).forEach(function (k) { into(groupsOf, k, i); }); }); });
 
-  function add(list) {   // [{ v, title, tags, topics, desc }]
-    docs = list; post = new Map(); stems = new Map(); sounds = new Map(); bones = new Map();
-    const many = new Map(), shown = new Map();
+  // Building is done in small steps, so a slow phone never stands still: add() runs them at once, addSlowly() with pauses.
+  // The lists of the last build stay in use until the new ones are complete.
+  function* build(list) {   // [{ v, title, tags, topics, desc }]
+    const post2 = new Map(), stems2 = new Map(), sounds2 = new Map(), bones2 = new Map(), many = new Map(), shown = new Map();
     const count = function (p, n) { many.set(p, (many.get(p) || 0) + n); };
-    docs.forEach(function (d, i) {
-      const own = new Map();
+    const end = function (w) { return !SKIP.has(w) && (w.length > 1 || w === 'z'); };
+    for (let i = 0; i < list.length; i++) {
+      if (i % 40 === 39) yield;
+      const d = list[i], own = new Map();
       const put = function (ws, w) { for (let k = 0; k < ws.length; k++) if (!own.has(ws[k])) own.set(ws[k], w); };
       const t = words(d.title);
       d.text = ' ' + t.join(' ') + ' ';
       put(t, TITLE);
       d.tagText = ' ';
-      (d.tags || []).forEach(function (g) { const w = words(g); put(w, TAG); d.tagText += w.join(' ') + ' | '; if (w.length > 1 && w.length < 6) count(w.join(' '), 1); });
+      (d.tags || []).forEach(function (g) { const w = words(g); put(w, TAG); d.tagText += w.join(' ') + ' | '; if (w.length > 1 && w.length < 6 && !w.some(isNamePart)) count(w.join(' '), 1); });
       put(words(d.topics || ''), TOPIC);
       put(words(d.desc || ''), DESC);
-      own.forEach(function (w, k) { const a = post.get(k); if (a) a.push(i, w); else post.set(k, [i, w]); });
+      own.forEach(function (w, k) { const a = post2.get(k); if (a) a.push(i, w); else post2.set(k, [i, w]); });
       // short phrases of the titles, for the suggestions
       String(d.title).split(/[|–—:!?.,…()\[\]"“”]+|\s-\s/).forEach(function (part) {
         const p = words(part);
-        const end = function (w) { return !SKIP.has(w) && (w.length > 1 || w === 'z'); };
-        for (let n = 2; n <= 3; n++) for (let k = 0; k + n <= p.length; k++) if (end(p[k]) && end(p[k + n - 1]) && !(n === p.length)) count(p.slice(k, k + n).join(' '), 1);
+        for (let n = 2; n <= 3; n++) for (let k = 0; k + n < p.length + (n === p.length ? 0 : 1); k++) if (end(p[k]) && end(p[k + n - 1])) count(p.slice(k, k + n).join(' '), 1);
         if (p.length > 1 && p.length < 7) { const k = p.join(' '); count(k, 1.5); if (!shown.has(k)) shown.set(k, part.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '').replace(/\s+/g, ' ').trim()); }
       });
-    });
-    post.forEach(function (_, w) { into(stems, stem(w), w); into(sounds, sound(w), w); const b = bone(w); if (b.length > 2) into(bones, b, w); });
-    sortedWords = Array.from(post.keys()).sort();
+    }
+    let n = 0;
+    for (const w of post2.keys()) {
+      if (++n % 400 === 0) yield;
+      into(stems2, stem(w), w); into(sounds2, sound(w), w);
+      const b = bone(w);
+      if (b.length > 2) into(bones2, b, w);
+    }
+    yield;
+    const sorted2 = Array.from(post2.keys()).sort();
+    yield;
     const seen = new Set();
-    phrases = [];
-    many.forEach(function (n, p) { if (n > 1) phrases.push([p, n]); });
-    post.forEach(function (a, w) { if (a.length > 4 && w.length > 2 && !SKIP.has(w) && !/^\d+$/.test(w)) phrases.push([w, a.length / 2]); });
-    GROUPS.forEach(function (g) { g.forEach(function (p) { if (isUrdu(p[0])) phrases.push([p.join(' '), 3]); }); });
-    phrases = phrases.filter(function (x) { return seen.has(x[0]) ? false : (seen.add(x[0]), true); }).sort(function (a, b) { return b[1] - a[1]; })
-      .map(function (x) { return [x[0], shown.get(x[0]) || x[0]]; });
+    let ph = [];
+    many.forEach(function (x, p) { if (x > 1) ph.push([p, x]); });
+    post2.forEach(function (a, w) { if (a.length > 4 && w.length > 2 && !SKIP.has(w) && !/^\d+$/.test(w)) ph.push([w, a.length / 2]); });
+    GROUPS.forEach(function (g) { g.forEach(function (p) { if (isUrdu(p[0])) ph.push([p.join(' '), 3]); }); });
+    ph = ph.filter(function (x) { return seen.has(x[0]) ? false : (seen.add(x[0]), true); });
+    yield;
+    ph.sort(function (a, b) { return b[1] - a[1]; });
+    docs = list; post = post2; stems = stems2; sounds = sounds2; bones = bones2; sortedWords = sorted2;
+    phrases = ph.map(function (x) { return [x[0], shown.get(x[0]) || x[0]]; });
+  }
+  let job = 0;
+  function add(list) { job++; const g = build(list); while (!g.next().done); }
+  function addSlowly(list, done) {
+    const mine = ++job, g = build(list);
+    (function step() {
+      if (mine !== job) return;
+      const t = performance.now();
+      while (performance.now() - t < 8) if (g.next().done) { done(); return; }
+      setTimeout(step, 0);
+    })();
   }
 
   // Edit distance, stops early above max (a swap of two neighbours counts as one)
@@ -2453,10 +2478,11 @@ function videoSearch() {
     const give = function (w, x) { const a = post.get(w); if (a) for (let k = 0; k < a.length; k += 2) { const s = a[k + 1] * x; if (s > (hit.get(a[k]) || 0)) hit.set(a[k], s); } };
     const same = function (w, x) { give(w, x); (stems.get(stem(w)) || []).forEach(function (y) { give(y, x * 0.95); }); };
     const meaning = function (w, x) {
-      const gs = groupsOf.get(w) || groupsOf.get(stem(w)) || groupsOf.get(sound(w)) || [];
+      const gs = groupsOf.get(w) || groupsOf.get(stem(w)) || groupsOf.get(sound(w)) || [], own = bone(w);
       gs.forEach(function (i) {
         GROUPS[i].forEach(function (p) {
-          if (p.length === 1) { same(p[0], x); return; }
+          // the word itself in the other script (نماز / namaz) beats a word that only means the same (prayer)
+          if (p.length === 1) { same(p[0], own && bone(p[0]) === own ? Math.min(1, x * 1.2) : x); return; }
           phrase(p).forEach(function (s, d) { if (s * x > (hit.get(d) || 0)) hit.set(d, s * x); });
         });
       });
@@ -2481,9 +2507,10 @@ function videoSearch() {
     return { word: q, hit: hit, fixed: fixed };
   }
 
-  function find(query) {
+  function find(query, typing) {
     const all = words(query);
     let terms = all.filter(function (w) { return !SKIP.has(w); });
+    if (typing && terms.length > 1 && terms[terms.length - 1].length < 3) terms.pop();   // only just begun
     if (!terms.length) terms = all;
     terms = Array.from(new Set(terms)).slice(0, 8);
     const none = { list: [], fixed: '' };
@@ -2543,7 +2570,7 @@ function videoSearch() {
     }
     return out;
   }
-  return { add: add, find: find, complete: complete, plain: plain, ready: function () { return docs.length > 0; } };
+  return { add: add, addSlowly: addSlowly, find: find, complete: complete, plain: plain, ready: function () { return docs.length > 0; } };
 }
 
 // ---- Video library (videos page): search, topics, playlists, click-to-play ----
@@ -3224,17 +3251,16 @@ function videoSearch() {
   // The page itself only changes on Enter or a tap, so a playing video is never cut off by typing.
   const finder = videoSearch();
   let indexed = '', popTimer = 0, optAt = -1;
-  function needIndex() {
-    const state = ALL.length + REELS.length + (WORDS ? '+' : '');
-    if (indexed === state) return;
-    indexed = state;
-    finder.add(ALL.concat(REELS).map(function (v) {
+  function searchList() {
+    return ALL.concat(REELS).map(function (v) {
       const w = (WORDS && WORDS[v.id]) || ['', ''];
       const names = TOPICS.filter(function (x) { return v.tp.indexOf(x.k) !== -1; }).map(function (x) { return x.label; })
         .concat(v.pls.map(function (id) { return PL_BY_ID[id] ? PL_BY_ID[id].t : ''; }), v.reel ? ['reel short'] : []);
       return { v: v, title: v.t, tags: w[0] ? w[0].split('|') : [], topics: names.join(' '), desc: w[1] };
-    }));
+    });
   }
+  // First the titles, at once. The words of tags and descriptions follow in the background (see loadLibrary).
+  function needIndex() { if (!indexed) { indexed = 'titles'; const w = WORDS; WORDS = null; finder.add(searchList()); WORDS = w; } }
   function rememberSearch(q) {
     if (!q) return;
     recent = [q].concat(recent.filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); })).slice(0, 6);
@@ -3276,7 +3302,7 @@ function videoSearch() {
     } else if (ALL.length) {
       needIndex();
       const more = finder.complete(q, 4);
-      let res = finder.find(q);
+      let res = finder.find(q, true);
       if (!res.list.length && more.length) res = finder.find(more[0]);
       const old = recent.filter(function (x) { return x.toLowerCase().indexOf(q.toLowerCase()) === 0 && x.toLowerCase() !== q.toLowerCase(); }).slice(0, 2);
       const texts = old.map(function (x) { return sugRow(x, SUG_CLOCK, bolder(x, q)); })
@@ -3514,10 +3540,14 @@ function videoSearch() {
     loadLibrary.p = Promise.all([loaded, get('/api/library').catch(function () { return get('/data/library.json'); })]).then(function (both) {
       takeIn(both[1].v);
       WORDS = both[1].w;
-      const r = readRoute();
-      if (document.activeElement === els.q) renderSuggest();
-      // results already on screen get the extra matches, unless the visitor has started to scroll through them
-      if (r.q && !r.v && window.scrollY < 260) viewSearch(r);
+      needIndex();
+      finder.addSlowly(searchList(), function () {
+        indexed = 'all';
+        const r = readRoute();
+        if (document.activeElement === els.q && els.q.value.trim() && optAt === -1) renderSuggest();
+        // results already on screen get the extra matches, unless the visitor has started to scroll through them
+        if (r.q && !r.v && window.scrollY < 260) viewSearch(r);
+      });
     }).catch(function () { /* titles alone still work */ });
   }
   const loaded = Promise.all([

@@ -5,6 +5,7 @@
 
 const CHANNELS = ['SobanAttari26', 'SobanAttariSpeeches26', 'sobanattarishorts26']; // same order as the site (0 main, 1 speeches, 2 shorts)
 const LATEST_PER_CHANNEL = 50; // one page of a list, so it costs the same as 15
+const tidy = require('./_title');
 const API = 'https://www.googleapis.com/youtube/v3/';
 const CACHE_SECONDS = 2 * 24 * 60 * 60;
 
@@ -84,7 +85,7 @@ module.exports = async function handler(req, res) {
       rows = items
         .filter(function (v) { return v.snippet && v.snippet.liveBroadcastContent === 'none'; })
         .map(function (v) {
-          return [v.id, v.snippet.title, duration(v.contentDetails && v.contentDetails.duration),
+          return [v.id, tidy(v.snippet.title).title, duration(v.contentDetails && v.contentDetails.duration),
             Number((v.statistics && v.statistics.viewCount) || 0), (v.snippet.publishedAt || '').slice(0, 10), chOf[v.id]]
             .concat(isShort[v.id] ? [1] : []);
         })

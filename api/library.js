@@ -4,6 +4,7 @@
 // and Vercel's edge cache keeps the answer for 2 days, so visitors get a ready copy.
 
 const CHANNELS = ['SobanAttari26', 'SobanAttariSpeeches26', 'sobanattarishorts26']; // same order as the site (0 main, 1 speeches, 2 shorts)
+const tidy = require('./_title');
 const API = 'https://www.googleapis.com/youtube/v3/';
 const CACHE_SECONDS = 2 * 24 * 60 * 60;
 const MAX_PAGES = 100;     // 50 videos a page
@@ -51,6 +52,8 @@ function clean(text) {
     .replace(/\b[\w-]+\.(?:com|net|org|pk|me|ly|gle|be)\b\S*/gi, ' ');
 }
 function tokens(text) { return text.toLowerCase().replace(/['’‘`]/g, '').match(/[\p{L}\p{M}\p{N}]+/gu) || []; }
+const SMALL = new Set(('the and are for with that this what how why who when where which will can could should would you your our his her him she they them their its was were been being has have had not but from into about more most just than then there here all any every some one two only also very much many get gets make makes take way out over after before while through these those own too off let lets dont cant youre its ' +
+  'hai hain aur mein main nahi nahin kya kaise kese kyun karne karna karen karein hota hoti hote wala wali wale apni apna apne yeh woh jo jab tak liye iss uss agar bhi').split(' '));
 function searchWords(items) {
   const n = items.length;
   // A line (or a tag, or a word) that many videos share is channel furniture ("Subscribe...", "Follow us..."): it says nothing about one video
@@ -62,9 +65,10 @@ function searchWords(items) {
     const tags = (v.snippet.tags || []).map(function (t) { return tokens(clean(t)).join(' '); }).filter(Boolean);
     new Set(lines.map(lineKey)).forEach(function (k) { bump(lineCount, k); });
     new Set(tags).forEach(function (t) { bump(tagCount, t); });
-    return { id: v.id, title: v.snippet.title, lines: lines, tags: tags };
+    const t = tidy(v.snippet.title);
+    return { id: v.id, title: t.title, rest: t.rest.map(function (p) { return tokens(p).join(' '); }), lines: lines, tags: tags };
   });
-  const commonLine = Math.max(8, n * 0.015), commonTag = Math.max(8, n * 0.12), commonWord = Math.max(8, n * 0.2);
+  const commonLine = Math.max(8, n * 0.015), commonTag = Math.max(8, n * 0.025), commonWord = Math.max(8, n * 0.06);
   each.forEach(function (x) {
     x.words = Array.from(new Set(tokens(x.lines.filter(function (l) { return lineCount.get(lineKey(l)) < commonLine; }).join(' '))));
     x.words.forEach(function (w) { bump(wordCount, w); });
@@ -72,8 +76,9 @@ function searchWords(items) {
   const out = {};
   each.forEach(function (x) {
     const inTitle = new Set(tokens(x.title));
-    const tags = Array.from(new Set(x.tags)).filter(function (t) { return tagCount.get(t) < commonTag; }).slice(0, 25);
-    const words = x.words.filter(function (w) { return w.length > 1 && !/^\d+$/.test(w) && !inTitle.has(w) && wordCount.get(w) < commonWord; }).slice(0, 110);
+    // the parts of a long title that are not shown count like tags
+    const tags = Array.from(new Set(x.rest.concat(x.tags.filter(function (t) { return tagCount.get(t) < commonTag; })))).filter(Boolean).slice(0, 20);
+    const words = x.words.filter(function (w) { return w.length > 2 && !SMALL.has(w) && !/^\d+$/.test(w) && !inTitle.has(w) && wordCount.get(w) < commonWord; }).slice(0, 70);
     if (tags.length || words.length) out[x.id] = [tags.join('|'), words.join(' ')];
   });
   return out;
@@ -122,7 +127,7 @@ module.exports = async function handler(req, res) {
     if (items.length < 100) throw new Error('too few videos');
 
     const rows = items.map(function (v) {
-      return [v.id, v.snippet.title, duration(v.contentDetails && v.contentDetails.duration),
+      return [v.id, tidy(v.snippet.title).title, duration(v.contentDetails && v.contentDetails.duration),
         Number((v.statistics && v.statistics.viewCount) || 0), (v.snippet.publishedAt || '').slice(0, 10), chOf[v.id]]
         .concat(isShort[v.id] ? [1] : []);
     }).sort(function (a, b) { return a[4] < b[4] ? 1 : a[4] > b[4] ? -1 : 0; });
