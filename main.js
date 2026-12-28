@@ -2681,7 +2681,7 @@
 
     if (watching) {
       els.view.hidden = true;
-      openWatch(r.v, r.list);
+      openWatch(r.v, r.list, fromPop);
     } else {
       els.view.hidden = false;
       stopPlayer();
@@ -2708,29 +2708,58 @@
   }
 
   // ---------- watch page ----------
-  function related(v) {
-    const scored = ALL.filter(function (x) { return x !== v; }).map(function (x) {
-      let s = 0;
-      x.tp.forEach(function (k) { if (v.tp.indexOf(k) !== -1) s += 3; });
-      x.pls.forEach(function (k) { if (v.pls.indexOf(k) !== -1) s += 4; });
-      if (x.ch === v.ch) s += 1;
-      if (x.ch === 2 && v.ch !== 2) s -= 1;
-      if (!v.tp.length && x.date && v.date && Math.abs(new Date(x.date) - new Date(v.date)) < 120 * 864e5) s += 2;
-      s += Math.log10((x.views || 1) + 1) / 2;
-      if (hist[x.id] && hist[x.id][1] && hist[x.id][0] / hist[x.id][1] > 0.9) s -= 6;
-      return { x: x, s: s };
+  // 25 videos under every video, and a fresh mix each time: about half on the same topic or series, some of the newest,
+  // some of the most watched, and the rest from the whole library. Nothing comes twice in one list, and what was just
+  // shown or opened waits its turn (the last 8 lists or so), so the same few videos don't follow the viewer around.
+  const MORE_VIDEOS = 25;
+  const moreLists = {};                     // the list each video got: going Back shows the same one again
+  let shownLately = load('vl-shown', []);   // video ids, oldest first
+  function shuffled(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function moreVideos(v, pl, keep) {
+    const key = v.id + '|' + (pl ? pl.id : '');
+    if (keep && moreLists[key]) return moreLists[key];
+    const nameOf = function (x) { return norm(x.t.split('|')[0]).replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); };   // the same talk is sometimes uploaded twice
+    const used = {}, out = [];
+    used[nameOf(v)] = true;
+    const pick = function (list, upTo) {
+      shuffled(list).some(function (x) {
+        if (out.length >= upTo) return true;
+        const n = nameOf(x);
+        if (!used[n]) { used[n] = true; out.push(x); }
+        return false;
+      });
+    };
+    const others = ALL.filter(function (x) { return x !== v && !(pl && pl.ids.indexOf(x.id) !== -1); });
+    const fresh = others.filter(function (x) {
+      const h = hist[x.id];
+      return x.d && shownLately.indexOf(x.id) === -1 && !(h && h[1] && h[0] / h[1] > 0.9);
     });
-    scored.sort(function (a, b) { return b.s - a.s; });
-    return scored.slice(0, 16).map(function (o) { return o.x; });
+    const near = fresh.filter(function (x) {
+      return x.tp.some(function (k) { return v.tp.indexOf(k) !== -1; }) || x.pls.some(function (k) { return v.pls.indexOf(k) !== -1; });
+    });
+    pick(near, 13);
+    const first = out.splice(0, 3);         // the list (and "Next video") starts on the same topic
+    pick(fresh.slice().sort(byDate).slice(0, 60), out.length + 4);
+    pick(fresh.slice().sort(byViews).slice(0, 150), out.length + 4);
+    pick(fresh, MORE_VIDEOS - first.length);
+    pick(others, MORE_VIDEOS - first.length);
+    const list = moreLists[key] = first.concat(shuffled(out));
+    shownLately = shownLately.concat(v.id, list.map(function (x) { return x.id; })).slice(-210);
+    store('vl-shown', shownLately);
+    return list;
   }
   let watchCtx = { id: '', list: '', next: '' };
-  function openWatch(id, list) {
+  function openWatch(id, list, keep) {
     const v = BY_ID[id];
     const pl = list && PL_BY_ID[list] && PL_BY_ID[list].ids.indexOf(id) !== -1 ? PL_BY_ID[list] : null;
     list = pl ? pl.id : '';
     els.watch.hidden = false;
     document.title = v.t + ' · Soban Attari';
-    const rel = related(v);
+    const rel = moreVideos(v, pl, keep);
     let next = rel[0] ? rel[0].id : '', prev = '';
     if (pl) {
       const ids = pl.ids.filter(function (x) { return BY_ID[x]; }), at = ids.indexOf(id);
@@ -2756,7 +2785,7 @@
       side += '<section class="vl-queue"><header class="vl-queue-h"><a href="' + url({ list: pl.id }) + '">' + esc(pl.t) + '</a><span>' + (ids.indexOf(id) + 1) + ' / ' + ids.length + '</span></header>' +
         '<ol class="vl-list vl-list-sm" id="vl-queue">' + ids.map(function (x, n) { return listItem(BY_ID[x], pl.id, n + 1, x === id); }).join('') + '</ol></section>';
     }
-    side += '<h2 class="vl-side-h">More videos</h2><ol class="vl-list vl-list-sm">' + rel.filter(function (x) { return !pl || pl.ids.indexOf(x.id) === -1; }).slice(0, 12).map(function (x) { return listItem(x); }).join('') + '</ol>';
+    side += '<h2 class="vl-side-h">More videos</h2><ol class="vl-list vl-list-sm">' + rel.map(function (x) { return listItem(x); }).join('') + '</ol>';
     els.side.innerHTML = side;
     const q = $('vl-queue');
     if (q) { const curEl = q.querySelector('.is-current'); if (curEl) q.scrollTop = curEl.parentNode.offsetTop - q.offsetTop - 8; }
