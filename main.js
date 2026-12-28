@@ -2296,6 +2296,256 @@
   })();
 
 })();
+// ---------- Video search: words that mean the same ----------
+// One line = one meaning, in Urdu, Roman Urdu and English. A search for any of them finds all of them.
+// "_" joins the words of a phrase. Spelling differences (shadi / shaadi) need no entry: those are matched by sound.
+const SEARCH_WORDS = {
+  same: [
+    'نماز نمازیں صلاۃ صلوۃ namaz salah salat prayer pray', 'فجر تہجد fajr tahajjud', 'روزہ روزے roza roze rozay fasting fast', 'رمضان ramadan ramzan ramazan ramadhan',
+    'سحری sehri suhoor', 'افطار افطاری iftar iftari', 'حج عمرہ hajj umrah umra', 'قربانی qurbani sacrifice bakra', 'عید eid', 'زکوۃ صدقہ خیرات zakat sadqa sadaqah charity khairat',
+    'قرآن قران quran koran', 'سورہ سورت سورۃ surah surat sura', 'دعا دعائیں dua duain duaen supplication', 'درود darood durood salawat', 'وظیفہ وظیفے وظائف wazifa wazaif wazeefa', 'ذکر zikr dhikr', 'اللہ خدا allah khuda god', 'توبہ استغفار tauba taubah tawbah istighfar repentance forgiveness maghfirat مغفرت معافی',
+    'جنت jannat jannah paradise heaven', 'جہنم دوزخ jahannam dozakh hell', 'موت مرنا قبر آخرت death die dying maut mout grave qabar akhirat', 'قیامت qayamat judgement_day doomsday', 'دجال dajjal', 'شیطان ابلیس shaitan shaytan satan iblees iblis', 'جن جنات jinn jinnat', 'جادو نظر jadu nazar magic evil_eye',
+    'گناہ گناہوں gunah sin sins', 'اسلام اسلامی islam islamic', 'مسلمان مسلمانوں muslim musalman', 'ایمان عقیدہ iman emaan faith aqeedah belief', 'سیرت seerat seerah sirat', 'نبی رسول نبیوں nabi prophet rasool rasul paighambar پیغمبر', 'محمد مصطفی muhammad mustafa', 'صحابہ صحابی sahaba sahabi companion', 'سنت سنتیں sunnah sunnat', 'حدیث hadith hadees',
+    'میلاد ربیع milad mawlid rabi', 'معراج meraj miraj mairaj', 'محرم عاشورہ muharram ashura', 'کربلا karbala', 'حسین امام_حسین hussain husain hussein', 'علی ali maula', 'فاطمہ fatima', 'عائشہ ayesha aisha', 'ابوبکر abu_bakr abubakr', 'عمر umar', 'جمعہ juma jumma friday', 'خطبہ khutba khutbah sermon', 'بیان bayan', 'نعت naat', 'اولیاء ولی auliya wali saint', 'تصوف روحانیت روحانی tasawwuf sufism spirituality spiritual roohani', 'مدینہ madina madinah medina', 'مکہ کعبہ makkah mecca kaaba kaba tawaf طواف',
+    'شادی نکاح shadi nikah marriage marry married wedding', 'شوہر خاوند husband shohar khawand', 'بیوی زوجہ wife biwi', 'میاں_بیوی husband_wife mian_biwi miya_biwi couple', 'طلاق talaq divorce', 'رشتہ رشتے رشتوں rishta rishte relationship relation', 'محبت عشق پیار mohabbat ishq pyar love', 'خاندان گھر گھریلو family ghar gharelu home khandan', 'ساس بہو saas bahu mother_in_law in_laws',
+    'والدین ماں_باپ parents walidain maa_baap parenting', 'ماں والدہ mother maa mom ammi', 'باپ والد father baap dad abbu', 'اولاد بچے بچوں بچہ aulad bache bachay bachon child children kid kids', 'تربیت پرورش tarbiyat parenting upbringing', 'بیٹی beti daughter', 'بیٹا beta son', 'بہن بھائی sister brother behan bhai', 'عورت عورتیں خواتین لڑکی لڑکیاں aurat khawateen women woman girl girls female ladies', 'مرد لڑکا لڑکے mard man men boy boys larka', 'پردہ حجاب parda hijab', 'حقوق huqooq rights', 'دوست دوستی dost dosti friend friends friendship',
+    'لڑائی جھگڑا جھگڑے larai jhagra fight fights argument arguments conflict',
+    'کامیابی کامیاب kamyabi kamyab success successful succeed', 'ناکامی ناکام nakami nakam failure fail failed', 'کیریئر career', 'نوکری ملازمت naukri nokri job jobs employment', 'انٹرویو interview', 'کاروبار بزنس karobar business tijarat تجارت entrepreneur startup', 'پیسہ پیسے دولت امیر paisa paise dolat ameer money rich wealth wealthy', 'رزق روزی rizq rizk rozi provision', 'کمائی kamai earning earn income online_earning', 'قرض qarz karz loan debt', 'غربت غریب gharib ghareeb poverty poor',
+    'مقصد مقاصد maqsad goal goals purpose aim', 'خواب khwab khuwab dream dreams', 'محنت mehnat hard_work hardwork', 'وقت waqt time', 'ٹائم_مینجمنٹ time_management', 'منصوبہ planning plan mansuba', 'نظم_و_ضبط ڈسپلن discipline', 'سستی کاہلی susti kahili lazy laziness procrastination productivity productive', 'عادت عادتیں عادات adat aadat adatein aadatein habit habits', 'صبح subah subha morning', 'رات raat night', 'لیڈر قیادت leader leadership qayadat', 'فیصلہ فیصلے faisla faisle decision decisions', 'موٹیویشن motivation motivational motivate حوصلہ ہمت hosla himmat courage', 'مہارت سکلز skill skills maharat hunar ہنر',
+    'دماغ ذہن دماغی ذہنی dimagh dimag zehn zehan zehen brain mind mental', 'یادداشت حافظہ yaddasht hafza memory', 'توجہ فوکس tawajjo tawajju focus concentration', 'سوچ سوچنا سوچیں soch sochna thinking thought thoughts mindset', 'اوور_تھنکنگ اوورتھنکنگ overthinking over_thinking overthink', 'ڈپریشن اداسی مایوسی udasi mayusi mayoosi depression depressed sad sadness hopeless', 'پریشانی پریشان ٹینشن بے_چینی اینگزائٹی pareshani pareshan tension anxiety anxious worry worried stress stressed', 'سکون اطمینان sukoon sukun itminan peace calm relax', 'خوشی خوش khushi khush happy happiness joy', 'غصہ ghussa gussa anger angry', 'خوف ڈر khauf khof dar fear afraid scared', 'اعتماد خود_اعتمادی aitmad etmad khud_aitmadi confidence confident self_confidence', 'احساس_کمتری ehsas_e_kamtri inferiority inferiority_complex', 'تنہائی اکیلا tanhai akela lonely loneliness alone', 'جذبات احساسات jazbat ehsasat emotion emotions feelings', 'شخصیت shakhsiyat shaksiyat personality grooming', 'موازنہ مقابلہ muqabla mawazna compare comparing comparison', 'ماضی mazi past regret پچھتاوا pachtawa', 'غلطی غلطیاں ghalti ghaltiyan galti mistake mistakes', 'صبر sabr patience', 'شکر shukar shukr gratitude grateful', 'جھوٹ jhoot jhut lie lies lying', 'غیبت حسد gheebat hasad jealousy envy backbiting', 'تکبر غرور takabbur ghuroor ego pride arrogance', 'زندگی حیات zindagi zindgi life', 'خودکشی khudkushi suicide',
+    'صحت تندرستی sehat tandrusti health healthy', 'بیماری بیماریاں مرض bimari bemari disease diseases illness sick', 'علاج ilaj treatment cure', 'کھانا کھانے غذا غذائیں khana khane ghiza food foods eat eating diet', 'پانی pani water drink', 'گوشت gosht meat beef', 'پھل سبزی phal sabzi fruit fruits vegetable vegetables', 'نیند سونا neend nind sleep sleeping insomnia', 'ورزش warzish exercise workout gym fitness', 'وزن موٹاپا wazan motapa weight obesity fat', 'شوگر ذیابیطس sugar shugar diabetes diabetic insulin', 'بلڈ_پریشر blood_pressure', 'دل dil heart', 'جگر jigar liver', 'معدہ پیٹ meda pait stomach digestion', 'بال baal hair', 'جلد skin skincare jild', 'فائدہ فائدے فوائد faida fayda fayde faide fawaid benefit benefits advantages', 'نقصان نقصانات nuqsan nuqsanat harm harms side_effects dangers', 'سردی سردیوں sardi winter cold', 'گرمی گرمیوں garmi summer heat', 'ڈاکٹر doctor',
+    'سائنس سائنسی science scientific physics chemistry biology', 'کائنات تخلیق kainat universe creation takhleeq', 'خلا چاند سیارہ khala chand space moon planet mars astronaut nasa', 'زمین zameen earth', 'سورج suraj sun', 'زلزلہ زلزلے zalzala earthquake', 'سیلاب selab sailab flood floods', 'بارش barish rain', 'موسم mausam weather climate', 'جانور janwar animal animals', 'پرندے پرندہ parinda parinde bird birds', 'مچھلی machli whale fish', 'سمندر samundar ocean sea', 'جنگ jang war', 'ایران iran', 'فلسطین غزہ falasteen palestine gaza', 'پاکستان pakistan', 'کراچی karachi', 'لاہور lahore', 'پٹرول پیٹرول petrol fuel', 'مہنگائی معیشت mehngai mehangai inflation economy crisis',
+    'اے_آئی مصنوعی_ذہانت ai artificial_intelligence chatgpt', 'روبوٹ robot robots', 'ٹیکنالوجی technology tech', 'موبائل فون سکرین mobile phone smartphone screen', 'سوشل_میڈیا social_media facebook instagram tiktok', 'انٹرنیٹ internet online', 'لت نشہ lat nasha addiction addicted drugs smoking', 'فحش فحاشی porn fahash nofap', 'گیم گیمز game games gaming',
+    'نوجوان نوجوانوں جوانی nojawan naujawan nojawano jawani youth young youngsters', 'جین_زی genz gen_z generation_z', 'طالب_علم طلبہ طلباء talib_ilm tulba student students', 'امتحان امتحانات پیپر imtihan exam exams paper papers', 'تیاری tayari taiyari tayyari preparation prepare', 'انجام نتیجہ natija result results', 'تعلیم پڑھائی پڑھنا علم taleem parhai parhna ilm education study studying knowledge learn learning', 'استاد اساتذہ ustad teacher teachers', 'یونیورسٹی university campus', 'سکول اسکول school', 'مدرسہ madrasa madrassa', 'کتاب کتابیں kitab book books',
+    'گفتگو بات_چیت guftagu communication speaking talk talking public_speaking', 'کہانی قصہ واقعہ واقعات kahani qissa waqia waqiya waqiat story stories', 'تاریخ tareekh history', 'راز raaz raz secret secrets', 'حقیقت سچ haqeeqat haqiqat sach reality truth real', 'مسئلہ مسائل masla masail problem problems issue issues', 'حل hal solution solutions solve', 'طریقہ طریقے tarika tariqa tareeqa method way ways', 'نصیحت naseehat nasihat advice tips lessons lesson sabaq سبق', 'معجزہ معجزات mojza mojzat miracle miracles', 'مستقبل mustaqbil future', 'دنیا duniya dunya world', 'سوال_جواب سوال jawab sawal question questions qa'
+  ],
+  // small words that say nothing about the topic
+  skip: 'the a an of in on to for is are was be it its this that these those and or with from by at as your you my me we our us i he she they them his her do does did how what why when who which will can if so not no ' +
+    'ka ki ke kay kaa ko se say sey mein mai main me hai hain he hy ho hota hoti hon hun aur or ya jo wo woh yeh ye kya kia kaise kese kaisay kyun kiyun kyu kab kahan par pe per tak bhi hi nahi nahin na ne karna karne karen karein kare karo kar liye lie apna apni apne ap aap hum tum un us is in un sab ' +
+    'کا کی کے کو سے میں ہے ہیں ہو ہوتا ہوتی اور یا جو وہ یہ کیا کیسے کیوں کب کہاں پر پہ تک بھی ہی نہیں نہ نے کرنا کرنے کریں کرے کرو کر لیے لئے اپنا اپنی اپنے آپ ہم تم ان اس سب ایک ' +
+    'video videos vedio soban sobaan attari atari ثوبان عطاری ویڈیو ویڈیوز full new latest best'
+};
+
+// Search engine for the Videos page. add() takes the videos, find() gives the best matches first.
+// Order of trust for one typed word: the same word, the same meaning, the beginning of a word, the same sound, a near spelling.
+function videoSearch() {
+  const TITLE = 1, TAG = 0.6, TOPIC = 0.4, DESC = 0.32;
+  let docs = [], post = new Map(), stems = new Map(), sounds = new Map(), bones = new Map(), sortedWords = [], phrases = [];
+
+  function plain(s) {
+    return String(s).toLowerCase().replace(/ﷺ/g, ' ').normalize('NFKD').replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640\u200b-\u200f'’‘`]/g, '')
+      .replace(/[يىۓےئ]/g, 'ی').replace(/ك/g, 'ک').replace(/[هةۃھۂۀە]/g, 'ہ').replace(/[أإٱآ]/g, 'ا').replace(/ؤ/g, 'و').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+  function words(s) { const p = plain(s); return p ? p.split(' ') : []; }
+  const isUrdu = function (w) { return /[\u0600-\u06ff]/.test(w); };
+  function stem(w) {
+    if (isUrdu(w) || w.length < 4) return w;
+    if (/ies$/.test(w) && w.length > 4) return w.slice(0, -3) + 'y';
+    if (/(ss|us|is)$/.test(w)) return w;
+    if (/s$/.test(w)) return w.slice(0, -1);
+    if (/ing$/.test(w) && w.length > 6) return w.slice(0, -3);
+    if (/ed$/.test(w) && w.length > 5) return w.slice(0, -2);
+    return w;
+  }
+  // Roman Urdu has no fixed spelling: mohabbat / muhabat, zikr / zikar, qurbani / kurbani sound the same
+  function sound(w) {
+    if (isUrdu(w) || w.length < 4) return w;
+    return w.replace(/ee|ii/g, 'i').replace(/oo|ou|uu/g, 'u').replace(/a[iy]|e[iy]/g, 'e').replace(/tch|ch/g, 'C').replace(/sh/g, 'x').replace(/ph/g, 'f').replace(/([kgtdbjz])h/g, '$1')
+      .replace(/ck/g, 'k').replace(/[cq]/g, 'k').replace(/w/g, 'v').replace(/y/g, 'i').replace(/o/g, 'u').replace(/(.)\1+/g, '$1').replace(/h$/, '');
+  }
+  // Only the consonants, the same for Urdu and Roman letters: رزق and rizq are both "rzk"
+  const LETTER = { 'ب': 'b', 'پ': 'p', 'ت': 't', 'ٹ': 't', 'ط': 't', 'ث': 's', 'س': 's', 'ص': 's', 'ج': 'j', 'چ': 'C', 'ح': 'h', 'ہ': 'h', 'خ': 'k', 'ق': 'k', 'ک': 'k', 'د': 'd', 'ڈ': 'd', 'ذ': 'z', 'ز': 'z', 'ض': 'z', 'ظ': 'z', 'ژ': 'z', 'ر': 'r', 'ڑ': 'r', 'ش': 'x', 'غ': 'g', 'گ': 'g', 'ف': 'f', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ں': 'n' };
+  function bone(w) {
+    let out = '';
+    if (isUrdu(w)) {
+      const v = w.replace(/([بپتٹجچدڈرڑکگ])ہ(?=.)/g, '$1').replace(/ہ$/, '');
+      out = (/^[اعی]/.test(v) ? 'a' : /^و/.test(v) ? 'v' : '') + v.replace(/./g, function (c) { return LETTER[c] || ''; });
+    } else {
+      const s = sound(w.length < 4 ? w + '    ' : w).trim();
+      if (/\d/.test(s)) return '';
+      out = (/^[aeiu]/.test(s) ? 'a' : /^v/.test(s) ? 'v' : '') + s.replace(/[aeiuv]/g, '');
+    }
+    return out.replace(/(.)\1+/g, '$1');
+  }
+  const SKIP = new Set(words(SEARCH_WORDS.skip));
+  const GROUPS = SEARCH_WORDS.same.map(function (line) { return line.split(' ').map(function (x) { return words(x.replace(/_/g, ' ')); }); });
+  const groupsOf = new Map();
+  function into(map, k, v) { const a = map.get(k); if (!a) map.set(k, [v]); else if (a[a.length - 1] !== v) a.push(v); }
+  GROUPS.forEach(function (g, i) { g.forEach(function (p) { if (p.length === 1) new Set([p[0], stem(p[0]), sound(p[0])]).forEach(function (k) { into(groupsOf, k, i); }); }); });
+
+  function add(list) {   // [{ v, title, tags, topics, desc }]
+    docs = list; post = new Map(); stems = new Map(); sounds = new Map(); bones = new Map();
+    const many = new Map(), shown = new Map();
+    const count = function (p, n) { many.set(p, (many.get(p) || 0) + n); };
+    docs.forEach(function (d, i) {
+      const own = new Map();
+      const put = function (ws, w) { for (let k = 0; k < ws.length; k++) if (!own.has(ws[k])) own.set(ws[k], w); };
+      const t = words(d.title);
+      d.text = ' ' + t.join(' ') + ' ';
+      put(t, TITLE);
+      d.tagText = ' ';
+      (d.tags || []).forEach(function (g) { const w = words(g); put(w, TAG); d.tagText += w.join(' ') + ' | '; if (w.length > 1 && w.length < 6) count(w.join(' '), 1); });
+      put(words(d.topics || ''), TOPIC);
+      put(words(d.desc || ''), DESC);
+      own.forEach(function (w, k) { const a = post.get(k); if (a) a.push(i, w); else post.set(k, [i, w]); });
+      // short phrases of the titles, for the suggestions
+      String(d.title).split(/[|–—:!?.,…()\[\]"“”]+|\s-\s/).forEach(function (part) {
+        const p = words(part);
+        const end = function (w) { return !SKIP.has(w) && (w.length > 1 || w === 'z'); };
+        for (let n = 2; n <= 3; n++) for (let k = 0; k + n <= p.length; k++) if (end(p[k]) && end(p[k + n - 1]) && !(n === p.length)) count(p.slice(k, k + n).join(' '), 1);
+        if (p.length > 1 && p.length < 7) { const k = p.join(' '); count(k, 1.5); if (!shown.has(k)) shown.set(k, part.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '').replace(/\s+/g, ' ').trim()); }
+      });
+    });
+    post.forEach(function (_, w) { into(stems, stem(w), w); into(sounds, sound(w), w); const b = bone(w); if (b.length > 2) into(bones, b, w); });
+    sortedWords = Array.from(post.keys()).sort();
+    const seen = new Set();
+    phrases = [];
+    many.forEach(function (n, p) { if (n > 1) phrases.push([p, n]); });
+    post.forEach(function (a, w) { if (a.length > 4 && w.length > 2 && !SKIP.has(w) && !/^\d+$/.test(w)) phrases.push([w, a.length / 2]); });
+    GROUPS.forEach(function (g) { g.forEach(function (p) { if (isUrdu(p[0])) phrases.push([p.join(' '), 3]); }); });
+    phrases = phrases.filter(function (x) { return seen.has(x[0]) ? false : (seen.add(x[0]), true); }).sort(function (a, b) { return b[1] - a[1]; })
+      .map(function (x) { return [x[0], shown.get(x[0]) || x[0]]; });
+  }
+
+  // Edit distance, stops early above max (a swap of two neighbours counts as one)
+  function near(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return 9;
+    let p2 = [], p1 = [], cur = [];
+    for (let j = 0; j <= b.length; j++) p1[j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      cur = [i]; let low = i;
+      for (let j = 1; j <= b.length; j++) {
+        let c = Math.min(p1[j] + 1, cur[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c = Math.min(c, p2[j - 2] + 1);
+        cur[j] = c; if (c < low) low = c;
+      }
+      if (low > max) return 9;
+      p2 = p1; p1 = cur;
+    }
+    return p1[b.length];
+  }
+  function startsWith(q, most) {
+    let lo = 0, hi = sortedWords.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (sortedWords[m] < q) lo = m + 1; else hi = m; }
+    const out = [];
+    while (lo < sortedWords.length && out.length < most && sortedWords[lo].indexOf(q) === 0) out.push(sortedWords[lo++]);
+    return out;
+  }
+
+  // Words that belong together ("social media"): together in the title, together in a tag, or at least all of them somewhere
+  function phrase(p) {
+    const out = new Map(), a = post.get(p[0]), text = ' ' + p.join(' ') + ' ';
+    if (!a) return out;
+    const rest = p.slice(1).map(function (w) { const s = new Set(), b = post.get(w) || []; for (let k = 0; k < b.length; k += 2) s.add(b[k]); return s; });
+    for (let k = 0; k < a.length; k += 2) {
+      const d = docs[a[k]];
+      if (d.text.indexOf(text) !== -1) out.set(a[k], TITLE);
+      else if (d.tagText.indexOf(text) !== -1) out.set(a[k], TAG);
+      else if (rest.every(function (s) { return s.has(a[k]); })) out.set(a[k], DESC);
+    }
+    return out;
+  }
+
+  // One typed word -> { video: how well it matches }
+  function lookUp(q) {
+    const hit = new Map();
+    let fixed = '';
+    const give = function (w, x) { const a = post.get(w); if (a) for (let k = 0; k < a.length; k += 2) { const s = a[k + 1] * x; if (s > (hit.get(a[k]) || 0)) hit.set(a[k], s); } };
+    const same = function (w, x) { give(w, x); (stems.get(stem(w)) || []).forEach(function (y) { give(y, x * 0.95); }); };
+    const meaning = function (w, x) {
+      const gs = groupsOf.get(w) || groupsOf.get(stem(w)) || groupsOf.get(sound(w)) || [];
+      gs.forEach(function (i) {
+        GROUPS[i].forEach(function (p) {
+          if (p.length === 1) { same(p[0], x); return; }
+          phrase(p).forEach(function (s, d) { if (s * x > (hit.get(d) || 0)) hit.set(d, s * x); });
+        });
+      });
+      return gs.length > 0;
+    };
+    same(q, 1);
+    const known = meaning(q, 0.8);
+    if (q.length > 3) (sounds.get(sound(q)) || []).forEach(function (w) { give(w, 0.75); });
+    if (q.length > 2) startsWith(q, 40).forEach(function (w) { give(w, 0.7); });
+    if (hit.size < 6) { const b = bone(q); if (b.length > 2) (bones.get(b) || []).forEach(function (w) { give(w, 0.6); if (!known && isUrdu(q)) meaning(w, 0.5); }); }
+    if (!hit.size && q.length > (isUrdu(q) ? 4 : 3)) {
+      const max = q.length > 7 ? 2 : 1;
+      let best = max + 1, found = [];
+      const tryWord = function (w) { if (w.length < 3 || isUrdu(w) !== isUrdu(q)) return; const n = near(q, w, best > max ? max : best); if (n < best) { best = n; found = [w]; } else if (n === best && n <= max) found.push(w); };
+      post.forEach(function (_, w) { tryWord(w); });
+      groupsOf.forEach(function (_, w) { if (!post.has(w)) tryWord(w); });
+      const size = function (w) { return post.has(w) ? post.get(w).length : 0; };
+      found.sort(function (a, b) { return (b[0] === q[0]) - (a[0] === q[0]) || size(b) - size(a); }).slice(0, 4).forEach(function (w, i) { same(w, i ? 0.4 : 0.6); meaning(w, i ? 0.3 : 0.5); });
+      if (found.length) fixed = found[0];
+    }
+    if (!hit.size && q.length > 3) sortedWords.forEach(function (w) { if (w.indexOf(q) !== -1 || (w.length > 3 && q.indexOf(w) !== -1)) give(w, 0.4); });
+    return { word: q, hit: hit, fixed: fixed };
+  }
+
+  function find(query) {
+    const all = words(query);
+    let terms = all.filter(function (w) { return !SKIP.has(w); });
+    if (!terms.length) terms = all;
+    terms = Array.from(new Set(terms)).slice(0, 8);
+    const none = { list: [], fixed: '' };
+    if (!terms.length || !docs.length) return none;
+    let looked = terms.map(lookUp);
+    // A phrase of the list above ("gen z", "social media") counts as its own meaning
+    const joined = ' ' + all.join(' ') + ' ';
+    GROUPS.forEach(function (g) {
+      const p = g.find(function (x) { return x.length > 1 && joined.indexOf(' ' + x.join(' ') + ' ') !== -1; });
+      if (!p) return;
+      const hit = new Map();
+      const give = function (more, x) { more.forEach(function (s, i) { if (s * x > (hit.get(i) || 0)) hit.set(i, s * x); }); };
+      g.forEach(function (x) { give(x.length > 1 ? phrase(x) : lookUp(x[0]).hit, x === p ? 1 : 0.85); });
+      if (!hit.size) return;
+      const parts = looked.filter(function (l) { return p.indexOf(l.word) !== -1; });
+      if (hit.size < 4) parts.forEach(function (l) { l.hit.forEach(function (s, i) { if (!hit.has(i)) hit.set(i, s * 0.4); }); });
+      looked = looked.filter(function (l) { return parts.indexOf(l) === -1; }).concat({ word: p.join(' '), hit: hit, fixed: '' });
+    });
+    const score = new Map(), got = new Map();
+    let total = 0;
+    looked.forEach(function (l) {
+      const rare = Math.log(1 + docs.length / (l.hit.size + 1));   // a rare word says more than a common one
+      total += rare;
+      l.hit.forEach(function (s, i) { score.set(i, (score.get(i) || 0) + s * rare); got.set(i, (got.get(i) || 0) + rare); });
+    });
+    const asTyped = terms.length > 1 ? ' ' + terms.join(' ') + ' ' : '';
+    const list = [];
+    score.forEach(function (s, i) {
+      const d = docs[i], part = got.get(i) / total;
+      s = s / total * (0.35 + 0.65 * part);                        // videos with all the words come before videos with some of them
+      if (asTyped && d.text.indexOf(asTyped) !== -1) s *= 1.35;
+      list.push([d.v, s * (1 + 0.05 * Math.log10((d.v.views || 0) + 1)), part]);
+    });
+    list.sort(function (a, b) { return b[1] - a[1]; });
+    const floor = list.length ? list[0][1] * 0.2 : 0;
+    const fixedTerms = looked.map(function (l) { return l.fixed || l.word; });
+    return {
+      list: list.filter(function (x) { return x[1] >= floor; }).map(function (x) { return x[0]; }),
+      fixed: looked.some(function (l) { return l.fixed; }) ? fixedTerms.join(' ') : ''
+    };
+  }
+
+  // What the visitor may be about to type
+  function complete(query, most) {
+    const q = plain(query), out = [];
+    if (!q) return out;
+    const mid = ' ' + q, seen = [];
+    for (let pass = 0; pass < 2 && out.length < most; pass++) {
+      for (let k = 0; k < phrases.length && out.length < most; k++) {
+        const p = phrases[k][0];
+        if (p === q || (pass ? p.indexOf(mid) === -1 : p.indexOf(q) !== 0)) continue;
+        // skip near copies ("habit" next to "habits", "brain fog" next to "clear brain fog")
+        const key = p.split(' ').map(stem).join(' ');
+        if (key === q.split(' ').map(stem).join(' ') || seen.some(function (s) { return s.indexOf(key) !== -1 || key.indexOf(s) === 0; })) continue;
+        seen.push(key); out.push(phrases[k][1]);
+      }
+    }
+    return out;
+  }
+  return { add: add, find: find, complete: complete, plain: plain, ready: function () { return docs.length > 0; } };
+}
+
 // ---- Video library (videos page): search, topics, playlists, click-to-play ----
 // The list lives in /data/videos.json and is fetched only on this page, so the
 // rest of the site never downloads it. Thumbnails load lazily and the YouTube
@@ -2329,7 +2579,7 @@
     { k: '', label: 'Home' }, { k: 'reels', label: 'Reels' }, { k: 'playlists', label: 'Playlists' }, { k: 'topics', label: 'Topics' },
     { k: 'clips', label: 'Short clips' }, { k: 'favs', label: '♥ Favourites' }
   ];
-  const POPULAR = ['Marriage', 'Success', 'AI', 'Ramadan', 'Parents', 'Youth', 'Seerat', 'Health'];
+  const POPULAR = ['Marriage', 'نماز', 'Success', 'Overthinking', 'بچوں کی تربیت', 'Rizq', 'AI', 'Karbala'];
   // 10 videos at a time (12 on wide screens so the 3/4-column grid stays even); more only on tap
   const PAGE = window.matchMedia('(min-width: 1000px)').matches ? 12 : 10;
   const ICON = {
@@ -2489,24 +2739,26 @@
       '<p class="vl-empty" ' + (list.length ? 'hidden' : '') + '>' + (opts.empty || 'No videos here yet.') + '</p>' +
       '<div class="vl-more-wrap"><button type="button" class="vl-more" data-more hidden></button></div>';
   }
-  function mountGrid(list, listId) {
+  function mountGrid(list, listId, opts) {
     const g = els.view.querySelector('[data-grid]');
     if (!g) return;
+    const make = (opts && opts.card) || function (v) { return card(v, listId); }, size = (opts && opts.size) || PAGE;
     const more = els.view.querySelector('[data-more]');
     let shown = 0;
     function add() {
-      const next = list.slice(shown, shown + PAGE);
-      g.insertAdjacentHTML('beforeend', next.map(function (v) { return card(v, listId); }).join(''));
+      const next = list.slice(shown, shown + size);
+      g.insertAdjacentHTML('beforeend', next.map(make).join(''));
       shown += next.length;
       more.hidden = shown >= list.length;
-      more.innerHTML = '<span>Show more videos</span><small>' + (list.length - shown).toLocaleString('en') + ' more</small>' + ICON.down;
+      more.innerHTML = '<span>Show more ' + ((opts && opts.name) || 'videos') + '</span><small>' + (list.length - shown).toLocaleString('en') + ' more</small>' + ICON.down;
+      if (opts && opts.after) opts.after(g);
     }
     add();
     more.onclick = function () {
       const first = shown;
       add();
       const card1 = g.children[first];
-      if (card1) { const l = card1.querySelector('a') || card1; if (l.focus) l.focus({ preventScroll: true }); }
+      if (card1) { const l = card1.querySelector('a, button') || card1; if (l.focus) l.focus({ preventScroll: true }); }
     };
   }
 
@@ -2599,7 +2851,7 @@
       (sub ? '<p class="vl-phead-s">' + sub + '</p>' : '') + (extra || '') + '</div></header>';
   }
   function sortSelect(r) {
-    return '<label class="vl-sort"><span class="evf-sr">Sort videos</span><select data-sort><option value="">Latest</option><option value="views"' + (r.sort === 'views' ? ' selected' : '') + '>Most viewed</option><option value="old"' + (r.sort === 'old' ? ' selected' : '') + '>Oldest</option></select></label>';
+    return '<label class="vl-sort"><span class="evf-sr">Sort videos</span><select data-sort>' + (r.q ? '<option value="">Best match</option><option value="new"' + (r.sort === 'new' ? ' selected' : '') + '>Latest</option>' : '<option value="">Latest</option>') + '<option value="views"' + (r.sort === 'views' ? ' selected' : '') + '>Most viewed</option><option value="old"' + (r.sort === 'old' ? ' selected' : '') + '>Oldest</option></select></label>';
   }
   function sorted(list, s) {
     list = list.slice();
@@ -2613,16 +2865,35 @@
     mountGrid(sorted(list, r.sort));
   }
 
-  function search(q) {
-    const words = norm(q).split(/\s+/).filter(Boolean);
-    return ALL.filter(function (v) { for (let i = 0; i < words.length; i++) if (v.s.indexOf(words[i]) === -1) return false; return true; });
-  }
+  // Best matches first (see videoSearch). Never an empty page: with no match at all the most watched videos are offered.
+  let foundReels = null;   // the reels of the last search, so swiping stays inside the results
   function viewSearch(r) {
-    const list = search(r.q);
-    const sugg = POPULAR.map(function (p) { return '<a class="vl-chip" href="' + url({ q: p }) + '">' + esc(p) + '</a>'; }).join('');
-    const topics = TOPICS.filter(function (t) { return norm(t.label).indexOf(norm(r.q)) !== -1; });
-    listView('Search', '“' + esc(r.q) + '”', topics.length ? 'Topic: ' + topics.map(function (t) { return '<a href="' + url({ topic: t.k }) + '">' + esc(t.label) + '</a>'; }).join(', ') : '', DEFAULT_C, list, r,
-      'No videos found for “' + esc(r.q) + '”. Try one of these:<span class="vl-chips vl-chips-c">' + sugg + '</span>');
+    needIndex();
+    const res = finder.find(r.q);
+    let vids = res.list.filter(function (v) { return !v.reel; });
+    const reels = foundReels = res.list.filter(function (v) { return v.reel; });
+    const none = !res.list.length;
+    if (none) vids = ALL.slice().sort(byViews).slice(0, 24);
+    // The topic most of the best results share
+    const count = {}, best = vids.slice(0, 10);
+    best.forEach(function (v) { v.tp.forEach(function (k) { count[k] = (count[k] || 0) + 1; }); });
+    const topic = none ? null : TOPICS.filter(function (t) { return best.length > 2 && count[t.k] >= best.length * 0.6; }).sort(function (a, b) { return count[b.k] - count[a.k]; })[0];
+    const chips = '<div class="vl-chips vl-chips-sm">' + POPULAR.map(function (p) { return '<a class="vl-chip" href="' + url({ q: p }) + '">' + esc(p) + '</a>'; }).join('') + '</div>';
+    const total = [vids.length ? vids.length.toLocaleString('en') + (vids.length === 1 ? ' video' : ' videos') : '', reels.length ? '<a href="#vl-s-qreels" data-to-reels>' + reels.length.toLocaleString('en') + (reels.length === 1 ? ' reel' : ' reels') + '</a>' : ''].filter(Boolean).join(' · ');
+    let html = none ? header('Search', 'No video for “<bdi>' + esc(r.q) + '</bdi>”', 'Try another word, in Urdu, Roman Urdu or English. Or start with one of these:', DEFAULT_C, chips)
+      : header('Search', '“<bdi>' + esc(r.q) + '</bdi>”', (res.fixed ? 'Showing results for “<bdi>' + esc(res.fixed) + '</bdi>”. ' : '') + (topic ? 'More on this topic: <a href="' + url({ topic: topic.k }) + '">' + esc(topic.label) + '</a>' : ''), DEFAULT_C);
+    if (vids.length) html += '<section class="vl-shelf"><div class="container"><div class="vl-tools">' + (none ? '<p class="vl-count">Most watched videos</p>' : '<p class="vl-count">' + total + '</p>' + sortSelect(r)) + '</div>' + grid(vids) + '</div></section>';
+    if (reels.length) html += row('Reels', vids.length ? '' : 'Short reminders on “' + esc(r.q) + '”', reels.slice(0, 24).map(reelCard).join(''), '', 'vl-s-qreels', 'vl-row-reels');
+    // Only a few matches: add more on the same topics
+    if (!none && vids.length < 8) {
+      const tp = {};
+      res.list.slice(0, 5).forEach(function (v) { v.tp.forEach(function (k) { tp[k] = true; }); });
+      const more = ALL.filter(function (v) { return vids.indexOf(v) === -1 && v.tp.some(function (k) { return tp[k]; }); }).sort(byViews).slice(0, 12);
+      if (more.length) html += row('You may also like', '', more.map(function (v) { return card(v); }).join(''), '', 'vl-s-qmore');
+    }
+    els.view.innerHTML = html;
+    if (vids.length) mountGrid(r.sort && !none ? sorted(vids, r.sort) : vids);
+    reelImgFix(els.view);
   }
   function viewTopic(r) {
     const t = TOPICS.find(function (x) { return x.k === r.topic; });
@@ -2668,6 +2939,7 @@
   let lastRouteKey = '';
   function render(fromPop, y) {
     const r = readRoute();
+    if (r.q) loadLibrary();
     const watching = !!(r.v && BY_ID[r.v]);
     app.classList.toggle('is-watching', watching);
     document.body.classList.toggle('vl-watching', watching); // phones: dock steps aside while a video is open
@@ -2704,7 +2976,7 @@
       }
     }
     const top = typeof y === 'number' ? y : 0;
-    if (!(r.q && document.activeElement === els.q)) requestAnimationFrame(function () { window.scrollTo(0, top); });
+    requestAnimationFrame(function () { window.scrollTo({ top: top, behavior: 'instant' }); });
   }
 
   // ---------- watch page ----------
@@ -2914,6 +3186,10 @@
     store('vl-hist', hist);
   }
   window.addEventListener('pagehide', function () { saveProgress(true); });
+  const SIDEWAYS = '(orientation: landscape) and (max-height: 540px) and (max-width: 999px)';   // same as in styles.css
+  // Phone turned sideways: the video fills the screen, so bring it into view
+  const sideways = window.matchMedia(SIDEWAYS);
+  if (sideways.addEventListener) sideways.addEventListener('change', function (e) { if (e.matches && !els.watch.hidden) setTimeout(function () { window.scrollTo({ top: 0, behavior: 'instant' }); }, 60); });
   function stopPlayer() {
     if (!player.id) return;
     saveProgress(true);
@@ -2944,46 +3220,142 @@
   app.addEventListener('touchstart', warm, { passive: true });
 
   // ---------- search ----------
-  let typing = 0, searchPushed = false;
-  function runSearch() {
-    const q = els.q.value.trim(), r = readRoute();
-    if (!q) { if (r.q) go({}, true); return; }
-    const replace = !!r.q && searchPushed;
-    searchPushed = true;
-    go({ q: q }, replace);
+  // The popup under the search box: recent and popular searches, and while typing suggestions with the best videos.
+  // The page itself only changes on Enter or a tap, so a playing video is never cut off by typing.
+  const finder = videoSearch();
+  let indexed = '', popTimer = 0, optAt = -1;
+  function needIndex() {
+    const state = ALL.length + REELS.length + (WORDS ? '+' : '');
+    if (indexed === state) return;
+    indexed = state;
+    finder.add(ALL.concat(REELS).map(function (v) {
+      const w = (WORDS && WORDS[v.id]) || ['', ''];
+      const names = TOPICS.filter(function (x) { return v.tp.indexOf(x.k) !== -1; }).map(function (x) { return x.label; })
+        .concat(v.pls.map(function (id) { return PL_BY_ID[id] ? PL_BY_ID[id].t : ''; }), v.reel ? ['reel short'] : []);
+      return { v: v, title: v.t, tags: w[0] ? w[0].split('|') : [], topics: names.join(' '), desc: w[1] };
+    }));
   }
   function rememberSearch(q) {
     if (!q) return;
-    recent = [q].concat(recent.filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); })).slice(0, 5);
+    recent = [q].concat(recent.filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); })).slice(0, 6);
     store('vl-recent', recent);
   }
-  const SUG_CLOCK = '<svg class="vl-sug-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
-  const SUG_ARROW = '<svg class="vl-sug-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L7 7M7 15V7h8"/></svg>';
-  function renderSuggest() {
-    if (els.q.value.trim()) { els.suggest.hidden = true; return; }
-    const row = function (q, ico) { return '<li><a class="vl-sug-i" href="' + url({ q: q }) + '">' + ico + '<span>' + esc(q) + '</span>' + SUG_ARROW + '</a></li>'; };
-    els.suggest.innerHTML = (recent.length ? '<p>Recent</p><ul class="vl-sug">' + recent.map(function (q) { return row(q, SUG_CLOCK); }).join('') + '</ul>' : '') +
-      '<p>Popular searches</p><div class="vl-chips">' + POPULAR.map(function (q) { return '<a class="vl-chip" href="' + url({ q: q }) + '">' + esc(q) + '</a>'; }).join('') + '</div>';
-    els.suggest.hidden = false;
+  function runSearch(q) {
+    q = (q || els.q.value).trim();
+    closeSuggest();
+    els.q.blur();
+    if (!q) return;
+    rememberSearch(q);
+    const r = readRoute();
+    if (r.q === q && !r.v) return;
+    go({ q: q });
+    els.q.value = q; els.clear.hidden = false;
   }
-  els.q.addEventListener('focus', renderSuggest);
+  const SUG_CLOCK = '<svg class="vl-sug-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+  const SUG_FIND = '<svg class="vl-sug-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M19.5 19.5L16 16"/></svg>';
+  const SUG_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  let optId = 0;
+  function sugRow(q, ico, html, x) {
+    return '<li><a class="vl-sug-i" role="option" id="vl-opt-' + (optId++) + '" tabindex="-1" href="' + url({ q: q }) + '" data-q="' + esc(q) + '">' + ico + '<span dir="auto">' + (html || esc(q)) + '</span></a>' +
+      (x ? '<button type="button" class="vl-sug-x" tabindex="-1" data-forget="' + esc(q) + '" aria-label="Remove ' + esc(q) + ' from recent searches">' + SUG_X + '</button>' : '') + '</li>';
+  }
+  function bolder(text, q) {   // what is still to be typed stands out, like on YouTube
+    const at = text.toLowerCase().indexOf(q.toLowerCase());
+    return at === -1 ? '<b>' + esc(text) + '</b>' : (at ? '<b>' + esc(text.slice(0, at)) + '</b>' : '') + esc(text.slice(at, at + q.length)) + (at + q.length < text.length ? '<b>' + esc(text.slice(at + q.length)) + '</b>' : '');
+  }
+  function renderSuggest() {
+    if (document.activeElement !== els.q) return;
+    const q = els.q.value.trim();
+    optAt = -1; optId = 0;
+    els.q.removeAttribute('aria-activedescendant');
+    let html = '';
+    if (!q) {
+      html = (recent.length ? '<p>Recent searches</p><ul class="vl-sug">' + recent.map(function (x) { return sugRow(x, SUG_CLOCK, '', true); }).join('') + '</ul>' : '') +
+        '<p>Popular searches</p><div class="vl-chips">' + POPULAR.map(function (x) { return '<a class="vl-chip" role="option" id="vl-opt-' + (optId++) + '" tabindex="-1" href="' + url({ q: x }) + '" data-q="' + esc(x) + '">' + esc(x) + '</a>'; }).join('') + '</div>' +
+        '<p class="vl-sug-tip">Search in Urdu, Roman Urdu or English</p>';
+    } else if (ALL.length) {
+      needIndex();
+      const more = finder.complete(q, 4);
+      let res = finder.find(q);
+      if (!res.list.length && more.length) res = finder.find(more[0]);
+      const old = recent.filter(function (x) { return x.toLowerCase().indexOf(q.toLowerCase()) === 0 && x.toLowerCase() !== q.toLowerCase(); }).slice(0, 2);
+      const texts = old.map(function (x) { return sugRow(x, SUG_CLOCK, bolder(x, q)); })
+        .concat(more.filter(function (x) { return !old.some(function (o) { return o.toLowerCase() === x.toLowerCase(); }); }).map(function (x) { return sugRow(x, SUG_FIND, bolder(x, q)); })).slice(0, 4);
+      // the best videos; reels fill up when there are not enough
+      const top = res.list.filter(function (v) { return !v.reel; }).slice(0, 4);
+      const vids = top.concat(res.list.filter(function (v) { return v.reel; }).slice(0, 4 - top.length));
+      foundReels = vids.some(function (v) { return v.reel; }) ? res.list.filter(function (v) { return v.reel; }) : foundReels;
+      html = (texts.length ? '<ul class="vl-sug">' + texts.join('') + '</ul>' : '') +
+        (vids.length ? '<p>Videos</p><ul class="vl-sug vl-sug-vids">' + vids.map(function (v) {
+          return '<li><a class="vl-sug-i vl-sug-vid" role="option" id="vl-opt-' + (optId++) + '" tabindex="-1" href="' + watchUrl(v.id) + '" ' + (v.reel ? 'data-reel' : 'data-v') + '="' + v.id + '">' +
+            '<span class="vl-sug-img"><img src="' + thumb(v.id) + '" alt="" width="320" height="180" decoding="async" />' + (v.d ? '<span class="vl-dur">' + esc(v.d) + '</span>' : '') + '</span>' +
+            '<span class="vl-sug-txt"><span class="vl-sug-t" dir="auto">' + esc(v.t) + '</span><small>' + [v.reel ? 'Reel' : '', fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · ') + '</small></span></a></li>';
+        }).join('') + '</ul>' : '<p class="vl-sug-none">No video for “' + esc(q) + '” yet. Try another word, in Urdu, Roman Urdu or English.</p>') +
+        (res.list.length > vids.length ? '<a class="vl-sug-all" role="option" id="vl-opt-' + (optId++) + '" tabindex="-1" href="' + url({ q: q }) + '" data-q="' + esc(q) + '">See all ' + res.list.length.toLocaleString('en') + ' results</a>' : '');
+    }
+    els.suggest.innerHTML = html;
+    els.suggest.scrollTop = 0;
+    els.suggest.hidden = !html;
+    els.q.setAttribute('aria-expanded', html ? 'true' : 'false');
+  }
+  function openSuggest() {
+    loadLibrary();
+    document.body.classList.add('vl-searching');
+    renderSuggest();
+    // build the search list before the first letter is typed
+    if (ALL.length) setTimeout(needIndex, 60);
+  }
+  function closeSuggest() {
+    clearTimeout(popTimer);
+    els.suggest.hidden = true;
+    els.q.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('vl-searching');
+  }
+  function pointAt(step) {
+    const opts = els.suggest.querySelectorAll('[role="option"]');
+    if (els.suggest.hidden || !opts.length) return;
+    if (opts[optAt]) opts[optAt].classList.remove('is-on');
+    optAt = optAt + step;
+    if (optAt >= opts.length) optAt = -1;
+    if (optAt < -1) optAt = opts.length - 1;
+    if (optAt === -1) { els.q.removeAttribute('aria-activedescendant'); return; }
+    opts[optAt].classList.add('is-on');
+    opts[optAt].scrollIntoView({ block: 'nearest' });
+    els.q.setAttribute('aria-activedescendant', opts[optAt].id);
+  }
+  // With the phone keyboard open the popup ends above it
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { app.style.setProperty('--vl-vh', Math.round(window.visualViewport.height) + 'px'); });
+  els.q.addEventListener('focus', openSuggest);
+  els.q.addEventListener('click', function () { if (els.suggest.hidden) openSuggest(); });
   els.q.addEventListener('input', function () {
     els.clear.hidden = !els.q.value;
-    renderSuggest();
-    clearTimeout(typing);
-    typing = setTimeout(runSearch, 160);
+    clearTimeout(popTimer);
+    popTimer = setTimeout(renderSuggest, els.q.value.trim() ? 90 : 0);
   });
-  els.q.addEventListener('blur', function () { setTimeout(function () { els.suggest.hidden = true; }, 150); rememberSearch(els.q.value.trim()); searchPushed = false; });
+  els.q.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pointAt(e.key === 'ArrowDown' ? 1 : -1); }
+    else if (e.key === 'Escape') { e.preventDefault(); closeSuggest(); els.q.blur(); }
+    else if (e.key === 'Enter' && optAt > -1) { const on = els.suggest.querySelector('.is-on'); if (on) { e.preventDefault(); on.click(); } }
+  });
+  els.q.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== els.q) closeSuggest(); }, 150); });
   els.suggest.addEventListener('mousedown', function (e) { e.preventDefault(); });
   els.suggest.addEventListener('click', function (e) {
+    const x = e.target.closest('[data-forget]');
+    if (x) { recent = recent.filter(function (q) { return q !== x.dataset.forget; }); store('vl-recent', recent); renderSuggest(); return; }
     const a = e.target.closest('a'); if (!a) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    const q = new URL(a.href, location.href).searchParams.get('q');
-    els.q.value = q; els.clear.hidden = false; els.suggest.hidden = true; rememberSearch(q); els.q.blur();
-    go({ q: q });
+    if (a.dataset.q) { runSearch(a.dataset.q); return; }
+    rememberSearch(els.q.value.trim());
+    closeSuggest(); els.q.blur();
+    if (a.dataset.v) go({ v: a.dataset.v });   // a reel is opened by the reels code
   });
-  els.form.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(typing); rememberSearch(els.q.value.trim()); runSearch(); els.q.blur(); });
-  els.clear.addEventListener('click', function () { els.q.value = ''; els.clear.hidden = true; els.q.focus(); runSearch(); });
+  // A tap beside the popup only closes it
+  let shutTap = false;
+  document.addEventListener('pointerdown', function (e) { shutTap = !els.suggest.hidden && !els.form.contains(e.target); if (shutTap) { els.q.blur(); closeSuggest(); } }, true);
+  document.addEventListener('click', function (e) { if (shutTap && els.view.contains(e.target)) { e.preventDefault(); e.stopPropagation(); } shutTap = false; }, true);
+  els.form.addEventListener('submit', function (e) { e.preventDefault(); runSearch(); });
+  els.clear.addEventListener('click', function () { els.q.value = ''; els.clear.hidden = true; els.q.focus(); renderSuggest(); });
   function goBackToList() { if (depth() > 0) history.back(); else go({}); }
   els.back.addEventListener('click', goBackToList);
   els.vpBack.addEventListener('click', goBackToList);
@@ -3019,10 +3391,10 @@
   function viewReels() {
     document.title = 'Reels · Videos · Soban Attari';
     els.view.innerHTML = '<section class="vl-shelf vl-reels-page"><div class="container"><div class="vl-shelf-head"><div>' +
-      '<h2 class="vl-h2">Reels</h2><p class="vl-shelf-sub">' + REELS.length + ' short reminders. Tap one, then swipe up for the next.</p></div></div>' +
-      (REELS.length ? '<div class="vl-reel-grid">' + REELS.map(reelCard).join('') + '</div>' : '<p class="vl-empty">No reels yet.</p>') +
+      '<h2 class="vl-h2">Reels</h2><p class="vl-shelf-sub">' + REELS.length.toLocaleString('en') + ' short reminders. Tap one, then swipe up for the next.</p></div></div>' +
+      (REELS.length ? '<div class="vl-reel-grid" data-grid></div><div class="vl-more-wrap"><button type="button" class="vl-more" data-more hidden></button></div>' : '<p class="vl-empty">No reels yet.</p>') +
       '</div></section>';
-    reelImgFix(els.view);
+    if (REELS.length) mountGrid(REELS, '', { card: reelCard, size: 24, name: 'reels', after: reelImgFix });
   }
   let reelsBox = null, reelsIO = null, reelsTapped = false;
   function reelSlide(v, i) {
@@ -3048,8 +3420,13 @@
     if (f) f.remove();
     slide.classList.remove('is-playing');
   }
-  function openReels(id) {
-    const start = Math.max(0, REELS.findIndex(function (v) { return v.id === id; }));
+  function openReels(id, list) {
+    if (!list || !list.some(function (v) { return v.id === id; })) list = REELS;
+    const at = Math.max(0, list.findIndex(function (v) { return v.id === id; }));
+    // Only the reels around this one are built; more are added as the viewer swipes on
+    const from = Math.max(0, at - 15), start = at - from;
+    let end = Math.min(list.length, at + 12);
+    const slides = function (a, b) { return list.slice(a, b).map(function (v, i) { return reelSlide(v, a - from + i); }).join(''); };
     reelsTapped = true;   // opened by a tap, so the first reel may start with sound
     reelsBox = document.createElement('div');
     reelsBox.className = 'vl-reels';
@@ -3058,16 +3435,24 @@
     reelsBox.setAttribute('aria-label', 'Reels');
     reelsBox.innerHTML = '<button type="button" class="vl-reels-x" aria-label="Close reels">' + ICON.left + '</button>' +
       '<div class="vl-reels-nav"><button type="button" data-step="-1" aria-label="Previous reel">' + ICON.left + '</button><button type="button" data-step="1" aria-label="Next reel">' + ICON.right + '</button></div>' +
-      '<div class="vl-reels-feed">' + REELS.map(reelSlide).join('') + '</div>';
+      '<div class="vl-reels-feed">' + slides(from, end) + '</div>';
     document.body.appendChild(reelsBox);
     reelImgFix(reelsBox);
     document.body.classList.add('vl-reels-open');
     history.pushState(Object.assign({}, history.state, { vlReels: 1, vlY: window.scrollY }), '');
     const feed = reelsBox.querySelector('.vl-reels-feed');
     feed.scrollTop = start * feed.clientHeight;
+    const grow = function (i) {
+      if (end >= list.length || from + i < end - 4) return;
+      const first = feed.children.length, to = Math.min(list.length, end + 12);
+      feed.insertAdjacentHTML('beforeend', slides(end, to));
+      end = to;
+      reelImgFix(feed);
+      for (let k = first; k < feed.children.length; k++) reelsIO.observe(feed.children[k]);
+    };
     reelsIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.intersectionRatio >= 0.6) { if (reelsTapped) reelPlay(en.target); }
+        if (en.intersectionRatio >= 0.6) { if (reelsTapped) reelPlay(en.target); grow(+en.target.dataset.i); }
         else reelStop(en.target);
       });
     }, { root: feed, threshold: [0, 0.6] });
@@ -3095,46 +3480,65 @@
   }
   app.addEventListener('click', function (e) {
     const c = e.target.closest('[data-reel]');
-    if (c) { e.preventDefault(); openReels(c.dataset.reel); }
+    if (c) { e.preventDefault(); openReels(c.dataset.reel, foundReels && c.closest('#vl-s-qreels, .vl-suggest, [aria-labelledby="vl-s-qreels"]') ? foundReels : REELS); }
+    const to = e.target.closest('[data-to-reels]');
+    if (to) { e.preventDefault(); const h = $('vl-s-qreels'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   });
 
   // ---------- load data ----------
-  Promise.all([
+  const REEL_BY_ID = {}, inPl = {};
+  let WORDS = null;   // id -> [tags, words of the description], comes with the full library
+  // Adds new videos to the lists; for known ones only the numbers are refreshed
+  function takeIn(rows) {
+    rows.forEach(function (r) {
+      const known = BY_ID[r[0]] || REEL_BY_ID[r[0]];
+      if (known) {
+        known.views = Math.max(known.views || 0, r[3] || 0);
+        if (!known.d) known.d = r[2];
+        if (!known.date) known.date = r[4];
+        return;
+      }
+      const t = r[1], low = norm(t), pls = inPl[r[0]] || [];
+      const v = { id: r[0], t: t, d: r[2], views: r[3], date: r[4], ch: r[5], reel: isReel(r[2]), tall: r[6] === 1, pls: pls,
+        tp: TOPICS.filter(function (x) { return x.re.test(low); }).map(function (x) { return x.k; }) };
+      // Reels (YouTube Shorts) get their own tall section and stay out of the normal lists
+      if (v.reel) { REEL_BY_ID[v.id] = v; REELS.push(v); } else { BY_ID[v.id] = v; ALL.push(v); }
+    });
+    REELS.sort(byDate);
+    ALL.sort(byDate);
+  }
+  // Every video of the channels with the words of its description and tags. Asked for only when someone searches.
+  function loadLibrary() {
+    if (loadLibrary.p) return;
+    const get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { if (!d || !Array.isArray(d.v) || !d.w) throw new Error('library'); return d; }); };
+    loadLibrary.p = Promise.all([loaded, get('/api/library').catch(function () { return get('/data/library.json'); })]).then(function (both) {
+      takeIn(both[1].v);
+      WORDS = both[1].w;
+      const r = readRoute();
+      if (document.activeElement === els.q) renderSuggest();
+      // results already on screen get the extra matches, unless the visitor has started to scroll through them
+      if (r.q && !r.v && window.scrollY < 260) viewSearch(r);
+    }).catch(function () { /* titles alone still work */ });
+  }
+  const loaded = Promise.all([
     fetch('/data/videos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
     ytLive()
   ]).then(function (both) {
     const data = both[0], live = both[1];
-    if (live) {
-      // newest uploads go on top, and known videos get fresh view counts
-      const at = {};
-      data.v.forEach(function (r, i) { at[r[0]] = i; });
-      const fresh = [];
-      live.v.forEach(function (r) { if (at[r[0]] == null) fresh.push(r); else data.v[at[r[0]]][3] = r[3]; });
-      data.v = fresh.concat(data.v);
-      live.channels.forEach(function (c, i) { if (CH[i] && c.subs) CH[i].subs = ytFmt(c.subs, 2); });
-    }
-    const inPl = {};
     PLAYLISTS = data.pl;
     PLAYLISTS.forEach(function (p) { PL_BY_ID[p.id] = p; p.ids.forEach(function (id) { (inPl[id] = inPl[id] || []).push(p.id); }); });
-    ALL = data.v.map(function (r) {
-      const t = r[1], low = norm(t);
-      const tp = TOPICS.filter(function (x) { return x.re.test(low); }).map(function (x) { return x.k; });
-      const pls = inPl[r[0]] || [];
-      const plNames = pls.map(function (id) { return PL_BY_ID[id].t; }).join(' ');
-      const topicNames = TOPICS.filter(function (x) { return tp.indexOf(x.k) !== -1; }).map(function (x) { return x.label; }).join(' ');
-      const v = { id: r[0], t: t, d: r[2], views: r[3], date: r[4], ch: r[5], reel: isReel(r[2]), tall: r[6] === 1, tp: tp, pls: pls, s: norm(t + ' ' + topicNames + ' ' + plNames + ' ' + CH_NAME[r[5]]) };
-      BY_ID[v.id] = v;
-      return v;
-    });
-    // Reels (YouTube Shorts) get their own tall section and stay out of the normal lists
-    REELS = ALL.filter(function (v) { return v.reel; }).sort(byDate);
-    ALL = ALL.filter(function (v) { return !v.reel; });
-    REELS.forEach(function (v) { delete BY_ID[v.id]; });
+    if (live) {
+      takeIn(live.v);   // the newest uploads
+      live.channels.forEach(function (c, i) { if (CH[i] && c.subs) CH[i].subs = ytFmt(c.subs, 2); });
+    }
+    takeIn(data.v);
     PLAYLISTS.forEach(function (p) { p.ids = p.ids.filter(function (id) { return BY_ID[id]; }); });
     PLAYLISTS = PLAYLISTS.filter(function (p) { return p.ids.length; });
     history.replaceState(Object.assign({ vlDepth: 0 }, history.state), '');
     render(false);
-  }).catch(function () {
+    if (document.activeElement === els.q) openSuggest();
+  });
+  loaded.catch(function () {
     els.view.innerHTML = '<div class="container"><p class="vl-empty">Videos could not load. Please check your internet and refresh the page.</p></div>';
   });
 })();

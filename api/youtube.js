@@ -4,7 +4,7 @@
 // Vercel's edge cache keeps one copy for 2 days, so YouTube is asked at most about once every 2 days.
 
 const CHANNELS = ['SobanAttari26', 'SobanAttariSpeeches26', 'sobanattarishorts26']; // same order as the site (0 main, 1 speeches, 2 shorts)
-const LATEST_PER_CHANNEL = 15;
+const LATEST_PER_CHANNEL = 50; // one page of a list, so it costs the same as 15
 const API = 'https://www.googleapis.com/youtube/v3/';
 const CACHE_SECONDS = 2 * 24 * 60 * 60;
 

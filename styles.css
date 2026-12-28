@@ -8961,3 +8961,73 @@ html body .event-header.is-ended .section-label { color: #9b1c1c; }
   .event-ended i { width: 32px; height: 32px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .event-ended, .event-ended i { transition: none; } }
+
+/* ── VIDEOS page: search popup v2 (recent, suggestions, best videos) ── */
+.vl-page .vl-suggest { left: 0; right: 0; top: calc(100% + 6px); z-index: 60; padding: 8px; border: 0 !important; border-radius: 18px; background: #212121 !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 30px 60px -18px rgba(0, 0, 0, 0.95) !important;
+  max-height: calc(var(--vl-vh, 100dvh) - 84px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #4a4a4a transparent; animation: vlSug 0.16s ease; }
+@keyframes vlSug { from { opacity: 0; transform: translateY(-6px); } }
+.vl-page .vl-suggest p { margin: 10px 10px 6px; color: #aaaaaa; font: 600 12px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; }
+.vl-page .vl-suggest .vl-chips { gap: 8px; padding: 2px 8px 4px; }
+.vl-page .vl-suggest .vl-chip { background: #333333 !important; }
+.vl-page .vl-suggest .vl-chip:hover, .vl-page .vl-suggest .vl-chip.is-on { background: #f1f1f1 !important; color: #0f0f0f !important; }
+.vl-page .vl-suggest .vl-sug-tip { margin: 10px 10px 4px; color: #8c8c8c; font-weight: 500; }
+.vl-sug li { display: flex; align-items: center; }
+.vl-page .vl-sug-i { flex: 1; min-width: 0; min-height: 42px; gap: 12px; padding: 0 10px; border-radius: 12px; font: 400 15px/1.35 var(--font-body); }
+.vl-page .vl-sug-i b { font-weight: 700; }
+.vl-page .vl-sug-i:hover, .vl-page .vl-sug-i.is-on, .vl-page .vl-sug-i:focus-visible { background: #3a3a3a; }
+.vl-page .vl-sug-i:active { background: #474747; }
+.vl-sug-x { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #aaaaaa; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.vl-sug-x svg { width: 18px; height: 18px; }
+.vl-sug-x:hover, .vl-sug-x:focus-visible { background: #3a3a3a; color: #ffffff; outline: none; }
+.vl-sug-x:active { background: #474747; }
+.vl-page .vl-sug-vid { min-height: 0; padding: 6px 10px; }
+.vl-sug-img { position: relative; flex: none !important; width: 104px; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; background: #333333; }
+.vl-sug-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vl-sug-img .vl-dur { flex: none; right: 4px; bottom: 4px; padding: 2px 5px; font-size: 11px; overflow: visible; }
+.vl-page .vl-sug-txt { display: block; white-space: normal; }
+.vl-page .vl-sug-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; white-space: normal; font: 600 14px/1.35 var(--font-body); }
+.vl-sug-txt small { display: block; margin-top: 3px; color: #aaaaaa; font: 400 12px/1.3 var(--font-body); }
+.vl-page .vl-suggest .vl-sug-none { margin: 12px 10px; font: 500 14px/1.5 var(--font-body); color: #cccccc; }
+.vl-page .vl-sug-all { position: sticky; bottom: -8px; display: grid; place-items: center; min-height: 46px; margin: 4px -8px -8px; border-top: 1px solid rgba(255, 255, 255, 0.09); background: #212121; color: #3ea6ff; font: 600 14px/1 var(--font-body); text-decoration: none; }
+.vl-page .vl-sug-all:hover, .vl-page .vl-sug-all.is-on, .vl-page .vl-sug-all:focus-visible { background: #2c2c2c; outline: none; }
+.vl-page .vl-sug-all:active { background: #3a3a3a; }
+.vl-view, .vl-watch { transition: opacity 0.2s ease; }
+.vl-searching .vl-view { opacity: 0.35; }
+.vl-searching .vl-bar { z-index: 60; }
+@media (max-width: 767px) {
+  .vl-page .vl-back:not([hidden]) ~ .vl-search .vl-suggest { left: -52px; }
+  /* the dock would sit on top of the popup */
+  body.vl-page.vl-searching .app-dock { transform: translate(-50%, 140%) !important; opacity: 0 !important; pointer-events: none !important; }
+}
+.vl-page .vl-phead-t bdi { overflow-wrap: anywhere; }
+.vl-page .vl-count a { color: #3ea6ff; text-decoration: none; }
+.vl-page .vl-count a:hover { text-decoration: underline; }
+.vl-page .vl-count a:focus-visible { outline: 2px solid #3ea6ff; outline-offset: 3px; border-radius: 4px; }
+.vl-page .vl-phead .vl-chips { margin-top: 14px; flex-wrap: wrap; overflow: visible; }
+
+/* ── VIDEOS page, watching on a computer: bigger video, only the search box above it ── */
+@media (min-width: 1000px) {
+  .vl-page .vl-app.is-watching .vl-tabs { display: none; }
+  .vl-page .vl-app.is-watching .vl-bar { padding-bottom: 12px; }
+  .vl-page .vl-app.is-watching .vl-bar > .container, .vl-page .vl-app.is-watching .vl-watch > .container { max-width: 1760px; }
+  /* as wide as the window allows, but title and buttons stay in view */
+  .vl-page .vl-app.is-watching .vl-watch-grid { grid-template-columns: minmax(0, calc((100vh - 210px) * 16 / 9)) minmax(320px, 402px); justify-content: center; }
+  .vl-page .vl-app.is-watching .vl-w-t { font-size: 20px; }
+}
+
+/* ── VIDEOS page, phone held sideways: the whole video fits on the screen, Back sits beside it ── */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 999px) {
+  .vl-page .vl-app.is-watching { padding-top: 0; }
+  .vl-page .vl-app.is-watching .vl-bar { display: none; }
+  .vl-page .vl-app.is-watching .vl-watch-grid { padding: 0; }
+  .vl-page .vl-app.is-watching .vl-watch > .container { max-width: none; padding-left: 0; padding-right: 0; }
+  .vl-page .vl-app.is-watching .vp-wrap { position: relative; top: 0; display: grid; place-items: center; height: 100vh; height: 100dvh; box-shadow: none; background: #000000 !important; }
+  .vl-page .vl-app.is-watching .vp { width: min(100vw - 112px, 100vh * 16 / 9); width: min(100vw - 112px, 100dvh * 16 / 9); border-radius: 0; }
+  .vl-page .vl-app.is-watching .vp-top { display: block; position: absolute; left: max(6px, env(safe-area-inset-left, 0px)); top: 8px; padding: 0; background: none !important; }
+  .vl-page .vl-app.is-watching .vp-back { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .vl-page .vl-app.is-watching .vl-winfo, .vl-page .vl-app.is-watching .vl-side, .vl-page .vl-app.is-watching .vp-next { margin-left: 24px; margin-right: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .vl-page .vl-suggest { animation: none; } }
+.vl-page .vl-phead-s a { color: #3ea6ff !important; text-decoration: none; }
+.vl-page .vl-phead-s a:hover { text-decoration: underline; }
+.vl-page .vl-search input:placeholder-shown { padding-right: 10px; }
