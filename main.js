@@ -179,7 +179,7 @@
     ended.forEach(function (path) {
       // Plain event cards are the link itself; a course spotlight holds the
       // link inside it, and may sit in a wrapper that only exists for it.
-      document.querySelectorAll('a.event-teaser-link[href="' + path + '"]').forEach(function (card) {
+      document.querySelectorAll('body:not(.pd-page) a.event-teaser-link[href="' + path + '"]').forEach(function (card) {
         if (card.parentElement) grids.add(card.parentElement);
         card.remove();
       });
@@ -673,10 +673,11 @@
   const mobileMenu = document.getElementById('mobile-menu');
 
   if (nav && mobileMenu) {
+    const back = nav.querySelector('.pd-back');   // project and session pages: the Back button stays beside the logo
     nav.querySelector('.nav-inner').innerHTML = `
       <a href="${home}" class="site-logo" aria-label="Soban Attari Home">
         <span class="logo-mark"><span class="logo-line-1">SOBAN</span><span class="logo-line-2">ATTARI</span></span>
-      </a>
+      </a>${back ? back.outerHTML : ''}
       <div class="nav-links" id="nav-links">
         <div class="nav-pill">
           <span class="nav-ind" aria-hidden="true"></span>
@@ -770,7 +771,7 @@
 
     /* ---- Pages that open on a light breadcrumb bar (no dark hero) start
             with the solid white navbar so the links are readable. ---- */
-    if (document.querySelector('.breadcrumb-bar')) nav.classList.add('scrolled');
+    if (document.querySelector('.breadcrumb-bar') || document.body.classList.contains('pd-page')) nav.classList.add('scrolled');
 
     /* ---- active / current link ---- */
     // Read the first path segment. Works for clean URLs ("/programs/x/" ->
@@ -4349,3 +4350,37 @@ const HOME_BOOK = {
 })();
 
 // (The phone-only stacked photo cards of Areas of Expertise were replaced in Dec 2026 by the collage cards: renderExpertise.)
+
+// ---- Project pages: the program's upcoming events, in the same cards as the Updates page. They come from UPDATES.events,
+//      so a new event shows here by itself and a past one goes; with none left, the whole section steps aside. ----
+const PROGRAM_EVENTS = {   // which events belong to a program (matched with the event's title)
+  '/programs/youth-talks/': /youth talks/i,
+  '/programs/female-session/': /khawateen|females?/i
+};
+(function programEvents() {
+  const match = PROGRAM_EVENTS[location.pathname.replace(/index\.html$/, '')];
+  const old = document.querySelector('.pd-page .event-teasers');
+  if (!match || !old || !window.SITE_UPDATES) return;
+  const list = window.SITE_UPDATES.events.filter(function (e) { return match.test(e.title) && Date.parse(e.end) > Date.now(); })
+    .sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); });
+  if (!list.length) { old.closest('section').hidden = true; return; }
+  const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  const f = function (e, o) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Asia/Karachi' }, o)).format(new Date(e.start)); };
+  const day = function (t) { return Math.floor((t + 5 * 36e5) / 864e5); };   // days in Pakistan time
+  const box = document.createElement('ol');
+  box.className = 'upx-list';
+  box.innerHTML = list.map(function (e) {
+    const time = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit' }).format(new Date(e.start)) + ' PKT';
+    const place = e.mode === 'Online' ? 'Online' : (e.venue || e.place), left = day(Date.parse(e.start)) - day(Date.now());
+    const text = '*' + e.title + '* with Soban Attari\n\u{1F4C5} ' + f(e, { weekday: 'long' }) + ', ' + f(e, { day: 'numeric', month: 'long' }) + ' \u00b7 ' + time + '\n\u{1F4CD} ' + place + '\n\nDetails: https://www.sobanattari.com' + e.href;
+    return '<li class="upx" data-href="' + esc(e.href) + '">' +
+      '<picture class="upx-pic"><source media="(max-width: 759px)" srcset="' + esc(e.poster) + '" /><img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="1000" height="500" /></picture>' +
+      '<div class="upx-in"><p class="upx-date">' + f(e, { weekday: 'short' }) + ' <b>' + f(e, { day: '2-digit' }) + '</b> ' + f(e, { month: 'short' }) + '</p><div class="upx-body">' +
+        '<h3><a href="' + esc(e.href) + '">' + esc(e.title) + '</a></h3><p>' + time + ' \u00b7 ' + esc(place) + '</p>' + (e.note ? '<p class="upx-note">' + esc(e.note) + '</p>' : '') +
+        '<span class="upx-days">' + (left < 1 ? 'Today' : left === 1 ? 'Tomorrow' : 'in ' + left + ' days') + '</span>' +
+        '<div class="upx-acts"><a class="is-main" href="' + esc(e.href) + '">Details</a><a href="https://wa.me/?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">Share</a>' +
+        (e.mode === 'Online' ? '' : '<a href="' + esc(e.maps || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place)) + '" target="_blank" rel="noopener">Directions</a>') +
+      '</div></div></div></li>';
+  }).join('');
+  old.replaceWith(box);
+})();
