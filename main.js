@@ -629,7 +629,7 @@
           if (file && navigator.canShare({ files: [file] })) data.files = [file];
           return navigator.share(data);
         }).catch(function (err) {
-          if (!err || err.name !== 'AbortError') window.open(a.href, '_blank', 'noopener');
+          if (!err || err.name !== 'AbortError') window.SA_LEAVE(a);
         });
       });
     }
@@ -1099,7 +1099,6 @@
       modal.setAttribute('aria-hidden', 'true');
       modal.style.display = 'none';
       modal.classList.add('ch-pop', 'ch-' + cfg.theme);
-      modal.setAttribute('data-no-leave', '');   // the popup already says where each row goes, so skip the leaving-the-site sheet
       modal.innerHTML = `
         <div class="terms-modal-box channels-modal-box">
           <button type="button" class="bk-close" aria-label="Close">&times;</button>
@@ -2191,14 +2190,14 @@
       share.addEventListener('pointerenter', loadCard, { once: true });
       share.addEventListener('touchstart', loadCard, { once: true, passive: true });
       share.addEventListener('click', function () {
-        if (!navigator.share) { window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank', 'noopener'); return; }
+        if (!navigator.share) { window.SA_LEAVE('https://wa.me/?text=' + encodeURIComponent(caption)); return; }
         loadCard().then(function (file) {
           const data = { title: 'Grow With Soban', text: caption };
           if (file && navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
           return navigator.share(data);
         }).catch(function (err) {
           if (err && err.name === 'AbortError') return;
-          window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank', 'noopener');
+          window.SA_LEAVE('https://wa.me/?text=' + encodeURIComponent(caption));
         });
       });
     }
@@ -3980,7 +3979,8 @@ function ytLive() {
    short Urdu line, and No / Open buttons. All the words are in LINK_POPUPS. Events need nothing here: their name, date,
    place and poster come from UPDATES.events (optional there: `register` = the event's form, `ur` = its own Urdu line).
    Booking/payment links (Cal.com, Stripe) and Ctrl/Cmd-clicks are left alone. ── */
-// n: what it is · i: short detail (\n starts a new line) · ur: Urdu line · p: picture (none = the app's icon) · cta: button
+// n: what it is · i: short detail (\n starts a new line) · ur: Urdu line · p: picture (none = the app's icon) ·
+// av: round channel picture · cta: button
 const LINK_POPUPS = {
   // Links with their own words. `at` is how the address starts, without https:// and www.
   links: [
@@ -3990,6 +3990,10 @@ const LINK_POPUPS = {
     { at: 'whatsapp.com/channel/0029VbE1uko7oQhbpzwqcD1Z', n: 'Grow With Soban on WhatsApp', i: 'Soban Attari in English', ur: 'انگریزی میں اچھی باتیں واٹس ایپ پر پائیں۔' },
     { at: 'wa.me/', n: 'Share on WhatsApp', i: 'Send it to family and friends', ur: 'گھر والوں اور دوستوں کو بھیجیں۔' },
     { at: 'facebook.com/profile.php?id=61596654652304', n: 'Grow With Soban on Facebook', i: 'Soban Attari in English', ur: 'انگریزی والا فیس بک پیج دیکھیں۔' },
+    { at: 'youtube.com/@SobanAttari26', n: 'Soban Attari on YouTube', i: 'His main channel, full talks', ur: 'آپ ثوبان عطاری کے یوٹیوب چینل پر جائیں گے۔', av: '/brand_assets/yt-avatar-main.webp' },
+    { at: 'youtube.com/@sobanattarishorts26', n: 'Soban Attari Shorts', i: 'His channel for short clips', ur: 'آپ ثوبان عطاری کے شارٹس والے چینل پر جائیں گے۔', av: '/brand_assets/yt-avatar-shorts.webp' },
+    { at: 'youtube.com/@SobanAttariSpeeches26', n: 'Soban Attari Speeches', i: 'His channel for speeches', ur: 'آپ ثوبان عطاری کے تقاریر والے چینل پر جائیں گے۔', av: '/brand_assets/yt-avatar-speeches.webp' },
+    { at: 'instagram.com/youthtalk.official', n: 'Youth Talk on Instagram', i: 'For the youth', ur: 'آپ یوتھ ٹاک کے انسٹاگرام پیج پر جائیں گے۔' },
     { at: 'youtube.com/@growwithsoban', n: 'Grow With Soban on YouTube', i: 'Soban Attari in English', ur: 'انگریزی والا یوٹیوب چینل دیکھیں۔' },
     { at: 'youtube.com/watch', n: 'This video on YouTube', i: 'From Soban Attari’s channel', ur: 'یہ ویڈیو یوٹیوب پر دیکھیں۔' },
     { at: 'youtube.com/shorts/', n: 'This clip on YouTube', i: 'From Soban Attari’s channel', ur: 'یہ ویڈیو یوٹیوب پر دیکھیں۔' },
@@ -4065,6 +4069,8 @@ const LINK_POPUPS = {
     const site = LINK_POPUPS.sites.find(function (x) { return x.re.test(url.hostname); }) || Object.assign({ name: host, n: host }, LINK_POPUPS.other);
     const own = LINK_POPUPS.links.find(function (x) { return key.indexOf(x.at) === 0; });
     const w = Object.assign({}, site, own);
+    const channel = (window.YT_POPUP_CHANNELS || []).find(function (c) { return c.href === link.href; });
+    if (channel) w.i += '\n' + channel.count + ' subscribers';
     const book = window.SITE_UPDATES && window.SITE_UPDATES.book;
     if (site.mark === 'form' && book && link.href === book.register) {
       return Object.assign(w, LINK_POPUPS.book, { n: book.title, i: book.facts.concat(book.price).join(' \u00b7 '), p: book.cover });
@@ -4144,8 +4150,9 @@ const LINK_POPUPS = {
     const blank = link.target === '_blank';
     const pic = $('.lv-pic');
     pic.classList.toggle('has-img', !!w.p);
-    pic.innerHTML = w.p ? '<img src="' + esc(w.p) + '" alt="" width="92" height="115" />' : svg(w.mark, 48);
-    $('.lv-where').innerHTML = (w.p ? svg(w.mark, 17) : '') + '<span>Opens ' + esc(w.name) + '</span>';
+    pic.classList.toggle('is-av', !!w.av && !w.p);
+    pic.innerHTML = w.p ? '<img src="' + esc(w.p) + '" alt="" width="92" height="115" />' : w.av ? '<img src="' + esc(w.av) + '" alt="" width="92" height="92" />' : svg(w.mark, 48);
+    $('.lv-where').innerHTML = (w.p || w.av ? svg(w.mark, 17) : '') + '<span>Opens ' + esc(w.name) + '</span>';
     $('.lv-title').innerHTML = esc(w.n).replace(' \u00b7 ', '<br>').replace(/\ufdfa/g, '<span class="lv-saw">&#xFDFA;</span>');
     $('.lv-text').innerHTML = esc(w.i).replace(/\n/g, '<br>');
     $('.lv-ur').textContent = w.ur;
@@ -4174,12 +4181,32 @@ const LINK_POPUPS = {
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const link = e.target.closest('a[href]');
-    if (!link || link.hasAttribute('download') || link.closest('.pay-now-btn, #my-cal-inline, [data-no-leave]') || link.classList.contains('pay-now-btn')) return;
+    if (!link || link.hasAttribute('download') || link.closest('.pay-now-btn, #my-cal-inline') || link.classList.contains('pay-now-btn')) return;
     let url;
     try { url = new URL(link.href, location.href); } catch (err) { return; }
     if (!/^https?:$/.test(url.protocol) || OWN.test(url.hostname) || SKIP.test(url.hostname)) return;
     e.preventDefault();
     open(link, url);
+  });
+  // For scripts that would open another website themselves (share buttons without a share sheet): the same popup first
+  window.SA_LEAVE = function (link) {
+    if (typeof link === 'string') { const a = document.createElement('a'); a.href = link; a.target = '_blank'; link = a; }
+    open(link, new URL(link.href, location.href));
+  };
+
+  // The venue maps on event pages: every link inside Google's map opens Google Maps straight away, so a tap on the map
+  // opens this popup instead. Google's own line at the bottom (logo, terms) stays free.
+  document.querySelectorAll('.event-map iframe[src*="google.com/maps"]').forEach(function (map) {
+    const box = map.closest('section') || document;
+    const way = Array.from(box.querySelectorAll('a[href]')).find(function (a) { return /^(maps\.app\.goo\.gl|share\.google|(www\.)?google\.com)$/.test(a.hostname); });
+    const a = document.createElement('a');
+    a.className = 'event-map-open';
+    a.href = way ? way.href : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(new URL(map.src).searchParams.get('q') || '');
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Open this place in Google Maps');
+    map.tabIndex = -1;
+    map.after(a);
   });
 })();
 
