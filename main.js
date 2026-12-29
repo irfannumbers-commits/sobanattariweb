@@ -1984,7 +1984,11 @@
   // A round book button sits in the bottom-left corner (phones: in the top
   // bar). Tapping it opens a small card with the book, which folds back by
   // itself after a few seconds; it waits while the visitor is touching it.
-  // It never opens by itself: BOOK_ASK below is the popup that does.
+  // First visit: the bigger popup asks (BOOK_ASK below). Once that has been
+  // answered, this card opens by itself on every Home page load instead,
+  // wherever the visitor is on the page.
+  const BOOK_ASK_KEY = 'sa-book-ask';
+  const bookAsked = (function () { try { return !!localStorage.getItem(BOOK_ASK_KEY); } catch (e) { return false; } })();
   const BOOK_BUBBLE = {
     cover: '/brand_assets/seerat-e-mustafa-book-title-opt.webp',
     title: 'Seerat & Modern Science',
@@ -1993,7 +1997,8 @@
     register: 'https://forms.gle/jwZgS352GqtLy6Gr8',
     details: '/seerat-mustafa-modern-science/',
     stayMs: 5000,        // how long it stays open each time
-    showAfterMs: 0        // the button is there as soon as the page opens
+    showAfterMs: 0,       // the button is there as soon as the page opens
+    openAfterMs: 5000    // the card opens by itself this long after the page opens
   };
   (function bookBubble() {
     const path = location.pathname;
@@ -2029,7 +2034,7 @@
     const fab = root.querySelector('.bkb-fab');
     const timer = root.querySelector('.bkb-timer');
     let closeTimer = null, paused = false, remaining = 0, startedAt = 0;
-    let away = false;
+    let shownOnce = false, forced = false, away = false;
 
     function scheduleClose(ms) {
       clearTimeout(closeTimer);
@@ -2039,6 +2044,7 @@
       closeTimer = setTimeout(close, ms);
     }
     function open() {
+      shownOnce = true;
       root.classList.add('is-open');
       fab.setAttribute('aria-expanded', 'true');
       panel.setAttribute('aria-hidden', 'false');
@@ -2049,10 +2055,17 @@
       root.classList.remove('is-open');
       fab.setAttribute('aria-expanded', 'false');
       panel.setAttribute('aria-hidden', 'true');
+      if (forced) { forced = false; setAway(away); }   // the first showing is over: hide again if still scrolled down
     }
     function setAway(on) {
       root.classList.toggle('is-away', on);
       document.body.classList.toggle('nav-away', on); // phones: the top bar hides with it (CSS)
+    }
+    // The first showing happens wherever the visitor is on the page
+    function showFirst() {
+      if (shownOnce) return;
+      if (away) { forced = true; setAway(false); }
+      open();
     }
     function pause() {
       if (!root.classList.contains('is-open') || paused) return;
@@ -2097,6 +2110,7 @@
       if (logo && window.matchMedia('(max-width: 768px)').matches) { root.classList.add('bkb--nav'); logo.parentNode.appendChild(root); }
       else document.body.appendChild(root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
+      if (bookAsked) afterOpening(showFirst, BOOK_BUBBLE.openAfterMs);
       // The button shows at the top of the page and hides once "Meet Soban
       // Attari" comes up; it comes back when the visitor scrolls up again.
       const about = document.getElementById('about');
@@ -2104,6 +2118,7 @@
         new IntersectionObserver(function (entries) {
           const e = entries[entries.length - 1];
           away = e.isIntersecting || e.boundingClientRect.top < 0;
+          if (forced) return;   // the first showing stays its full time; close() hides things afterwards
           if (away && root.classList.contains('is-open')) close();
           setAway(away);
         }, { rootMargin: '1000000px 0px -20% 0px' }).observe(about);
@@ -2115,12 +2130,11 @@
 
   // ---- Book popup: a while after the page opens it asks, politely, whether the visitor would like the new book ----
   // Phones: a sheet at the bottom, over a light veil. Computers: a card in the bottom-left corner, the page stays usable.
-  // It stays until the visitor answers: "Close" and "Maybe Later" put it away for some days, "Register to Purchase" opens
-  // the form straight away and it does not come back.
+  // It stays until the visitor answers ("Close", "Maybe Later" or "Register to Purchase", which opens the form straight
+  // away) and is shown once per device; from then on the small card above opens on the Home page instead.
   const BOOK_ASK = {
     pages: ['/', '/updates/', '/activities/', '/soban-attari-biography/'],
     afterMs: 8000,     // this long after the page (or Home's loading screen) opens
-    restDays: 3,       // after "Close" or "Maybe Later"
     urdu: 'سیرت النبی ﷺ<br>اور جدید سائنس',
     by: 'By Soban Attari',
     facts: '<b>Rs. 500</b> · 154 pages · Urdu',
@@ -2131,10 +2145,7 @@
   };
   (function bookAsk() {
     if (BOOK_ASK.pages.indexOf(location.pathname.replace(/index\.html$/, '')) < 0) return;
-    const KEY = 'sa-book-ask';
-    let rest = 0;
-    try { rest = Number(localStorage.getItem(KEY)) || 0; } catch (e) { /* ignore */ }
-    if (Date.now() < rest) return;
+    if (bookAsked) return;
     let box = null, last = null;
     const phone = window.matchMedia('(max-width: 768px)');
 
@@ -2165,8 +2176,7 @@
       last = document.activeElement;
       box.addEventListener('click', function (e) {
         e.stopPropagation();   // this popup has already asked: the form opens without the "leaving the website" one
-        if (e.target.closest('[data-bka-later]')) close(BOOK_ASK.restDays);
-        else if (e.target.closest('a')) close(3650);
+        if (e.target.closest('[data-bka-later], a')) close();
       });
       document.addEventListener('keydown', keys, true);
       if (phone.matches) { box.querySelector('.bka-card').setAttribute('aria-modal', 'true'); document.documentElement.classList.add('bka-hold'); }
@@ -2176,16 +2186,16 @@
     }
     function keys(e) {
       if (!box) return;
-      if (e.key === 'Escape' && !document.body.matches('.menu-open, .lv-open')) { e.stopPropagation(); close(BOOK_ASK.restDays); }
+      if (e.key === 'Escape' && !document.body.matches('.menu-open, .lv-open')) { e.stopPropagation(); close(); }
       if (e.key !== 'Tab' || !phone.matches) return;
       const all = box.querySelectorAll('button, a'), at = document.activeElement;
       if (e.shiftKey ? at === all[0] || !box.contains(at) || at.matches('.bka-card') : at === all[all.length - 1] || !box.contains(at)) {
         e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus();
       }
     }
-    function close(days) {
+    function close() {
       if (!box) return;
-      try { localStorage.setItem(KEY, String(Date.now() + days * 864e5)); } catch (e) { /* ignore */ }
+      try { localStorage.setItem(BOOK_ASK_KEY, String(Date.now())); } catch (e) { /* ignore */ }
       const old = box; box = null;
       document.removeEventListener('keydown', keys, true);
       document.documentElement.classList.remove('bka-hold');
