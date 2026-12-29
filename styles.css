@@ -8270,13 +8270,6 @@ html body #stats .stat-label { max-width: 16ch; text-align: right; font-size: 10
   html body #stats .stat-label { max-width: none; text-align: center; font-size: 11px; letter-spacing: 2px; }
   html body #stats .stat-label::before { content: ""; display: block; width: 22px; height: 2px; margin: 0 auto 12px; background: var(--accent); }
 }
-}
-@media (min-width: 769px) {
-  html body #quote-strip { padding: 100px 0 40px; }
-  html body #quote-strip .container::before { left: 0; top: -46px; font-size: 220px; }
-  html body #quote-strip .quote-text { padding: 0 0 0 120px; font-size: 34px; }
-  html body #quote-strip .quote-author { padding-left: 120px; }
-}
 
 /* Meet Soban Attari: a big upright portrait, cut out from its background, standing in front of his name
    ("SOBAN" in huge soft-gold letters, the head covering the middle of the word), fading into the page at the bottom,
