@@ -4174,9 +4174,9 @@ const HOME_BOOK = {
   io.observe(sec.querySelector('.hbk-book-wrap') || sec);
 })();
 
-// ---- Home: loading screen. The name SOBAN ATTARI slams in, the line under it fills, and the page opens: about 2s in
-//      all. If the fonts, the hero video or the page are still on their way it waits a little for them, but it never
-//      takes more than about 3s. When the line is full, html.film-go sends the name out and the cream screen opens from
+// ---- Home: loading screen. The name SOBAN ATTARI slams in, the count under it runs from 0% to 100% while its line
+//      fills, and the page opens: about 2.5s in all. If the fonts, the hero video or the page are still on their way it waits a little for them, but it never
+//      takes more than about 3.5s. When the line is full, html.film-go sends the name out and the cream screen opens from
 //      the middle like two doors (CSS), and the screen is then removed.
 //      'sa:go' tells the hero video to start; 'sa:opened' tells everything that waits for the page to be open. ----
 (function grandOpening() {
@@ -4187,9 +4187,10 @@ const HOME_BOOK = {
   // main.js is running, so the head's safety net is not needed
   clearTimeout(window.SA_SAFETY);
   // times count from the start of the show (html.film-run), not from now: see start() below
-  const MIN_MS = 1000, MAX_MS = 1800, born = performance.now();
+  const MIN_MS = 1500, MAX_MS = 2300, born = performance.now();
   let t0 = born, maxMs = MAX_MS;
-  const fill = intro.querySelector('.film-fill');
+  const fill = intro.querySelector('.film-fill'), count = intro.querySelector('.film-count b');
+  let pct = 0;
   // what the page waits for, and how much of the line each one is worth
   const ready = { fonts: false, video: false, page: false };
   const WEIGHT = { fonts: 0.2, video: 0.5, page: 0.3 };
@@ -4216,7 +4217,10 @@ const HOME_BOOK = {
     shown += (target - shown) * (1 - Math.exp(-dt / 60));
     if (all && t >= MIN_MS && 1 - shown < 0.004) shown = 1;
     fill.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
-    if (shown < 1) requestAnimationFrame(frame); else setTimeout(go, 60);
+    // 100 shows only when it is really full, and stays for a moment
+    const p = Math.floor(shown * 100);
+    if (p !== pct) { pct = p; count.textContent = p; }
+    if (shown < 1) requestAnimationFrame(frame); else setTimeout(go, 180);
   }
   function go() {
     if (going) return;
@@ -4238,7 +4242,7 @@ const HOME_BOOK = {
   if (root.classList.contains('film-go')) { window.SA_GO = true; document.dispatchEvent(new Event('sa:go')); finish(); return; }
   // The show starts only once the page is calm: the loader's fonts are in and a few frames in a row came on time. On a
   // first visit the phone is still building the page when this runs, and a show started straight away would stutter.
-  // Until then the cream screen shows only the empty line. It waits at most about 0.7s for the fonts and 0.4s for calm
+  // Until then the cream screen shows only the empty line, without its count. It waits at most about 0.7s for the fonts and 0.4s for calm
   // frames, and that wait is taken off the time the show may last.
   let started = false;
   function start() {

@@ -21,8 +21,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
     // Loading screen: shows every time the site is opened on Home (not when coming from another page of this site,
-    // not for a link to a section, not for reduced motion; ?intro always shows it). It is short (main.js: about 2s,
-    // at most about 3s) and the page stays still until it opens.
+    // not for a link to a section, not for reduced motion; ?intro always shows it). It is short (main.js: about 2.5s,
+    // at most about 3.5s) and the page stays still until it opens.
     (function () {
       try {
         var force = /[?&]intro\b/.test(location.search), internal = false;
@@ -123,8 +123,9 @@
 <body>
 
 <!-- LOADING SCREEN (shown only when <html> has .film): on a cream screen the name SOBAN ATTARI slams in with a small
-     jolt while a fine line at the bottom fills. Then the name flies out towards the viewer, a gold line flashes down the
-     middle of the empty screen and its two halves slam open like doors. About 2 seconds in all. -->
+     jolt while the count under it runs from 0% to 100% over a bold line that fills. Then the name flies out towards the
+     viewer, a gold line flashes down the middle of the empty screen and its two halves slam open like doors. About 2.5
+     seconds in all. -->
 <div class="film-intro" aria-hidden="true">
   <div class="film-jolt">
     <div class="film-glass">
@@ -136,7 +137,10 @@
       <span class="film-name"><span class="film-w1"><b>SOBAN</b></span><span class="film-w2"><b>ATTARI</b></span></span>
       <span class="film-roles">Motivational Speaker · Trainer · Educator</span>
     </div>
-    <span class="film-track"><span class="film-fill"></span></span>
+    <div class="film-load">
+      <span class="film-count"><b>0</b><i>%</i></span>
+      <span class="film-track"><span class="film-fill"></span></span>
+    </div>
   </div>
 </div>
 

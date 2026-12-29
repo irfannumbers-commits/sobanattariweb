@@ -8393,6 +8393,9 @@ html body #stats .stat-label { max-width: 16ch; text-align: right; font-size: 10
    ("SOBAN" in huge soft-gold letters, the head covering the middle of the word), fading into the page at the bottom,
    with a "laurel" badge: gold leaves either side of the number on a black card; role list, black quote card, black button */
 html body #about { padding: 16px 0 50px; }
+/* until its font is in, the big word behind the photo is wider than a phone and would widen the whole page (the loading
+   screen then jumped as the font arrived) */
+html body #about { overflow-x: clip; }
 html body #about .about-image-wrap { position: relative; width: 100%; max-width: 520px; margin: 8px auto 0; padding: 0; aspect-ratio: 4 / 5.5; background: none; border-radius: 0; transform: none; box-shadow: none; container-type: inline-size; isolation: isolate; }
 html body #about .about-image-wrap::before { content: "SOBAN"; content: "SOBAN" / ""; display: block; position: absolute; z-index: 0; inset: 0 0 auto; width: auto; height: auto; border-radius: 0; background: none !important; box-shadow: none; transform: none; text-align: center; white-space: nowrap; font: 700 33cqi/0.8 var(--font-display); letter-spacing: -0.04em; color: #f3e2a0; pointer-events: none; }
 html body #about .about-image-wrap::after { content: none; display: none; }
@@ -8596,10 +8599,10 @@ html body #books .hbk-next { white-space: nowrap; }
 }
 
 /* ── HOME: loading screen ("Dhamaka"). A warm cream screen (cream, deep navy text, amber accents): the name SOBAN ATTARI,
-      with "Official Website" and the three roles, slams in with a small jolt, and a fine line at the bottom fills. Then
+      with "Official Website" and the three roles, slams in with a small jolt, and at the bottom a big count runs from 0% to 100% over a bold line that fills. Then
       html.film-go: the name flies out towards the viewer, a gold line flashes down the middle of the empty cream screen
       and its two halves slam open like doors, uncovering the page, its video gliding forward and the hero text rising.
-      About 2s in all, at most about 3s (main.js). Only transform and opacity move. ── */
+      About 2.5s in all, at most about 3.5s (main.js). Only transform and opacity move. ── */
 .film-intro { display: none; }
 html.film .film-intro { --m: min(1vw, 0.8vh); display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; container-type: size; animation: filmGone 0.01s linear 30s forwards; }
 @keyframes filmGone { to { visibility: hidden; } }
@@ -8647,10 +8650,16 @@ html.film .film-name .film-w1 { padding: 0.04em 0.17em 0.08em 0; text-align: rig
 html.film .film-name .film-w2 { padding: 0.04em 0 0.08em 0.17em; text-align: left; color: #c77a00; }
 html.film .film-name b { font-weight: inherit; }
 html.film .film-roles { margin-top: calc(var(--m) * 2.8); padding-left: 0.2em; letter-spacing: 0.2em; color: #5a4a1f; }
-/* the loading line, low on the screen: main.js fills it (scaleX) */
-html.film .film-track { position: absolute; left: 0; right: 0; bottom: 9%; width: calc(var(--m) * 46); max-width: 60vw; height: 2px; margin: 0 auto; border-radius: 2px; background: #e0d3b8; }
-html.film.film-go .film-track { animation: filmOut 0.2s ease forwards; }
-html.film .film-fill { position: absolute; inset: 0; border-radius: 2px; background: #c77a00; transform-origin: 0 50%; transform: scaleX(0); }
+/* the loading, low on the screen: main.js runs the count and fills the line (scaleX) */
+html.film .film-load { position: absolute; left: 0; right: 0; bottom: 9%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+html.film .film-count { display: flex; align-items: baseline; font-family: var(--font-display); font-size: clamp(38px, calc(var(--m) * 7.8), 66px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #10142e; opacity: 0; }
+html.film.film-run .film-count { animation: filmCountIn 0.3s ease 0.1s forwards; }
+@keyframes filmCountIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html.film .film-count b { font-weight: inherit; }
+html.film .film-count i { margin-left: 0.08em; font-size: 0.5em; font-style: normal; color: #c77a00; }
+html.film .film-track { position: relative; width: clamp(220px, calc(var(--m) * 62), 460px); max-width: 72vw; height: 7px; border-radius: 7px; background: #e4d8bf; overflow: hidden; }
+html.film.film-go .film-load { animation: filmOut 0.2s ease forwards; }
+html.film .film-fill { position: absolute; inset: 0; border-radius: 7px; background: linear-gradient(90deg, #f5c518, #c77a00); transform-origin: 0 50%; transform: scaleX(0); }
 @keyframes filmFadeIn { from { opacity: 0; } }
 
 /* behind the screen the hero waits; as it opens the video glides forward and the hero text rises */
