@@ -8143,6 +8143,7 @@ html body #hero .hero-subtext { color: rgba(255, 255, 255, 0.96) !important; fon
 .lv-pic { display: grid; place-items: center; min-height: 112px; overflow: hidden; border-radius: 12px; background: #fff8dc; box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.08); }
 .lv-pic.has-img { min-height: 0; }
 .lv-pic img { display: block; width: 100%; height: auto; }
+.lv-pic.is-av { min-height: 0; border-radius: 50%; }
 .lv-card .lv-where { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: 13px; line-height: 1.4; font-weight: 600; color: #6d6d6d; }
 .lv-card .lv-where svg { flex: none; }
 .lv-card .lv-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 1.22; letter-spacing: -0.01em; color: #111111; overflow-wrap: anywhere; }
@@ -8158,6 +8159,11 @@ html body #hero .hero-subtext { color: rgba(255, 255, 255, 0.96) !important; fon
 .lv-go:active, .lv-stay:active { transform: scale(0.97); }
 .lv-go:focus-visible, .lv-stay:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
 body.lv-open { overflow: hidden; }
+/* a tap on a venue map asks first as well (see leaveNotice in main.js) */
+.event-map-open { position: absolute; inset: 0 0 24px; z-index: 1; transition: background-color .2s ease; }
+.event-map-open:hover { background: rgba(17, 17, 17, 0.04); }
+.event-map-open:active { background: rgba(17, 17, 17, 0.1); }
+.event-map-open:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: -5px; }
 @media (prefers-reduced-motion: reduce) { .lv-backdrop, .lv-card { transition: none; } }
 
 /* ── YouTube / Instagram channel picker (Platforms That Connect): brand-gradient header,
