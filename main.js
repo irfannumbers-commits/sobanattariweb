@@ -2604,8 +2604,8 @@ function videoSearch() {
   function avatar(ch, size) { return '<img class="vl-av" src="' + CH[ch].av + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async" />'; }
   const TABS = [{ k: '', label: 'Videos' }, { k: 'reels', label: 'Reels' }, { k: 'playlists', label: 'Playlists' }, { k: 'favs', label: 'Saved' }];
   const POPULAR = ['Marriage', 'نماز', 'Success', 'Overthinking', 'بچوں کی تربیت', 'Rizq', 'AI', 'Karbala'];
-  // Videos per step; the list goes on by itself while the visitor scrolls, and after AUTO_UP_TO videos a button asks
-  const PAGE = window.matchMedia('(min-width: 1000px)').matches ? 12 : 10, AUTO_UP_TO = 48;
+  // Videos a list starts with; its button then brings STEP more each time and always says how many are left
+  const PAGE = window.matchMedia('(min-width: 1000px)').matches ? 24 : 12, STEP = 50;
   const ICON = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
@@ -2783,53 +2783,47 @@ function videoSearch() {
       '<button type="button" class="vl-arrow vl-arrow-r" data-scroll="1" aria-label="Scroll right">' + ICON.right + '</button></div></div></section>';
   }
 
-  // Grid: the next videos come by themselves while scrolling; now and then a "Show more" button asks first
+  // Grid: a button brings the next STEP videos and says how many are still left
   function grid(list, opts) {
     opts = opts || {};
-    return '<div class="vl-grid" data-grid></div>' +
+    return '<div class="' + (opts.cls || 'vl-grid') + '" data-grid></div>' +
       (list.length ? '' : opts.empty || '<p class="vl-empty">No videos here yet.</p>') +
-      '<div class="vl-more-wrap"><button type="button" class="vl-more" data-more hidden></button></div>';
+      '<div class="vl-more-wrap" data-more hidden><p class="vl-left"></p><button type="button" class="vl-more"></button></div>';
   }
-  let shownOf = {}, keepShown = 0, gridIO = null;   // how many videos each list had open: Back shows as many again
+  let shownOf = {}, keepShown = 0;   // how many videos each list had open: Back shows as many again
   function mountGrid(list, listId, opts) {
     const g = els.view.querySelector('[data-grid]');
-    if (gridIO) { gridIO.disconnect(); gridIO = null; }
     if (!g) return;
     const make = (opts && opts.card) || function (v) { return card(v, listId, opts); }, size = (opts && opts.size) || PAGE;
-    const more = els.view.querySelector('[data-more]'), key = lastRouteKey;
-    let shown = 0, askAt = AUTO_UP_TO;
+    const wrap = els.view.querySelector('[data-more]'), more = wrap.querySelector('button'), key = lastRouteKey, what = (opts && opts.name) || 'video';
+    let shown = 0;
     function add(n) {
       const next = list.slice(shown, shown + n);
       g.insertAdjacentHTML('beforeend', next.map(make).join(''));
       shown += next.length;
       shownOf[key] = shown;
-      more.hidden = shown >= list.length || shown < askAt;
+      const left = list.length - shown;
+      wrap.hidden = !left;
+      wrap.querySelector('p').innerHTML = '<b>' + countOf(left, what) + '</b> still to see';
+      more.innerHTML = '<span>Show ' + (left > STEP ? STEP + ' more' : left > 1 ? 'the last ' + left : 'the last one') + '</span>' + ICON.down;
       reelImgFix(g);
     }
-    more.innerHTML = '<span>Show more ' + ((opts && opts.name) || 'videos') + '</span>' + ICON.down;
-    if (keepShown > size) askAt = keepShown + AUTO_UP_TO;
     add(Math.max(size, keepShown));
     keepShown = 0;
     more.onclick = function () {
       const first = shown;
-      askAt = shown + AUTO_UP_TO;
-      add(size);
+      add(STEP);
       const c = g.children[first];
       if (c && c.focus) c.focus({ preventScroll: true });
     };
-    if (shown >= list.length || !('IntersectionObserver' in window)) { more.hidden = shown >= list.length; return; }
-    gridIO = new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting || !els.watch.hidden) return;
-      // the end of the list is near: add a step, and look again
-      if (shown < list.length && more.hidden) { add(size); gridIO.unobserve(more.parentNode); gridIO.observe(more.parentNode); }
-    }, { rootMargin: '0px 0px 1200px 0px' });
-    gridIO.observe(more.parentNode);
   }
 
   // ---------- views ----------
-  // One clean list of good videos in a new order on every visit. The newest get no special place: the first ones are
-  // drawn from what people liked most (mostly of the last two years), then every video of the library has its turn.
-  let feed = null, reelMix = null, cont = null, popped = false;
+  // The front page shows how much is here: the latest four big on top, the other new uploads, the visitor's own videos,
+  // every playlist, reels, the most watched, and then the rest of the library, STEP at a time.
+  // That last part comes in a new order on every visit: first what people liked most (mostly of the last two years),
+  // then every other video has its turn.
+  let feed = null, reelMix = null, cont = [], popped = false, bbTimer = null;
   let firstLately = load('vl-first', []);   // what stood first on the last visits
   function mixed(list, fresh) {
     const from = new Date(Date.now() - 730 * 864e5).toISOString().slice(0, 10);
@@ -2856,27 +2850,88 @@ function videoSearch() {
     if (fresh) {
       firstLately = firstLately.concat(all.slice(0, 24).map(function (v) { return v.id; })).slice(-96);
       store('vl-first', firstLately);
-      // two of the last weeks' videos among the first ones, without any label
-      const lately = shuffled(list.filter(function (v) { return v.date >= new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10) && goodLength(v); })).slice(0, 2);
-      lately.forEach(function (v, k) { if (all.indexOf(v) > 11) { all.splice(all.indexOf(v), 1); all.splice(k ? 9 : 3, 0, v); } });
     }
     return all;
   }
-  function unfinished() {   // the last video the visitor left in the middle, if any
-    const ids = Object.keys(hist).filter(function (id) { const h = hist[id]; return BY_ID[id] && h[1] && h[0] > 30 && h[0] / h[1] < 0.92 && Date.now() - h[2] < 30 * 864e5; });
-    return BY_ID[ids.sort(function (a, b) { return hist[b][2] - hist[a][2]; })[0]];
+  function unfinished() {   // videos the visitor left in the middle, the last one first
+    return Object.keys(hist).filter(function (id) { const h = hist[id]; return BY_ID[id] && !BY_ID[id].reel && h[1] && h[0] > 30 && h[0] / h[1] < 0.92 && Date.now() - h[2] < 30 * 864e5; })
+      .sort(function (a, b) { return hist[b][2] - hist[a][2]; }).slice(0, 10).map(function (id) { return BY_ID[id]; });
   }
   function viewHome() {
     if (!feed) feed = mixed(ALL, true);
     if (!reelMix) reelMix = mixed(REELS);
     if (!popped) cont = unfinished();   // Back shows the same list as before
-    const list = cont ? [cont].concat(feed.filter(function (v) { return v !== cont; })) : feed;
-    const w = window.innerWidth, n = w >= 1400 ? 8 : w >= 1000 ? 6 : 4;
-    els.view.innerHTML = '<div class="container vl-feed"><h2 class="evf-sr">Videos</h2><div class="vl-grid">' + list.slice(0, n).map(function (v) { return card(v, '', { resume: v === cont }); }).join('') + '</div></div>' +
+    const newest = ALL.slice().sort(byDate), used = {};
+    const top = newest.filter(function (v) { return !v.tall; }).slice(0, 4);   // upright covers are too narrow for the big picture
+    const use = function (v) { used[v.id] = true; };
+    const fresh = function (v) { return !used[v.id]; };
+    top.forEach(use);
+    const latest = newest.filter(fresh).slice(0, 12);
+    latest.forEach(use);
+    const yearAgo = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
+    const popular = ALL.filter(function (v) { return v.date >= yearAgo && !v.tall && fresh(v); }).sort(byViews).slice(0, 12);
+    popular.forEach(use);
+    const favourites = favList(), rest = feed.filter(fresh);
+    const cards = function (list, opts) { return list.map(function (v) { return card(v, '', opts); }).join(''); };
+    const total = function (n, label, tab) { return '<a href="' + url({ tab: tab }) + '"><b>' + n.toLocaleString('en') + '</b> ' + label + '</a>'; };
+    els.view.innerHTML = billboard(top) +
+      '<div class="container"><p class="vl-total">' + total(ALL.length, 'videos', 'all') + total(REELS.length, 'reels', 'reels') + total(PLAYLISTS.length, 'playlists', 'playlists') + '</p></div>' +
+      row('Latest uploads', '', cards(latest), url({ tab: 'all' }), 'vl-s-latest') +
+      (favourites.length ? row('Your favourites', '', cards(favourites.slice(0, 12)), url({ tab: 'favs' }), 'vl-s-favs') : '') +
+      (cont.length ? row('Continue watching', '', cards(cont, { resume: true }), '', 'vl-s-cont') : '') +
+      '<section class="vl-shelf" aria-labelledby="vl-s-pl"><div class="container"><div class="vl-shelf-head"><h2 class="vl-h2" id="vl-s-pl">Playlists</h2></div>' +
+        '<div class="vl-grid vl-grid-pl vl-grid-pl5">' + PLAYLISTS.map(plCard).join('') + '</div></div></section>' +
       (reelMix.length ? row('Reels', '', reelMix.slice(0, 16).map(reelCard).join(''), url({ tab: 'reels' }), 'vl-s-reels', 'vl-row-reels') : '') +
-      '<div class="container vl-feed">' + grid(list) + '</div>';
-    mountGrid(list.slice(n));
+      row('Most watched this year', '', cards(popular), url({ tab: 'all', sort: 'views' }), 'vl-s-pop') +
+      '<section class="vl-shelf vl-rest" aria-labelledby="vl-s-rest"><div class="container"><div class="vl-shelf-head"><div><h2 class="vl-h2" id="vl-s-rest">More videos</h2><p class="vl-shelf-sub">' +
+        countOf(rest.length, 'video') + ' to explore</p></div><a class="vl-see" href="' + url({ tab: 'all' }) + '">See all' + ICON.right + '</a></div>' + grid(rest) + '</div></section>';
+    mountGrid(rest);
     reelImgFix(els.view);
+    startBillboard();
+  }
+
+  // The latest uploads, big: the cover beside the words on computers, above them on phones. It turns by itself until touched.
+  function billboard(list) {
+    return '<section class="vl-bb" aria-label="Latest uploads"><div class="vl-bb-track" id="vl-bb-track">' + list.map(function (v, i) {
+      return '<article class="vl-bb-slide" data-i="' + i + '"><a class="vl-bb-img" href="' + watchUrl(v.id) + '" tabindex="-1" aria-hidden="true">' +
+        '<img src="' + thumb(v.id, 'maxresdefault') + '" data-fallback="' + thumb(v.id, 'hqdefault') + '" alt="" ' + (i ? 'loading="lazy" ' : 'fetchpriority="high" ') + 'decoding="async" width="1280" height="720" />' +
+        (v.d ? '<span class="vl-dur">' + esc(v.d) + '</span>' : '') + '</a>' +
+        '<div class="vl-bb-txt"><p class="vl-bb-kick">Latest upload</p><h2 class="vl-bb-t" dir="auto">' + esc(shortTitle(v.t)) + '</h2>' +
+        '<p class="vl-bb-m">' + [esc(CH_NAME[v.ch]), facts(v)].filter(Boolean).join(' · ') + '</p>' +
+        '<a class="vl-btn vl-btn-play" href="' + watchUrl(v.id) + '">' + ICON.play + 'Play<span class="evf-sr"> ' + esc(shortTitle(v.t)) + '</span></a></div></article>';
+    }).join('') + '</div><div class="vl-bb-dots" id="vl-bb-dots">' +
+      list.map(function (v, i) { return '<button type="button" data-dot="' + i + '" aria-label="Show latest upload ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('') + '</div></section>';
+  }
+  function startBillboard() {
+    const track = $('vl-bb-track'), dots = $('vl-bb-dots');
+    stop();
+    if (!track) return;
+    const slides = track.children;
+    let cur = 0;
+    track.querySelectorAll('img[data-fallback]').forEach(function (img) {
+      const other = function () { if (img.src !== img.dataset.fallback) img.src = img.dataset.fallback; };
+      img.addEventListener('error', other, { once: true });
+      img.addEventListener('load', function () { if (img.naturalWidth < 200) other(); });   // YouTube sends a tiny grey picture when there is no big cover
+    });
+    function stop() { clearInterval(bbTimer); bbTimer = null; }
+    function show(i) { cur = (i + slides.length) % slides.length; track.scrollTo({ left: slides[cur].offsetLeft - (track.clientWidth - slides[cur].offsetWidth) / 2, behavior: 'smooth' }); }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(function (en) {
+        en.forEach(function (x) {
+          if (!x.isIntersecting) return;
+          cur = Number(x.target.dataset.i);
+          dots.querySelectorAll('button').forEach(function (b, k) { if (k === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+        });
+      }, { root: track, threshold: 0.6 });
+      Array.prototype.forEach.call(slides, function (s) { io.observe(s); });
+    }
+    dots.onclick = function (e) { const b = e.target.closest('[data-dot]'); if (b) { stop(); show(Number(b.dataset.dot)); } };
+    ['pointerdown', 'focusin', 'wheel'].forEach(function (t) { track.addEventListener(t, stop, { passive: true }); });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    bbTimer = setInterval(function () {
+      if (!track.isConnected) stop();
+      else if (!document.hidden && els.watch.hidden && window.scrollY < 300) show(cur + 1);
+    }, 6000);
   }
 
   function header(title, sub, extra) {
@@ -3452,9 +3507,9 @@ function videoSearch() {
     document.title = 'Reels · Videos · Soban Attari';
     if (!reelMix) reelMix = mixed(REELS);
     els.view.innerHTML = '<section class="vl-shelf vl-reels-page"><div class="container"><h2 class="evf-sr">Reels</h2>' +
-      (reelMix.length ? '<div class="vl-reel-grid" data-grid></div><div class="vl-more-wrap"><button type="button" class="vl-more" data-more hidden></button></div>' : '<p class="vl-empty">No reels yet.</p>') +
+      grid(reelMix, { cls: 'vl-reel-grid', empty: '<p class="vl-empty">No reels yet.</p>' }) +
       '</div></section>';
-    if (reelMix.length) mountGrid(reelMix, '', { card: reelCard, size: 24, name: 'reels' });
+    if (reelMix.length) mountGrid(reelMix, '', { card: reelCard, size: 24, name: 'reel' });
   }
   let reelsBox = null, reelsIO = null, reelsTapped = false;
   function reelSlide(v, i) {
