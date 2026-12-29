@@ -8843,14 +8843,11 @@ html body #books .hbk-soon { left: 8px; bottom: 8px; padding: 3px 8px; font-size
 }
 
 /* ── HOME Areas of Expertise: photo-collage cards (Dec 2026). Navy cards, each with three photos (one tall, two wide),
-      the number, the title and one short line. Computers: a still grid of 4 x 2. Phones and tablets: one row that
-      slides by itself and can be swiped (main.js renderExpertise + autoRail), so the section stays short. Replaces the
-      old icon cards and the phone-only stacked photo cards. ── */
+      the number, the title and one short line, in a still grid of 4 x 2. Phones and tablets: all eight cards open and
+      smaller, words first, with one photo fading into the corner (main.js renderExpertise). ── */
 html body #what-we-offer { padding: 68px 0 62px; }
 html body #what-we-offer .section-header { margin-bottom: 26px; }
-html body #what-we-offer .xp-rail { overflow: visible; padding: 0; -webkit-mask-image: none; mask-image: none; }
-html body #what-we-offer .xp-rail .auto-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; width: auto; padding: 0; }
-html body #what-we-offer .xp-rail .auto-track > [aria-hidden="true"] { display: none; }
+html body #what-we-offer .xp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 html body #what-we-offer .xp-card {
   position: relative; display: flex; flex-direction: column; padding: 8px; border-radius: 22px; background: #10142e; color: #fff;
   box-shadow: 0 18px 34px -24px rgba(16, 20, 46, 0.8), 0 2px 6px rgba(16, 20, 46, 0.1);
@@ -8876,19 +8873,24 @@ html body #what-we-offer .xp-card p { margin: 4px 0 0; font-family: var(--font-b
   html body #what-we-offer .xp-card:hover { transform: translateY(-4px); box-shadow: 0 26px 40px -24px rgba(16, 20, 46, 0.85), 0 4px 10px rgba(245, 197, 24, 0.12); }
   html body #what-we-offer .xp-card:hover::after { opacity: 1; }
 }
-/* phones and tablets: one sliding row, edge to edge */
+/* phones and tablets: every card open, the words lead and the photo only supports them */
 @media (max-width: 1023px) {
-  html body #what-we-offer { padding: 52px 0 34px; }
-  html body #what-we-offer .section-header { margin-bottom: 16px; }
-  html body #what-we-offer .xp-rail {
-    overflow-x: auto; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: 4px 0 18px;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-  }
-  html body #what-we-offer .xp-rail .auto-track { display: flex; width: max-content; gap: 14px; padding: 0 16px; }
-  html body #what-we-offer .xp-rail .auto-track > [aria-hidden="true"] { display: flex; }
-  html body #what-we-offer .xp-card { flex: 0 0 268px; width: 268px; border-radius: 20px; }
-  html body #what-we-offer .xp-mo { height: 156px; }
+  html body #what-we-offer { padding: 52px 0 40px; }
+  html body #what-we-offer .section-header { margin-bottom: 18px; }
+  html body #what-we-offer .xp-grid { gap: 12px; }
+  html body #what-we-offer .xp-card { justify-content: flex-end; min-height: 138px; box-sizing: border-box; padding: 46px 12px 12px 14px; border-radius: 20px; overflow: hidden; }
+  html body #what-we-offer .xp-mo { position: absolute; top: 0; right: 0; display: block; width: 118px; height: 84px;
+    -webkit-mask-image: radial-gradient(115% 115% at 100% 0, #000 38%, transparent 78%); mask-image: radial-gradient(115% 115% at 100% 0, #000 38%, transparent 78%); }
+  html body #what-we-offer .xp-mo img { display: none; border-radius: 0; background: none; }
+  html body #what-we-offer .xp-mo img.xp-lead { display: block; object-position: var(--at, 50% 50%); }
+  html body #what-we-offer .xp-tx { display: block; padding: 0; }
+  html body #what-we-offer .xp-num { position: absolute; left: 14px; top: 13px; display: block; padding: 0; border: 0; font-size: 14px; letter-spacing: 0; }
+  html body #what-we-offer .xp-say { position: relative; }
+  html body #what-we-offer .xp-card h3 { font-size: 18px; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; text-shadow: 0 1px 8px #10142e; }
+  html body #what-we-offer .xp-card p { margin-top: 5px; font-size: 12px; line-height: 1.35; color: #d3d6e2; text-wrap: wrap; }
 }
+@media (max-width: 699px) { html body #what-we-offer .xp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 359px) { html body #what-we-offer .xp-card h3 { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) {
   html body #what-we-offer .xp-card, html body #what-we-offer .xp-card::after { transition: none; }
 }

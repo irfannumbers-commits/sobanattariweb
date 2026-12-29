@@ -83,28 +83,28 @@
   })();
 
   // ---- Home "Areas of Expertise": photo-collage cards (Dec 2026) ----
-  // Each card shows three photos (brand_assets/xp-<k>-1/2/3.webp: one tall, two wide), its number, title and one short line.
-  // Computers: a still grid of 4 x 2. Phones and tablets: one row that slides by itself and can be swiped (autoRail below).
+  // Computers: three photos on each card (brand_assets/xp-<k>-1/2/3.webp: one tall, two wide), a still grid of 4 x 2.
+  // Phones and tablets: all eight cards open, words first; only photo number `p` shows, small in the corner (`at` = its focus point).
   const EXPERTISE = [
-    { k: 'science',  t: 'Islam & Science',            s: 'Faith meets facts, explained with logic.' },
-    { k: 'youth-v4',    t: 'Youth & Gen Z',              s: 'Purpose and direction for young minds.' },
-    { k: 'skills-v2',   t: 'Soft Skills & Success',      s: 'Skills that turn effort into success.' },
-    { k: 'family-v4',   t: 'Parenting & Family',         s: 'Confident kids and happy homes.' },
-    { k: 'marriage-v2', t: 'Relationships & Marriage',   s: 'Love, trust and respect that lasts.' },
-    { k: 'peace',    t: 'Spirituality & Inner Peace', s: 'A calm heart and a stronger soul.' },
-    { k: 'mind',     t: 'Psychology & the Mind',      s: 'Understand your mind, beat overthinking.' },
-    { k: 'creation', t: 'Wonders of Creation',        s: 'Signs of the Creator all around us.' }
+    { k: 'science',     p: 2, at: '50% 50%',  t: 'Islam & Science',            s: 'Faith meets facts, explained with logic.' },
+    { k: 'youth-v4',    p: 2, at: '50% 100%', t: 'Youth & Gen Z',              s: 'Purpose and direction for young minds.' },
+    { k: 'skills-v2',   p: 1, at: '50% 40%',  t: 'Soft Skills & Success',      s: 'Skills that turn effort into success.' },
+    { k: 'family-v4',   p: 1, at: '50% 0',    t: 'Parenting & Family',         s: 'Confident kids and happy homes.' },
+    { k: 'marriage-v2', p: 1, at: '60% 40%',  t: 'Relationships & Marriage',   s: 'Love, trust and respect that lasts.' },
+    { k: 'peace',       p: 1, at: '100% 60%', t: 'Spirituality & Inner Peace', s: 'A calm heart and a stronger soul.' },
+    { k: 'mind',        p: 1, at: '100% 20%', t: 'Psychology & the Mind',      s: 'Understand your mind, beat overthinking.' },
+    { k: 'creation',    p: 1, at: '100% 0',   t: 'Wonders of Creation',        s: 'Signs of the Creator all around us.' }
   ];
   (function renderExpertise() {
     const rail = document.getElementById('xp-rail');
     if (!rail) return;
     const esc = function (x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-    rail.innerHTML = '<div class="auto-track">' + EXPERTISE.map(function (x, i) {
+    rail.innerHTML = '<div class="xp-grid">' + EXPERTISE.map(function (x, i) {
       const img = function (n, h) {
-        return '<img src="/brand_assets/xp-' + x.k + '-' + n + '.webp" alt="" width="400" height="' + h + '" loading="lazy" decoding="async" draggable="false" />';
+        return '<img' + (n === x.p ? ' class="xp-lead"' : '') + ' src="/brand_assets/xp-' + x.k + '-' + n + '.webp" alt="" width="400" height="' + h + '" loading="lazy" decoding="async" draggable="false" />';
       };
-      return '<div class="xp-card" role="listitem">' +
-        '<div class="xp-mo">' + img(1, 500) + img(2, 276) + img(3, 276) + '</div>' +
+      return '<div class="xp-card" role="listitem" style="--at: ' + x.at + '">' +
+        '<div class="xp-mo" data-no-skeleton>' + img(1, 500) + img(2, 276) + img(3, 276) + '</div>' +
         '<div class="xp-tx"><span class="xp-num" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<div class="xp-say"><h3>' + esc(x.t) + '</h3><p>' + esc(x.s) + '</p></div></div></div>';
     }).join('') + '</div>';
@@ -1329,7 +1329,7 @@
     const originals = Array.prototype.slice.call(track.children);
     // Courses and Areas of Expertise: when every card already fits on screen
     // (computers), the row stays still; it only slides on small screens.
-    if ((rail.classList.contains('crs-rail') || rail.classList.contains('xp-rail')) && track.scrollWidth <= rail.clientWidth + 4) {
+    if (rail.classList.contains('crs-rail') && track.scrollWidth <= rail.clientWidth + 4) {
       rail.classList.add('is-static');
       return;
     }
