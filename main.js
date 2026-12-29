@@ -2584,16 +2584,16 @@ function videoSearch() {
 
   // ---------- data & settings ----------
   const TOPICS = [
-    { k: 'youth', label: 'Youth & Gen Z', icon: '🎓', c: ['#feda75', '#fa7e1e'], re: /youth|gen ?z|student|universit|young|teen|nojawan|naujawan/ },
-    { k: 'success', label: 'Success & Career', icon: '🚀', c: ['#5ab0ff', '#4f5bd5'], re: /success|motivat|dream|goal|career|job|business|win |winner|promotion|discipline|productiv|potential|failure|money|rich|rizq|kamai|planning|interview|leader/ },
-    { k: 'mind', label: 'Self-Growth', icon: '🧠', c: ['#c084fc', '#7c3aed'], re: /mind|happi|lonel|compar|past|mistake|narciss|inferior|confiden|fear|habit|morning|wasting|personality|grooming|design your life|brain|focus|overthink|anger|emotion|self|life|stress|depress|anxiety/ },
-    { k: 'family', label: 'Family & Marriage', icon: '🏡', c: ['#fb7185', '#d62976'], re: /marri|parent|child|kids|mother|father|family|husband|wife|nikah|daughter|\bson\b|home/ },
-    { k: 'women', label: 'For Women', icon: '🌸', c: ['#ffd1e3', '#f472b6'], re: /women|woman|girl|female|sister|khawateen|ladies/ },
-    { k: 'ai', label: 'AI & Tech', icon: '🤖', c: ['#2dd4bf', '#0e7490'], re: /\bai\b|technolog|\btech|social media|mobile|phone|internet|robot|digital|screen|instagram|tiktok|gadget/ },
-    { k: 'science', label: 'Science & World', icon: '🌍', c: ['#67e8f9', '#0284c7'], re: /science|creation|universe|mars|space|plastic|wonder|planet|earth|moon|research|bird|mosquito|weather|climate|earthquake|\bwar\b|crisis|tragedy|fire|petrol|explained|bomber|rain/ },
-    { k: 'health', label: 'Health', icon: '💪', c: ['#a3e635', '#16a34a'], re: /health|disease|food|eating|sleep|doctor|liver|diet|diabet|insulin|skincare|benefit|fayde|exercise|body/ },
-    { k: 'seerat', label: 'Seerat & Prophets', icon: '🌙', c: ['#fde68a', '#d4a000'], re: /seerat|prophet|nabi|sahaba|ﷺ|rasool|mustafa|madina|rabi|milad|hazrat|karbala|hussain|ashura|stories/ },
-    { k: 'deen', label: 'Quran & Deen', icon: '📖', c: ['#34d399', '#0f9f6e'], re: /quran|allah|dua|namaz|salah|prayer|fajr|ramadan|ramzan|rajab|juma|darood|bayan|islam|deen|jannah|jannat|tauba|tawbah|istighfar|shab|hajj|zakat|iman|akhirat|death|qabar|muharram|eid|dajjal|yajooj|qayamat|surah|laylat|iftar|naat|durood/ }
+    { k: 'youth', label: 'Youth & Gen Z', re: /youth|gen ?z|student|universit|young|teen|nojawan|naujawan/ },
+    { k: 'success', label: 'Success & Career', re: /success|motivat|dream|goal|career|job|business|win |winner|promotion|discipline|productiv|potential|failure|money|rich|rizq|kamai|planning|interview|leader/ },
+    { k: 'mind', label: 'Self-Growth', re: /mind|happi|lonel|compar|past|mistake|narciss|inferior|confiden|fear|habit|morning|wasting|personality|grooming|design your life|brain|focus|overthink|anger|emotion|self|life|stress|depress|anxiety/ },
+    { k: 'family', label: 'Family & Marriage', re: /marri|parent|child|kids|mother|father|family|husband|wife|nikah|daughter|\bson\b|home/ },
+    { k: 'women', label: 'For Women', re: /women|woman|girl|female|sister|khawateen|ladies/ },
+    { k: 'ai', label: 'AI & Tech', re: /\bai\b|technolog|\btech|social media|mobile|phone|internet|robot|digital|screen|instagram|tiktok|gadget/ },
+    { k: 'science', label: 'Science & World', re: /science|creation|universe|mars|space|plastic|wonder|planet|earth|moon|research|bird|mosquito|weather|climate|earthquake|\bwar\b|crisis|tragedy|fire|petrol|explained|bomber|rain/ },
+    { k: 'health', label: 'Health', re: /health|disease|food|eating|sleep|doctor|liver|diet|diabet|insulin|skincare|benefit|fayde|exercise|body/ },
+    { k: 'seerat', label: 'Seerat & Prophets', re: /seerat|prophet|nabi|sahaba|ﷺ|rasool|mustafa|madina|rabi|milad|hazrat|karbala|hussain|ashura|stories/ },
+    { k: 'deen', label: 'Quran & Deen', re: /quran|allah|dua|namaz|salah|prayer|fajr|ramadan|ramzan|rajab|juma|darood|bayan|islam|deen|jannah|jannat|tauba|tawbah|istighfar|shab|hajj|zakat|iman|akhirat|death|qabar|muharram|eid|dajjal|yajooj|qayamat|surah|laylat|iftar|naat|durood/ }
   ];
   const CH_NAME = ['Soban Attari', 'Soban Attari Speeches', 'Soban Attari Shorts'];
   const CH = [
@@ -2602,14 +2602,10 @@ function videoSearch() {
     { av: '/brand_assets/yt-avatar-shorts.webp', subs: '158K', yt: 'https://www.youtube.com/@sobanattarishorts26' }
   ];
   function avatar(ch, size) { return '<img class="vl-av" src="' + CH[ch].av + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async" />'; }
-  const DEFAULT_C = ['#F5C518', '#fa7e1e'];
-  const TABS = [
-    { k: '', label: 'Home' }, { k: 'reels', label: 'Reels' }, { k: 'playlists', label: 'Playlists' }, { k: 'topics', label: 'Topics' },
-    { k: 'clips', label: 'Short clips' }, { k: 'favs', label: '♥ Favourites' }
-  ];
+  const TABS = [{ k: '', label: 'Videos' }, { k: 'reels', label: 'Reels' }, { k: 'playlists', label: 'Playlists' }, { k: 'favs', label: 'Saved' }];
   const POPULAR = ['Marriage', 'نماز', 'Success', 'Overthinking', 'بچوں کی تربیت', 'Rizq', 'AI', 'Karbala'];
-  // 10 videos at a time (12 on wide screens so the 3/4-column grid stays even); more only on tap
-  const PAGE = window.matchMedia('(min-width: 1000px)').matches ? 12 : 10;
+  // Videos per step; the list goes on by itself while the visitor scrolls, and after AUTO_UP_TO videos a button asks
+  const PAGE = window.matchMedia('(min-width: 1000px)').matches ? 12 : 10, AUTO_UP_TO = 48;
   const ICON = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
@@ -2623,7 +2619,8 @@ function videoSearch() {
     share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13M3 11h13M3 16h8M17 14v7l5-3.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     shuffle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.6 0 2.8-1.2 3.8-2.8M14 9.6C15 8 16.2 7 17.5 7H21M18.5 4.5L21 7l-2.5 2.5M18.5 14.5L21 17l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4.6L5.5 20.5v-16a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
@@ -2642,10 +2639,21 @@ function videoSearch() {
   let favs = load('vl-favs', []);      // favourite video ids, newest first
   function isFav(id) { return favs.indexOf(id) !== -1; }
   function toggleFav(id) {
-    if (isFav(id)) { favs = favs.filter(function (x) { return x !== id; }); toast('Removed from favourites'); }
-    else { favs = [id].concat(favs).slice(0, 300); toast('Added to favourites'); }
+    const v = BY_ID[id], on = !isFav(id), before = favs;
+    favs = on ? [id].concat(favs).slice(0, 300) : favs.filter(function (x) { return x !== id; });
+    showFav(id, true);
+    if (on) toast('Saved', 'View', function () { go({ tab: 'favs' }); }, v);
+    else toast('Removed from Saved', 'Undo', function () { favs = before; showFav(id); }, v);
+  }
+  function showFav(id, pop) {
     store('vl-favs', favs);
-    document.querySelectorAll('[data-fav="' + id + '"]').forEach(function (b) { b.setAttribute('aria-pressed', isFav(id) ? 'true' : 'false'); const l = b.querySelector('span'); if (l) l.textContent = isFav(id) ? 'Saved' : 'Favourite'; });
+    if (!pop && !els.view.hidden && readRoute().tab === 'favs') viewSaved();   // Undo while the saved list is open
+    document.querySelectorAll('[data-fav="' + id + '"]').forEach(function (b) {
+      b.setAttribute('aria-pressed', isFav(id) ? 'true' : 'false');
+      b.querySelector('span').textContent = isFav(id) ? 'Saved' : 'Save';
+      b.classList.remove('is-pop');
+      if (pop) { void b.offsetWidth; b.classList.add('is-pop'); }
+    });
   }
   function favList() { return favs.map(function (id) { return BY_ID[id]; }).filter(Boolean); }
 
@@ -2669,10 +2677,22 @@ function videoSearch() {
     return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0');
   }
   function topicOf(v) { return TOPICS.find(function (x) { return v.tp.indexOf(x.k) !== -1; }); }
-  function colours(v) { const t = topicOf(v); return t ? t.c : DEFAULT_C; }
   function thumb(id, q) { return 'https://i.ytimg.com/vi/' + id + '/' + (q || 'mqdefault') + '.jpg'; }
   function byDate(a, b) { return (b.date || '').localeCompare(a.date || ''); }
   function byViews(a, b) { return b.views - a.views; }
+  function seconds(d) { return (d || '').split(':').reduce(function (a, x) { return a * 60 + (+x || 0); }, 0); }
+  function facts(v) { return [fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · '); }
+  function nameOf(v) { return norm(shortTitle(v.t)).replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }   // the same talk is sometimes uploaded twice
+  // "Title | More words" -> "Title" on the cards, when the first part says enough by itself. The open video shows it all.
+  function shortTitle(t) {
+    const first = t.split('|')[0].trim();
+    return (first.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'’]*/gu) || []).length >= 4 ? first : t;
+  }
+  function shuffled(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
 
   // ---------- routing ----------
   function readRoute() {
@@ -2707,15 +2727,19 @@ function videoSearch() {
 
   // ---------- small UI helpers ----------
   let toastTimer = null;
-  function toast(msg, action, fn) {
-    els.toast.innerHTML = '<span>' + esc(msg) + '</span>' + (action ? '<button type="button">' + esc(action) + '</button>' : '');
+  function toast(msg, action, fn, v) {   // v: the video it is about, shown small with its name
+    els.toast.innerHTML = (v ? '<span class="vl-toast-img"><img src="' + thumb(v.id) + '" alt="" width="320" height="180" /></span>' : '') +
+      '<span class="vl-toast-txt"><b>' + (v && action === 'View' ? ICON.done : '') + esc(msg) + '</b>' + (v ? '<small dir="auto">' + esc(shortTitle(v.t)) + '</small>' : '') + '</span>' +
+      (action ? '<button type="button">' + esc(action) + '</button>' : '');
+    els.toast.classList.toggle('has-video', !!v);
+    clearTimeout(hideToast.t);
     els.toast.hidden = false;
     requestAnimationFrame(function () { els.toast.classList.add('is-on'); });
     if (action) els.toast.querySelector('button').onclick = function () { fn(); hideToast(); };
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(hideToast, action ? 6000 : 2600);
+    toastTimer = setTimeout(hideToast, action ? 5000 : 2600);
   }
-  function hideToast() { els.toast.classList.remove('is-on'); setTimeout(function () { els.toast.hidden = true; }, 250); }
+  function hideToast() { clearTimeout(toastTimer); els.toast.classList.remove('is-on'); hideToast.t = setTimeout(function () { els.toast.hidden = true; }, 300); }
 
   function share(v) {
     // Only the YouTube link is shared, so the preview shows the YouTube video
@@ -2725,29 +2749,30 @@ function videoSearch() {
   }
 
   // ---------- cards ----------
-  function card(v, list) {
-    const c = colours(v), h = hist[v.id];
-    const prog = h && h[1] ? Math.min(1, h[0] / h[1]) : 0;
-    const meta = [fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · ');
-    return '<a class="vl-card" href="' + watchUrl(v.id, list) + '" data-v="' + v.id + '" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' +
-      '<span class="vl-thumb"><img src="' + (v.tall ? reelThumb(v.id) : thumb(v.id)) + '"' + (v.tall ? ' class="vl-tall" data-reel-img="' + v.id + '"' : '') + ' alt="" loading="lazy" decoding="async" width="320" height="180" />' +
+  // A big preview: sharper covers on sharper screens. An upright video keeps the cover YouTube makes for wide places: nothing is cut
+  function card(v, list, opts) {
+    const h = hist[v.id], prog = h && h[1] ? Math.min(1, h[0] / h[1]) : 0;
+    const more = (opts && opts.resume ? ['<b>Continue watching</b>', clock(h[1] - h[0]) + ' left'] : [esc(CH_NAME[v.ch]), facts(v)]).filter(Boolean).map(function (x) { return '<span>' + x + '</span>'; }).join('');
+    return '<a class="vl-card" href="' + watchUrl(v.id, list) + '" data-v="' + v.id + '">' +
+      '<span class="vl-thumb"><img ' + (v.tall ? 'src="' + thumb(v.id) + '"'
+        : 'src="' + thumb(v.id, 'hqdefault') + '" srcset="' + thumb(v.id) + ' 320w, ' + thumb(v.id, 'hqdefault') + ' 480w, ' + thumb(v.id, 'sddefault') + ' 640w" sizes="' + (opts && opts.side ? '(min-width: 1000px) 200px' : '(min-width: 1400px) 24vw, (min-width: 1000px) 31vw') + ', (min-width: 600px) 46vw, 100vw"') +
+        ' alt="" loading="lazy" decoding="async" width="320" height="180" />' +
         (v.d ? '<span class="vl-dur">' + esc(v.d) + '</span>' : '') +
-        (prog > 0.02 ? '<span class="vl-prog"><i style="transform:scaleX(' + prog.toFixed(3) + ')"></i></span>' : '') +
-        '<span class="vl-play">' + ICON.play + '</span></span>' +
-      '<span class="vl-body">' + avatar(v.ch, 36) + '<span class="vl-txt"><span class="vl-t">' + esc(v.t) + '</span>' +
-        '<span class="vl-m">' + esc(CH_NAME[v.ch]) + (meta ? '<br />' + meta : '') + '</span></span></span>' +
+        (prog > 0.02 ? '<span class="vl-prog"><i style="transform:scaleX(' + prog.toFixed(3) + ')"></i></span>' : '') + '</span>' +
+      '<span class="vl-body">' + avatar(v.ch, 40) + '<span class="vl-txt"><span class="vl-t" dir="auto">' + esc(opts && opts.full ? v.t : shortTitle(v.t)) + '</span>' +
+        '<span class="vl-m">' + more + '</span></span></span>' +
     '</a>';
   }
-  function plCard(p, i) {
-    const c = TOPICS[i % TOPICS.length].c;
-    return '<a class="vl-pl" href="' + url({ list: p.id }) + '" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' +
-      '<span class="vl-pl-img"><span class="vl-pl-stack" aria-hidden="true"></span><img src="' + thumb(p.ids[0]) + '" alt="" loading="lazy" decoding="async" width="320" height="180" />' +
+  // YouTube answers with a tiny grey picture when a video has no "sd" cover
+  app.addEventListener('load', function (e) {
+    const img = e.target;
+    if (img.tagName === 'IMG' && img.srcset && img.naturalWidth < 130 && img.clientWidth > 130) { img.removeAttribute('srcset'); }
+  }, true);
+  function plCard(p) {
+    return '<a class="vl-pl" href="' + url({ list: p.id }) + '">' +
+      '<span class="vl-pl-img"><span class="vl-pl-stack" aria-hidden="true"></span><img src="' + thumb(p.ids[0], 'hqdefault') + '" alt="" loading="lazy" decoding="async" width="320" height="180" />' +
       '<span class="vl-pl-n">' + ICON.list + p.ids.length + ' videos</span></span>' +
       '<span class="vl-pl-t">' + esc(p.t) + '</span></a>';
-  }
-  function topicTile(t) {
-    const n = ALL.filter(function (v) { return v.tp.indexOf(t.k) !== -1; }).length;
-    return '<a class="vl-tile" href="' + url({ topic: t.k }) + '" style="--c1:' + t.c[0] + ';--c2:' + t.c[1] + '"><span class="vl-tile-i" aria-hidden="true">' + t.icon + '</span><span class="vl-tile-t">' + esc(t.label) + '</span><span class="vl-tile-n">' + n + ' videos</span></a>';
   }
   function row(title, sub, items, more, id, cls) {
     return '<section class="vl-shelf" aria-labelledby="' + id + '"><div class="container">' +
@@ -2758,123 +2783,104 @@ function videoSearch() {
       '<button type="button" class="vl-arrow vl-arrow-r" data-scroll="1" aria-label="Scroll right">' + ICON.right + '</button></div></div></section>';
   }
 
-  // Grid: first PAGE videos, then a clear "Show more" button adds PAGE more each tap
+  // Grid: the next videos come by themselves while scrolling; now and then a "Show more" button asks first
   function grid(list, opts) {
     opts = opts || {};
     return '<div class="vl-grid" data-grid></div>' +
-      '<p class="vl-empty" ' + (list.length ? 'hidden' : '') + '>' + (opts.empty || 'No videos here yet.') + '</p>' +
+      (list.length ? '' : opts.empty || '<p class="vl-empty">No videos here yet.</p>') +
       '<div class="vl-more-wrap"><button type="button" class="vl-more" data-more hidden></button></div>';
   }
+  let shownOf = {}, keepShown = 0, gridIO = null;   // how many videos each list had open: Back shows as many again
   function mountGrid(list, listId, opts) {
     const g = els.view.querySelector('[data-grid]');
+    if (gridIO) { gridIO.disconnect(); gridIO = null; }
     if (!g) return;
-    const make = (opts && opts.card) || function (v) { return card(v, listId); }, size = (opts && opts.size) || PAGE;
-    const more = els.view.querySelector('[data-more]');
-    let shown = 0;
-    function add() {
-      const next = list.slice(shown, shown + size);
+    const make = (opts && opts.card) || function (v) { return card(v, listId, opts); }, size = (opts && opts.size) || PAGE;
+    const more = els.view.querySelector('[data-more]'), key = lastRouteKey;
+    let shown = 0, askAt = AUTO_UP_TO;
+    function add(n) {
+      const next = list.slice(shown, shown + n);
       g.insertAdjacentHTML('beforeend', next.map(make).join(''));
       shown += next.length;
-      more.hidden = shown >= list.length;
-      more.innerHTML = '<span>Show more ' + ((opts && opts.name) || 'videos') + '</span><small>' + (list.length - shown).toLocaleString('en') + ' more</small>' + ICON.down;
-      if (opts && opts.after) opts.after(g);
+      shownOf[key] = shown;
+      more.hidden = shown >= list.length || shown < askAt;
+      reelImgFix(g);
     }
-    add();
+    more.innerHTML = '<span>Show more ' + ((opts && opts.name) || 'videos') + '</span>' + ICON.down;
+    if (keepShown > size) askAt = keepShown + AUTO_UP_TO;
+    add(Math.max(size, keepShown));
+    keepShown = 0;
     more.onclick = function () {
       const first = shown;
-      add();
-      const card1 = g.children[first];
-      if (card1) { const l = card1.querySelector('a, button') || card1; if (l.focus) l.focus({ preventScroll: true }); }
+      askAt = shown + AUTO_UP_TO;
+      add(size);
+      const c = g.children[first];
+      if (c && c.focus) c.focus({ preventScroll: true });
     };
+    if (shown >= list.length || !('IntersectionObserver' in window)) { more.hidden = shown >= list.length; return; }
+    gridIO = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting || !els.watch.hidden) return;
+      // the end of the list is near: add a step, and look again
+      if (shown < list.length && more.hidden) { add(size); gridIO.unobserve(more.parentNode); gridIO.observe(more.parentNode); }
+    }, { rootMargin: '0px 0px 1200px 0px' });
+    gridIO.observe(more.parentNode);
   }
 
   // ---------- views ----------
-  let bbTimer = null;
-  function viewHome() {
-    const latest = ALL.filter(function (v) { return v.ch !== 2; }).sort(byDate);
-    const yearAgo = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
-    const popular = ALL.filter(function (v) { return v.date >= yearAgo && v.ch !== 2; }).sort(byViews);
-    const clips = ALL.filter(function (v) { return v.ch === 2; }).sort(byDate);
-    const featured = [];
-    latest.slice(0, 3).concat(popular.slice(0, 3)).forEach(function (v) { if (featured.indexOf(v) === -1 && featured.length < 5) featured.push(v); });
-    const cont = Object.keys(hist).map(function (id) { return { v: BY_ID[id], h: hist[id] }; })
-      .filter(function (x) { return x.v && x.h[1] && x.h[0] / x.h[1] > 0.02 && x.h[0] / x.h[1] < 0.95; })
-      .sort(function (a, b) { return b.h[2] - a.h[2]; }).slice(0, 10).map(function (x) { return x.v; });
-
-    let html = '<section class="vl-bb" aria-label="Featured videos"><div class="vl-bb-track" id="vl-bb-track">' +
-      featured.map(function (v, i) {
-        const c = colours(v);
-        return '<article class="vl-bb-slide" style="--c1:' + c[0] + ';--c2:' + c[1] + '" data-i="' + i + '">' +
-          '<img class="vl-bb-img" src="' + thumb(v.id, 'maxresdefault') + '" data-fallback="' + thumb(v.id, 'hqdefault') + '" alt="" ' + (i ? 'loading="lazy" ' : 'fetchpriority="high" ') + 'decoding="async" width="1280" height="720" />' +
-          '<div class="container vl-bb-txt"><p class="vl-bb-kick">' + (i < 3 && latest.indexOf(v) < 3 ? 'New' : 'Most watched') + ' · ' + esc(CH_NAME[v.ch]) + '</p>' +
-          '<h2 class="vl-bb-t">' + esc(v.t) + '</h2><p class="vl-bb-m">' + [v.d, fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · ') + '</p>' +
-          '<div class="vl-bb-acts"><a class="vl-btn vl-btn-play" href="' + watchUrl(v.id) + '" data-v="' + v.id + '">' + ICON.play + 'Play</a>' +
-          '</div></div></article>';
-      }).join('') + '</div><div class="vl-bb-dots" id="vl-bb-dots">' +
-      featured.map(function (v, i) { return '<button type="button" data-dot="' + i + '" aria-label="Show featured video ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('') + '</div></section>';
-
-    html += '<section class="vl-chipbar" aria-label="Topics"><div class="container"><div class="vl-chips">' +
-      TOPICS.map(function (t) { return '<a class="vl-chip" href="' + url({ topic: t.k }) + '" style="--c1:' + t.c[0] + ';--c2:' + t.c[1] + '"><span aria-hidden="true">' + t.icon + '</span>' + esc(t.label) + '</a>'; }).join('') + '</div></div></section>';
-
-    const fl = favList();
-    if (fl.length) html += row('♥ Your favourites', 'Videos you saved', fl.slice(0, 12).map(function (v) { return card(v); }).join(''), url({ tab: 'favs' }), 'vl-s-favs');
-    if (cont.length) html += row('Continue watching', 'Pick up where you left off', cont.map(function (v) { return card(v); }).join(''), '', 'vl-s-cont');
-    html += row('Latest uploads', 'New talks from Soban Attari', latest.slice(0, 12).map(function (v) { return card(v); }).join(''), url({ tab: 'all' }), 'vl-s-latest');
-    if (REELS.length) html += row('Reels', 'Short reminders, made for your phone', REELS.slice(0, 16).map(reelCard).join(''), url({ tab: 'reels' }), 'vl-s-reels', 'vl-row-reels');
-    html += row('Explore by topic', 'What do you want to learn today?', TOPICS.map(topicTile).join(''), url({ tab: 'topics' }), 'vl-s-topics', 'vl-row-tiles');
-    html += row('Series & playlists', 'Watch in order, one after another', PLAYLISTS.map(plCard).join(''), url({ tab: 'playlists' }), 'vl-s-pl', 'vl-row-pl');
-    html += row('Most watched this year', '', popular.slice(0, 12).map(function (v) { return card(v); }).join(''), url({ tab: 'all', sort: 'views' }), 'vl-s-pop');
-    ['youth', 'family', 'deen', 'success'].forEach(function (k) {
-      const t = TOPICS.find(function (x) { return x.k === k; });
-      const list = ALL.filter(function (v) { return v.tp.indexOf(k) !== -1 && v.ch !== 2; }).sort(byViews).slice(0, 12);
-      html += row('<span aria-hidden="true">' + t.icon + '</span> ' + esc(t.label), '', list.map(function (v) { return card(v); }).join(''), url({ topic: k }), 'vl-s-' + k);
-    });
-    html += row('Short clips', 'Quick reminders in a few minutes', clips.slice(0, 12).map(function (v) { return card(v); }).join(''), url({ tab: 'clips' }), 'vl-s-clips');
-    html += '<section class="vl-shelf"><div class="container"><div class="vl-shelf-head"><div><h2 class="vl-h2">All videos</h2><p class="vl-shelf-sub">' + ALL.length.toLocaleString('en') + ' videos, newest first</p></div></div>' + grid(ALL) + '</div></section>';
-    els.view.innerHTML = html;
-    mountGrid(ALL.slice().sort(byDate));
-    reelImgFix(els.view);
-    startBillboard();
-  }
-
-  function startBillboard() {
-    const track = $('vl-bb-track'), dots = $('vl-bb-dots');
-    if (!track) return;
-    track.querySelectorAll('img[data-fallback]').forEach(function (img) {
-      img.addEventListener('error', function () { if (img.src !== img.dataset.fallback) img.src = img.dataset.fallback; }, { once: true });
-      // maxresdefault returns a tiny grey placeholder (120x90) instead of a 404 for some videos
-      img.addEventListener('load', function () { if (img.naturalWidth < 200 && img.src !== img.dataset.fallback) img.src = img.dataset.fallback; });
-    });
-    let cur = 0;
-    const slides = track.children;
-    function show(i) { cur = (i + slides.length) % slides.length; track.scrollTo({ left: slides[cur].offsetLeft - (track.clientWidth - slides[cur].offsetWidth) / 2, behavior: 'smooth' }); }
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(function (en) {
-        en.forEach(function (x) {
-          if (!x.isIntersecting) return;
-          cur = Number(x.target.dataset.i);
-          dots.querySelectorAll('button').forEach(function (b, j) { if (j === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-        });
-      }, { root: track, threshold: 0.6 });
-      Array.prototype.forEach.call(slides, function (s) { io.observe(s); });
+  // One clean list of good videos in a new order on every visit. The newest get no special place: the first ones are
+  // drawn from what people liked most (mostly of the last two years), then every video of the library has its turn.
+  let feed = null, reelMix = null, cont = null, popped = false;
+  let firstLately = load('vl-first', []);   // what stood first on the last visits
+  function mixed(list, fresh) {
+    const from = new Date(Date.now() - 730 * 864e5).toISOString().slice(0, 10);
+    const ranked = list.slice().sort(byViews), top = [], isTop = {};
+    const take = function (ok, n) { ranked.some(function (v) { if (n < 1) return true; if (ok(v)) { top.push(v); isTop[v.id] = true; n--; } return false; }); };
+    const goodLength = function (v) { return v.reel || (!v.tall && seconds(v.d) >= 120 && seconds(v.d) <= 4800); };
+    take(function (v) { return v.date >= from && goodLength(v); }, 150);
+    take(function (v) { return v.date < from && goodLength(v); }, 70);
+    const good = shuffled(top), rest = shuffled(list.filter(function (v) { return !isTop[v.id]; }));
+    const waiting = good.filter(function (v) { return firstLately.indexOf(v.id) !== -1; });
+    const pool = [good.filter(function (v) { return waiting.indexOf(v) === -1; }).concat(waiting), rest];
+    const out = [], used = {}, twice = [];
+    while (pool[0].length || pool[1].length) {
+      const p = pool[out.length < 24 || out.length % 3 === 0 ? 0 : 1], q = p.length ? p : pool[0].length ? pool[0] : pool[1];
+      // no two neighbours on the same topic, as far as possible
+      const near = out.slice(-2).map(topicOf);
+      let i = 0;
+      while (i < 8 && i < q.length - 1 && near.indexOf(topicOf(q[i])) !== -1) i++;
+      const v = q.splice(i < 8 && i < q.length ? i : 0, 1)[0], n = nameOf(v);
+      if (used[n]) { twice.push(v); continue; }
+      used[n] = true; out.push(v);
     }
-    dots.onclick = function (e) { const b = e.target.closest('[data-dot]'); if (b) { stop(); show(Number(b.dataset.dot)); } };
-    // Tapping anywhere on a featured card opens that video (not only the Play button)
-    track.addEventListener('click', function (e) {
-      if (e.target.closest('a, button')) return;
-      const sl = e.target.closest('.vl-bb-slide'), btn = sl && sl.querySelector('.vl-btn-play');
-      if (btn) { stop(); btn.click(); }
-    });
-    function stop() { clearInterval(bbTimer); bbTimer = null; }
-    track.addEventListener('pointerdown', stop, { once: true });
-    track.addEventListener('touchstart', stop, { once: true, passive: true });
-    clearInterval(bbTimer);
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) bbTimer = setInterval(function () { if (!document.hidden && els.watch.hidden) show(cur + 1); }, 7000);
+    const all = out.concat(twice);
+    if (fresh) {
+      firstLately = firstLately.concat(all.slice(0, 24).map(function (v) { return v.id; })).slice(-96);
+      store('vl-first', firstLately);
+      // two of the last weeks' videos among the first ones, without any label
+      const lately = shuffled(list.filter(function (v) { return v.date >= new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10) && goodLength(v); })).slice(0, 2);
+      lately.forEach(function (v, k) { if (all.indexOf(v) > 11) { all.splice(all.indexOf(v), 1); all.splice(k ? 9 : 3, 0, v); } });
+    }
+    return all;
+  }
+  function unfinished() {   // the last video the visitor left in the middle, if any
+    const ids = Object.keys(hist).filter(function (id) { const h = hist[id]; return BY_ID[id] && h[1] && h[0] > 30 && h[0] / h[1] < 0.92 && Date.now() - h[2] < 30 * 864e5; });
+    return BY_ID[ids.sort(function (a, b) { return hist[b][2] - hist[a][2]; })[0]];
+  }
+  function viewHome() {
+    if (!feed) feed = mixed(ALL, true);
+    if (!reelMix) reelMix = mixed(REELS);
+    if (!popped) cont = unfinished();   // Back shows the same list as before
+    const list = cont ? [cont].concat(feed.filter(function (v) { return v !== cont; })) : feed;
+    const w = window.innerWidth, n = w >= 1400 ? 8 : w >= 1000 ? 6 : 4;
+    els.view.innerHTML = '<div class="container vl-feed"><h2 class="evf-sr">Videos</h2><div class="vl-grid">' + list.slice(0, n).map(function (v) { return card(v, '', { resume: v === cont }); }).join('') + '</div></div>' +
+      (reelMix.length ? row('Reels', '', reelMix.slice(0, 16).map(reelCard).join(''), url({ tab: 'reels' }), 'vl-s-reels', 'vl-row-reels') : '') +
+      '<div class="container vl-feed">' + grid(list) + '</div>';
+    mountGrid(list.slice(n));
+    reelImgFix(els.view);
   }
 
-  function header(kicker, title, sub, c, extra) {
-    return '<header class="vl-phead" style="--c1:' + c[0] + ';--c2:' + c[1] + '"><div class="container"><p class="vl-phead-k">' + kicker + '</p><h2 class="vl-phead-t">' + title + '</h2>' +
-      (sub ? '<p class="vl-phead-s">' + sub + '</p>' : '') + (extra || '') + '</div></header>';
+  function header(title, sub, extra) {
+    return '<header class="vl-phead"><div class="container"><h2 class="vl-phead-t">' + title + '</h2>' + (sub ? '<p class="vl-phead-s">' + sub + '</p>' : '') + (extra || '') + '</div></header>';
   }
   function sortSelect(r) {
     return '<label class="vl-sort"><span class="evf-sr">Sort videos</span><select data-sort>' + (r.q ? '<option value="">Best match</option><option value="new"' + (r.sort === 'new' ? ' selected' : '') + '>Latest</option>' : '<option value="">Latest</option>') + '<option value="views"' + (r.sort === 'views' ? ' selected' : '') + '>Most viewed</option><option value="old"' + (r.sort === 'old' ? ' selected' : '') + '>Oldest</option></select></label>';
@@ -2885,10 +2891,16 @@ function videoSearch() {
     if (s === 'old') return list.sort(function (a, b) { return byDate(b, a); });
     return list.sort(byDate);
   }
-  function listView(kicker, title, sub, c, list, r, empty) {
-    els.view.innerHTML = header(kicker, title, sub, c) +
-      '<section class="vl-shelf"><div class="container"><div class="vl-tools"><p class="vl-count">' + list.length.toLocaleString('en') + (list.length === 1 ? ' video' : ' videos') + '</p>' + sortSelect(r) + '</div>' + grid(list, { empty: empty }) + '</div></section>';
+  function countOf(n, one) { return n.toLocaleString('en') + ' ' + one + (n === 1 ? '' : 's'); }
+  function listView(title, list, r) {
+    els.view.innerHTML = header(title) + '<section class="vl-shelf"><div class="container"><div class="vl-tools"><p class="vl-count">' + countOf(list.length, 'video') + '</p>' + sortSelect(r) + '</div>' + grid(list) + '</div></section>';
     mountGrid(sorted(list, r.sort));
+  }
+  function viewSaved() {
+    const list = favList();
+    els.view.innerHTML = '<section class="vl-shelf"><div class="container"><h2 class="evf-sr">Saved videos</h2>' + (list.length ? '<div class="vl-tools"><p class="vl-count">' + countOf(list.length, 'saved video') + '</p></div>' : '') +
+      grid(list, { empty: '<div class="vl-none">' + ICON.save + '<p>No saved videos yet</p><small>Open a video and tap Save. It will wait for you here.</small><a class="vl-btn vl-btn-play" href="/videos/">Find a video</a></div>' }) + '</div></section>';
+    mountGrid(list);
   }
 
   // Best matches first (see videoSearch). Never an empty page: with no match at all the most watched videos are offered.
@@ -2902,7 +2914,7 @@ function videoSearch() {
     if (none) vids = ALL.slice().sort(byViews).slice(0, 24);
     const chips = '<div class="vl-chips vl-chips-sm">' + POPULAR.map(function (p) { return '<a class="vl-chip" href="' + url({ q: p }) + '">' + esc(p) + '</a>'; }).join('') + '</div>';
     const total = [vids.length ? vids.length.toLocaleString('en') + (vids.length === 1 ? ' video' : ' videos') : '', reels.length ? '<a href="#vl-s-qreels" data-to-reels>' + reels.length.toLocaleString('en') + (reels.length === 1 ? ' reel' : ' reels') + '</a>' : ''].filter(Boolean).join(' · ');
-    let html = none ? header('Search', 'No video for “<bdi>' + esc(r.q) + '</bdi>”', 'Try another word, in Urdu, Roman Urdu or English. Or start with one of these:', DEFAULT_C, chips)
+    let html = none ? header('No video for “<bdi>' + esc(r.q) + '</bdi>”', 'Try another word, in Urdu, Roman Urdu or English. Or start with one of these:', chips)
       : '<h2 class="evf-sr">Results for “' + esc(r.q) + '”</h2>';   // the words are in the search box above, so the videos start at once
     if (vids.length) html += '<section class="vl-shelf"><div class="container"><div class="vl-tools">' + (none ? '<p class="vl-count">Most watched videos</p>' : '<p class="vl-count">' + total + (res.fixed ? '<small>Showing results for “<bdi>' + esc(res.fixed) + '</bdi>”</small>' : '') + '</p>' + sortSelect(r)) + '</div>' + grid(vids) + '</div></section>';
     if (reels.length) html += row('Reels', vids.length ? '' : 'Short reminders on “' + esc(r.q) + '”', reels.slice(0, 24).map(reelCard).join(''), '', 'vl-s-qreels', 'vl-row-reels');
@@ -2914,28 +2926,24 @@ function videoSearch() {
       if (more.length) html += row('You may also like', '', more.map(function (v) { return card(v); }).join(''), '', 'vl-s-qmore');
     }
     els.view.innerHTML = html;
-    if (vids.length) mountGrid(r.sort && !none ? sorted(vids, r.sort) : vids);
+    if (vids.length) mountGrid(r.sort && !none ? sorted(vids, r.sort) : vids, '', { full: true });
     reelImgFix(els.view);
   }
-  function viewTopic(r) {
+  function viewTopic(r) {   // no longer in the menu; old links still work
     const t = TOPICS.find(function (x) { return x.k === r.topic; });
     if (!t) return viewHome();
-    const list = ALL.filter(function (v) { return v.tp.indexOf(t.k) !== -1; });
-    const others = TOPICS.filter(function (x) { return x !== t; }).map(function (x) { return '<a class="vl-chip" href="' + url({ topic: x.k }) + '" style="--c1:' + x.c[0] + ';--c2:' + x.c[1] + '"><span aria-hidden="true">' + x.icon + '</span>' + esc(x.label) + '</a>'; }).join('');
-    listView('Topic', '<span aria-hidden="true">' + t.icon + '</span> ' + esc(t.label), 'Talks, speeches and clips about ' + esc(t.label.toLowerCase()), t.c, list, r);
-    els.view.querySelector('.vl-phead .container').insertAdjacentHTML('beforeend', '<div class="vl-chips vl-chips-sm">' + others + '</div>');
+    listView(esc(t.label), ALL.filter(function (v) { return v.tp.indexOf(t.k) !== -1; }), r);
   }
   function viewPlaylist(r) {
     const p = PL_BY_ID[r.list];
     if (!p) return viewHome();
     const vids = p.ids.map(function (id) { return BY_ID[id]; }).filter(Boolean);
-    const i = PLAYLISTS.indexOf(p), c = TOPICS[i % TOPICS.length].c;
-    const total = vids.reduce(function (s, v) { const a = (v.d || '0').split(':').map(Number); return s + a.reduce(function (x, y) { return x * 60 + y; }, 0); }, 0);
-    els.view.innerHTML = '<header class="vl-plhead" style="--c1:' + c[0] + ';--c2:' + c[1] + '"><img class="vl-plhead-bg" src="' + thumb(p.ids[0], 'hqdefault') + '" alt="" />' +
+    const total = vids.reduce(function (s, v) { return s + seconds(v.d); }, 0);
+    els.view.innerHTML = '<header class="vl-plhead"><img class="vl-plhead-bg" src="' + thumb(p.ids[0], 'hqdefault') + '" alt="" />' +
       '<div class="container vl-plhead-in"><a class="vl-plhead-link" href="' + watchUrl(vids[0].id, p.id) + '" aria-label="Play all"><img class="vl-plhead-cover" src="' + thumb(p.ids[0], 'hqdefault') + '" alt="" width="480" height="270" /><span class="vl-play">' + ICON.play + '</span></a>' +
-      '<div><p class="vl-phead-k">Playlist · ' + esc(CH_NAME[p.ch]) + '</p><h2 class="vl-phead-t">' + esc(p.t) + '</h2>' +
+      '<div><h2 class="vl-phead-t">' + esc(p.t) + '</h2>' +
       '<p class="vl-phead-s">' + vids.length + ' videos · ' + (total >= 3600 ? Math.floor(total / 3600) + ' hr ' : '') + Math.round((total % 3600) / 60) + ' min</p>' +
-      '<div class="vl-bb-acts"><a class="vl-btn vl-btn-play" href="' + watchUrl(vids[0].id, p.id) + '">' + ICON.play + 'Play all</a>' +
+      '<div class="vl-acts"><a class="vl-btn vl-btn-play" href="' + watchUrl(vids[0].id, p.id) + '">' + ICON.play + 'Play all</a>' +
       '<button type="button" class="vl-btn vl-btn-ghost" data-shuffle="' + p.id + '">' + ICON.shuffle + '<span>Shuffle</span></button></div></div></div></header>' +
       '<section class="vl-shelf"><div class="container"><ol class="vl-list">' + vids.map(function (v, n) { return listItem(v, p.id, n + 1); }).join('') + '</ol></div></section>';
   }
@@ -2948,14 +2956,8 @@ function videoSearch() {
       '<span class="vl-li-txt"><span class="vl-li-t">' + esc(v.t) + '</span><span class="vl-li-m">' + [fmtViews(v.views), ago(v.date)].filter(Boolean).join(' · ') + '</span></span></a></li>';
   }
   function viewPlaylists() {
-    els.view.innerHTML = header('Library', 'Series & playlists', PLAYLISTS.length + ' collections, watch them in order', ['#c084fc', '#4f5bd5']) +
-      '<section class="vl-shelf"><div class="container"><div class="vl-grid vl-grid-pl">' + PLAYLISTS.map(plCard).join('') + '</div></div></section>';
+    els.view.innerHTML = '<section class="vl-shelf"><div class="container"><h2 class="evf-sr">Playlists</h2><div class="vl-grid vl-grid-pl">' + PLAYLISTS.map(plCard).join('') + '</div></div></section>';
   }
-  function viewTopics() {
-    els.view.innerHTML = header('Library', 'Explore by topic', 'Pick a topic and start watching', ['#34d399', '#0284c7']) +
-      '<section class="vl-shelf"><div class="container"><div class="vl-tiles">' + TOPICS.map(topicTile).join('') + '</div></div></section>';
-  }
-
 
   // ---------- render ----------
   let lastRouteKey = '';
@@ -2966,7 +2968,7 @@ function videoSearch() {
     app.classList.toggle('is-watching', watching);
     document.body.classList.toggle('vl-watching', watching); // phones: dock steps aside while a video is open
     els.tabs.querySelectorAll('a').forEach(function (a) {
-      const on = !r.v && !r.q && !r.list && !r.topic && (a.dataset.tab === r.tab || (a.dataset.tab === '' && r.tab === 'all'));
+      const on = !r.v && !r.q && !r.list && !r.topic && (a.dataset.tab === r.tab || (a.dataset.tab === '' && !/^(reels|playlists|favs)$/.test(r.tab)));
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (document.activeElement !== els.q) els.q.value = r.q;
@@ -2981,19 +2983,18 @@ function videoSearch() {
       els.watch.hidden = true;
       document.title = 'Videos · Soban Attari';
       const key = [r.list, r.topic, r.q, r.tab, r.sort].join('|');
-      if (key !== lastRouteKey || !els.view.children.length || fromPop) {
-        clearInterval(bbTimer);
+      if (key !== lastRouteKey || !els.view.querySelector('[data-grid], .vl-shelf') || fromPop) {
+        lastRouteKey = key;
+        popped = !!fromPop;
+        keepShown = (fromPop && shownOf[key]) || 0;
         if (r.q) viewSearch(r);
         else if (r.list) viewPlaylist(r);
         else if (r.topic) viewTopic(r);
         else if (r.tab === 'playlists') viewPlaylists();
-        else if (r.tab === 'topics') viewTopics();
         else if (r.tab === 'reels') viewReels();
-        else if (r.tab === 'clips') listView('Library', 'Short clips', 'Quick reminders, most under 6 minutes', ['#5ab0ff', '#4f5bd5'], ALL.filter(function (v) { return v.ch === 2; }), r);
-        else if (r.tab === 'favs') { listView('Library', '♥ Your favourites', 'Tap ♥ Favourite on any video to save it here', ['#5ab0ff', '#2557c7'], favList(), r, 'No favourites yet. Open a video and tap ♥ Favourite.'); if (!r.sort) { els.view.querySelector('[data-grid]').innerHTML = ''; mountGrid(favList()); } }
-        else if (r.tab === 'all') listView('Library', 'All videos', 'Every talk, speech and clip in one place', DEFAULT_C, ALL, r);
+        else if (r.tab === 'favs') viewSaved();
+        else if (r.tab === 'all') listView('All videos', ALL, r);
         else viewHome();
-        lastRouteKey = key;
       }
     }
     const top = typeof y === 'number' ? y : 0;
@@ -3007,15 +3008,9 @@ function videoSearch() {
   const MORE_VIDEOS = 25;
   const moreLists = {};                     // the list each video got: going Back shows the same one again
   let shownLately = load('vl-shown', []);   // video ids, oldest first
-  function shuffled(list) {
-    const a = list.slice();
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
-    return a;
-  }
   function moreVideos(v, pl, keep) {
     const key = v.id + '|' + (pl ? pl.id : '');
     if (keep && moreLists[key]) return moreLists[key];
-    const nameOf = function (x) { return norm(x.t.split('|')[0]).replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); };   // the same talk is sometimes uploaded twice
     const used = {}, out = [];
     used[nameOf(v)] = true;
     const pick = function (list, upTo) {
@@ -3063,15 +3058,16 @@ function videoSearch() {
     if (player.id !== id) player.play(id); else playOn();
     pausedBySearch = false;
 
-    const c = colours(v);
-    els.info.style.setProperty('--c1', c[0]); els.info.style.setProperty('--c2', c[1]);
-    // Kept simple: short title and two buttons. No channel row, views/date or "more" box.
-    els.info.innerHTML = '<h2 class="vl-w-t">' + esc(v.t) + '</h2>' +
-      '<div class="vl-w-acts">' +
-        '<button type="button" class="vl-pill vl-fav" data-fav="' + id + '" aria-pressed="' + (isFav(id) ? 'true' : 'false') + '">' + ICON.heart + '<span>' + (isFav(id) ? 'Saved' : 'Favourite') + '</span></button>' +
-        (next ? '<button type="button" class="vl-pill" data-next>' + ICON.next + '<span>Next video</span></button>' : '') +
-        '<button type="button" class="vl-pill" data-share="' + id + '">' + ICON.share + '<span>Share</span></button>' +
-      '</div>';
+    // Like on YouTube: title, views and age, the channel with its subscribers (only to read, it leads nowhere), then the buttons
+    els.info.innerHTML = '<h2 class="vl-w-t" dir="auto">' + esc(v.t) + '</h2>' +
+      (facts(v) ? '<p class="vl-w-m">' + [v.views ? '<b>' + fmtViews(v.views) + '</b>' : '', ago(v.date)].filter(Boolean).join('<i aria-hidden="true">·</i>') + '</p>' : '') +
+      '<div class="vl-w-row">' +
+        '<div class="vl-w-ch">' + avatar(v.ch, 40) + '<p><b>' + esc(CH_NAME[v.ch]) + '</b><small>' + CH[v.ch].subs + ' subscribers</small></p></div>' +
+        '<div class="vl-w-acts">' +
+          '<button type="button" class="vl-act vl-fav" data-fav="' + id + '" aria-pressed="' + (isFav(id) ? 'true' : 'false') + '">' + ICON.save + '<span>' + (isFav(id) ? 'Saved' : 'Save') + '</span></button>' +
+          '<button type="button" class="vl-act" data-share="' + id + '">' + ICON.share + '<span>Share</span></button>' +
+          (next ? '<button type="button" class="vl-act vl-act-next" data-next aria-label="Next video"><span>Next</span>' + ICON.next + '</button>' : '') +
+        '</div></div>';
 
     let side = '';
     if (pl) {
@@ -3079,8 +3075,9 @@ function videoSearch() {
       side += '<section class="vl-queue"><header class="vl-queue-h"><a href="' + url({ list: pl.id }) + '">' + esc(pl.t) + '</a><span>' + (ids.indexOf(id) + 1) + ' / ' + ids.length + '</span></header>' +
         '<ol class="vl-list vl-list-sm" id="vl-queue">' + ids.map(function (x, n) { return listItem(BY_ID[x], pl.id, n + 1, x === id); }).join('') + '</ol></section>';
     }
-    side += '<h2 class="vl-side-h">More videos</h2><ol class="vl-list vl-list-sm">' + rel.map(function (x) { return listItem(x); }).join('') + '</ol>';
+    side += '<h2 class="vl-side-h">More videos</h2><div class="vl-grid vl-more-list">' + rel.map(function (x) { return card(x, '', { side: true }); }).join('') + '</div>';
     els.side.innerHTML = side;
+    reelImgFix(els.side);
     const q = $('vl-queue');
     if (q) { const curEl = q.querySelector('.is-current'); if (curEl) q.scrollTop = curEl.parentNode.offsetTop - q.offsetTop - 8; }
   }
@@ -3195,7 +3192,7 @@ function videoSearch() {
       const d = player.yt.getDuration();
       hist[player.id] = [d, d, Date.now()]; store('vl-hist', hist);
       const nx = BY_ID[watchCtx.next];
-      if (nx) { els.next.innerHTML = '<p class="vp-next-k">Up next</p><p class="vp-next-t">' + esc(nx.t) + '</p><button type="button" class="vl-btn vl-btn-play" data-next>' + ICON.next + 'Play next video</button>'; els.next.hidden = false; }
+      if (nx) { els.next.innerHTML = '<button type="button" class="vp-up" data-next><img src="' + thumb(nx.id) + '" alt="" width="320" height="180" /><span class="vp-up-txt"><small>Up next</small><b dir="auto">' + esc(shortTitle(nx.t)) + '</b></span><span class="vp-up-go">' + ICON.play + '</span></button>'; els.next.hidden = false; }
     }
   }
   function onError() { hidePoster(); els.next.innerHTML = '<p class="vp-next-err">This video can’t be played here. Please pick another video.</p>'; els.next.hidden = false; }
@@ -3424,7 +3421,9 @@ function videoSearch() {
   els.clear.addEventListener('click', function () { els.q.value = ''; els.clear.hidden = true; els.q.focus(); renderSuggest(); });
 
   els.tabs.innerHTML = TABS.map(function (t) { return '<a href="' + url({ tab: t.k }) + '" data-tab="' + t.k + '">' + t.label + '</a>'; }).join('');
-  els.tabs.addEventListener('click', function (e) { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go({ tab: a.dataset.tab }); });
+  function newMix() { feed = null; lastRouteKey = ''; }   // the logo and the Videos tab show other videos each time
+  document.querySelector('.vl-home').addEventListener('click', newMix);
+  els.tabs.addEventListener('click', function (e) { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (!a.dataset.tab) newMix(); go({ tab: a.dataset.tab }); });
 
   // ---------- reels (YouTube Shorts): tall cards + full-height player ----------
   // Any video shorter than 2 minutes is a reel (live sessions have no length and stay videos)
@@ -3438,7 +3437,7 @@ function videoSearch() {
   function reelImgFix(root) {
     root.querySelectorAll('img[data-reel-img]').forEach(function (img) {
       const alt = 'https://i.ytimg.com/vi/' + img.dataset.reelImg + '/hqdefault.jpg';
-      const swap = function () { if (img.src !== alt) img.src = alt; };
+      const swap = function () { if (img.src !== alt) { img.src = alt; img.classList.add('is-wide'); } };   // a wide cover has black bars: they are zoomed away
       img.addEventListener('error', swap, { once: true });
       img.addEventListener('load', function () { if (img.naturalWidth < 200) swap(); });
       if (img.complete && img.naturalWidth && img.naturalWidth < 200) swap();
@@ -3446,18 +3445,16 @@ function videoSearch() {
   }
   function reelCard(v) {
     return '<button type="button" class="vl-reel-card" data-reel="' + v.id + '" aria-label="Play reel: ' + esc(v.t) + '">' +
-      '<img src="' + reelThumb(v.id) + '" data-reel-img="' + v.id + '" alt="" loading="lazy" decoding="async" width="270" height="480" />' +
-      '<span class="vl-reel-play" aria-hidden="true">' + ICON.play + '</span>' +
-      '<span class="vl-reel-cap"><span class="vl-reel-t">' + esc(v.t) + '</span>' +
-      (v.views ? '<span class="vl-reel-m">' + esc(fmtViews(v.views)) + '</span>' : '') + '</span></button>';
+      '<span class="vl-reel-pic"><img src="' + reelThumb(v.id) + '" data-reel-img="' + v.id + '" alt="" loading="lazy" decoding="async" width="270" height="480" /></span>' +
+      '<span class="vl-reel-t" dir="auto">' + esc(shortTitle(v.t)) + '</span>' + (v.views ? '<span class="vl-reel-m">' + fmtViews(v.views) + '</span>' : '') + '</button>';
   }
   function viewReels() {
     document.title = 'Reels · Videos · Soban Attari';
-    els.view.innerHTML = '<section class="vl-shelf vl-reels-page"><div class="container"><div class="vl-shelf-head"><div>' +
-      '<h2 class="vl-h2">Reels</h2><p class="vl-shelf-sub">' + REELS.length.toLocaleString('en') + ' short reminders. Tap one, then swipe up for the next.</p></div></div>' +
-      (REELS.length ? '<div class="vl-reel-grid" data-grid></div><div class="vl-more-wrap"><button type="button" class="vl-more" data-more hidden></button></div>' : '<p class="vl-empty">No reels yet.</p>') +
+    if (!reelMix) reelMix = mixed(REELS);
+    els.view.innerHTML = '<section class="vl-shelf vl-reels-page"><div class="container"><h2 class="evf-sr">Reels</h2>' +
+      (reelMix.length ? '<div class="vl-reel-grid" data-grid></div><div class="vl-more-wrap"><button type="button" class="vl-more" data-more hidden></button></div>' : '<p class="vl-empty">No reels yet.</p>') +
       '</div></section>';
-    if (REELS.length) mountGrid(REELS, '', { card: reelCard, size: 24, name: 'reels', after: reelImgFix });
+    if (reelMix.length) mountGrid(reelMix, '', { card: reelCard, size: 24, name: 'reels' });
   }
   let reelsBox = null, reelsIO = null, reelsTapped = false;
   function reelSlide(v, i) {
@@ -3542,7 +3539,7 @@ function videoSearch() {
   }
   app.addEventListener('click', function (e) {
     const c = e.target.closest('[data-reel]');
-    if (c) { e.preventDefault(); openReels(c.dataset.reel, foundReels && c.closest('#vl-s-qreels, .vl-suggest, [aria-labelledby="vl-s-qreels"]') ? foundReels : REELS); }
+    if (c) { e.preventDefault(); openReels(c.dataset.reel, foundReels && c.closest('#vl-s-qreels, .vl-suggest, [aria-labelledby="vl-s-qreels"]') ? foundReels : reelMix || REELS); }
     const to = e.target.closest('[data-to-reels]');
     if (to) { e.preventDefault(); const h = $('vl-s-qreels'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   });
