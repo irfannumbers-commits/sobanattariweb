@@ -3732,7 +3732,7 @@ function videoSearch() {
   });
 
   // 4. Cards: each card rises in turn (grids that had no stagger get one too).
-  document.querySelectorAll('.books-grid, .courses-grid, .bks-grid').forEach(function (g) { g.classList.add('stagger'); });
+  document.querySelectorAll('.books-grid, .courses-grid').forEach(function (g) { g.classList.add('stagger'); });
   document.querySelectorAll('.stagger').forEach(function (g) {
     Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--i', Math.min(i, 8)); });
     const cardIo = new IntersectionObserver(function (en) {
@@ -3809,9 +3809,10 @@ function videoSearch() {
 
 // Projects page: cards rise in as they scroll into view, then tilt in 3D
 // toward the finger or mouse with a soft glare (styles in styles.css).
+// Books page (same look): its cards only rise in; the books themselves turn (bookTilt, above).
 (function () {
   if (!document.body.classList.contains('prj-page')) return;
-  const cards = Array.prototype.slice.call(document.querySelectorAll('.event-type-grid .event-type-card'));
+  const cards = Array.prototype.slice.call(document.querySelectorAll('.event-type-grid .event-type-card, .bks-card'));
   if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cols = window.innerWidth < 760 ? 1 : window.innerWidth < 1100 ? 2 : 3;
   cards.forEach(function (c, i) { c.style.setProperty('--i', i % cols); c.classList.add('pc-anim'); });
@@ -3826,6 +3827,7 @@ function videoSearch() {
   }, { threshold: 0.12 });
   cards.forEach(function (c) { io.observe(c); });
   cards.forEach(function (c) {
+    if (c.classList.contains('bks-card')) return;
     let raf = 0;
     function move(ev) {
       const r = c.getBoundingClientRect();
@@ -4129,7 +4131,7 @@ const LINK_POPUPS = {
 })();
 
 // ---- Home Books: the details under the title, and a light entrance: the book turns gently into place the moment it
-//      comes into view. A tap or click on the cover opens the book's page. ----
+//      comes into view. The cover is not a link: only the Details button opens the book's page. ----
 const HOME_BOOK = {
   by: 'by Soban Attari',
   line: 'The beautiful life of our Prophet <span class="bkp-saw" lang="ar">&#xFDFA;</span>, read side by side with today&rsquo;s research.',
@@ -4154,12 +4156,6 @@ const HOME_BOOK = {
         return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.i + '</svg><span>' + x.t + '</span></li>';
       }).join('') + '</ul>' +
       '<p class="hbk-facts">' + HOME_BOOK.facts.join(' &middot; ') + '</p>');
-  }
-  const book = sec.querySelector('.hbk-book');
-  const more = sec.querySelector('.hbk-more');
-  if (book && more) {
-    book.classList.add('hbk-tap');
-    book.addEventListener('click', function () { location.href = more.href; });
   }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   sec.classList.add('bk-cine');
