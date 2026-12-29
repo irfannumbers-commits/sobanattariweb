@@ -8844,7 +8844,7 @@ html body #books .hbk-soon { left: 8px; bottom: 8px; padding: 3px 8px; font-size
 
 /* ── HOME Areas of Expertise: photo-collage cards (Dec 2026). Navy cards, each with three photos (one tall, two wide),
       the number, the title and one short line, in a still grid of 4 x 2. Phones and tablets: all eight cards open and
-      smaller, words first, with one photo fading into the corner (main.js renderExpertise). ── */
+      smaller, each in its own colour, words first, with one photo softly behind the top (main.js renderExpertise). ── */
 html body #what-we-offer { padding: 68px 0 62px; }
 html body #what-we-offer .section-header { margin-bottom: 26px; }
 html body #what-we-offer .xp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
@@ -8878,16 +8878,18 @@ html body #what-we-offer .xp-card p { margin: 4px 0 0; font-family: var(--font-b
   html body #what-we-offer { padding: 52px 0 40px; }
   html body #what-we-offer .section-header { margin-bottom: 18px; }
   html body #what-we-offer .xp-grid { gap: 12px; }
-  html body #what-we-offer .xp-card { justify-content: flex-end; min-height: 138px; box-sizing: border-box; padding: 46px 12px 12px 14px; border-radius: 20px; overflow: hidden; }
-  html body #what-we-offer .xp-mo { position: absolute; top: 0; right: 0; display: block; width: 118px; height: 84px;
-    -webkit-mask-image: radial-gradient(115% 115% at 100% 0, #000 38%, transparent 78%); mask-image: radial-gradient(115% 115% at 100% 0, #000 38%, transparent 78%); }
+  html body #what-we-offer .xp-card { justify-content: flex-end; min-height: 138px; box-sizing: border-box; padding: 46px 12px 12px 13px; border-radius: 20px; background: var(--xp, #10142e); overflow: hidden; }
+  html body #what-we-offer .xp-mo { position: absolute; top: 0; left: 0; right: 0; display: block; height: 92px; }
   html body #what-we-offer .xp-mo img { display: none; border-radius: 0; background: none; }
   html body #what-we-offer .xp-mo img.xp-lead { display: block; object-position: var(--at, 50% 50%); }
+  /* the card's colour lies over the photo, light at the top and solid where the words are */
+  html body #what-we-offer .xp-mo::after { content: ""; position: absolute; inset: 0 0 -1px; background: var(--xp, #10142e);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.72) 48%, #000 84%); mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.72) 48%, #000 84%); }
   html body #what-we-offer .xp-tx { display: block; padding: 0; }
-  html body #what-we-offer .xp-num { position: absolute; left: 14px; top: 13px; display: block; padding: 0; border: 0; font-size: 14px; letter-spacing: 0; }
+  html body #what-we-offer .xp-num { display: none; }
   html body #what-we-offer .xp-say { position: relative; }
-  html body #what-we-offer .xp-card h3 { font-size: 18px; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; text-shadow: 0 1px 8px #10142e; }
-  html body #what-we-offer .xp-card p { margin-top: 5px; font-size: 12px; line-height: 1.35; color: #d3d6e2; text-wrap: wrap; }
+  html body #what-we-offer .xp-card h3 { font-size: 18px; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28); }
+  html body #what-we-offer .xp-card p { margin-top: 5px; font-size: 12px; line-height: 1.35; color: #eef0f4; text-wrap: wrap; }
 }
 @media (max-width: 699px) { html body #what-we-offer .xp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 @media (max-width: 359px) { html body #what-we-offer .xp-card h3 { font-size: 16px; } }

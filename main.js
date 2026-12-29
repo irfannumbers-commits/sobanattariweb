@@ -84,16 +84,17 @@
 
   // ---- Home "Areas of Expertise": photo-collage cards (Dec 2026) ----
   // Computers: three photos on each card (brand_assets/xp-<k>-1/2/3.webp: one tall, two wide), a still grid of 4 x 2.
-  // Phones and tablets: all eight cards open, words first; only photo number `p` shows, small in the corner (`at` = its focus point).
+  // Phones and tablets: all eight cards open, each in its own colour `c`, words first; only photo number `p` shows,
+  // softly behind the top (`at` = its focus point).
   const EXPERTISE = [
-    { k: 'science',     p: 2, at: '50% 50%',  t: 'Islam & Science',            s: 'Faith meets facts, explained with logic.' },
-    { k: 'youth-v4',    p: 2, at: '50% 100%', t: 'Youth & Gen Z',              s: 'Purpose and direction for young minds.' },
-    { k: 'skills-v2',   p: 1, at: '50% 40%',  t: 'Soft Skills & Success',      s: 'Skills that turn effort into success.' },
-    { k: 'family-v4',   p: 1, at: '50% 0',    t: 'Parenting & Family',         s: 'Confident kids and happy homes.' },
-    { k: 'marriage-v2', p: 1, at: '60% 40%',  t: 'Relationships & Marriage',   s: 'Love, trust and respect that lasts.' },
-    { k: 'peace',       p: 1, at: '100% 60%', t: 'Spirituality & Inner Peace', s: 'A calm heart and a stronger soul.' },
-    { k: 'mind',        p: 1, at: '100% 20%', t: 'Psychology & the Mind',      s: 'Understand your mind, beat overthinking.' },
-    { k: 'creation',    p: 1, at: '100% 0',   t: 'Wonders of Creation',        s: 'Signs of the Creator all around us.' }
+    { k: 'science',     p: 2, at: '60% 50%',  c: '#0b5f5a', t: 'Islam & Science',            s: 'Faith meets facts, explained with logic.' },
+    { k: 'youth-v4',    p: 2, at: '50% 100%', c: '#a83a08', t: 'Youth & Gen Z',              s: 'Purpose and direction for young minds.' },
+    { k: 'skills-v2',   p: 1, at: '50% 40%',  c: '#3a2fb0', t: 'Soft Skills & Success',      s: 'Skills that turn effort into success.' },
+    { k: 'family-v4',   p: 3, at: '50% 0',    c: '#22664a', t: 'Parenting & Family',         s: 'Confident kids and happy homes.' },
+    { k: 'marriage-v2', p: 1, at: '60% 40%',  c: '#a3214e', t: 'Relationships & Marriage',   s: 'Love, trust and respect that lasts.' },
+    { k: 'peace',       p: 1, at: '100% 60%', c: '#0c4550', t: 'Spirituality & Inner Peace', s: 'A calm heart and a stronger soul.' },
+    { k: 'mind',        p: 1, at: '100% 20%', c: '#16306e', t: 'Psychology & the Mind',      s: 'Understand your mind, beat overthinking.' },
+    { k: 'creation',    p: 3, at: '50% 50%',  c: '#5d4208', t: 'Wonders of Creation',        s: 'Signs of the Creator all around us.' }
   ];
   (function renderExpertise() {
     const rail = document.getElementById('xp-rail');
@@ -103,7 +104,7 @@
       const img = function (n, h) {
         return '<img' + (n === x.p ? ' class="xp-lead"' : '') + ' src="/brand_assets/xp-' + x.k + '-' + n + '.webp" alt="" width="400" height="' + h + '" loading="lazy" decoding="async" draggable="false" />';
       };
-      return '<div class="xp-card" role="listitem" style="--at: ' + x.at + '">' +
+      return '<div class="xp-card" role="listitem" style="--at: ' + x.at + '; --xp: ' + x.c + '">' +
         '<div class="xp-mo" data-no-skeleton>' + img(1, 500) + img(2, 276) + img(3, 276) + '</div>' +
         '<div class="xp-tx"><span class="xp-num" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<div class="xp-say"><h3>' + esc(x.t) + '</h3><p>' + esc(x.s) + '</p></div></div></div>';
