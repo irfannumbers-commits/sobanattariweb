@@ -9391,3 +9391,50 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   .sdx-page .session-card .uni-badge { margin: 0 0 3px; font-size: 11.5px; letter-spacing: .3px; line-height: 1.35; }
   .sdx-page .session-card h3 { margin: 0; font-size: 15px; line-height: 1.35; }
 }
+
+/* ── BOOK POPUP (BOOK_ASK in main.js): phones, a sheet at the bottom over a light veil; computers, a card in the corner ── */
+.bka-veil { position: fixed; inset: 0; z-index: 10030; background: rgba(15, 12, 4, 0.45); opacity: 0; touch-action: none; transition: opacity .3s ease; }
+.bka-card { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10031; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 26px 26px 0 0; background: linear-gradient(180deg, #fffaf0, #fff3cf); color: #1a1a1a; box-shadow: 0 -18px 50px -20px rgba(40, 30, 0, .5); transform: translateY(105%); transition: transform .32s cubic-bezier(.2, .8, .3, 1), opacity .3s ease; }
+.bka-card:focus { outline: 0; }
+.bka.is-in .bka-veil { opacity: 1; }
+.bka.is-in .bka-card { transform: none; }
+.bka:not(.is-in) { pointer-events: none; }
+.bka-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.bka-new { color: #8a6a00; font: 700 12.5px/1 var(--font-body); letter-spacing: 1.6px; text-transform: uppercase; }
+.bka-close { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 18px; border: 0; border-radius: 999px; background: #1a1a1a; color: #ffffff; font: 600 15px/1 var(--font-body); cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
+.bka-close:hover { background: #000000; }
+.bka-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center; }
+.bka-row img { display: block; width: 104px; height: auto; border-radius: 4px; box-shadow: 0 16px 26px -12px rgba(60, 45, 0, .55); }
+.bka-card p { margin: 0; color: #4a4a4a; font: 500 15px/1.6 var(--font-body); }
+.bka-card p b { color: #1a1a1a; font-weight: 800; }
+.bka-card .bka-ur { margin-bottom: 4px; color: #1a1a1a; font: 700 23px/1.6 'Noto Naskh Arabic', serif; text-align: left; }
+.bka-card h2 { margin: 16px 0 0; color: #1a1a1a; font: 700 20px/1.3 var(--font-display); letter-spacing: -.01em; text-align: center; }
+.bka-card .bka-askur { font: 500 17px/1.75 'Noto Naskh Arabic', serif; text-align: center; }
+/* the two answers look the same: nobody is pushed to buy */
+.bka-acts { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin-top: 12px; }
+.bka-acts > * { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 8px; border: 1.5px solid #cdb35a; border-radius: 999px; background: #ffffff; color: #1a1a1a; font: 600 15px/1.2 var(--font-body); text-align: center; text-decoration: none; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
+.bka-acts > *:hover { border-color: #8a6a00; background: #fff8df; color: #1a1a1a; }
+.bka-acts > *:active, .bka-close:active { transform: scale(0.97); }
+.bka-acts > *:focus-visible, .bka-close:focus-visible { outline: 3px solid #8a6a00; outline-offset: 2px; }
+@media (max-width: 768px) { html.bka-hold, html.bka-hold body { overflow: hidden; } }
+@media (max-width: 359px) { .bka-card { padding-left: 16px; padding-right: 16px; } .bka-row { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; } .bka-row img { width: 88px; } .bka-card .bka-ur { font-size: 20px; } .bka-acts > * { font-size: 14px; } }
+@media (max-height: 480px) and (max-width: 950px) { .bka-card { max-width: 560px; margin: 0 auto; } .bka-row img { width: 72px; } .bka-row { grid-template-columns: 72px minmax(0, 1fr); } .bka-head { margin-bottom: 4px; } .bka-card h2 { margin-top: 6px; } }
+@media (min-width: 769px) {
+  .bka-veil { display: none; }
+  .bka-card { left: 24px; right: auto; bottom: 24px; width: 430px; padding: 18px 24px 24px; border: 1px solid #ead9a0; border-radius: 24px; box-shadow: 0 30px 70px -24px rgba(40, 30, 0, .6); opacity: 0; transform: translateY(40px); }
+  .bka.is-in .bka-card { opacity: 1; }
+  .bka-row { grid-template-columns: 124px minmax(0, 1fr); }
+  .bka-row img { width: 124px; }
+  .bka-card .bka-ur { font-size: 26px; }
+}
+@media (min-width: 769px) and (max-height: 520px) {
+  .bka-card { left: 12px; bottom: 10px; padding: 12px 18px 14px; }
+  .bka-head { margin-bottom: 4px; }
+  .bka-row { grid-template-columns: 76px minmax(0, 1fr); }
+  .bka-row img { width: 76px; }
+  .bka-card .bka-ur { font-size: 20px; line-height: 1.5; }
+  .bka-card h2 { margin-top: 8px; font-size: 18px; }
+  .bka-acts { margin-top: 6px; }
+  .bka-acts > * { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .bka-veil, .bka-card { transition: none; } }
