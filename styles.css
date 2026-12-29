@@ -9110,3 +9110,27 @@ html body .event-header.is-ended .section-label { color: #9b1c1c; }
 .vl-toast button:active { background: rgba(62, 166, 255, 0.36); }
 .vl-toast button:focus-visible { outline: 2px solid #6fbcff; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .vl-ghosts, .vl-fav.is-pop svg { animation: none; } .vl-toast, .vl-reel-pic img { transition: none; } }
+
+/* ── HOME: the empty space between two sections. --gap is what the eye sees above and below each section's content;
+   the small numbers take off the space that is already inside a section (shadows under cards, tall lines). ── */
+:root { --gap: 38px; }
+@media (min-width: 700px) { :root { --gap: 48px; } }
+@media (min-width: 1024px) { :root { --gap: 68px; } }
+html body #stats { padding-top: calc(var(--gap) - 2px); padding-bottom: calc(var(--gap) - 16px); }
+html body #about { padding-bottom: calc(var(--gap) - 5px); }
+html body #what-we-offer { padding-top: calc(var(--gap) - 8px); padding-bottom: var(--gap); }
+html body #social-platforms { padding-top: calc(var(--gap) - 8px); padding-bottom: var(--gap); }
+html body #institutions { padding-top: calc(var(--gap) - 3px); padding-bottom: var(--gap); }
+html body #institutions .recap-rail-wrap { margin-top: calc(var(--gap) - 18px); padding-top: calc(var(--gap) - 6px); }
+html body #books { padding-top: calc(var(--gap) - 8px); padding-bottom: calc(var(--gap) - 32px); }
+html body #courses { padding-top: calc(var(--gap) + 2px); padding-bottom: calc(var(--gap) - 20px); }
+html body #testimonials.tst-warm { padding-top: calc(var(--gap) - 2px); padding-bottom: calc(var(--gap) - 5px); }
+@media (min-width: 641px) { html body #stats { padding-bottom: calc(var(--gap) - 30px); } }
+@media (min-width: 1024px) { html body #about { padding-bottom: 100px; } }   /* the black badge hangs below the photo */
+@media (max-width: 768px) {
+  html body #quote-strip { padding-top: 34px; }
+  html body #institutions .recap-rail-head { margin-bottom: 18px; }
+  html body #institutions .recap-rail-head h2 { margin: 4px 0 0; }
+  html body #books { padding-bottom: 2px; }
+  html body #books .hbk-rail { padding-bottom: 20px; }   /* one book has a three-line name: it keeps its place here */
+}
