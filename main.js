@@ -1484,6 +1484,7 @@
     videos.forEach(function (video) {
       const host = video.parentElement;
       video.addEventListener('playing', function () { host.classList.add('video-ready'); });
+      if (video.readyState >= 3) host.classList.add('video-ready');
       let held = film && host.id === 'hero';
 
       let retryArmed = false;
@@ -1507,13 +1508,18 @@
       }
 
       function start() {
-        const source = document.createElement('source');
-        source.src = pickSource(video);
-        source.type = 'video/mp4';
-        video.appendChild(source);
-        video.preload = 'auto';
-        video.load();
-        if (held) warm(); else play();
+        // Home's video is already on its way (the small script under it in index.html): leave that download alone
+        let source = video.querySelector('source');
+        const early = !!source;
+        if (!early) {
+          source = document.createElement('source');
+          source.src = pickSource(video);
+          source.type = 'video/mp4';
+          video.appendChild(source);
+          video.preload = 'auto';
+          video.load();
+        }
+        if (!held) play(); else if (!early) warm();
         // turning a tablet or resizing across the phone size swaps to the other cut
         if (video.dataset.srcMobile && phone.addEventListener) phone.addEventListener('change', function () {
           const src = pickSource(video);
@@ -1535,7 +1541,8 @@
         if (!held) return;
         held = false;
         startOnce();
-        try { video.currentTime = 0; } catch (e) {}
+        // from the beginning; when it is there already, no jump, so nothing holds the first moment up
+        if (video.currentTime > 0.5) try { video.currentTime = 0; } catch (e) {}
         play();
       }
       if (held) {

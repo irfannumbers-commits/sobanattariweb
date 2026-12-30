@@ -203,6 +203,25 @@
 <!-- HERO -->
 <section id="hero" class="section-dark">
   <video class="hero-video" muted loop playsinline preload="none" data-poster-desktop="/brand_assets/hero-poster.jpg" data-src="/brand_assets/VideoHero.mp4" data-src-av1="/brand_assets/VideoHero-av1.mp4" data-src-hevc="/brand_assets/VideoHero-hevc.mp4" data-src-mobile="/brand_assets/VideoHero-mobile-v2.mp4" data-src-mobile-av1="/brand_assets/VideoHero-mobile-v2-av1.mp4" data-src-mobile-hevc="/brand_assets/VideoHero-mobile-v2-hevc.mp4" data-poster-mobile="/brand_assets/hero-poster-mobile.jpg" aria-hidden="true"></video>
+  <script>
+    // The hero video starts downloading here, while the loading screen is still up, not when main.js gets to run. It waits
+    // on its first picture; main.js plays it the moment the page opens, from whatever has arrived, and the rest follows.
+    (function () {
+      var v = document.querySelector('.hero-video'), d = v.dataset;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var can = function (codec) { return v.canPlayType('video/mp4; codecs="' + codec + '"') === 'probably'; };
+      var kind = can('av01.0.05M.08') ? 'Av1' : can('hvc1.1.6.L93.B0') ? 'Hevc' : '';
+      var s = document.createElement('source');
+      s.src = d[(matchMedia('(max-width: 768px)').matches ? 'srcMobile' : 'src') + kind];
+      s.type = 'video/mp4';
+      v.appendChild(s);
+      v.preload = 'auto';
+      v.muted = true;
+      // playing it silently for an instant makes every browser (iPhone too) start downloading now
+      var p = v.play(), film = document.documentElement.classList.contains('film');
+      if (p && p.then) p.then(function () { if (film && !window.SA_GO) v.pause(); }, function () {});
+    })();
+  </script>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <span class="hero-label hero-label-chips hero-step"><span>Speaker</span><span>Trainer</span><span>Educator</span></span>
