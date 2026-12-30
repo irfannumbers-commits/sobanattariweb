@@ -2023,15 +2023,45 @@
   })();
 
 
-  // ---- Home page: book chat bubble ----
-  // A round book button sits in the bottom-left corner (phones: in the top
-  // bar). Tapping it opens a small card with the book, which folds back by
-  // itself after a few seconds; it waits while the visitor is touching it.
-  // First visit: the bigger popup asks (BOOK_ASK below). Once that has been
-  // answered, this card opens by itself on every Home page load instead,
-  // wherever the visitor is on the page.
-  const BOOK_ASK_KEY = 'sa-book-ask';
-  const bookAsked = (function () { try { return !!localStorage.getItem(BOOK_ASK_KEY); } catch (e) { return false; } })();
+  // ---- The new book: who shows when ----
+  // 1. The big popup (BOOK_ASK below) comes once a day (24 hours) on the pages in BOOK_ASK_PAGES.
+  // 2. The small card (BOOK_BUBBLE) comes by itself on every Home page load. On phones every visit gets to see it for its
+  //    full time at least once: a visitor who leaves before that sees it on the page they go to, whichever it is.
+  // 3. In a visit in which the big popup was seen, the small card does not come by itself.
+  const BOOK_ASK_KEY = 'sa-book-ask', DAY_MS = 864e5;
+  const BOOK_ASK_PAGES = ['/', '/updates/', '/activities/', '/soban-attari-biography/'];
+  const bookHere = location.pathname.replace(/index\.html$/, '');
+  const bookAskComes = BOOK_ASK_PAGES.indexOf(bookHere) >= 0 && (function () {
+    try { return !(Math.abs(Date.now() - Number(localStorage.getItem(BOOK_ASK_KEY))) < DAY_MS); } catch (e) { return true; }
+  })();
+  // One visit: the pages opened in this tab with less than half an hour in between. seen('asked'): the big popup was
+  // seen in it; seen('card'): the small card has had its full time.
+  const bookVisit = (function () {
+    const KEY = 'sa-book-visit', now = Date.now();
+    let v = null;
+    try { v = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { /* ignore */ }
+    if (!v || !(now - v.last < 18e5)) v = { start: now };
+    function save() { v.last = Date.now(); try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+    save();
+    return {
+      seen: function (what) { return !!v[what]; },
+      mark: function (what) { v[what] = 1; save(); },
+      // the time already spent on earlier pages of the visit counts too; at least `least` on each new page
+      wait: function (ms, least) { return v.start === now ? ms : Math.max(least, ms - (now - v.start)); }
+    };
+  })();
+  // Another popup is open right now
+  function popupOpen() {
+    return document.body.matches('.menu-open, .lv-open') ||
+      Array.from(document.querySelectorAll('.terms-modal-overlay, [role="dialog"]')).some(function (d) {
+        return d.getClientRects().length && getComputedStyle(d).visibility !== 'hidden' && d.getAttribute('aria-hidden') !== 'true' && !d.closest('[aria-hidden="true"]');
+      });
+  }
+
+  // ---- The small book card ----
+  // Home: a round book button sits in the bottom-left corner (phones: in the top bar) and tapping it opens the card too.
+  // Other pages (phones): only the card, from the top. It folds back by itself after a few seconds, never earlier:
+  // scrolling does not take it away, and it waits while the visitor is touching it.
   const BOOK_BUBBLE = {
     cover: '/brand_assets/seerat-e-mustafa-book-title-opt.webp',
     title: 'Seerat & Modern Science',
@@ -2044,8 +2074,10 @@
     openAfterMs: 5000    // the card opens by itself this long after the page opens
   };
   (function bookBubble() {
-    const path = location.pathname;
-    if (path !== '/' && path !== '/index.html') return;
+    const isHome = bookHere === '/', phone = window.matchMedia('(max-width: 768px)').matches;
+    // does it come by itself on this page?
+    const comes = !bookAskComes && !bookVisit.seen('asked') && (isHome || (phone && !bookVisit.seen('card') && bookHere !== BOOK_BUBBLE.details));
+    if (!isHome && !comes) return;
 
     const root = document.createElement('div');
     root.className = 'bkb';
@@ -2077,17 +2109,20 @@
     const fab = root.querySelector('.bkb-fab');
     const timer = root.querySelector('.bkb-timer');
     let closeTimer = null, paused = false, remaining = 0, startedAt = 0;
-    let shownOnce = false, forced = false, away = false;
+    let shownOnce = false, away = false;
+    let itself = false;   // it came by itself and is having its full time
 
     function scheduleClose(ms) {
       clearTimeout(closeTimer);
       remaining = ms; startedAt = Date.now();
       timer.style.animation = 'none'; void timer.offsetWidth;
       timer.style.animation = 'bkbTimer ' + ms + 'ms linear forwards';
-      closeTimer = setTimeout(close, ms);
+      closeTimer = setTimeout(done, ms);
     }
+    function done() { if (itself) bookVisit.mark('card'); close(); }   // it has had its full time
     function open() {
       shownOnce = true;
+      setAway(false);   // the top bar it hangs from stays as long as it is open
       root.classList.add('is-open');
       fab.setAttribute('aria-expanded', 'true');
       panel.setAttribute('aria-hidden', 'false');
@@ -2098,17 +2133,32 @@
       root.classList.remove('is-open');
       fab.setAttribute('aria-expanded', 'false');
       panel.setAttribute('aria-hidden', 'true');
-      if (forced) { forced = false; setAway(away); }   // the first showing is over: hide again if still scrolled down
+      itself = paused = false;
+      setAway(away);   // hide the button again if the visitor is further down by now
     }
     function setAway(on) {
       root.classList.toggle('is-away', on);
       document.body.classList.toggle('nav-away', on); // phones: the top bar hides with it (CSS)
     }
-    // The first showing happens wherever the visitor is on the page
-    function showFirst() {
-      if (shownOnce) return;
-      if (away) { forced = true; setAway(false); }
+    // It comes wherever the visitor is on the page. It only waits for another popup to close, for a reel or a video that
+    // fills the screen, and up to 15s for someone who is writing.
+    let typing = 0;
+    function covered() {
+      return document.hidden || !!document.fullscreenElement || document.body.matches('.vl-reels-open, .lv-open') ||
+        (document.body.matches('.vl-watching') && window.matchMedia('(orientation: landscape) and (max-height: 480px)').matches);
+    }
+    function comeNow() {
+      if (shownOnce && !isHome) return;
+      const at = document.activeElement;
+      if (covered() || popupOpen() || (at && at.matches('input, textarea, select') && typing++ < 15)) { setTimeout(comeNow, 1000); return; }
       open();
+      itself = true;
+      // time under something else, or in another tab, does not count
+      let out = false;
+      const watch = setInterval(function () {
+        if (!itself) { clearInterval(watch); return; }
+        if (covered() !== out) { out = !out; (out ? pause : resume)(); }
+      }, 200);
     }
     function pause() {
       if (!root.classList.contains('is-open') || paused) return;
@@ -2122,21 +2172,26 @@
       if (!root.classList.contains('is-open')) return;
       startedAt = Date.now();
       timer.style.animationPlayState = 'running';
-      closeTimer = setTimeout(close, remaining);
+      closeTimer = setTimeout(done, remaining);
     }
 
     fab.addEventListener('click', function () {
-      if (root.classList.contains('is-open')) close(); else open();
+      if (!root.classList.contains('is-open')) open();
+      else if (!(itself && phone)) close();   // phones: when it came by itself it has its full time first
     });
     root.querySelector('.bkb-close').addEventListener('click', function () { close(); fab.focus({ preventScroll: true }); });
     // Anywhere on the card opens the book page; only Register goes to the form
     panel.addEventListener('click', function (e) {
-      if (e.target.closest('.bkb-btn, .bkb-close, .bkb-link')) return;
+      if (e.target.closest('.bkb-close')) return;
+      bookVisit.mark('card');   // the visitor is taking it up
+      if (e.target.closest('.bkb-btn, .bkb-link')) return;
       location.href = BOOK_BUBBLE.details;
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('is-open')) close(); });
-    panel.addEventListener('mouseenter', pause);
-    panel.addEventListener('mouseleave', resume);
+    if (window.matchMedia('(hover: hover)').matches) {   // a real mouse; on a touch screen "leave" may never come
+      panel.addEventListener('mouseenter', pause);
+      panel.addEventListener('mouseleave', resume);
+    }
     panel.addEventListener('focusin', pause);
     panel.addEventListener('focusout', resume);
     panel.addEventListener('touchstart', function () { pause(); setTimeout(resume, 2500); }, { passive: true });
@@ -2150,20 +2205,19 @@
       // downward by itself for a few seconds, then closes.
       // Phones: in the top bar's right corner. Computers: bottom-left corner as before.
       const logo = document.querySelector('#navbar .site-logo');
-      if (logo && window.matchMedia('(max-width: 768px)').matches) { root.classList.add('bkb--nav'); logo.parentNode.appendChild(root); }
+      if (!isHome) { root.classList.add('bkb--nav', 'bkb--solo'); fab.remove(); document.body.appendChild(root); }
+      else if (logo && phone) { root.classList.add('bkb--nav'); logo.parentNode.appendChild(root); }
       else document.body.appendChild(root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
-      if (bookAsked) afterOpening(showFirst, BOOK_BUBBLE.openAfterMs);
+      if (comes) afterOpening(comeNow, bookVisit.wait(BOOK_BUBBLE.openAfterMs, 1500));
       // The button shows at the top of the page and hides once "Meet Soban
       // Attari" comes up; it comes back when the visitor scrolls up again.
-      const about = document.getElementById('about');
+      const about = isHome && document.getElementById('about');
       if (about && 'IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
           const e = entries[entries.length - 1];
           away = e.isIntersecting || e.boundingClientRect.top < 0;
-          if (forced) return;   // the first showing stays its full time; close() hides things afterwards
-          if (away && root.classList.contains('is-open')) close();
-          setAway(away);
+          if (!root.classList.contains('is-open')) setAway(away);   // an open card stays its full time; close() hides the button afterwards
         }, { rootMargin: '1000000px 0px -20% 0px' }).observe(about);
       }
     }
@@ -2174,10 +2228,9 @@
   // ---- Book popup: a while after the page opens it asks, politely, whether the visitor would like the new book ----
   // Phones: a sheet at the bottom, over a light veil. Computers: a card in the bottom-left corner, the page stays usable.
   // It stays until the visitor answers ("Close", "Maybe Later" or "Register to Purchase", which opens the form straight
-  // away) and is shown once per device; from then on the small card above opens on the Home page instead.
+  // away) and comes once a day.
   const BOOK_ASK = {
-    pages: ['/', '/updates/', '/activities/', '/soban-attari-biography/'],
-    afterMs: 8000,     // this long after the page (or Home's loading screen) opens
+    afterMs: 8000,     // this long after the visit's first page (or Home's loading screen) opens
     urdu: 'سیرت النبی ﷺ<br>اور جدید سائنس',
     by: 'By Soban Attari',
     facts: '<b>Rs. 500</b> · 154 pages · Urdu',
@@ -2187,18 +2240,14 @@
     later: 'Maybe Later'
   };
   (function bookAsk() {
-    if (BOOK_ASK.pages.indexOf(location.pathname.replace(/index\.html$/, '')) < 0) return;
-    if (bookAsked) return;
+    if (!bookAskComes) return;
     let box = null, last = null;
     const phone = window.matchMedia('(max-width: 768px)');
 
     // Not while something else is open, or while the visitor is writing in a form
     function busy() {
       const at = document.activeElement;
-      return document.hidden || document.body.matches('.menu-open, .lv-open') || !!(at && at.matches('input, textarea, select, iframe')) ||
-        Array.from(document.querySelectorAll('.terms-modal-overlay, [role="dialog"]')).some(function (d) {
-          return d.getClientRects().length && getComputedStyle(d).visibility !== 'hidden' && d.getAttribute('aria-hidden') !== 'true' && !d.closest('[aria-hidden="true"]');
-        });
+      return document.hidden || popupOpen() || !!(at && at.matches('input, textarea, select, iframe'));
     }
     function show() {
       if (busy()) { setTimeout(show, 3000); return; }
@@ -2226,6 +2275,12 @@
       box.getBoundingClientRect();
       box.classList.add('is-in');
       if (phone.matches) box.querySelector('.bka-card').focus({ preventScroll: true });
+      setTimeout(seen, 1500);
+    }
+    // seen today, whether it is answered or the page is simply left
+    function seen() {
+      try { localStorage.setItem(BOOK_ASK_KEY, String(Date.now())); } catch (e) { /* ignore */ }
+      bookVisit.mark('asked');
     }
     function keys(e) {
       if (!box) return;
@@ -2238,7 +2293,7 @@
     }
     function close() {
       if (!box) return;
-      try { localStorage.setItem(BOOK_ASK_KEY, String(Date.now())); } catch (e) { /* ignore */ }
+      seen();
       const old = box; box = null;
       document.removeEventListener('keydown', keys, true);
       document.documentElement.classList.remove('bka-hold');
@@ -2246,7 +2301,7 @@
       if (last && last.focus) last.focus({ preventScroll: true });
       setTimeout(function () { old.remove(); }, 320);
     }
-    afterOpening(show, BOOK_ASK.afterMs);
+    afterOpening(show, bookVisit.wait(BOOK_ASK.afterMs, 2500));
   })();
 
 

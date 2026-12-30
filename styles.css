@@ -9411,3 +9411,26 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   body.vl-page.has-dock.vl-watching, body.vl-page.has-dock.vl-reels-open { --dock-space: 0px; }
 }
 @media (prefers-reduced-motion: reduce) { .vl-page .dock-mini { transition: none; } }
+
+/* ── Small book card on phones: bigger, and on the other pages too (.bkb--solo: only the card, no round button). On the
+      Videos page, while a video is open, it stands at the bottom, over the list, so it never lies over YouTube's player ── */
+@media (max-width: 768px) {
+  html body .bkb.bkb--nav .bkb-panel { width: min(calc(100vw - 16px), 420px); right: 8px; min-height: 208px; padding: 12px 10px 14px 8px !important; }
+  html body .bkb.bkb--nav .bkb-panel .bkb-cover { width: 134px !important; height: 192px !important; }
+  html body .bkb.bkb--nav .bkb-stage::before { width: 204px; height: 204px; margin: -102px 0 0 -102px; }
+  html body .bkb.bkb--nav .bkb-copy { gap: 8px; padding-top: 18px; }
+  html body .bkb.bkb--nav .bkb-from { font-size: 11.5px; }
+  html body .bkb.bkb--nav .bkb-urdu { font-size: 21px; }
+  html body .bkb.bkb--nav .bkb-link { min-height: 44px; padding: 0 24px; font-size: 15px; }
+  html body .bkb.bkb--nav .bkb-timer { height: 4px; }
+  .bkb.bkb--solo { position: static; margin: 0; }
+  html body .bkb.bkb--solo .bkb-panel { z-index: 10020; border-radius: 24px; }
+  html body .bkb.bkb--solo .bkb-copy { padding-top: 8px; }
+  html body.vl-watching .bkb.bkb--solo .bkb-panel { top: auto; bottom: calc(var(--dock-space, 0px) + 6px); }
+}
+@media (max-width: 380px) {
+  html body .bkb.bkb--nav .bkb-panel { min-height: 188px; }
+  html body .bkb.bkb--nav .bkb-panel .bkb-cover { width: 120px !important; height: 172px !important; }
+  html body .bkb.bkb--nav .bkb-stage::before { width: 180px; height: 180px; margin: -90px 0 0 -90px; }
+  html body .bkb.bkb--nav .bkb-urdu { font-size: 18.5px; }
+}
