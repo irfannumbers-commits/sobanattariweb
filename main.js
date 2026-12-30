@@ -1460,8 +1460,9 @@
     const phone = window.matchMedia('(max-width: 768px)');
     const usesPhoneCut = function (v) { return !!v.dataset.srcMobile && phone.matches; };
     videos.forEach(function (v) {
-      v.dataset.posterDesktop = v.getAttribute('poster') || '';
-      if (!usesPhoneCut(v)) return;
+      // (Home's video names its picture in data-poster-desktop, so phones do not fetch the computers' one)
+      if (!v.dataset.posterDesktop) v.dataset.posterDesktop = v.getAttribute('poster') || '';
+      if (!usesPhoneCut(v)) { if (!v.poster && v.dataset.posterDesktop) v.poster = v.dataset.posterDesktop; return; }
       v.classList.add('is-phone-cut');
       if (v.dataset.posterMobile) v.poster = v.dataset.posterMobile;
     });
@@ -4341,9 +4342,10 @@ const HOME_BOOK = {
   if (!root.classList.contains('film')) { intro.remove(); return; }
   // main.js is running, so the head's safety net is not needed
   clearTimeout(window.SA_SAFETY);
-  // times count from the start of the show (html.film-run), not from now: see start() below
-  const MIN_MS = 1500, MAX_MS = 2300, born = performance.now();
-  let t0 = born, maxMs = MAX_MS;
+  // The show has been running since the first picture (the small script under the loading screen in index.html). The page
+  // opens after at least MIN_MS of it, and at most MAX_MS (or MORE_MS from now, if this script came late).
+  const MIN_MS = 1700, MAX_MS = 2600, MORE_MS = 1200, born = performance.now(), t0 = window.SA_T0 || born;
+  const maxMs = Math.max(MAX_MS, born - t0 + MORE_MS);
   const fill = intro.querySelector('.film-fill'), count = intro.querySelector('.film-count b');
   let pct = 0;
   // what the page waits for, and how much of the line each one is worth
@@ -4366,10 +4368,9 @@ const HOME_BOOK = {
     let got = 0;
     Object.keys(ready).forEach(function (k) { if (ready[k]) got += WEIGHT[k]; });
     // a slow creep keeps the line moving while something is still on its way
-    const creep = 0.9 * (1 - Math.exp(-t / 900));
-    let target = all ? 1 : Math.min(0.94, Math.max(got * 0.94, creep));
-    target = Math.min(target, t / MIN_MS);
-    shown += (target - shown) * (1 - Math.exp(-dt / 60));
+    const creep = 0.9 * (1 - Math.exp(-t / 1500));
+    const target = Math.max(shown, all && t >= MIN_MS - 350 ? 1 : Math.min(0.94, Math.max(got * 0.8, creep)));
+    shown += (target - shown) * (1 - Math.exp(-dt / 90));
     if (all && t >= MIN_MS && 1 - shown < 0.004) shown = 1;
     fill.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
     // 100 shows only when it is really full, and stays for a moment
@@ -4395,37 +4396,31 @@ const HOME_BOOK = {
   }
   // the head's safety net has already opened the page (main.js came very late): nothing to show any more
   if (root.classList.contains('film-go')) { window.SA_GO = true; document.dispatchEvent(new Event('sa:go')); finish(); return; }
-  // The show starts only once the page is calm: the loader's fonts are in and a few frames in a row came on time. On a
-  // first visit the phone is still building the page when this runs, and a show started straight away would stutter.
-  // Until then the cream screen shows only the empty line, without its count. It waits at most about 0.7s for the fonts and 0.4s for calm
-  // frames, and that wait is taken off the time the show may last.
+  // Takes the line and the count over from the CSS once the page is calm (a few frames in a row on time, or 0.4s), so
+  // the change is never seen; until then the CSS keeps the line moving by itself.
   let started = false;
   function start() {
     if (started) return;
     started = true;
-    t0 = last = performance.now();
-    maxMs = Math.max(MIN_MS, MAX_MS - (t0 - born));
+    const m = /matrix\(([^,]+)/.exec(getComputedStyle(fill).transform);
+    shown = m ? Number(m[1]) : 0;
+    window.SA_LINE = true;
+    fill.style.animation = 'none';
+    fill.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
     root.classList.add('film-run');
+    last = performance.now();
     requestAnimationFrame(frame);
     // a tab opened in the background does not draw frames: never keep the page back longer than this
-    setTimeout(go, MAX_MS + 700);
+    setTimeout(go, maxMs - (last - t0) + 900);
   }
-  function whenCalm(cb) {
-    const limit = performance.now() + 400;
-    let prev = 0, calm = 0;
-    (function tick(now) {
-      calm = prev && now - prev < 40 ? calm + 1 : 0;
-      prev = now;
-      if (calm >= 4 || now > limit) cb(); else requestAnimationFrame(tick);
-    })(0);
-  }
-  let fontsIn = Promise.resolve();
-  if (document.fonts && document.fonts.load) {
-    fontsIn = Promise.all([document.fonts.load('700 40px "Space Grotesk"'), document.fonts.load('500 12px Inter')]).catch(function () {});
-  }
-  Promise.race([fontsIn, new Promise(function (r) { setTimeout(r, 700); })]).then(function () { whenCalm(start); });
-  // a background tab never draws frames, so the waits above never end: start anyway after a while
-  setTimeout(start, 1800);
+  const limit = performance.now() + 400;
+  let prev = 0, calm = 0;
+  (function tick(now) {
+    calm = prev && now - prev < 40 ? calm + 1 : 0;
+    prev = now;
+    if (calm >= 4 || now > limit) start(); else requestAnimationFrame(tick);
+  })(0);
+  setTimeout(start, 900);   // (a background tab)
 })();
 
 // (The phone-only stacked photo cards of Areas of Expertise were replaced in Dec 2026 by the collage cards: renderExpertise.)
