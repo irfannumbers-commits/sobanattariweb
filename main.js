@@ -718,8 +718,8 @@
     document.body.appendChild(dock);
     document.body.classList.add('has-dock');
 
-    /* Videos page: the dock stays put on the list; while a video plays the dock
-       and the top navbar are hidden (see body.vl-watching in styles.css). */
+    /* Videos page: the dock stays put on the list; while a video or reel is open it folds
+       into the small .dock-mini button (see setupDock below) and the top navbar steps aside. */
 
     /* ---- Mobile drawer: brand header, numbered links, pinned CTA + socials ---- */
     const MOBILE_LINKS = [
@@ -824,7 +824,8 @@
         const i = Number(it.dataset.dock);
         if (it.tagName === 'BUTTON') { window.toggleMenu && window.toggleMenu(); return; }
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
-        if (i === cur && it.getAttribute('href').indexOf('#') === -1 && location.pathname === new URL(it.href).pathname) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        const inVideo = document.body.classList.contains('vl-watching') || document.body.classList.contains('vl-reels-open'); // there, Videos leads back to the list
+        if (i === cur && !inVideo && it.getAttribute('href').indexOf('#') === -1 && location.pathname === new URL(it.href).pathname) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
         e.preventDefault();
         moveTo(i);
         it.classList.add('is-pop');
@@ -843,6 +844,40 @@
       document.addEventListener('focusin', function (e) { if (e.target.matches('input, textarea, select')) document.body.classList.add('dock-away'); });
       document.addEventListener('focusout', function () { document.body.classList.remove('dock-away'); });
       window.addEventListener('pageshow', function () { moveTo(cur); items.forEach(function (el) { el.classList.remove('is-pop'); }); });
+
+      // Videos page, while a video or reel is open: a small button stands in for the bar. A tap opens the main bar;
+      // it folds back by itself after 5s without a touch, or at once when the visitor taps or scrolls elsewhere.
+      if (!document.body.classList.contains('vl-page')) return;
+      const mini = document.createElement('button');
+      mini.type = 'button';
+      mini.className = 'dock-mini';
+      mini.setAttribute('aria-label', 'Open the menu bar');
+      mini.setAttribute('aria-expanded', 'false');
+      mini.innerHTML = dockImg('home') + '<span>Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+      document.body.appendChild(mini);
+      let foldT = 0;
+      function fold() {
+        clearTimeout(foldT);
+        document.body.classList.remove('dock-open');
+        mini.setAttribute('aria-expanded', 'false');
+      }
+      function armFold() {
+        clearTimeout(foldT);
+        foldT = setTimeout(function () { (document.body.classList.contains('menu-open') || dock.matches(':focus-within:has(:focus-visible)') ? armFold : fold)(); }, 5000);
+      }
+      mini.addEventListener('click', function (e) {
+        document.body.classList.add('dock-open');
+        mini.setAttribute('aria-expanded', 'true');
+        if (e.detail === 0) items[0].focus({ preventScroll: true }); // opened from the keyboard
+        armFold();
+      });
+      dock.addEventListener('pointerdown', armFold);
+      ['pointerdown', 'touchmove', 'wheel'].forEach(function (t) {
+        document.addEventListener(t, function (e) {
+          if (!document.body.classList.contains('dock-open') || document.body.classList.contains('menu-open')) return;
+          if (!e.target.closest || !e.target.closest('.app-dock, .dock-mini, .nm-sheet')) fold();
+        }, { capture: true, passive: true });
+      });
     })();
 
     /* ---- Desktop: gold pill slides under the hovered / current link ---- */
@@ -3108,7 +3143,7 @@ function videoSearch() {
     if (r.q) loadLibrary();
     const watching = !!(r.v && BY_ID[r.v]);
     app.classList.toggle('is-watching', watching);
-    document.body.classList.toggle('vl-watching', watching); // phones: dock steps aside while a video is open
+    document.body.classList.toggle('vl-watching', watching); // phones: the dock folds into its small button while a video is open
     els.tabs.querySelectorAll('a').forEach(function (a) {
       const on = !r.v && !r.q && !r.list && !r.topic && (a.dataset.tab === r.tab || (a.dataset.tab === '' && !/^(reels|playlists|favs)$/.test(r.tab)));
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -4340,7 +4375,7 @@ const HOME_BOOK = {
 // ---- Home: loading screen. The name SOBAN ATTARI slams in, the count under it runs from 0% to 100% while its line
 //      fills, and the page opens: about 2.5s in all. If the fonts, the hero video or the page are still on their way it waits a little for them, but it never
 //      takes more than about 3.5s. When the line is full, html.film-go sends the name out and the cream screen opens from
-//      the middle like two doors (CSS), and the screen is then removed.
+//      the middle, one half up and one half down (CSS in index.html), and the screen is then removed.
 //      'sa:go' tells the hero video to start; 'sa:opened' tells everything that waits for the page to be open. ----
 (function grandOpening() {
   const root = document.documentElement;
@@ -4349,15 +4384,13 @@ const HOME_BOOK = {
   if (!root.classList.contains('film')) { intro.remove(); return; }
   // main.js is running, so the head's safety net is not needed
   clearTimeout(window.SA_SAFETY);
-  // The show has been running since the first picture (the small script under the loading screen in index.html). The page
-  // opens after at least MIN_MS of it, and at most MAX_MS (or MORE_MS from now, if this script came late).
-  const MIN_MS = 1700, MAX_MS = 2600, MORE_MS = 1200, born = performance.now(), t0 = window.SA_T0 || born;
+  // The show has been running since the first picture: the small script under the loading screen in index.html moves the
+  // line and the number by itself. Here is only decided when the page is ready; then both run to 100 and it opens, after
+  // at least MIN_MS of the show, and at most MAX_MS (or MORE_MS from now, if this script came late).
+  const MIN_MS = 1700, MAX_MS = 2600, MORE_MS = 1200, FULL_MS = 420, born = performance.now(), t0 = window.SA_T0 || born;
   const maxMs = Math.max(MAX_MS, born - t0 + MORE_MS);
-  const fill = intro.querySelector('.film-fill'), count = intro.querySelector('.film-count b');
-  let pct = 0;
-  // what the page waits for, and how much of the line each one is worth
+  // what the page waits for
   const ready = { fonts: false, video: false, page: false };
-  const WEIGHT = { fonts: 0.2, video: 0.5, page: 0.3 };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ready.fonts = true; });
   else ready.fonts = true;
   const video = document.querySelector('#hero .hero-video');
@@ -4366,24 +4399,13 @@ const HOME_BOOK = {
   if (document.readyState === 'complete') ready.page = true;
   else window.addEventListener('load', function () { ready.page = true; }, { once: true });
 
-  let shown = 0, last = performance.now(), going = false, gone = false;
-  function frame(now) {
-    const dt = Math.min(64, Math.max(0, now - last));
-    last = now;
-    const t = now - t0;
-    const all = (ready.fonts && ready.video && ready.page) || t >= maxMs;
-    let got = 0;
-    Object.keys(ready).forEach(function (k) { if (ready[k]) got += WEIGHT[k]; });
-    // a slow creep keeps the line moving while something is still on its way
-    const creep = 0.9 * (1 - Math.exp(-t / 1500));
-    const target = Math.max(shown, all && t >= MIN_MS - 350 ? 1 : Math.min(0.94, Math.max(got * 0.8, creep)));
-    shown += (target - shown) * (1 - Math.exp(-dt / 90));
-    if (all && t >= MIN_MS && 1 - shown < 0.004) shown = 1;
-    fill.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
-    // 100 shows only when it is really full, and stays for a moment
-    const p = Math.floor(shown * 100);
-    if (p !== pct) { pct = p; count.textContent = p; }
-    if (shown < 1) requestAnimationFrame(frame); else setTimeout(go, 180);
+  let going = false, gone = false;
+  function wait() {
+    const t = performance.now() - t0;
+    if (!(ready.fonts && ready.video && ready.page && t >= MIN_MS - FULL_MS) && t < maxMs - FULL_MS) { setTimeout(wait, 40); return; }
+    const m = /matrix\(([^,]+)/.exec(getComputedStyle(intro.querySelector('.film-fill')).transform);
+    if (window.SA_RUN) window.SA_RUN(m ? Number(m[1]) : 0, 1, FULL_MS, function (x) { return x * (2 - x); });
+    setTimeout(go, FULL_MS + 160);   // 100% stays for a moment
   }
   function go() {
     if (going) return;
@@ -4392,7 +4414,7 @@ const HOME_BOOK = {
     window.SA_GO = true;
     document.dispatchEvent(new Event('sa:go'));
     setTimeout(function () { if (window.SA_UNHOLD) window.SA_UNHOLD(); }, 450);
-    setTimeout(finish, 900);
+    setTimeout(finish, 950);
   }
   function finish() {
     if (gone) return;
@@ -4403,31 +4425,7 @@ const HOME_BOOK = {
   }
   // the head's safety net has already opened the page (main.js came very late): nothing to show any more
   if (root.classList.contains('film-go')) { window.SA_GO = true; document.dispatchEvent(new Event('sa:go')); finish(); return; }
-  // Takes the line and the count over from the CSS once the page is calm (a few frames in a row on time, or 0.4s), so
-  // the change is never seen; until then the CSS keeps the line moving by itself.
-  let started = false;
-  function start() {
-    if (started) return;
-    started = true;
-    const m = /matrix\(([^,]+)/.exec(getComputedStyle(fill).transform);
-    shown = m ? Number(m[1]) : 0;
-    window.SA_LINE = true;
-    fill.style.animation = 'none';
-    fill.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
-    root.classList.add('film-run');
-    last = performance.now();
-    requestAnimationFrame(frame);
-    // a tab opened in the background does not draw frames: never keep the page back longer than this
-    setTimeout(go, maxMs - (last - t0) + 900);
-  }
-  const limit = performance.now() + 400;
-  let prev = 0, calm = 0;
-  (function tick(now) {
-    calm = prev && now - prev < 40 ? calm + 1 : 0;
-    prev = now;
-    if (calm >= 4 || now > limit) start(); else requestAnimationFrame(tick);
-  })(0);
-  setTimeout(start, 900);   // (a background tab)
+  wait();
 })();
 
 // (The phone-only stacked photo cards of Areas of Expertise were replaced in Dec 2026 by the collage cards: renderExpertise.)
