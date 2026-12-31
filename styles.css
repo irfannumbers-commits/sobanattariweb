@@ -9472,3 +9472,11 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 .event-lede > [lang="ur"] { font-size: 18px; line-height: 1.9; }
 .event-ur { margin: 6px 0 12px; }
 .event-ur > [lang="ur"] { font-size: clamp(21px, 5.6vw, 28px); font-weight: 700; line-height: 1.6; color: var(--text-heading); }
+
+/* Updates page, computers: once the page is scrolled the bar is light, so the logo and the menu names are dark (they were white on white) */
+@media (min-width: 881px) {
+  body.ued-page:not(.vl-page) #navbar.scrolled .logo-line-1 { color: var(--text-heading); }
+  body.ued-page:not(.vl-page) #navbar.scrolled .nav-pill { background: var(--bg-page); border-color: var(--border-light); }
+  body.ued-page:not(.vl-page) #navbar.scrolled .nav-pill > a:not(.active):not(.is-hot) { color: var(--text-heading); }
+  body.ued-page:not(.vl-page) #navbar.scrolled .nav-pill.is-hover > a.active:not(.is-hot) { color: var(--text-heading); }
+}
