@@ -137,27 +137,18 @@ html.film.film-go .film-intro { pointer-events: none; }
   60% { transform: translate(calc(var(--m) * 0.4), calc(var(--m) * 0.4)); }
   80% { transform: translate(calc(var(--m) * -0.2), 0); }
 }
-/* the doors: the blue screen (the phone menu's blue) in an upper and a lower half that meet in the middle, a little larger than the screen so a jolt
-   never shows its edge. Each shows its own half of one background, so together they look like one screen. */
-.film-glass { position: absolute; inset: -3%; overflow: hidden; }
-.film-door { position: absolute; left: 0; right: 0; height: 50.5%; background: radial-gradient(90% 46% at 50% 48%, rgba(74, 126, 230, 0.42) 0%, rgba(74, 126, 230, 0) 100%), linear-gradient(180deg, #1d4391 0%, #17377a 52%, #122c66 100%); background-size: 100% 200%; }
-.film-door-up { top: 0; background-position: 0 0; }
-.film-door-down { bottom: 0; background-position: 0 100%; }
-.film-go .film-door-up { animation: filmUp 0.55s cubic-bezier(.7, 0, .2, 1) 0.34s forwards; }
-.film-go .film-door-down { animation: filmDown 0.55s cubic-bezier(.7, 0, .2, 1) 0.34s forwards; }
-@keyframes filmUp { to { transform: translateY(-102%); } }
-@keyframes filmDown { to { transform: translateY(102%); } }
-/* the gold line: it flashes across the middle once the name has gone, then the halves open from it */
-.film-seam { position: absolute; left: 0; right: 0; top: 50%; height: max(3px, calc(var(--m) * 0.5)); margin-top: calc(var(--m) * -0.25); background: linear-gradient(90deg, #ffe27a, #f5c518); transform: scaleX(0); }
-.film-go .film-seam { animation: filmSeam 0.14s cubic-bezier(.3, 0, .2, 1) 0.22s forwards, filmOut 0.2s ease 0.42s forwards; }
-@keyframes filmSeam { to { transform: none; } }
+/* the blue screen (the phone menu's blue), a little larger than the screen so a jolt never shows its edge */
+.film-glass { position: absolute; inset: -3%; background: radial-gradient(90% 46% at 50% 48%, rgba(74, 126, 230, 0.42) 0%, rgba(74, 126, 230, 0) 100%), linear-gradient(180deg, #1d4391 0%, #17377a 52%, #122c66 100%); }
+.film-go .film-glass { animation: filmOut 0.5s ease 0.44s forwards; }
 @keyframes filmOut { from { opacity: 1; } to { opacity: 0; } }
 @keyframes filmSlam { 0% { opacity: 0; transform: scale(2.7); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 @keyframes filmPunch { from { opacity: 1; } to { opacity: 0; transform: scale(1.4); } }
-/* the name lands and stays until the page is ready, then flies out towards the viewer (one movement on each of the two boxes:
-   with both on one box a busy phone would hold the second one back) */
+/* the name lands and stays until the page is ready. Then its two small lines fade and it moves to its own place in the top bar
+   (html.film-fly: main.js measures where that is), where the bar's own name takes over. Without main.js it flies out instead. */
 .film-out { position: absolute; inset: 0; }
-.film-go .film-out { animation: filmPunch 0.24s cubic-bezier(.4, 0, .7, 1) forwards; }
+.film-go:not(.film-fly) .film-out { animation: filmPunch 0.24s cubic-bezier(.4, 0, .7, 1) forwards; }
+.film-fly .film-out { animation: filmOut 0.11s linear 0.84s forwards; }
+.film-fly .film-label, .film-fly .film-roles { animation: filmOut 0.2s ease forwards; }
 .film-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
 .film-run .film-in { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) forwards; }
 .film-label, .film-roles { font: 500 max(9px, calc(var(--m) * 2.15))/1 'SA Open', sans-serif; text-transform: uppercase; white-space: nowrap; }
@@ -184,14 +175,11 @@ html.film.film-go .film-intro { pointer-events: none; }
 <body bgcolor="#17377a">
 <!-- LOADING SCREEN (shown only when <html> has .film). It stands before the stylesheets, with its own small <style> in the head, so
      it is on screen at once and everything else loads behind it. On a blue screen the name SOBAN ATTARI slams in with a small
-     jolt while the count under it runs from 0% to 100% over a bold line that fills. Then the name flies out towards the viewer,
-     a gold line flashes across the middle of the empty screen and its two halves open, one up and one down. -->
+     jolt while the count under it runs from 0% to 100% over a bold line that fills. Then the name moves to its place in the top
+     bar and the blue melts into the page. -->
 <div class="film-intro" aria-hidden="true">
   <div class="film-jolt">
-    <div class="film-glass">
-      <i class="film-door film-door-up"></i><i class="film-door film-door-down"></i>
-      <i class="film-seam"></i>
-    </div>
+    <div class="film-glass"></div>
     <div class="film-out"><div class="film-in">
       <span class="film-label">Official Website</span>
       <span class="film-name"><span class="film-w1"><b>SOBAN</b></span><span class="film-w2"><b>ATTARI</b></span></span>

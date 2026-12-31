@@ -4448,8 +4448,8 @@ const HOME_BOOK = {
 
 // ---- Home: loading screen. The name SOBAN ATTARI slams in, the count under it runs from 0% to 100% while its line
 //      fills, and the page opens: about 2.5s in all. If the fonts, the hero video or the page are still on their way it waits a little for them, but it never
-//      takes more than about 3.5s. When the line is full, html.film-go sends the name out and the blue screen opens from
-//      the middle, one half up and one half down (CSS in index.html), and the screen is then removed.
+//      takes more than about 3.5s. When the line is full, html.film-go sends the name to its place in the top bar
+//      and the blue screen melts into the page (CSS in index.html); the screen is then removed.
 //      'sa:go' tells the hero video to start; 'sa:opened' tells everything that waits for the page to be open. ----
 (function grandOpening() {
   const root = document.documentElement;
@@ -4481,9 +4481,25 @@ const HOME_BOOK = {
     if (window.SA_RUN) window.SA_RUN(m ? Number(m[1]) : 0, 1, FULL_MS, function (x) { return x * (2 - x); });
     setTimeout(go, FULL_MS + 160);   // 100% stays for a moment
   }
+  // the name shrinks and moves until it lies exactly on the top bar's own name
+  function flyHome() {
+    const name = intro.querySelector('.film-name'), from = name && name.querySelectorAll('b');
+    const l1 = document.querySelector('#navbar .logo-line-1'), l2 = document.querySelector('#navbar .logo-line-2');
+    if (!name || !name.animate || from.length < 2 || !l1 || !l2) return;
+    const text = function (el) { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };   // the letters, not their box
+    const box = function (a, b) { const p = text(a), q = text(b); return { x: (p.left + q.right) / 2, y: (p.top + p.bottom) / 2, w: q.right - p.left }; };
+    const a = box(from[0], from[1]), z = box(l1, l2), n = name.getBoundingClientRect();
+    if (!(a.w > 20 && z.w > 20)) return;
+    const k = z.w / a.w, cx = n.left + n.width / 2, cy = n.top + n.height / 2;
+    const dx = z.x - cx - (a.x - cx) * k, dy = z.y - cy - (a.y - cy) * k;
+    name.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + k + ')' }],
+      { duration: 700, delay: 60, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'both' });
+    root.classList.add('film-fly');
+  }
   function go() {
     if (going) return;
     going = true;
+    flyHome();
     root.classList.add('film-go');
     window.SA_GO = true;
     document.dispatchEvent(new Event('sa:go'));
