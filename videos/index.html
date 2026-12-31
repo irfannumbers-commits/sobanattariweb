@@ -103,6 +103,7 @@
         <div class="vl-suggest" id="vl-suggest" role="listbox" aria-label="Search suggestions" hidden></div>
       </form>
       <button type="button" class="vl-cancel" id="vl-cancel">Cancel</button>
+      <button type="button" class="vl-menu" onclick="toggleMenu()" aria-label="Open menu" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
     </div>
     <nav class="container vl-tabs" id="vl-tabs" aria-label="Video sections"></nav>
   </div>
@@ -172,7 +173,7 @@
   document.querySelectorAll('.animate-on-scroll').forEach(el => revealObs.observe(el));
 </script>
 <!-- phone menu bar: here so it shows at once; main.js (TABS) refreshes it -->
-<nav class="sa-tab" aria-label="Quick menu"><a href="/" data-dock="0" data-nav-dock="home"><span class="sa-tab-btn"><img src="/brand_assets/tab-home.webp" alt="" width="23" height="23" decoding="async"></span><span>Home</span></a><a href="/videos/" data-dock="1" data-nav-dock="videos" aria-current="page" class="is-on"><span class="sa-tab-btn"><img src="/brand_assets/tab-videos.webp" alt="" width="23" height="23" decoding="async"></span><span>Videos</span></a><a href="/updates/" data-dock="2" data-nav-dock="updates"><span class="sa-tab-btn"><img src="/brand_assets/tab-updates.webp" alt="" width="23" height="23" decoding="async"><i class="sa-tab-dot" aria-hidden="true"></i></span><span>Updates</span></a><a href="/activities/" data-dock="3" data-nav-dock="projects"><span class="sa-tab-btn"><img src="/brand_assets/tab-projects.webp" alt="" width="23" height="23" decoding="async"></span><span>Projects</span></a><button type="button" data-dock="4" data-nav-dock="more" aria-controls="mobile-menu" aria-expanded="false" aria-label="More pages"><span class="sa-tab-btn"><img src="/brand_assets/tab-more.webp" alt="" width="23" height="23" decoding="async"></span><span>More</span></button></nav>
+<nav class="sa-tab" aria-label="Quick menu"><a href="/" data-dock="0" data-nav-dock="home"><span class="sa-tab-btn"><img src="/brand_assets/tab-home.webp" alt="" width="23" height="23" decoding="async"></span><span>Home</span></a><a href="/videos/" data-dock="1" data-nav-dock="videos" aria-current="page" class="is-on"><span class="sa-tab-btn"><img src="/brand_assets/tab-videos.webp" alt="" width="23" height="23" decoding="async"></span><span>Videos</span></a><a href="/updates/" data-dock="2" data-nav-dock="updates"><span class="sa-tab-btn"><img src="/brand_assets/tab-updates-v2.webp" alt="" width="23" height="23" decoding="async"><i class="sa-tab-dot" aria-hidden="true"></i></span><span>Updates</span></a><a href="/activities/" data-dock="3" data-nav-dock="projects"><span class="sa-tab-btn"><img src="/brand_assets/tab-projects.webp" alt="" width="23" height="23" decoding="async"></span><span>Projects</span></a><button type="button" data-dock="4" data-nav-dock="more" aria-controls="mobile-menu" aria-expanded="false" aria-label="More pages"><span class="sa-tab-btn"><img src="/brand_assets/tab-more.webp" alt="" width="23" height="23" decoding="async"></span><span>More</span></button></nav>
   <script src="/main.js"></script>
 </body>
 </html>

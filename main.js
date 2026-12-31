@@ -721,13 +721,13 @@
       </button>`;
 
     /* ---- Phones/tablets: the menu bar at the bottom (Home, Videos, Updates, Projects, More).
-            The open page sits on a gold pill; Updates carries a red dot. "More" opens the popup (#mobile-menu).
+            The open page sits on a gold pill; Updates carries a red dot. "More" and the small hamburger on top open the side menu (#mobile-menu).
             The same markup is also in every page's HTML, right before this script, so the bar shows even if this
             file is late or never arrives; here it is refreshed, so a change made here reaches every page ---- */
-    const TABS = [   // icon: brand_assets/tab-<nav>.webp
+    const TABS = [   // icon: brand_assets/<icon or tab-nav>.webp
       { nav: 'home', label: 'Home', href: home },
       { nav: 'videos', label: 'Videos', href: videos },
-      { nav: 'updates', label: 'Updates', href: updates },   // a bell
+      { nav: 'updates', label: 'Updates', href: updates, icon: 'tab-updates-v2' },   // a megaphone
       { nav: 'projects', label: 'Projects', href: projects },
       { nav: 'more', label: 'More' }
     ];
@@ -735,7 +735,7 @@
     dock.className = 'sa-tab';
     dock.setAttribute('aria-label', 'Quick menu');
     const tabsHTML = TABS.map(function (d, i) {
-      const inner = '<span class="sa-tab-btn"><img src="/brand_assets/tab-' + d.nav + '.webp" alt="" width="23" height="23" decoding="async">' + (d.nav === 'updates' ? '<i class="sa-tab-dot" aria-hidden="true"></i>' : '') + '</span><span>' + d.label + '</span>';
+      const inner = '<span class="sa-tab-btn"><img src="/brand_assets/' + (d.icon || 'tab-' + d.nav) + '.webp" alt="" width="23" height="23" decoding="async">' + (d.nav === 'updates' ? '<i class="sa-tab-dot" aria-hidden="true"></i>' : '') + '</span><span>' + d.label + '</span>';
       return d.href
         ? '<a href="' + d.href + '" data-dock="' + i + '" data-nav-dock="' + d.nav + '">' + inner + '</a>'
         : '<button type="button" data-dock="' + i + '" data-nav-dock="more" aria-controls="mobile-menu" aria-expanded="false" aria-label="More pages">' + inner + '</button>';
@@ -746,16 +746,8 @@
 
     /* Videos page: the same complete menu as everywhere else, also while a video or reel is open. */
 
-    /* ---- Mobile drawer: brand header, numbered links, pinned CTA + socials ---- */
-    const MOBILE_LINKS = [
-      { href: home, nav: 'home', label: 'Home' },
-      { href: about, nav: 'about', label: 'About' },
-      { href: updates, nav: 'updates', label: 'Updates', live: true },
-      { href: projects, nav: 'projects', label: 'Projects' },
-      { href: videos, nav: 'videos', label: 'Videos' },
-      { href: books, nav: 'books', label: 'Books' },
-      { href: '/contact/', nav: 'contact', label: 'Contact' }
-    ];
+    /* ---- Side menu (phones/tablets): slides in from the right when "More" is tapped. Every page, then the most
+            wanted places, contact, socials; "Book a Session" stays at the bottom ---- */
     const MOBILE_SOCIALS = [
       { label: 'YouTube', href: 'https://www.youtube.com/@SobanAttari26', path: 'M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z' },
       { label: 'Instagram', href: 'https://www.instagram.com/sobanattari26', path: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z' },
@@ -763,36 +755,48 @@
       { label: 'X', href: 'https://twitter.com/SobanAttari26', path: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sobanattari', path: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z' }
     ];
-    const ARROW_ICON = '<svg class="nm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-
-    const NM_TINTS = { home: '#F5C518', about: '#fa7e1e', projects: '#22c55e', videos: '#ff3b5c', books: '#38bdf8', contact: '#c084fc' };
-    MOBILE_LINKS.forEach(function (l) { l.tint = NM_TINTS[l.nav] || '#F5C518'; });
-    const svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
-    const NM_ICONS = {
-      updates: svg('<rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18M8 14h3M8 17.5h6"/>'),
-      home: svg('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>'),
-      about: svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.3-4 4.3-6 7.5-6s6.2 2 7.5 6"/>'),
-      projects: svg('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'),
-      videos: svg('<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>'),
-      books: svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'),
-      contact: svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/>')
-    };
-    const SHEET = [
-      { href: about, nav: 'about', label: 'About', sub: 'Biography', icon: NM_ICONS.about },
-      { href: books, nav: 'books', label: 'Books', sub: 'Read & order', icon: NM_ICONS.books },
-      { href: '/contact/', nav: 'contact', label: 'Contact', sub: 'Get in touch', icon: NM_ICONS.contact },
-      { href: home + '#book-session', nav: 'book', label: 'Book Session', sub: 'Invite Soban Attari', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>' }
+    const SIDE_MENU = [   // icon: brand_assets/<icon>.webp
+      { links: [
+        { href: home, nav: 'home', label: 'Home', icon: 'tab-home' },
+        { href: videos, nav: 'videos', label: 'Videos', icon: 'tab-videos' },
+        { href: updates, nav: 'updates', label: 'Updates', icon: 'tab-updates-v2', live: true },
+        { href: projects, nav: 'projects', label: 'Projects', icon: 'tab-projects' },
+        { href: about, nav: 'about', label: 'About Soban Attari', icon: 'menu-about' },
+        { href: books, nav: 'books', label: 'Books', icon: 'menu-books' }
+      ] },
+      { title: 'Sessions & learning', links: [
+        { href: '/blog/', nav: 'sessions', label: 'University Sessions', icon: 'menu-sessions' },
+        { href: '/courses/', nav: 'courses', label: 'Online Courses', icon: 'menu-courses' },
+        { href: '/programs/youth-talks/', label: 'Youth Talks', icon: 'menu-youth' },
+        { href: '/programs/female-session/', label: 'Khawateen Session', icon: 'menu-khawateen' }
+      ] },
+      { title: 'Stay in touch', links: [
+        { href: '/contact/', nav: 'contact', label: 'Contact', icon: 'menu-contact' },
+        { href: 'https://whatsapp.com/channel/0029VaCXU29CxoB2JMf6Py1u', label: 'WhatsApp Channel', out: true, path: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z' }
+      ] }
     ];
-    mobileMenu.classList.add('nm-sheet');
-    mobileMenu.setAttribute('aria-label', 'More pages');
+    const tabCal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>';
+    const OUT = ' target="_blank" rel="noopener"';
+    const CHEVRON = '<svg class="sd-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>';
+    mobileMenu.classList.add('sd-menu');
+    mobileMenu.setAttribute('aria-label', 'Menu');
     mobileMenu.innerHTML = `
-      <nav class="nm-sheet-grid" aria-label="More pages">
-        ${SHEET.map(function (l) {
-          return `<a href="${l.href}" data-nav="${l.nav}" class="${l.nav === 'book' ? 'is-gold' : ''}" onclick="closeMenu()">
-            <span class="nm-sheet-ico" aria-hidden="true">${l.icon}</span><b>${l.label}</b>
-          </a>`;
+      <div class="sd-head">
+        <a class="sd-brand" href="${home}" onclick="closeMenu()" aria-label="Soban Attari, home page">SOBAN <span>ATTARI</span></a>
+        <button class="sd-close" type="button" onclick="closeMenu()" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <nav class="sd-body" aria-label="All pages">
+        ${SIDE_MENU.map(function (g) {
+          return (g.title ? `<p class="sd-title">${g.title}</p>` : '') + '<div class="sd-links">' + g.links.map(function (l) {
+            const icon = l.icon ? `<img src="/brand_assets/${l.icon}.webp" alt="" width="24" height="24" decoding="async">` : `<svg class="sd-wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${l.path}"/></svg>`;
+            return `<a href="${l.href}"${l.nav ? ` data-nav="${l.nav}"` : ''}${l.out ? OUT : ''} onclick="closeMenu()">${icon}<span>${l.label}</span>${l.live ? '<i class="sd-dot" aria-hidden="true"></i>' : ''}${CHEVRON}</a>`;
+          }).join('') + '</div>';
         }).join('')}
-      </nav>`;
+        <div class="sd-social">
+          ${MOBILE_SOCIALS.map(function (s) { return `<a href="${s.href}"${OUT} onclick="closeMenu()" aria-label="${s.label}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${s.path}"/></svg></a>`; }).join('')}
+        </div>
+      </nav>
+      <div class="sd-foot"><a class="sd-book" href="${home}#book-session" data-nav="book" onclick="closeMenu()">${tabCal}Book a Session</a></div>`;
 
     /* ---- Pages that open on a light breadcrumb bar (no dark hero) start
             with the solid white navbar so the links are readable. ---- */
@@ -815,6 +819,8 @@
       'books': 'books',
       'seerat-mustafa-modern-science': 'books',
       'contact': 'contact',
+      'blog': 'sessions',
+      'courses': 'courses',
       // local .html fallback (pre-rewrite / file:// testing)
       'index': 'home',
       'biography': 'about',
@@ -828,7 +834,7 @@
       });
     }
 
-    /* ---- Dock: highlight the current section (About/Books/Contact live under "More"),
+    /* ---- Dock: highlight the current section (everything else lives under "More"),
             then open the page ---- */
     (function setupDock() {
       const items = dock.querySelectorAll('[data-dock]');
@@ -969,6 +975,10 @@
       function openMenu() {
         if (mobileMenu.classList.contains('open')) return;
         lastFocused = document.activeElement;
+        // Videos page with a video open: the menu starts right below the player, so nothing lies over it
+        const player = document.body.classList.contains('vl-watching') && window.innerHeight > window.innerWidth && document.querySelector('.vl-app.is-watching .vp-wrap');
+        const below = player ? Math.round(Math.max(0, Math.min(player.getBoundingClientRect().bottom, window.innerHeight - 320))) : 0;
+        if (below) document.body.style.setProperty('--nm-top', below + 'px'); else document.body.style.removeProperty('--nm-top');
         mobileMenu.classList.add('open');
         if (backdrop) backdrop.classList.add('open');
         mobileMenu.setAttribute('aria-hidden', 'false');
@@ -1001,27 +1011,29 @@
         (mobileMenu.classList.contains('open') ? closeMenu : openMenu)();
       }
 
-      // phone "More" popup closes by itself 5s after it opens (a touch inside restarts the timer)
-      let autoT = 0;
-      function armAuto() { clearTimeout(autoT); if (mobileMenu.classList.contains('open') && mobileMenu.classList.contains('nm-sheet')) autoT = setTimeout(closeMenu, 5000); }
-      new MutationObserver(armAuto).observe(mobileMenu, { attributes: true, attributeFilter: ['class'] });
-      mobileMenu.addEventListener('pointerdown', armAuto);
-
       window.toggleMenu = toggleMenu;
       window.closeMenu = closeMenu;
 
-      // "More" popup: a tap or swipe anywhere outside it closes it (works on
-      // every page, with or without the backdrop element)
+      // a tap or swipe anywhere outside the menu closes it
       function outsideClose(e) {
-        if (!mobileMenu.classList.contains('open') || !mobileMenu.classList.contains('nm-sheet')) return;
+        if (!mobileMenu.classList.contains('open')) return;
         const t = e.target;
-        if (mobileMenu.contains(t) || (t.closest && t.closest('[data-nav-dock="more"], .hamburger, .sa-tab a'))) return;
+        if (mobileMenu.contains(t) || (t.closest && t.closest('[data-nav-dock="more"], .nav-hamburger, .vl-menu, .sa-tab a'))) return;
         if (e.type === 'click') { e.preventDefault(); e.stopPropagation(); } // the closing tap must not also open what sits underneath
         closeMenu();
       }
       document.addEventListener('click', outsideClose, true);
       document.addEventListener('touchmove', outsideClose, { capture: true, passive: true });
       document.addEventListener('wheel', outsideClose, { capture: true, passive: true });
+
+      // a swipe to the right puts it away, like in an app
+      let sx = null, sy = 0;
+      mobileMenu.addEventListener('touchstart', function (e) { sx = e.touches.length === 1 ? e.touches[0].clientX : null; sy = e.touches[0].clientY; }, { passive: true });
+      mobileMenu.addEventListener('touchend', function (e) {
+        const t = e.changedTouches[0];
+        if (sx !== null && t.clientX - sx > 60 && Math.abs(t.clientY - sy) < 50) closeMenu();
+        sx = null;
+      }, { passive: true });
 
       let resizeTimer;
       window.addEventListener('resize', function () {
