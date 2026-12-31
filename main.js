@@ -461,7 +461,7 @@
           if (!g || g.key !== key) { g = { key: key, items: [] }; groups.push(g); }
           g.items.push(e);
         });
-        listEl.innerHTML = openHtml() + '<div class="ued-tl">' + groups.map(function (g) {
+        listEl.innerHTML = '<div class="ued-tl">' + groups.map(function (g) {
           return '<h3 class="ued-month">' + esc(g.key) + '</h3>' +
             '<ol class="ued-list">' + g.items.map(function (e) {
               const d = new Date(e.s);
@@ -485,7 +485,7 @@
             }).join('') + '</ol>';
         }).join('') + '</div>';
       } else {
-        listEl.innerHTML = openHtml();
+        listEl.innerHTML = '';
       }
 
       const empty = document.getElementById('ue-empty');
@@ -509,7 +509,9 @@
       const items = upcoming.map(function (e) {
         const d = new Date(e.s);
         return { id: 'ev-' + ALL.indexOf(e.src), pic: e.poster || e.image, when: fWeekday.format(d) + ' ' + fDayNum.format(d) + ' ' + fMonShort.format(d), title: e.title, style: tint(e), soon: false };
-      }); // only dated events with a final poster; coming-soon events stay in their own section below
+      }).concat(UPDATES.open.map(function (e, i) {
+        return { id: 'open-' + i, pic: e.poster, when: 'Register', title: e.title, style: '--c1:' + e.colours[0] + ';--c2:' + e.colours[1], soon: false };
+      })); // dated events with a final poster, then sessions open for registration; coming-soon events stay in their own section below
       rail.innerHTML = items.map(function (it) {
         return '<a class="ue-rail-item' + (it.soon ? ' is-soon' : '') + '" role="listitem" href="#' + it.id + '" style="' + it.style + '">' +
           '<span class="ue-rail-pic"><img src="' + esc(it.pic) + '" alt="" width="240" height="300" decoding="async" /></span>' +
@@ -532,11 +534,10 @@
       setTimeout(function () { target.classList.remove('ue-flash'); }, 1800);
     });
 
-    // Registration is open, no date: same card, "Registration open" in the strip, and a Register button
+    // Registration is open, no date: same card, "Registration open" in the strip, and a Register button. Last on the page.
     function openHtml() {
-      if (!UPDATES.open.length) return '';
-      return '<div class="ued-tl"><h3 class="ued-month">Registration open</h3><ul class="ued-list">' + UPDATES.open.map(function (e) {
-        return '<li class="ued-ev" data-href="' + esc(e.href) + '" style="--c1:' + e.colours[0] + ';--c2:' + e.colours[1] + '">' +
+      return UPDATES.open.map(function (e, i) {
+        return '<li class="ued-ev" id="open-' + i + '" data-href="' + esc(e.href) + '" style="--c1:' + e.colours[0] + ';--c2:' + e.colours[1] + '">' +
           '<a class="ued-pic" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 759px)" srcset="' + esc(e.poster) + '" />' +
             '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="1000" height="500" /></picture></a>' +
           '<div class="ued-ticket">' +
@@ -548,7 +549,7 @@
             '</div>' +
           '</div>' +
         '</li>';
-      }).join('') + '</ul></div>';
+      }).join('');
     }
 
     function renderSoon() {
@@ -565,8 +566,8 @@
             '</div>' +
           '</div>' +
         '</li>';
-      }).join('');
-      document.getElementById('ue-soon').hidden = !items.length;
+      }).join('') + openHtml();
+      document.getElementById('ue-soon').hidden = !items.length && !UPDATES.open.length;
     }
 
     // Rebuild when the featured event starts or ends, or the date changes in
@@ -4474,35 +4475,45 @@ const HOME_BOOK = {
 // (The phone-only stacked photo cards of Areas of Expertise were replaced in Dec 2026 by the collage cards: renderExpertise.)
 
 // ---- Project pages: the program's upcoming events, in the same cards as the Updates page. They come from UPDATES.events,
-//      so a new event shows here by itself and a past one goes; with none left, the whole section steps aside. ----
+//      so a new event shows here by itself and a past one goes; with none left, the whole section steps aside.
+//      Sessions with open registration and no date (UPDATES.open) come last. ----
 const PROGRAM_EVENTS = {   // which events belong to a program (matched with the event's title)
   '/programs/youth-talks/': /youth talks/i,
-  '/programs/female-session/': /khawateen|females?/i
+  '/programs/female-session/': /khawateen|females?/i,
+  '/programs/deeni-tulba-and-ai/': /deeni tulba/i
 };
 (function programEvents() {
   const match = PROGRAM_EVENTS[location.pathname.replace(/index\.html$/, '')];
   const old = document.querySelector('.pd-page .event-teasers');
   if (!match || !old || !window.SITE_UPDATES) return;
   const list = window.SITE_UPDATES.events.filter(function (e) { return match.test(e.title) && Date.parse(e.end) > Date.now(); })
-    .sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); });
+    .sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); })
+    .concat(window.SITE_UPDATES.open.filter(function (e) { return match.test(e.title); }));
   if (!list.length) { old.closest('section').hidden = true; return; }
   const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   const f = function (e, o) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Asia/Karachi' }, o)).format(new Date(e.start)); };
   const day = function (t) { return Math.floor((t + 5 * 36e5) / 864e5); };   // days in Pakistan time
   const box = document.createElement('ol');
   box.className = 'upx-list';
+  const card = function (e, date, body, acts) {
+    return '<li class="upx" data-href="' + esc(e.href) + '">' +
+      '<picture class="upx-pic"><source media="(max-width: 759px)" srcset="' + esc(e.poster) + '" /><img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="1000" height="500" /></picture>' +
+      '<div class="upx-in"><p class="upx-date">' + date + '</p><div class="upx-body"><h3><a href="' + esc(e.href) + '">' + esc(e.title) + '</a></h3>' + body +
+        '<div class="upx-acts">' + acts + '</div></div></div></li>';
+  };
   box.innerHTML = list.map(function (e) {
+    if (!e.start) {
+      return card(e, 'Registration open', '<p>' + esc(e.text) + '</p>',
+        '<a class="is-main" href="' + esc(e.register) + '" target="_blank" rel="noopener">' + esc(e.cta) + '</a><a href="' + esc(e.href) + '">Details</a>');
+    }
     const time = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit' }).format(new Date(e.start)) + ' PKT';
     const place = e.mode === 'Online' ? 'Online' : (e.venue || e.place), left = day(Date.parse(e.start)) - day(Date.now());
     const text = '*' + e.title + '* with Soban Attari\n\u{1F4C5} ' + f(e, { weekday: 'long' }) + ', ' + f(e, { day: 'numeric', month: 'long' }) + ' \u00b7 ' + time + '\n\u{1F4CD} ' + place + '\n\nDetails: https://www.sobanattari.com' + e.href;
-    return '<li class="upx" data-href="' + esc(e.href) + '">' +
-      '<picture class="upx-pic"><source media="(max-width: 759px)" srcset="' + esc(e.poster) + '" /><img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="1000" height="500" /></picture>' +
-      '<div class="upx-in"><p class="upx-date">' + f(e, { weekday: 'short' }) + ' <b>' + f(e, { day: '2-digit' }) + '</b> ' + f(e, { month: 'short' }) + '</p><div class="upx-body">' +
-        '<h3><a href="' + esc(e.href) + '">' + esc(e.title) + '</a></h3><p>' + time + ' \u00b7 ' + esc(place) + '</p>' + (e.note ? '<p class="upx-note">' + esc(e.note) + '</p>' : '') +
-        '<span class="upx-days">' + (left < 1 ? 'Today' : left === 1 ? 'Tomorrow' : 'in ' + left + ' days') + '</span>' +
-        '<div class="upx-acts"><a class="is-main" href="' + esc(e.href) + '">Details</a><a href="https://wa.me/?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">Share</a>' +
-        (e.mode === 'Online' ? '' : '<a href="' + esc(e.maps || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place)) + '" target="_blank" rel="noopener">Directions</a>') +
-      '</div></div></div></li>';
+    return card(e, f(e, { weekday: 'short' }) + ' <b>' + f(e, { day: '2-digit' }) + '</b> ' + f(e, { month: 'short' }),
+      '<p>' + time + ' \u00b7 ' + esc(place) + '</p>' + (e.note ? '<p class="upx-note">' + esc(e.note) + '</p>' : '') +
+        '<span class="upx-days">' + (left < 1 ? 'Today' : left === 1 ? 'Tomorrow' : 'in ' + left + ' days') + '</span>',
+      '<a class="is-main" href="' + esc(e.href) + '">Details</a><a href="https://wa.me/?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">Share</a>' +
+        (e.mode === 'Online' ? '' : '<a href="' + esc(e.maps || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place)) + '" target="_blank" rel="noopener">Directions</a>'));
   }).join('');
   old.replaceWith(box);
 })();
