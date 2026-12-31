@@ -9194,12 +9194,12 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 .sa-tab { display: none; }
 @media (max-width: 880px) {
   :root body {
-    --dock-h: 66px; --dock-b: env(safe-area-inset-bottom, 0px); --tab-bg: #ffffff;
+    --dock-h: 66px; --dock-b: env(safe-area-inset-bottom, 0px); --tab-bg: #ffffff; --tab-side: clamp(14px, 6.7vw, 30px);
     --dock-space: calc(var(--dock-h) + 8px + var(--dock-b)); padding-bottom: calc(var(--dock-h) + var(--dock-b));
   }
   .sa-tab {
     position: fixed; z-index: 990; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-    height: 66px; height: calc(var(--dock-h) + var(--dock-b)); padding: 0 4px; padding: 0 max(4px, calc((100% - 560px) / 2)) var(--dock-b);
+    height: 66px; height: calc(var(--dock-h) + var(--dock-b)); padding: 0 20px; padding: 0 max(var(--tab-side), calc((100% - 460px) / 2)) var(--dock-b);
     background: #ffffff; background: var(--tab-bg); border-radius: 18px 18px 0 0; box-shadow: 0 -4px 18px -4px rgba(0, 0, 0, 0.16), 0 -1px 0 rgba(0, 0, 0, 0.05); transition: transform 0.3s ease, opacity 0.2s ease;
   }
   /* the same colour goes on below the bar, so no gap shows while the phone's own address bar slides away */
@@ -9208,6 +9208,9 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
     position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 14px;
     background: none; color: #555555; font: 500 11.5px/1.2 var(--font-body); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: color 0.2s ease;
   }
+  /* the buttons keep off the screen's edges, within easy reach of a thumb; a tap that lands a little outside the first or last one still counts */
+  .sa-tab > :first-child::before, .sa-tab > :last-child::before { content: ""; position: absolute; top: 0; bottom: 0; left: -12px; right: 0; }
+  .sa-tab > :last-child::before { left: 0; right: -12px; }
   .sa-tab > a > span:last-child, .sa-tab > button > span:last-child { display: block; max-width: 100%; margin-top: 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .sa-tab svg { display: block; flex: none; box-sizing: content-box; width: 24px; height: 24px; padding: 4px 0; transition: transform 0.15s ease; }
   .sa-tab > a:hover, .sa-tab > button:hover, .sa-tab > button[aria-expanded="true"] { color: #111111; }
@@ -9262,6 +9265,7 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
     left: auto; right: calc(8px + env(safe-area-inset-right, 0px)); top: 50%; bottom: auto; width: 60px; height: min(300px, 100dvh - 16px); padding: 4px 0;
     grid-template-columns: 1fr; grid-template-rows: repeat(5, minmax(0, 1fr)); border-radius: 16px; transform: translateY(-50%);
   }
+  body.vl-page.vl-watching:not(.vl-searching) .sa-tab > ::before, body.vl-page.vl-reels-open .sa-tab > ::before { display: none; }
   body.vl-page.vl-watching:not(.vl-searching) .sa-tab::after, body.vl-page.vl-reels-open .sa-tab::after { display: none; }
   body.vl-page.vl-watching:not(.vl-searching) .sa-tab-btn, body.vl-page.vl-reels-open .sa-tab-btn { width: 42px; }
 }
