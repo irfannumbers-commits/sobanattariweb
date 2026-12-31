@@ -2258,7 +2258,7 @@
         '<section class="bka-card" role="dialog" aria-labelledby="bka-ask" tabindex="-1">' +
           '<div class="bka-head"><span class="bka-new">New book</span><button type="button" class="bka-close" data-bka-later>Close' +
             '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
-          '<div class="bka-row"><img src="' + BOOK_BUBBLE.cover + '" alt="Cover of the book" width="600" height="900" />' +
+          '<div class="bka-row"><span class="bka-book"><img src="' + BOOK_BUBBLE.cover + '" alt="Cover of the book" width="600" height="900" /></span>' +
             '<div><p class="bka-ur" lang="ur" dir="rtl">' + BOOK_ASK.urdu + '</p><p>' + BOOK_ASK.by + '</p><p>' + BOOK_ASK.facts + '</p></div></div>' +
           '<h2 id="bka-ask">' + BOOK_ASK.ask + '</h2><p class="bka-askur" lang="ur" dir="rtl">' + BOOK_ASK.askUr + '</p>' +
           '<div class="bka-acts"><a href="' + BOOK_BUBBLE.register + '" target="_blank" rel="noopener">' + BOOK_ASK.yes + '<span class="evf-sr"> (opens the form in a new tab)</span></a>' +

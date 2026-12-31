@@ -9333,7 +9333,7 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 
 /* ── BOOK POPUP (BOOK_ASK in main.js): phones, a sheet at the bottom over a light veil; computers, a card in the corner ── */
 .bka-veil { position: fixed; inset: 0; z-index: 10030; background: rgba(15, 12, 4, 0.45); opacity: 0; touch-action: none; transition: opacity .3s ease; }
-.bka-card { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10031; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 26px 26px 0 0; background: linear-gradient(180deg, #fffaf0, #fff3cf); color: #1a1a1a; box-shadow: 0 -18px 50px -20px rgba(40, 30, 0, .5); transform: translateY(105%); transition: transform .32s cubic-bezier(.2, .8, .3, 1), opacity .3s ease; }
+.bka-card { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10031; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 26px 26px 0 0; background: linear-gradient(180deg, #fffaf0, #fff3cf); color: #1a1a1a; box-shadow: 0 -18px 50px -20px rgba(40, 30, 0, .5); transform: translateY(calc(100% + 90px)); transition: transform .32s cubic-bezier(.2, .8, .3, 1), opacity .3s ease; }
 .bka-card:focus { outline: 0; }
 .bka.is-in .bka-veil { opacity: 1; }
 .bka.is-in .bka-card { transform: none; }
@@ -9349,10 +9349,14 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 .bka-card .bka-ur { margin-bottom: 4px; color: #1a1a1a; font: 700 23px/1.6 'Noto Naskh Arabic', serif; text-align: left; }
 .bka-card h2 { margin: 16px 0 0; color: #1a1a1a; font: 700 20px/1.3 var(--font-display); letter-spacing: -.01em; text-align: center; }
 .bka-card .bka-askur { font: 500 17px/1.75 'Noto Naskh Arabic', serif; text-align: center; }
-/* the two answers look the same: nobody is pushed to buy */
-.bka-acts { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin-top: 12px; }
-.bka-acts > * { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 8px; border: 1.5px solid #cdb35a; border-radius: 999px; background: #ffffff; color: #1a1a1a; font: 600 15px/1.2 var(--font-body); text-align: center; text-decoration: none; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
-.bka-acts > *:hover { border-color: #8a6a00; background: #fff8df; color: #1a1a1a; }
+/* the two answers: the same size and shape, both in a full colour (the cover's green, the site's gold) */
+.bka-acts { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin-top: 14px; }
+.bka-acts > * { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 8px; border: 0; border-radius: 999px; font: 700 15.5px/1.2 var(--font-body); text-align: center; text-decoration: none; cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
+.bka-acts > a, .bka-acts > a:hover { color: #ffffff; }
+.bka-acts > a { background: #1d6b41; box-shadow: 0 12px 20px -12px rgba(20, 80, 45, .9), inset 0 1px 0 rgba(255, 255, 255, .22); }
+.bka-acts > a:hover { background: #15532f; }
+.bka-acts > button { background: #f2c230; color: #1a1a1a; box-shadow: 0 12px 20px -12px rgba(150, 105, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.bka-acts > button:hover { background: #e0ae16; }
 .bka-acts > *:active, .bka-close:active { transform: scale(0.97); }
 .bka-acts > *:focus-visible, .bka-close:focus-visible { outline: 3px solid #8a6a00; outline-offset: 2px; }
 @media (max-width: 768px) { html.bka-hold, html.bka-hold body { overflow: hidden; } }
@@ -9376,7 +9380,22 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   .bka-acts { margin-top: 6px; }
   .bka-acts > * { min-height: 44px; }
 }
-@media (prefers-reduced-motion: reduce) { .bka-veil, .bka-card { transition: none; } }
+/* the book stands in the middle and rises out of the popup (on a very low screen there is no room for it: it stays beside the text) */
+@media (min-height: 561px) {
+  .bka-card { max-height: none; overflow: visible; }
+  .bka-head { margin-bottom: 96px; }
+  .bka-row { display: block; text-align: center; }
+  .bka-card .bka-ur { text-align: center; }
+  .bka-book { position: absolute; left: 50%; top: -66px; width: 138px; margin-left: -72px; transform: translateY(26px) perspective(900px) rotateY(-16deg); filter: drop-shadow(0 18px 16px rgba(60, 45, 0, .42)); transition: transform .5s cubic-bezier(.2, .8, .3, 1) .12s; }
+  .bka.is-in .bka-book { transform: perspective(900px) rotateY(-16deg); }
+  .bka-book img, .bka-row .bka-book img { width: 100%; border-radius: 3px 5px 5px 3px; box-shadow: none; }
+  .bka-book::after { content: ''; position: absolute; top: 3px; bottom: 3px; left: 100%; width: 8px; border-radius: 0 2px 2px 0; background: repeating-linear-gradient(90deg, #ffffff 0 1px, #d8d2bd 1px 2px); }
+}
+@media (min-height: 561px) and (min-width: 769px) { .bka-head { margin-bottom: 118px; } .bka-book { top: -74px; width: 156px; margin-left: -81px; } }
+@media (min-height: 561px) and (max-width: 374px) { .bka-head { margin-bottom: 76px; } .bka-book { width: 122px; margin-left: -64px; } }
+@media (min-height: 561px) and (max-width: 429px) { .bka-close { padding: 0 13px 0 15px; font-size: 14px; } }
+@media (min-height: 561px) and (max-width: 339px) { .bka-head { margin-bottom: 56px; } .bka-book { width: 104px; margin-left: -59px; } .bka-new { letter-spacing: .6px; } }
+@media (prefers-reduced-motion: reduce) { .bka-veil, .bka-card, .bka-book, .bka.is-in .bka-book { transition: none; } }
 
 /* ── VIDEOS page, a video or reel is open (phones, tablets): the bottom bar is one small button; a tap opens the main bar in
       its place. Neither lies over YouTube's player: a reel leaves a strip free for them (and moves up while "More" is
