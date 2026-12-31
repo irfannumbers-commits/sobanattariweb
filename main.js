@@ -114,7 +114,7 @@
   // ---- Updates page: every event lives here; the page builds itself ----
   // Dated events are sorted by start time, grouped by month, and drop off
   // once `end` passes. `soon` holds confirmed events with no date yet.
-  // `open`: registration is open and there is no date to show (a test, for example).
+  // `open`: registration is open and there is no date to show.
   // `city` drives the city filter; online events also match "Online".
   // All times are Pakistan time (+05:00).
   const UPDATES = {
@@ -130,7 +130,7 @@
       { title: 'Khawateen Session · Part 6', href: '/events/khawateen-session-6-jan-2027/', image: '/brand_assets/khawateen-session-6-card.webp', poster: '/brand_assets/khawateen-session-6-poster.webp', start: '2027-01-08T21:00:00+05:00', end: '2027-01-08T23:00:00+05:00', mode: 'Online', register: 'https://forms.gle/ig3CTybRmLhkQSV8A', note: 'Only for females · Registration required', colour: ['#ffe4ef', '#fbc4dc'] },
     ],
     open: [
-      { title: 'Deeni Tulba & AI Test', href: '/events/deeni-tulba-ai-test/', image: '/brand_assets/deeni-tulba-ai-test-card.webp', poster: '/brand_assets/deeni-tulba-ai-test-poster.webp', text: 'For the students of Jamia Naeemia', register: 'https://forms.gle/BZfUK8odhsSHiqoV8', cta: 'Register for the Test', colours: ['#ffd65c', '#0b5a42'] }
+      { title: 'Deeni Tulba Talks', href: '/events/deeni-tulba-session/', image: '/brand_assets/deeni-tulba-talks-card.webp', poster: '/brand_assets/deeni-tulba-talks-poster.webp', text: 'Online \u00b7 Special motivational session for Deeni Tulba', register: 'https://forms.gle/BZfUK8odhsSHiqoV8', cta: 'Register Now', colours: ['#ffdc3f', '#6b0f35'] }
     ],
     soon: [
       { title: 'Youth Night Karachi', image: '/brand_assets/youth-night-karachi-card.webp', city: 'Karachi' },
@@ -4152,7 +4152,7 @@ const LINK_POPUPS = {
   // Links with their own words. `at` is how the address starts, without https:// and www.
   links: [
     { at: 'forms.gle/5jdV6iNP5XoudCB8A', n: 'Invite Soban Attari', i: 'For your university, company or organization', ur: 'اپنے ادارے میں سیشن کے لیے فارم فل کریں۔', p: '/brand_assets/popup-university-session.webp' },
-    { at: 'forms.gle/BZfUK8odhsSHiqoV8', n: 'Deeni Tulba & AI Test', i: 'For the students of Jamia Naeemia', ur: 'ٹیسٹ کی رجسٹریشن کے لیے فارم فل کریں۔', p: '/brand_assets/deeni-tulba-ai-test-poster.webp' },
+    { at: 'forms.gle/BZfUK8odhsSHiqoV8', n: 'Deeni Tulba Talks', i: 'Online session with Soban Attari', ur: 'سیشن میں شرکت کے لیے فارم فل کریں۔', p: '/brand_assets/deeni-tulba-talks-poster.webp' },
     { at: 'docs.google.com/forms/d/e/1FAIpQLSfjGSWqk7OAE5QlgaxEwdH8t97kVZ-r6TQqhbsRsA3mMc57wQ', n: 'Start an FOS chapter', i: 'For your institute or community', ur: 'ایف او ایس چیپٹر کے لیے فارم فل کریں۔' },
     { at: 'whatsapp.com/channel/0029VaCXU29CxoB2JMf6Py1u', n: 'Soban Attari’s WhatsApp channel', i: 'Daily reminders, good content and event dates', ur: 'روزانہ ریمائنڈرز اور اچھی باتیں پائیں۔' },
     { at: 'whatsapp.com/channel/0029VbE1uko7oQhbpzwqcD1Z', n: 'Grow With Soban on WhatsApp', i: 'Soban Attari in English', ur: 'انگریزی میں اچھی باتیں واٹس ایپ پر پائیں۔' },
