@@ -9115,7 +9115,7 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 }
 @media (max-width: 880px) and (max-height: 540px) and (orientation: landscape) {
   body.vl-page { --vl-side: calc(76px + env(safe-area-inset-right, 0px)); }
-  body.vl-page.has-dock.vl-watching, body.vl-page.has-dock.vl-reels-open { --dock-space: 0px; }
+  :root body.vl-page.vl-watching, :root body.vl-page.vl-reels-open { --dock-space: 0px; }
   .vl-page .vl-app.is-watching .vp-wrap { padding-right: var(--vl-side); }
   .vl-page .vl-app.is-watching .vp { width: min(100vw - var(--vl-side) - env(safe-area-inset-left, 0px), 100vh * 16 / 9); width: min(100vw - var(--vl-side) - env(safe-area-inset-left, 0px), 100dvh * 16 / 9); }
   .vl-page .vl-app.is-watching .vl-winfo, .vl-page .vl-app.is-watching .vl-side, .vl-page .vl-app.is-watching .vp-next { margin-right: calc(var(--vl-side) + 8px); }
@@ -9186,31 +9186,30 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 }
 
 /* =========================================================
-   PHONE MENU BAR — fixed to the bottom edge like an app: plain one-colour
-   icons, and a raised round green button for Updates in a notch in the middle.
-   --dock-h: the bar; --dock-r: how far the round button rises above it;
-   --dock-space: what everything that floats above the bar keeps clear of.
+   PHONE MENU BAR — fixed to the bottom edge like an app, everything level:
+   plain one-colour icons, Updates (in the middle) on a green pill.
+   Its markup is in every page, so it shows even before (or without) main.js.
+   --dock-h: the bar; --dock-space: what everything that floats above it keeps clear of.
    ========================================================= */
 .sa-tab { display: none; }
 @media (max-width: 880px) {
-  body.has-dock {
-    --dock-h: 60px; --dock-r: 22px; --dock-b: env(safe-area-inset-bottom, 0px); --tab-bg: #ffffff;
-    --tab-notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Cpath fill='%23ffffff' d='M0 0h11c10 0 13 5 16 11 6 13 18 22 33 22s27-9 33-22c3-6 6-11 16-11h11v200H0z'/%3E%3C/svg%3E");
-    --dock-space: calc(var(--dock-h) + var(--dock-r) + 4px + var(--dock-b)); padding-bottom: calc(var(--dock-h) + var(--dock-b));
+  :root body {
+    --dock-h: 66px; --dock-b: env(safe-area-inset-bottom, 0px); --tab-bg: #ffffff;
+    --dock-space: calc(var(--dock-h) + 8px + var(--dock-b)); padding-bottom: calc(var(--dock-h) + var(--dock-b));
   }
   .sa-tab {
     position: fixed; z-index: 990; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-    height: calc(var(--dock-h) + var(--dock-b)); padding: 0 max(4px, calc((100% - 520px) / 2)) var(--dock-b); transition: transform 0.3s ease, opacity 0.2s ease;
+    height: 66px; height: calc(var(--dock-h) + var(--dock-b)); padding: 0 4px; padding: 0 max(4px, calc((100% - 560px) / 2)) var(--dock-b);
+    background: #ffffff; background: var(--tab-bg); border-radius: 18px 18px 0 0; box-shadow: 0 -4px 18px -4px rgba(0, 0, 0, 0.16), 0 -1px 0 rgba(0, 0, 0, 0.05); transition: transform 0.3s ease, opacity 0.2s ease;
   }
-  .sa-tab::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 18px 18px 0 0; filter: drop-shadow(0 -2px 8px rgba(0, 0, 0, 0.13));
-    background: var(--tab-notch) center top / 120px 200px no-repeat, linear-gradient(var(--tab-bg) 0 0) left / calc(50% - 59px) 100% no-repeat, linear-gradient(var(--tab-bg) 0 0) right / calc(50% - 59px) 100% no-repeat;
-  }
+  /* the same colour goes on below the bar, so no gap shows while the phone's own address bar slides away */
+  .sa-tab::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 90px; background: inherit; }
   .sa-tab > a, .sa-tab > button {
-    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 4px 0 0; border: 0; border-radius: 14px;
-    background: none; color: #5c5c5c; font: 500 10.5px/1.2 var(--font-body); text-decoration: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: color 0.2s ease;
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 14px;
+    background: none; color: #555555; font: 500 11.5px/1.2 var(--font-body); text-decoration: none; text-align: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: color 0.2s ease;
   }
-  .sa-tab svg { display: block; width: 21px; height: 21px; transition: transform 0.15s ease; }
+  .sa-tab > a > span:last-child, .sa-tab > button > span:last-child { display: block; max-width: 100%; margin-top: 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .sa-tab svg { display: block; flex: none; box-sizing: content-box; width: 24px; height: 24px; padding: 4px 0; transition: transform 0.15s ease; }
   .sa-tab > a:hover, .sa-tab > button:hover, .sa-tab > button[aria-expanded="true"] { color: #111111; }
   .sa-tab .is-press svg, .sa-tab > a:active svg, .sa-tab > button:active svg { transform: scale(0.88); }
   .sa-tab > a:focus-visible, .sa-tab > button:focus-visible { outline: 2px solid #111111; outline-offset: -4px; }
@@ -9218,50 +9217,52 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   .sa-tab .is-on .ti-f { fill: currentColor; }
   .sa-tab .is-on .ti-d { stroke: var(--tab-bg); }
 
-  /* Updates: the round green button in the notch */
-  .sa-tab .sa-tab-mid { justify-content: flex-end; padding-bottom: 8px; color: #111111; font-weight: 600; }
+  /* Updates: on the same line as the others, on a green pill */
+  .sa-tab .sa-tab-mid, .sa-tab .sa-tab-mid:hover { color: #0a7350; font-weight: 700; }
   .sa-tab-btn {
-    position: absolute; left: 50%; top: calc(-1 * var(--dock-r)); width: 52px; height: 52px; margin-left: -26px; border-radius: 50%; display: grid; place-items: center;
-    background: linear-gradient(160deg, #17b07a, #0b7f57); color: #ffffff; box-shadow: 0 8px 18px -8px rgba(5, 84, 56, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3); transition: transform 0.15s ease;
+    position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 54px; height: 32px; border-radius: 16px;
+    background: #0f9468; background: linear-gradient(160deg, #17b07a, #0b7f57); color: #ffffff; box-shadow: 0 5px 12px -6px rgba(5, 84, 56, 0.8); transition: transform 0.15s ease;
   }
-  .sa-tab-btn svg { width: 28px; height: 28px; }
-  .sa-tab .is-press .sa-tab-btn, .sa-tab > a:active .sa-tab-btn { transform: scale(0.94); }
+  .sa-tab .is-press .sa-tab-btn, .sa-tab > a:active .sa-tab-btn { transform: scale(0.95); }
   .sa-tab .sa-tab-mid:hover .sa-tab-btn { background: linear-gradient(160deg, #1cc487, #0c8c60); }
-  .sa-tab .sa-tab-mid:focus-visible { outline: 0; }
-  .sa-tab .sa-tab-mid:focus-visible .sa-tab-btn { outline: 2px solid #111111; outline-offset: 2px; }
-  .sa-tab .sa-tab-mid.is-on { font-weight: 700; }
-  .sa-tab .sa-tab-mid.is-on .sa-tab-btn { background: #111111; color: #ffffff; box-shadow: inset 0 0 0 2.5px #17b07a, 0 8px 18px -8px rgba(0, 0, 0, 0.7); }
-  .sa-tab-dot { position: absolute; top: 3px; right: 3px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: #ff2d4a; border: 2px solid #ffffff; }
+  .sa-tab .sa-tab-mid.is-on { color: #111111; }
+  .sa-tab .sa-tab-mid.is-on .sa-tab-btn { background: #111111; box-shadow: none; }
+  .sa-tab-dot { position: absolute; top: -3px; right: -2px; width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; background: #ff2d4a; border: 2px solid #ffffff; border-color: var(--tab-bg); }
 
-  /* out of the way while typing; stays under the "More" popup */
+  /* out of the way only while the phone's keyboard is open; stays under the "More" popup */
   body.dock-away .sa-tab { transform: translateY(calc(100% + 34px)); opacity: 0; pointer-events: none; }
   body.menu-open .sa-tab { transform: none; opacity: 1; pointer-events: auto; z-index: 1003; }
 
-  /* Videos page: the same bar, dark and smaller */
-  body.vl-page.has-dock { --dock-h: 50px; --dock-r: 17px; --tab-bg: #212121; --tab-notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Cpath fill='%23212121' d='M0 0h11c10 0 13 5 16 11 6 13 18 22 33 22s27-9 33-22c3-6 6-11 16-11h11v200H0z'/%3E%3C/svg%3E"); }
-  body.vl-page .sa-tab::before { filter: drop-shadow(0 -2px 8px rgba(0, 0, 0, 0.5)); border-radius: 14px 14px 0 0; background-position: center -5px, left, right; }
-  body.vl-page .sa-tab > a, body.vl-page .sa-tab > button { gap: 3px; padding-top: 2px; color: #aaaaaa; font-size: 9.5px; }
-  body.vl-page .sa-tab svg { width: 19px; height: 19px; }
-  body.vl-page .sa-tab .is-on, body.vl-page .sa-tab > a:hover, body.vl-page .sa-tab > button:hover, body.vl-page .sa-tab > button[aria-expanded="true"], body.vl-page .sa-tab .sa-tab-mid { color: #ffffff; }
-  body.vl-page .sa-tab .sa-tab-mid { padding-bottom: 5px; }
-  body.vl-page .sa-tab-btn { width: 42px; height: 42px; margin-left: -21px; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.8); }
-  body.vl-page .sa-tab-btn svg { width: 23px; height: 23px; }
-  body.vl-page .sa-tab-dot { top: 1px; right: 1px; width: 9px; height: 9px; border-color: #212121; }
-  body.vl-page .sa-tab > a:focus-visible, body.vl-page .sa-tab > button:focus-visible, body.vl-page .sa-tab .sa-tab-mid:focus-visible .sa-tab-btn { outline-color: #ffffff; }
+  /* Videos page: the same bar, dark and a little smaller */
+  :root body.vl-page { --dock-h: 60px; --tab-bg: #212121; }
+  body.vl-page .sa-tab { border-radius: 16px 16px 0 0; box-shadow: 0 -4px 18px -4px rgba(0, 0, 0, 0.6), 0 -1px 0 rgba(255, 255, 255, 0.07); }
+  body.vl-page .sa-tab > a, body.vl-page .sa-tab > button { color: #b4b4b4; font-size: 11px; }
+  body.vl-page .sa-tab > a > span:last-child, body.vl-page .sa-tab > button > span:last-child { margin-top: 2px; }
+  body.vl-page .sa-tab svg { width: 23px; height: 23px; padding: 3px 0; }
+  body.vl-page .sa-tab .is-on, body.vl-page .sa-tab > a:hover, body.vl-page .sa-tab > button:hover, body.vl-page .sa-tab > button[aria-expanded="true"] { color: #ffffff; }
+  body.vl-page .sa-tab .sa-tab-mid, body.vl-page .sa-tab .sa-tab-mid:hover { color: #3fdca0; }
+  body.vl-page .sa-tab-btn { width: 50px; height: 29px; }
+  body.vl-page .sa-tab > a:focus-visible, body.vl-page .sa-tab > button:focus-visible { outline-color: #ffffff; }
   body.vl-page.vl-reels-open .sa-tab { z-index: 10001; }
 }
 @media (max-width: 767px) { body.vl-page.vl-searching .sa-tab { transform: translateY(calc(100% + 34px)); opacity: 0; pointer-events: none; } }
-@media (max-width: 340px) { .sa-tab > a, .sa-tab > button { font-size: 9.5px; } }
+@media (max-width: 340px) { .sa-tab > a, .sa-tab > button, body.vl-page .sa-tab > a, body.vl-page .sa-tab > button { font-size: 10px; } .sa-tab-btn, body.vl-page .sa-tab-btn { width: 46px; } }
 
-/* a phone on its side with a video open: the bar stands upright beside the player, without the notch */
+/* a phone on its side: less height, so a slimmer bar */
+@media (max-width: 880px) and (max-height: 480px) and (orientation: landscape) {
+  :root body, :root body.vl-page { --dock-h: 52px; }
+  .sa-tab > a, .sa-tab > button, body.vl-page .sa-tab > a, body.vl-page .sa-tab > button { font-size: 10.5px; }
+  .sa-tab > a > span:last-child, .sa-tab > button > span:last-child { margin-top: 1px; }
+  .sa-tab svg, body.vl-page .sa-tab svg { width: 21px; height: 21px; padding: 2px 0; }
+  .sa-tab-btn, body.vl-page .sa-tab-btn { height: 25px; }
+}
+/* ... with a video open: the bar stands upright beside the player */
 @media (max-width: 880px) and (max-height: 540px) and (orientation: landscape) {
   body.vl-page.vl-watching:not(.vl-searching) .sa-tab, body.vl-page.vl-reels-open .sa-tab {
-    left: auto; right: calc(8px + env(safe-area-inset-right, 0px)); top: 50%; bottom: auto; width: 60px; height: min(300px, 100dvh - 16px); padding: 4px;
-    grid-template-columns: 1fr; grid-template-rows: repeat(5, minmax(0, 1fr)); border-radius: 16px; background: #212121; transform: translateY(-50%);
+    left: auto; right: calc(8px + env(safe-area-inset-right, 0px)); top: 50%; bottom: auto; width: 60px; height: min(300px, 100dvh - 16px); padding: 4px 0;
+    grid-template-columns: 1fr; grid-template-rows: repeat(5, minmax(0, 1fr)); border-radius: 16px; transform: translateY(-50%);
   }
-  body.vl-page.vl-watching:not(.vl-searching) .sa-tab::before, body.vl-page.vl-reels-open .sa-tab::before { display: none; }
-  body.vl-page.vl-watching:not(.vl-searching) .sa-tab .sa-tab-mid, body.vl-page.vl-reels-open .sa-tab .sa-tab-mid { justify-content: center; padding: 0; }
-  body.vl-page.vl-watching:not(.vl-searching) .sa-tab-btn, body.vl-page.vl-reels-open .sa-tab-btn { position: relative; left: auto; top: auto; width: 32px; height: 32px; margin: 0; }
-  body.vl-page.vl-watching:not(.vl-searching) .sa-tab-btn svg, body.vl-page.vl-reels-open .sa-tab-btn svg { width: 18px; height: 18px; }
+  body.vl-page.vl-watching:not(.vl-searching) .sa-tab::after, body.vl-page.vl-reels-open .sa-tab::after { display: none; }
+  body.vl-page.vl-watching:not(.vl-searching) .sa-tab-btn, body.vl-page.vl-reels-open .sa-tab-btn { width: 42px; }
 }
 @media (prefers-reduced-motion: reduce) { .sa-tab, .sa-tab svg, .sa-tab-btn { transition: none; } }

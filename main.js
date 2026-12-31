@@ -721,8 +721,10 @@
       </button>`;
 
     /* ---- Phones/tablets: the menu bar at the bottom (Home, Videos, Updates, Projects, More).
-            Updates is the raised green button in the middle. "More" opens the popup (#mobile-menu).
-            ti-f = the part that fills in on the open page, ti-d = the detail drawn on top of it ---- */
+            Updates sits in the middle on a green pill. "More" opens the popup (#mobile-menu).
+            ti-f = the part that fills in on the open page, ti-d = the detail drawn on top of it.
+            The same markup is also in every page's HTML, right before this script, so the bar shows even if this
+            file is late or never arrives; here it is refreshed, so a change made here reaches every page ---- */
     const tabLine = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     const TABS = [
       { nav: 'home', label: 'Home', href: home, icon: tabLine('<path class="ti-f" d="M3.5 10.4 12 3.5l8.5 6.9V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path class="ti-d" d="M9.5 20.5v-5.7h5v5.7"/>') },
@@ -731,7 +733,7 @@
       { nav: 'projects', label: 'Projects', href: projects, icon: tabLine('<path d="M7 20.5h10M10.5 20.5c5-2.6.9-6.5 2.9-10.3"/><path class="ti-f" d="M9.7 9.6c1.2.8 1.9 2.2 2.4 3.7-2 .4-3.6.4-4.9-.3-1.3-.7-2.4-2-3-4.3 2.8-.5 4.4.1 5.5.9z"/><path class="ti-f" d="M14.4 6.1a7 7 0 0 0-1.1 4.1c2-.1 3.4-.6 4.4-1.5 1-1 1.6-2.3 1.7-4.7-2.7.1-4.1 1-5 2.1z"/>') },
       { nav: 'more', label: 'More', icon: tabLine('<g fill="currentColor"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></g>') }
     ];
-    const dock = document.createElement('nav');
+    const dock = document.querySelector('.sa-tab') || document.createElement('nav');
     dock.className = 'sa-tab';
     dock.setAttribute('aria-label', 'Quick menu');
     dock.innerHTML = TABS.map(function (d, i) {
@@ -741,8 +743,7 @@
         ? '<a href="' + d.href + '" data-dock="' + i + '" data-nav-dock="' + d.nav + '"' + (mid ? ' class="sa-tab-mid"' : '') + '>' + inner + '</a>'
         : '<button type="button" data-dock="' + i + '" data-nav-dock="more" aria-controls="mobile-menu" aria-expanded="false" aria-label="More pages">' + inner + '</button>';
     }).join('');
-    document.body.appendChild(dock);
-    document.body.classList.add('has-dock');
+    if (!dock.parentNode) document.body.appendChild(dock);
 
     /* Videos page: the same complete menu as everywhere else, also while a video or reel is open. */
 
@@ -861,9 +862,29 @@
       ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
         dock.addEventListener(t, function () { items.forEach(function (el) { el.classList.remove('is-press'); }); });
       });
-      // keep the dock out of the way while typing (phone keyboard)
-      document.addEventListener('focusin', function (e) { if (e.target.matches('input, textarea, select')) document.body.classList.add('dock-away'); });
-      document.addEventListener('focusout', function () { document.body.classList.remove('dock-away'); });
+      // out of the way only while the phone's keyboard is really open: closing the keyboard brings the bar
+      // back, also when the field stays selected
+      const vv = window.visualViewport;
+      let fullH = 0, fullW = 0, typeT = 0;
+      const typing = function (el) { return !!(el && el.matches && el.matches('textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="range"])')); };
+      const away = function (on) { document.body.classList.toggle('dock-away', on); };
+      const keyboardOpen = function () {
+        const h = vv.height * (vv.scale || 1), w = Math.round(vv.width * (vv.scale || 1));
+        if (Math.abs(w - fullW) > 40) { fullW = w; fullH = 0; }   // the phone was turned
+        fullH = Math.max(fullH, h);
+        return h < fullH - 120;
+      };
+      document.addEventListener('focusin', function (e) {
+        if (!typing(e.target)) return;
+        away(true);
+        clearTimeout(typeT);
+        if (vv) typeT = setTimeout(function () { away(typing(document.activeElement) && keyboardOpen()); }, 1000);
+      });
+      document.addEventListener('focusout', function () { clearTimeout(typeT); away(false); });
+      if (vv) {
+        let up = keyboardOpen();
+        vv.addEventListener('resize', function () { const o = keyboardOpen(); if (o !== up) { up = o; away(o && typing(document.activeElement)); } });
+      }
       window.addEventListener('pageshow', function () { moveTo(cur); });
     })();
 
