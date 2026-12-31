@@ -2225,7 +2225,7 @@
   })();
 
 
-  // ---- Book popup: a while after the page opens it asks, politely, whether the visitor would like the new book ----
+  // ---- Book popup: a while after the page opens it presents the new book ----
   // Phones: a sheet at the bottom, over a light veil. Computers: a card in the bottom-left corner, the page stays usable.
   // It stays until the visitor answers ("Close", "Maybe Later" or "Register to Purchase", which opens the form straight
   // away) and comes once a day.
@@ -2234,8 +2234,9 @@
     urdu: 'سیرت النبی ﷺ<br>اور جدید سائنس',
     by: 'By Soban Attari',
     facts: '<b>Rs. 500</b> · 154 pages · Urdu',
-    ask: 'Would you like a copy?',
-    askUr: 'اگر آپ یہ کتاب لینا چاہیں تو فارم فل کریں',
+    ask: 'Get Your Copy',
+    askEn: 'A precious book for every home',
+    askUr: 'ہر گھر کے لیے ایک بیش قیمت کتاب، اپنی کاپی آج ہی حاصل کریں',
     yes: 'Register to Purchase',
     later: 'Maybe Later'
   };
@@ -2260,7 +2261,7 @@
             '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
           '<div class="bka-row"><span class="bka-book"><img src="' + BOOK_BUBBLE.cover + '" alt="Cover of the book" width="600" height="900" /></span>' +
             '<div><p class="bka-ur" lang="ur" dir="rtl">' + BOOK_ASK.urdu + '</p><p>' + BOOK_ASK.by + '</p><p>' + BOOK_ASK.facts + '</p></div></div>' +
-          '<h2 id="bka-ask">' + BOOK_ASK.ask + '</h2><p class="bka-askur" lang="ur" dir="rtl">' + BOOK_ASK.askUr + '</p>' +
+          '<h2 id="bka-ask">' + BOOK_ASK.ask + '</h2><p class="bka-asken">' + BOOK_ASK.askEn + '</p><p class="bka-askur" lang="ur" dir="rtl">' + BOOK_ASK.askUr + '</p>' +
           '<div class="bka-acts"><a href="' + BOOK_BUBBLE.register + '" target="_blank" rel="noopener">' + BOOK_ASK.yes + '<span class="evf-sr"> (opens the form in a new tab)</span></a>' +
             '<button type="button" data-bka-later>' + BOOK_ASK.later + '</button></div>' +
         '</section>';

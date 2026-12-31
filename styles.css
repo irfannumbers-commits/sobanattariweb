@@ -9347,8 +9347,9 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 .bka-card p { margin: 0; color: #4a4a4a; font: 500 15px/1.6 var(--font-body); }
 .bka-card p b { color: #1a1a1a; font-weight: 800; }
 .bka-card .bka-ur { margin-bottom: 4px; color: #1a1a1a; font: 700 23px/1.6 'Noto Naskh Arabic', serif; text-align: left; }
-.bka-card h2 { margin: 16px 0 0; color: #1a1a1a; font: 700 20px/1.3 var(--font-display); letter-spacing: -.01em; text-align: center; }
-.bka-card .bka-askur { font: 500 17px/1.75 'Noto Naskh Arabic', serif; text-align: center; }
+.bka-card h2 { margin: 14px 0 0; color: #1a1a1a; font: 700 24px/1.3 var(--font-display); letter-spacing: -.01em; text-align: center; }
+.bka-card .bka-asken { text-align: center; }
+.bka-card .bka-askur { color: #1a1a1a; font: 700 17px/1.8 'Noto Naskh Arabic', serif; text-align: center; text-wrap: balance; }
 /* the two answers: the same size and shape, both in a full colour (the cover's green, the site's gold) */
 .bka-acts { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin-top: 14px; }
 .bka-acts > * { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 8px; border: 0; border-radius: 999px; font: 700 15.5px/1.2 var(--font-body); text-align: center; text-decoration: none; cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
@@ -9361,6 +9362,7 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 .bka-acts > *:focus-visible, .bka-close:focus-visible { outline: 3px solid #8a6a00; outline-offset: 2px; }
 @media (max-width: 768px) { html.bka-hold, html.bka-hold body { overflow: hidden; } }
 @media (max-width: 359px) { .bka-card { padding-left: 16px; padding-right: 16px; } .bka-row { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; } .bka-row img { width: 88px; } .bka-card .bka-ur { font-size: 20px; } .bka-acts > * { font-size: 14px; } }
+@media (max-height: 560px) { .bka-card .bka-asken { display: none; } }
 @media (max-height: 480px) and (max-width: 950px) { .bka-card { max-width: 560px; margin: 0 auto; } .bka-row img { width: 72px; } .bka-row { grid-template-columns: 72px minmax(0, 1fr); } .bka-head { margin-bottom: 4px; } .bka-card h2 { margin-top: 6px; } }
 @media (min-width: 769px) {
   .bka-veil { display: none; }
