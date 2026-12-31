@@ -130,7 +130,7 @@
       { title: 'Khawateen Session · Part 6', href: '/events/khawateen-session-6-jan-2027/', image: '/brand_assets/khawateen-session-6-card.webp', poster: '/brand_assets/khawateen-session-6-poster.webp', start: '2027-01-08T21:00:00+05:00', end: '2027-01-08T23:00:00+05:00', mode: 'Online', register: 'https://forms.gle/ig3CTybRmLhkQSV8A', note: 'Only for females · Registration required', colour: ['#ffe4ef', '#fbc4dc'] },
     ],
     open: [
-      { title: 'Deeni Tulba Talks', href: '/events/deeni-tulba-session/', image: '/brand_assets/deeni-tulba-talks-card.webp', poster: '/brand_assets/deeni-tulba-talks-poster.webp', text: 'Online \u00b7 Special motivational session for Deeni Tulba', register: 'https://forms.gle/BZfUK8odhsSHiqoV8', cta: 'Register Now', colours: ['#ffdc3f', '#6b0f35'] }
+      { title: 'Deeni Tulba Talks', href: '/events/deeni-tulba-session/', image: '/brand_assets/deeni-tulba-talks-card-v2.webp', poster: '/brand_assets/deeni-tulba-talks-poster-v2.webp', text: 'Online \u00b7 Special motivational session for Deeni Tulba', register: 'https://forms.gle/BZfUK8odhsSHiqoV8', cta: 'Register Now', colours: ['#e9b949', '#5a0c3d'] }
     ],
     soon: [
       { title: 'Youth Night Karachi', image: '/brand_assets/youth-night-karachi-card.webp', city: 'Karachi' },
@@ -483,9 +483,9 @@
                 '</div>' +
               '</li>';
             }).join('') + '</ol>';
-        }).join('') + '</div>';
+        }).join('') + '</div>' + openHtml();
       } else {
-        listEl.innerHTML = '';
+        listEl.innerHTML = openHtml();
       }
 
       const empty = document.getElementById('ue-empty');
@@ -534,9 +534,10 @@
       setTimeout(function () { target.classList.remove('ue-flash'); }, 1800);
     });
 
-    // Registration is open, no date: same card, "Registration open" in the strip, and a Register button. Last on the page.
+    // Registration is open, no date: same card, "Registration open" in the strip, and a Register button. Right after the dated events.
     function openHtml() {
-      return UPDATES.open.map(function (e, i) {
+      if (!UPDATES.open.length) return '';
+      return '<div class="ued-tl"><h3 class="ued-month">Registration open</h3><ul class="ued-list">' + UPDATES.open.map(function (e, i) {
         return '<li class="ued-ev" id="open-' + i + '" data-href="' + esc(e.href) + '" style="--c1:' + e.colours[0] + ';--c2:' + e.colours[1] + '">' +
           '<a class="ued-pic" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 759px)" srcset="' + esc(e.poster) + '" />' +
             '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="1000" height="500" /></picture></a>' +
@@ -549,7 +550,7 @@
             '</div>' +
           '</div>' +
         '</li>';
-      }).join('');
+      }).join('') + '</ul></div>';
     }
 
     function renderSoon() {
@@ -566,8 +567,8 @@
             '</div>' +
           '</div>' +
         '</li>';
-      }).join('') + openHtml();
-      document.getElementById('ue-soon').hidden = !items.length && !UPDATES.open.length;
+      }).join('');
+      document.getElementById('ue-soon').hidden = !items.length;
     }
 
     // Rebuild when the featured event starts or ends, or the date changes in
@@ -4153,7 +4154,7 @@ const LINK_POPUPS = {
   // Links with their own words. `at` is how the address starts, without https:// and www.
   links: [
     { at: 'forms.gle/5jdV6iNP5XoudCB8A', n: 'Invite Soban Attari', i: 'For your university, company or organization', ur: 'اپنے ادارے میں سیشن کے لیے فارم فل کریں۔', p: '/brand_assets/popup-university-session.webp' },
-    { at: 'forms.gle/BZfUK8odhsSHiqoV8', n: 'Deeni Tulba Talks', i: 'Online session with Soban Attari', ur: 'سیشن میں شرکت کے لیے فارم فل کریں۔', p: '/brand_assets/deeni-tulba-talks-poster.webp' },
+    { at: 'forms.gle/BZfUK8odhsSHiqoV8', n: 'Deeni Tulba Talks', i: 'Online session with Soban Attari', ur: 'سیشن میں شرکت کے لیے فارم فل کریں۔', p: '/brand_assets/deeni-tulba-talks-poster-v2.webp' },
     { at: 'docs.google.com/forms/d/e/1FAIpQLSfjGSWqk7OAE5QlgaxEwdH8t97kVZ-r6TQqhbsRsA3mMc57wQ', n: 'Start an FOS chapter', i: 'For your institute or community', ur: 'ایف او ایس چیپٹر کے لیے فارم فل کریں۔' },
     { at: 'whatsapp.com/channel/0029VaCXU29CxoB2JMf6Py1u', n: 'Soban Attari’s WhatsApp channel', i: 'Daily reminders, good content and event dates', ur: 'روزانہ ریمائنڈرز اور اچھی باتیں پائیں۔' },
     { at: 'whatsapp.com/channel/0029VbE1uko7oQhbpzwqcD1Z', n: 'Grow With Soban on WhatsApp', i: 'Soban Attari in English', ur: 'انگریزی میں اچھی باتیں واٹس ایپ پر پائیں۔' },
