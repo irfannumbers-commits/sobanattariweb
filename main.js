@@ -721,13 +721,13 @@
       </button>`;
 
     /* ---- Phones/tablets: the menu bar at the bottom (Home, Videos, Updates, Projects, More).
-            The open page sits on a gold pill; Updates carries a red dot. "More" and the small hamburger on top open the side menu (#mobile-menu).
+            The open page sits on a white pill; Updates carries a red dot. "More" and the small hamburger on top open the side menu (#mobile-menu).
             The same markup is also in every page's HTML, right before this script, so the bar shows even if this
             file is late or never arrives; here it is refreshed, so a change made here reaches every page ---- */
     const TABS = [   // icon: brand_assets/<icon or tab-nav>.webp
       { nav: 'home', label: 'Home', href: home },
       { nav: 'videos', label: 'Videos', href: videos },
-      { nav: 'updates', label: 'Updates', href: updates, icon: 'tab-updates-v2' },   // a megaphone
+      { nav: 'updates', label: 'Updates', href: updates, icon: 'tab-updates-v3' },   // a megaphone
       { nav: 'projects', label: 'Projects', href: projects },
       { nav: 'more', label: 'More' }
     ];
@@ -759,7 +759,7 @@
       { links: [
         { href: home, nav: 'home', label: 'Home', icon: 'tab-home' },
         { href: videos, nav: 'videos', label: 'Videos', icon: 'tab-videos' },
-        { href: updates, nav: 'updates', label: 'Updates', icon: 'tab-updates-v2', live: true },
+        { href: updates, nav: 'updates', label: 'Updates', icon: 'tab-updates-v3', live: true },
         { href: projects, nav: 'projects', label: 'Projects', icon: 'tab-projects' },
         { href: about, nav: 'about', label: 'About Soban Attari', icon: 'menu-about' },
         { href: books, nav: 'books', label: 'Books', icon: 'menu-books' }

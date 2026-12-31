@@ -9069,8 +9069,8 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 
 /* =========================================================
    PHONE MENU BAR — fixed to the bottom edge like an app, everything level:
-   deep blue, small 3D icons (brand_assets/tab-*.webp, each with a thin navy line so it also stands out on gold);
-   only the page that is open sits on a gold pill.
+   deep blue, small 3D icons (brand_assets/tab-*.webp, each with a thin line around it so it stands out on the blue);
+   only the page that is open sits on a white pill.
    Its markup is in every page, so it shows even before (or without) main.js.
    --dock-h: the bar; --dock-space: what everything that floats above it keeps clear of.
    ========================================================= */
@@ -9100,9 +9100,9 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   .sa-tab > a:hover, .sa-tab > button:hover, .sa-tab > button[aria-expanded="true"] { color: #ffffff; }
   .sa-tab .is-press .sa-tab-btn, .sa-tab > a:active .sa-tab-btn, .sa-tab > button:active .sa-tab-btn { transform: scale(0.9); }
   .sa-tab > a:focus-visible, .sa-tab > button:focus-visible { outline: 2px solid #ffffff; outline-offset: -4px; }
-  /* the open page: a gold pill behind its icon, its name in gold */
-  .sa-tab > .is-on, .sa-tab > .is-on:hover { color: #ffd84a; font-weight: 700; }
-  .sa-tab .is-on .sa-tab-btn { background: #F5C518; box-shadow: 0 5px 12px -6px rgba(0, 0, 0, 0.6); }
+  /* the open page: a white pill behind its icon, its name in white */
+  .sa-tab > .is-on, .sa-tab > .is-on:hover { color: #ffffff; font-weight: 700; }
+  .sa-tab .is-on .sa-tab-btn { background: #ffffff; box-shadow: 0 5px 12px -6px rgba(0, 0, 0, 0.6); }
   /* Updates: a red dot while its page is not open */
   .sa-tab-dot { position: absolute; top: 1px; right: 9px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: #ff2d4a; border: 2px solid #1b3f8a; }
   .sa-tab .is-on .sa-tab-dot { display: none; }
