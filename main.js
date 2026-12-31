@@ -718,8 +718,7 @@
     document.body.appendChild(dock);
     document.body.classList.add('has-dock');
 
-    /* Videos page: the dock stays put on the list; while a video or reel is open it folds
-       into the small .dock-mini button (see setupDock below) and the top navbar steps aside. */
+    /* Videos page: the same complete menu as everywhere else, also while a video or reel is open. */
 
     /* ---- Mobile drawer: brand header, numbered links, pinned CTA + socials ---- */
     const MOBILE_LINKS = [
@@ -844,40 +843,6 @@
       document.addEventListener('focusin', function (e) { if (e.target.matches('input, textarea, select')) document.body.classList.add('dock-away'); });
       document.addEventListener('focusout', function () { document.body.classList.remove('dock-away'); });
       window.addEventListener('pageshow', function () { moveTo(cur); items.forEach(function (el) { el.classList.remove('is-pop'); }); });
-
-      // Videos page, while a video or reel is open: a small button stands in for the bar. A tap opens the main bar;
-      // it folds back by itself after 5s without a touch, or at once when the visitor taps or scrolls elsewhere.
-      if (!document.body.classList.contains('vl-page')) return;
-      const mini = document.createElement('button');
-      mini.type = 'button';
-      mini.className = 'dock-mini';
-      mini.setAttribute('aria-label', 'Open the menu bar');
-      mini.setAttribute('aria-expanded', 'false');
-      mini.innerHTML = dockImg('home') + '<span>Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
-      document.body.appendChild(mini);
-      let foldT = 0;
-      function fold() {
-        clearTimeout(foldT);
-        document.body.classList.remove('dock-open');
-        mini.setAttribute('aria-expanded', 'false');
-      }
-      function armFold() {
-        clearTimeout(foldT);
-        foldT = setTimeout(function () { (document.body.classList.contains('menu-open') || dock.matches(':focus-within:has(:focus-visible)') ? armFold : fold)(); }, 5000);
-      }
-      mini.addEventListener('click', function (e) {
-        document.body.classList.add('dock-open');
-        mini.setAttribute('aria-expanded', 'true');
-        if (e.detail === 0) items[0].focus({ preventScroll: true }); // opened from the keyboard
-        armFold();
-      });
-      dock.addEventListener('pointerdown', armFold);
-      ['pointerdown', 'touchmove', 'wheel'].forEach(function (t) {
-        document.addEventListener(t, function (e) {
-          if (!document.body.classList.contains('dock-open') || document.body.classList.contains('menu-open')) return;
-          if (!e.target.closest || !e.target.closest('.app-dock, .dock-mini, .nm-sheet')) fold();
-        }, { capture: true, passive: true });
-      });
     })();
 
     /* ---- Desktop: gold pill slides under the hovered / current link ---- */
@@ -3197,7 +3162,7 @@ function videoSearch() {
     if (r.q) loadLibrary();
     const watching = !!(r.v && BY_ID[r.v]);
     app.classList.toggle('is-watching', watching);
-    document.body.classList.toggle('vl-watching', watching); // phones: the dock folds into its small button while a video is open
+    document.body.classList.toggle('vl-watching', watching); // phones: with the phone on its side the menu bar stands beside the player
     els.tabs.querySelectorAll('a').forEach(function (a) {
       const on = !r.v && !r.q && !r.list && !r.topic && (a.dataset.tab === r.tab || (a.dataset.tab === '' && !/^(reels|playlists|favs)$/.test(r.tab)));
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
