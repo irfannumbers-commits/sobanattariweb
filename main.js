@@ -721,13 +721,13 @@
       </button>`;
 
     /* ---- Phones/tablets: the menu bar at the bottom (Home, Videos, Updates, Projects, More).
-            Updates is the raised gold button in the middle. "More" opens the popup (#mobile-menu).
+            Updates is the raised green button in the middle. "More" opens the popup (#mobile-menu).
             ti-f = the part that fills in on the open page, ti-d = the detail drawn on top of it ---- */
     const tabLine = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     const TABS = [
       { nav: 'home', label: 'Home', href: home, icon: tabLine('<path class="ti-f" d="M3.5 10.4 12 3.5l8.5 6.9V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path class="ti-d" d="M9.5 20.5v-5.7h5v5.7"/>') },
       { nav: 'videos', label: 'Videos', href: videos, icon: tabLine('<rect class="ti-f" x="2.75" y="5" width="18.5" height="14" rx="3"/><path class="ti-d" d="M10.2 9.3v5.4l4.6-2.7z"/>') },
-      { nav: 'updates', label: 'Updates', href: updates, icon: '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><g transform="rotate(-14 12 12)"><path d="M4.2 5h15.6A2.2 2.2 0 0 1 22 7.2v2.3a2.5 2.5 0 0 0 0 5v2.3a2.2 2.2 0 0 1-2.2 2.2H4.2A2.2 2.2 0 0 1 2 16.8v-2.3a2.5 2.5 0 0 0 0-5V7.2A2.2 2.2 0 0 1 4.2 5zm7.8 2.9-1.25 2.7-2.95.35 2.18 2.02-.58 2.92L12 14.44l2.6 1.45-.58-2.92 2.18-2.02-2.95-.35z"/></g></svg>' },   // an event ticket
+      { nav: 'updates', label: 'Updates', href: updates, icon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 11v2h4v-2zM16 17.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9zM15.5 12c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>' },   // a megaphone
       { nav: 'projects', label: 'Projects', href: projects, icon: tabLine('<path d="M7 20.5h10M10.5 20.5c5-2.6.9-6.5 2.9-10.3"/><path class="ti-f" d="M9.7 9.6c1.2.8 1.9 2.2 2.4 3.7-2 .4-3.6.4-4.9-.3-1.3-.7-2.4-2-3-4.3 2.8-.5 4.4.1 5.5.9z"/><path class="ti-f" d="M14.4 6.1a7 7 0 0 0-1.1 4.1c2-.1 3.4-.6 4.4-1.5 1-1 1.6-2.3 1.7-4.7-2.7.1-4.1 1-5 2.1z"/>') },
       { nav: 'more', label: 'More', icon: tabLine('<g fill="currentColor"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></g>') }
     ];

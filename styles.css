@@ -9187,7 +9187,7 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 
 /* =========================================================
    PHONE MENU BAR — fixed to the bottom edge like an app: plain one-colour
-   icons, and a raised round gold button for Updates in a notch in the middle.
+   icons, and a raised round green button for Updates in a notch in the middle.
    --dock-h: the bar; --dock-r: how far the round button rises above it;
    --dock-space: what everything that floats above the bar keeps clear of.
    ========================================================= */
@@ -9218,19 +9218,19 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   .sa-tab .is-on .ti-f { fill: currentColor; }
   .sa-tab .is-on .ti-d { stroke: var(--tab-bg); }
 
-  /* Updates: the round gold button in the notch */
+  /* Updates: the round green button in the notch */
   .sa-tab .sa-tab-mid { justify-content: flex-end; padding-bottom: 8px; color: #111111; font-weight: 600; }
   .sa-tab-btn {
     position: absolute; left: 50%; top: calc(-1 * var(--dock-r)); width: 52px; height: 52px; margin-left: -26px; border-radius: 50%; display: grid; place-items: center;
-    background: #F5C518; color: #111111; box-shadow: 0 8px 18px -8px rgba(150, 110, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.45); transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    background: linear-gradient(160deg, #17b07a, #0b7f57); color: #ffffff; box-shadow: 0 8px 18px -8px rgba(5, 84, 56, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3); transition: transform 0.15s ease;
   }
   .sa-tab-btn svg { width: 28px; height: 28px; }
   .sa-tab .is-press .sa-tab-btn, .sa-tab > a:active .sa-tab-btn { transform: scale(0.94); }
-  .sa-tab .sa-tab-mid:hover .sa-tab-btn { background: #ffd233; }
+  .sa-tab .sa-tab-mid:hover .sa-tab-btn { background: linear-gradient(160deg, #1cc487, #0c8c60); }
   .sa-tab .sa-tab-mid:focus-visible { outline: 0; }
   .sa-tab .sa-tab-mid:focus-visible .sa-tab-btn { outline: 2px solid #111111; outline-offset: 2px; }
   .sa-tab .sa-tab-mid.is-on { font-weight: 700; }
-  .sa-tab .sa-tab-mid.is-on .sa-tab-btn { background: #111111; color: #F5C518; box-shadow: inset 0 0 0 2px #F5C518, 0 8px 18px -8px rgba(0, 0, 0, 0.7); }
+  .sa-tab .sa-tab-mid.is-on .sa-tab-btn { background: #111111; color: #ffffff; box-shadow: inset 0 0 0 2.5px #17b07a, 0 8px 18px -8px rgba(0, 0, 0, 0.7); }
   .sa-tab-dot { position: absolute; top: 3px; right: 3px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: #ff2d4a; border: 2px solid #ffffff; }
 
   /* out of the way while typing; stays under the "More" popup */
