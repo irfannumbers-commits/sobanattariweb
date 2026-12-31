@@ -722,27 +722,26 @@
 
     /* ---- Phones/tablets: the menu bar at the bottom (Home, Videos, Updates, Projects, More).
             The open page sits on a gold pill; Updates carries a red dot. "More" opens the popup (#mobile-menu).
-            ti-f = the part that fills in on the open page, ti-d = the detail drawn on top of it.
             The same markup is also in every page's HTML, right before this script, so the bar shows even if this
             file is late or never arrives; here it is refreshed, so a change made here reaches every page ---- */
-    const tabLine = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
-    const TABS = [
-      { nav: 'home', label: 'Home', href: home, icon: tabLine('<path class="ti-f" d="M3.5 10.4 12 3.5l8.5 6.9V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path class="ti-d" d="M9.5 20.5v-5.7h5v5.7"/>') },
-      { nav: 'videos', label: 'Videos', href: videos, icon: tabLine('<rect class="ti-f" x="2.75" y="5" width="18.5" height="14" rx="3"/><path class="ti-d" d="M10.2 9.3v5.4l4.6-2.7z"/>') },
-      { nav: 'updates', label: 'Updates', href: updates, icon: tabLine('<path class="ti-f" d="M7.6 9.1 16.4 4.6v13.8L7.6 13.9H5.2a2.4 2.4 0 0 1 0-4.8z"/><path d="M7.4 14.2v4.1a1.7 1.7 0 0 0 3.4 0v-2.5M19.4 8.7a4 4 0 0 1 0 5.6"/>') },   // a megaphone
-      { nav: 'projects', label: 'Projects', href: projects, icon: tabLine('<path d="M7 20.5h10M10.5 20.5c5-2.6.9-6.5 2.9-10.3"/><path class="ti-f" d="M9.7 9.6c1.2.8 1.9 2.2 2.4 3.7-2 .4-3.6.4-4.9-.3-1.3-.7-2.4-2-3-4.3 2.8-.5 4.4.1 5.5.9z"/><path class="ti-f" d="M14.4 6.1a7 7 0 0 0-1.1 4.1c2-.1 3.4-.6 4.4-1.5 1-1 1.6-2.3 1.7-4.7-2.7.1-4.1 1-5 2.1z"/>') },
-      { nav: 'more', label: 'More', icon: tabLine('<g fill="currentColor"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></g>') }
+    const TABS = [   // icon: brand_assets/tab-<nav>.webp
+      { nav: 'home', label: 'Home', href: home },
+      { nav: 'videos', label: 'Videos', href: videos },
+      { nav: 'updates', label: 'Updates', href: updates },   // a bell
+      { nav: 'projects', label: 'Projects', href: projects },
+      { nav: 'more', label: 'More' }
     ];
     const dock = document.querySelector('.sa-tab') || document.createElement('nav');
     dock.className = 'sa-tab';
     dock.setAttribute('aria-label', 'Quick menu');
-    dock.innerHTML = TABS.map(function (d, i) {
-      const mid = d.nav === 'updates';
-      const inner = (mid ? '<span class="sa-tab-btn">' + d.icon + '<i class="sa-tab-dot" aria-hidden="true"></i></span>' : d.icon) + '<span>' + d.label + '</span>';
+    const tabsHTML = TABS.map(function (d, i) {
+      const inner = '<span class="sa-tab-btn"><img src="/brand_assets/tab-' + d.nav + '.webp" alt="" width="23" height="23" decoding="async">' + (d.nav === 'updates' ? '<i class="sa-tab-dot" aria-hidden="true"></i>' : '') + '</span><span>' + d.label + '</span>';
       return d.href
-        ? '<a href="' + d.href + '" data-dock="' + i + '" data-nav-dock="' + d.nav + '"' + (mid ? ' class="sa-tab-mid"' : '') + '>' + inner + '</a>'
+        ? '<a href="' + d.href + '" data-dock="' + i + '" data-nav-dock="' + d.nav + '">' + inner + '</a>'
         : '<button type="button" data-dock="' + i + '" data-nav-dock="more" aria-controls="mobile-menu" aria-expanded="false" aria-label="More pages">' + inner + '</button>';
     }).join('');
+    // the page already holds the same bar: leave it alone, so its icons never blink
+    if (dock.innerHTML.replace(/ (class="(is-on)?"|aria-current="page")/g, '') !== tabsHTML) dock.innerHTML = tabsHTML;
     if (!dock.parentNode) document.body.appendChild(dock);
 
     /* Videos page: the same complete menu as everywhere else, also while a video or reel is open. */

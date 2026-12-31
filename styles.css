@@ -9187,14 +9187,15 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 
 /* =========================================================
    PHONE MENU BAR — fixed to the bottom edge like an app, everything level:
-   deep blue, plain one-colour icons; only the page that is open sits on a gold pill.
+   deep blue, small 3D icons (brand_assets/tab-*.webp, each with a thin navy line so it also stands out on gold);
+   only the page that is open sits on a gold pill.
    Its markup is in every page, so it shows even before (or without) main.js.
    --dock-h: the bar; --dock-space: what everything that floats above it keeps clear of.
    ========================================================= */
 .sa-tab { display: none; }
 @media (max-width: 880px) {
   :root body {
-    --dock-h: 66px; --dock-b: env(safe-area-inset-bottom, 0px); --tab-pad: 4px; --tab-side: clamp(14px, 6.7vw, 30px);
+    --dock-h: 66px; --dock-b: env(safe-area-inset-bottom, 0px); --tab-side: clamp(14px, 6.7vw, 30px);
     --dock-space: calc(var(--dock-h) + 8px + var(--dock-b)); padding-bottom: calc(var(--dock-h) + var(--dock-b));
   }
   .sa-tab {
@@ -9212,18 +9213,16 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   .sa-tab > :first-child::before, .sa-tab > :last-child::before { content: ""; position: absolute; top: 0; bottom: 0; left: -12px; right: 0; }
   .sa-tab > :last-child::before { left: 0; right: -12px; }
   .sa-tab > a > span:last-child, .sa-tab > button > span:last-child { display: block; max-width: 100%; margin-top: 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .sa-tab svg { display: block; flex: none; box-sizing: content-box; width: 24px; height: 24px; padding: 4px 0; padding: var(--tab-pad) 0; border-radius: 16px; transition: transform 0.15s ease; }
+  .sa-tab-btn { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 50px; height: 31px; border-radius: 16px; transition: transform 0.15s ease; }
+  .sa-tab-btn img { display: block; width: 23px; height: 23px; max-width: none; }
   .sa-tab > a:hover, .sa-tab > button:hover, .sa-tab > button[aria-expanded="true"] { color: #ffffff; }
-  .sa-tab .is-press svg, .sa-tab > a:active svg, .sa-tab > button:active svg { transform: scale(0.88); }
+  .sa-tab .is-press .sa-tab-btn, .sa-tab > a:active .sa-tab-btn, .sa-tab > button:active .sa-tab-btn { transform: scale(0.9); }
   .sa-tab > a:focus-visible, .sa-tab > button:focus-visible { outline: 2px solid #ffffff; outline-offset: -4px; }
   /* the open page: a gold pill behind its icon, its name in gold */
   .sa-tab > .is-on, .sa-tab > .is-on:hover { color: #ffd84a; font-weight: 700; }
-  .sa-tab .is-on svg { padding: 4px 15px; padding: var(--tab-pad) 15px; background: #F5C518; color: #122c66; box-shadow: 0 5px 12px -6px rgba(0, 0, 0, 0.6); }
-  .sa-tab .is-on .ti-f { fill: currentColor; }
-  .sa-tab .is-on .ti-d { stroke: #F5C518; }
+  .sa-tab .is-on .sa-tab-btn { background: #F5C518; box-shadow: 0 5px 12px -6px rgba(0, 0, 0, 0.6); }
   /* Updates: a red dot while its page is not open */
-  .sa-tab-btn { position: relative; flex: none; display: block; }
-  .sa-tab-dot { position: absolute; top: 1px; right: -5px; width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; background: #ff2d4a; border: 2px solid #1b3f8a; }
+  .sa-tab-dot { position: absolute; top: 1px; right: 9px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: #ff2d4a; border: 2px solid #1b3f8a; }
   .sa-tab .is-on .sa-tab-dot { display: none; }
 
   /* out of the way only while the phone's keyboard is open; stays under the "More" popup */
@@ -9231,22 +9230,24 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   body.menu-open .sa-tab { transform: none; opacity: 1; pointer-events: auto; z-index: 1003; }
 
   /* Videos page: the same bar, a little smaller */
-  :root body.vl-page { --dock-h: 60px; --tab-pad: 3px; }
+  :root body.vl-page { --dock-h: 60px; }
   body.vl-page .sa-tab { border-radius: 16px 16px 0 0; box-shadow: 0 -8px 26px -8px rgba(0, 0, 0, 0.7); }
   body.vl-page .sa-tab > a, body.vl-page .sa-tab > button { font-size: 11px; }
   body.vl-page .sa-tab > a > span:last-child, body.vl-page .sa-tab > button > span:last-child { margin-top: 2px; }
-  body.vl-page .sa-tab svg { width: 23px; height: 23px; }
+  body.vl-page .sa-tab-btn { height: 29px; }
+  body.vl-page .sa-tab-btn img { width: 22px; height: 22px; }
   body.vl-page.vl-reels-open .sa-tab { z-index: 10001; }
 }
 @media (max-width: 767px) { body.vl-page.vl-searching .sa-tab { transform: translateY(calc(100% + 34px)); opacity: 0; pointer-events: none; } }
-@media (max-width: 340px) { .sa-tab > a, .sa-tab > button, body.vl-page .sa-tab > a, body.vl-page .sa-tab > button { font-size: 10px; } .sa-tab .is-on svg { padding-left: 12px; padding-right: 12px; } }
+@media (max-width: 340px) { .sa-tab > a, .sa-tab > button, body.vl-page .sa-tab > a, body.vl-page .sa-tab > button { font-size: 10px; } .sa-tab-btn { width: 44px; } .sa-tab-dot { right: 6px; } }
 
 /* a phone on its side: less height, so a slimmer bar */
 @media (max-width: 880px) and (max-height: 480px) and (orientation: landscape) {
-  :root body, :root body.vl-page { --dock-h: 52px; --tab-pad: 2px; }
+  :root body, :root body.vl-page { --dock-h: 52px; }
   .sa-tab > a, .sa-tab > button, body.vl-page .sa-tab > a, body.vl-page .sa-tab > button { font-size: 10.5px; }
   .sa-tab > a > span:last-child, .sa-tab > button > span:last-child { margin-top: 1px; }
-  .sa-tab svg, body.vl-page .sa-tab svg { width: 21px; height: 21px; }
+  .sa-tab-btn, body.vl-page .sa-tab-btn { height: 25px; }
+  .sa-tab-btn img, body.vl-page .sa-tab-btn img { width: 20px; height: 20px; }
 }
 /* ... with a video open: the bar stands upright beside the player */
 @media (max-width: 880px) and (max-height: 540px) and (orientation: landscape) {
@@ -9256,6 +9257,7 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   }
   body.vl-page.vl-watching:not(.vl-searching) .sa-tab > ::before, body.vl-page.vl-reels-open .sa-tab > ::before { display: none; }
   body.vl-page.vl-watching:not(.vl-searching) .sa-tab::after, body.vl-page.vl-reels-open .sa-tab::after { display: none; }
-  body.vl-page.vl-watching:not(.vl-searching) .sa-tab .is-on svg, body.vl-page.vl-reels-open .sa-tab .is-on svg { padding-left: 11px; padding-right: 11px; }
+  body.vl-page.vl-watching:not(.vl-searching) .sa-tab-btn, body.vl-page.vl-reels-open .sa-tab-btn { width: 44px; }
+  body.vl-page.vl-watching:not(.vl-searching) .sa-tab-dot, body.vl-page.vl-reels-open .sa-tab-dot { right: 6px; }
 }
-@media (prefers-reduced-motion: reduce) { .sa-tab, .sa-tab svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sa-tab, .sa-tab-btn { transition: none; } }
