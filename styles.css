@@ -9467,3 +9467,6 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   html body .bkb.bkb--nav .bkb-stage::before { width: 180px; height: 180px; margin: -90px 0 0 -90px; }
   html body .bkb.bkb--nav .bkb-urdu { font-size: 18.5px; }
 }
+
+/* Event pages: an Urdu line under the English one (Deeni Tulba & AI Test) */
+.event-lede > [lang="ur"] { font-size: 18px; line-height: 1.9; }

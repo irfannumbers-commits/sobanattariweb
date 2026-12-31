@@ -114,6 +114,7 @@
   // ---- Updates page: every event lives here; the page builds itself ----
   // Dated events are sorted by start time, grouped by month, and drop off
   // once `end` passes. `soon` holds confirmed events with no date yet.
+  // `open`: registration is open and there is no date to show (a test, for example).
   // `city` drives the city filter; online events also match "Online".
   // All times are Pakistan time (+05:00).
   const UPDATES = {
@@ -127,6 +128,9 @@
       { title: 'Youth Qirat Competition · Grand Final', href: '/events/youth-qirat-competition/', image: '/brand_assets/youth-qirat-competition-card-v2.webp', poster: '/brand_assets/youth-qirat-competition-poster.webp', start: '2026-12-27T10:00:00+05:00', end: '2026-12-27T15:00:00+05:00', mode: 'Onsite', city: 'Lahore', place: 'Auditorium, Jamia Masjid Sakina Siddique, Qaddafi Stadium, Lahore', venue: 'Jamia Masjid Sakina Siddique, Lahore', note: 'Only for males · Registration closed' },
       { title: 'Grand Youth Talks · Karachi', href: '/events/grand-youth-talks-karachi-jan-2027/', image: '/brand_assets/grand-youth-talks-karachi-jan2027-card-v2.webp', poster: '/brand_assets/grand-youth-talks-karachi-jan2027-poster-v2.webp', start: '2027-01-07T20:45:00+05:00', end: '2027-01-07T23:00:00+05:00', showEnd: true, mode: 'Onsite', city: 'Karachi', place: 'Faysal Marquee, Main Shahrah-e-Faisal, Karachi', venue: 'Faysal Marquee, Karachi', maps: 'https://maps.app.goo.gl/Fyi6Z3yb4xkSVC9f8', note: 'Only for males · Free entry' },
       { title: 'Khawateen Session · Part 6', href: '/events/khawateen-session-6-jan-2027/', image: '/brand_assets/khawateen-session-6-card.webp', poster: '/brand_assets/khawateen-session-6-poster.webp', start: '2027-01-08T21:00:00+05:00', end: '2027-01-08T23:00:00+05:00', mode: 'Online', register: 'https://forms.gle/ig3CTybRmLhkQSV8A', note: 'Only for females · Registration required', colour: ['#ffe4ef', '#fbc4dc'] },
+    ],
+    open: [
+      { title: 'Deeni Tulba & AI Test', href: '/events/deeni-tulba-ai-test/', image: '/brand_assets/deeni-tulba-ai-test-card.webp', poster: '/brand_assets/deeni-tulba-ai-test-poster.webp', text: 'For the students of Jamia Naeemia', register: 'https://forms.gle/BZfUK8odhsSHiqoV8', cta: 'Register for the Test', colours: ['#ffd65c', '#0b5a42'] }
     ],
     soon: [
       { title: 'Youth Night Karachi', image: '/brand_assets/youth-night-karachi-card.webp', city: 'Karachi' },
@@ -457,7 +461,7 @@
           if (!g || g.key !== key) { g = { key: key, items: [] }; groups.push(g); }
           g.items.push(e);
         });
-        listEl.innerHTML = '<div class="ued-tl">' + groups.map(function (g) {
+        listEl.innerHTML = openHtml() + '<div class="ued-tl">' + groups.map(function (g) {
           return '<h3 class="ued-month">' + esc(g.key) + '</h3>' +
             '<ol class="ued-list">' + g.items.map(function (e) {
               const d = new Date(e.s);
@@ -481,7 +485,7 @@
             }).join('') + '</ol>';
         }).join('') + '</div>';
       } else {
-        listEl.innerHTML = '';
+        listEl.innerHTML = openHtml();
       }
 
       const empty = document.getElementById('ue-empty');
@@ -527,6 +531,25 @@
       target.classList.add('ue-flash');
       setTimeout(function () { target.classList.remove('ue-flash'); }, 1800);
     });
+
+    // Registration is open, no date: same card, "Registration open" in the strip, and a Register button
+    function openHtml() {
+      if (!UPDATES.open.length) return '';
+      return '<div class="ued-tl"><h3 class="ued-month">Registration open</h3><ul class="ued-list">' + UPDATES.open.map(function (e) {
+        return '<li class="ued-ev" data-href="' + esc(e.href) + '" style="--c1:' + e.colours[0] + ';--c2:' + e.colours[1] + '">' +
+          '<a class="ued-pic" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 759px)" srcset="' + esc(e.poster) + '" />' +
+            '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + ' poster" loading="lazy" width="1000" height="500" /></picture></a>' +
+          '<div class="ued-ticket">' +
+            '<p class="ued-stub"><small>Registration open</small></p>' +
+            '<div class="ued-ticket-body">' + titleHtml(e, 'h4', 'ued-ev-title') +
+              '<p class="ued-ev-meta">' + esc(e.text) + '</p>' +
+              '<div class="ue-acts"><a class="ue-act ue-act-main" href="' + esc(e.register) + '" target="_blank" rel="noopener">' + esc(e.cta) + '<span class="evf-sr"> (opens in a new tab)</span></a>' +
+                '<a class="ue-act" href="' + esc(e.href) + '">Details<span class="evf-sr">: ' + esc(e.title) + '</span></a></div>' +
+            '</div>' +
+          '</div>' +
+        '</li>';
+      }).join('') + '</ul></div>';
+    }
 
     function renderSoon() {
       const items = UPDATES.soon.filter(function (e) { return city === 'All' || e.city === city; });
@@ -4129,6 +4152,7 @@ const LINK_POPUPS = {
   // Links with their own words. `at` is how the address starts, without https:// and www.
   links: [
     { at: 'forms.gle/5jdV6iNP5XoudCB8A', n: 'Invite Soban Attari', i: 'For your university, company or organization', ur: 'اپنے ادارے میں سیشن کے لیے فارم فل کریں۔', p: '/brand_assets/popup-university-session.webp' },
+    { at: 'forms.gle/BZfUK8odhsSHiqoV8', n: 'Deeni Tulba & AI Test', i: 'For the students of Jamia Naeemia', ur: 'ٹیسٹ کی رجسٹریشن کے لیے فارم فل کریں۔', p: '/brand_assets/deeni-tulba-ai-test-poster.webp' },
     { at: 'docs.google.com/forms/d/e/1FAIpQLSfjGSWqk7OAE5QlgaxEwdH8t97kVZ-r6TQqhbsRsA3mMc57wQ', n: 'Start an FOS chapter', i: 'For your institute or community', ur: 'ایف او ایس چیپٹر کے لیے فارم فل کریں۔' },
     { at: 'whatsapp.com/channel/0029VaCXU29CxoB2JMf6Py1u', n: 'Soban Attari’s WhatsApp channel', i: 'Daily reminders, good content and event dates', ur: 'روزانہ ریمائنڈرز اور اچھی باتیں پائیں۔' },
     { at: 'whatsapp.com/channel/0029VbE1uko7oQhbpzwqcD1Z', n: 'Grow With Soban on WhatsApp', i: 'Soban Attari in English', ur: 'انگریزی میں اچھی باتیں واٹس ایپ پر پائیں۔' },
