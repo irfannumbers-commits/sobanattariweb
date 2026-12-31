@@ -137,10 +137,10 @@ html.film.film-go .film-intro { pointer-events: none; }
   60% { transform: translate(calc(var(--m) * 0.4), calc(var(--m) * 0.4)); }
   80% { transform: translate(calc(var(--m) * -0.2), 0); }
 }
-/* the doors: the cream screen in an upper and a lower half that meet in the middle, a little larger than the screen so a jolt
+/* the doors: the blue screen (the phone menu's blue) in an upper and a lower half that meet in the middle, a little larger than the screen so a jolt
    never shows its edge. Each shows its own half of one background, so together they look like one screen. */
 .film-glass { position: absolute; inset: -3%; overflow: hidden; }
-.film-door { position: absolute; left: 0; right: 0; height: 50.5%; background: radial-gradient(130% 60% at 50% 104%, #f7efdf 0%, #f5ecdb 55%, rgba(245, 236, 219, 0) 56%), linear-gradient(180deg, #faf5e8 0%, #f3e9d7 52%, #f1e7d4 100%); background-size: 100% 200%; }
+.film-door { position: absolute; left: 0; right: 0; height: 50.5%; background: radial-gradient(90% 46% at 50% 48%, rgba(74, 126, 230, 0.42) 0%, rgba(74, 126, 230, 0) 100%), linear-gradient(180deg, #1d4391 0%, #17377a 52%, #122c66 100%); background-size: 100% 200%; }
 .film-door-up { top: 0; background-position: 0 0; }
 .film-door-down { bottom: 0; background-position: 0 100%; }
 .film-go .film-door-up { animation: filmUp 0.55s cubic-bezier(.7, 0, .2, 1) 0.34s forwards; }
@@ -148,7 +148,7 @@ html.film.film-go .film-intro { pointer-events: none; }
 @keyframes filmUp { to { transform: translateY(-102%); } }
 @keyframes filmDown { to { transform: translateY(102%); } }
 /* the gold line: it flashes across the middle once the name has gone, then the halves open from it */
-.film-seam { position: absolute; left: 0; right: 0; top: 50%; height: max(3px, calc(var(--m) * 0.5)); margin-top: calc(var(--m) * -0.25); background: linear-gradient(90deg, #f5c518, #c77a00); transform: scaleX(0); }
+.film-seam { position: absolute; left: 0; right: 0; top: 50%; height: max(3px, calc(var(--m) * 0.5)); margin-top: calc(var(--m) * -0.25); background: linear-gradient(90deg, #ffe27a, #f5c518); transform: scaleX(0); }
 .film-go .film-seam { animation: filmSeam 0.14s cubic-bezier(.3, 0, .2, 1) 0.22s forwards, filmOut 0.2s ease 0.42s forwards; }
 @keyframes filmSeam { to { transform: none; } }
 @keyframes filmOut { from { opacity: 1; } to { opacity: 0; } }
@@ -161,29 +161,29 @@ html.film.film-go .film-intro { pointer-events: none; }
 .film-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
 .film-run .film-in { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) forwards; }
 .film-label, .film-roles { font: 500 max(9px, calc(var(--m) * 2.15))/1 'SA Open', sans-serif; text-transform: uppercase; white-space: nowrap; }
-.film-label { margin-bottom: calc(var(--m) * 3.2); padding-left: 0.3em; letter-spacing: 0.3em; color: rgba(90, 74, 31, 0.62); }
-.film-roles { margin-top: calc(var(--m) * 2.8); padding-left: 0.2em; letter-spacing: 0.2em; color: #5a4a1f; }
+.film-label { margin-bottom: calc(var(--m) * 3.2); padding-left: 0.3em; letter-spacing: 0.3em; color: #b9cbf5; }
+.film-roles { margin-top: calc(var(--m) * 2.8); padding-left: 0.2em; letter-spacing: 0.2em; color: #dbe6ff; }
 /* SOBAN ends and ATTARI starts at the middle of the screen */
 .film-name { display: grid; grid-template-columns: 1fr 1fr; width: 100%; font: 700 calc(var(--m) * 8.4)/1 'SA Open', sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
-.film-w1 { padding: 0.04em 0.17em 0.08em 0; text-align: right; color: #10142e; }
-.film-w2 { padding: 0.04em 0 0.08em 0.17em; text-align: left; color: #c77a00; }
+.film-w1 { padding: 0.04em 0.17em 0.08em 0; text-align: right; color: #ffffff; }
+.film-w2 { padding: 0.04em 0 0.08em 0.17em; text-align: left; color: #F5C518; }
 .film-name b { font-weight: inherit; }
 /* the loading, low on the screen. The number is a tall strip of 0% to 100% behind a window one line high: the strip slides by,
    exactly as the line fills (the small script under the loading screen moves both) */
 .film-load { position: absolute; left: 0; right: 0; bottom: 9%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.film-count { height: 1.3em; overflow: hidden; font: 700 clamp(38px, calc(var(--m) * 7.8), 66px)/1.3 'SA Open', sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-align: center; color: #10142e; opacity: 0; }
+.film-count { height: 1.3em; overflow: hidden; font: 700 clamp(38px, calc(var(--m) * 7.8), 66px)/1.3 'SA Open', sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-align: center; color: #ffffff; opacity: 0; }
 .film-run .film-count { animation: filmCountIn 0.25s ease forwards; }
 @keyframes filmCountIn { from { opacity: 0; } to { opacity: 1; } }
 .film-nums, .film-nums span { display: block; }
-.film-nums i { margin-left: 0.08em; font-size: 0.5em; font-style: normal; line-height: 1; color: #c77a00; }
-.film-track { position: relative; width: clamp(220px, calc(var(--m) * 62), 460px); max-width: 72vw; height: 7px; border-radius: 7px; background: #e4d8bf; overflow: hidden; }
-.film-fill { position: absolute; inset: 0; border-radius: 7px; background: linear-gradient(90deg, #f5c518, #c77a00); transform-origin: 0 50%; transform: scaleX(0); }
+.film-nums i { margin-left: 0.08em; font-size: 0.5em; font-style: normal; line-height: 1; color: #F5C518; }
+.film-track { position: relative; width: clamp(220px, calc(var(--m) * 62), 460px); max-width: 72vw; height: 7px; border-radius: 7px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.film-fill { position: absolute; inset: 0; border-radius: 7px; background: linear-gradient(90deg, #ffe27a, #f5c518); transform-origin: 0 50%; transform: scaleX(0); }
 .film-go .film-load { animation: filmOut 0.2s ease forwards; }
 </style>
 </head>
-<body bgcolor="#f8f1e3">
+<body bgcolor="#17377a">
 <!-- LOADING SCREEN (shown only when <html> has .film). It stands before the stylesheets, with its own small <style> in the head, so
-     it is on screen at once and everything else loads behind it. On a cream screen the name SOBAN ATTARI slams in with a small
+     it is on screen at once and everything else loads behind it. On a blue screen the name SOBAN ATTARI slams in with a small
      jolt while the count under it runs from 0% to 100% over a bold line that fills. Then the name flies out towards the viewer,
      a gold line flashes across the middle of the empty screen and its two halves open, one up and one down. -->
 <div class="film-intro" aria-hidden="true">

@@ -4448,7 +4448,7 @@ const HOME_BOOK = {
 
 // ---- Home: loading screen. The name SOBAN ATTARI slams in, the count under it runs from 0% to 100% while its line
 //      fills, and the page opens: about 2.5s in all. If the fonts, the hero video or the page are still on their way it waits a little for them, but it never
-//      takes more than about 3.5s. When the line is full, html.film-go sends the name out and the cream screen opens from
+//      takes more than about 3.5s. When the line is full, html.film-go sends the name out and the blue screen opens from
 //      the middle, one half up and one half down (CSS in index.html), and the screen is then removed.
 //      'sa:go' tells the hero video to start; 'sa:opened' tells everything that waits for the page to be open. ----
 (function grandOpening() {
