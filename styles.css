@@ -5933,35 +5933,12 @@ body.vl-page { background: #000000; }
 @keyframes dockPulse { 70% { box-shadow: 0 0 0 7px rgba(255, 59, 92, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 59, 92, 0); } }
 
 /* Phones / tablets: top bar = logo + Book, navigation lives in the bottom dock */
-.app-dock { display: none; }
 @media (max-width: 880px) {
-  body.has-dock { --dock-space: calc(86px + env(safe-area-inset-bottom, 0px)); padding-bottom: var(--dock-space); }
-  body.has-dock.vl-watching { --dock-space: env(safe-area-inset-bottom, 0px); }
   #navbar .nav-hamburger { display: none !important; }
   .nav-book { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(245, 197, 24, 0.75); color: var(--accent); font: 700 13px/1 var(--font-body); letter-spacing: 0.3px; -webkit-tap-highlight-color: transparent; transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease; }
   .nav-book:hover, .nav-book:focus-visible { background: var(--accent); color: #111111; outline: none; }
   .nav-book:active { transform: scale(0.95); }
   #navbar.scrolled .nav-book { border-color: var(--accent); background: var(--accent); color: #111111; }
-
-  .app-dock {
-    position: fixed; z-index: 990; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(calc(100% - 24px), 520px); height: 64px; padding: 6px;
-    border-radius: 24px; background: rgba(16, 16, 18, 0.86); border: 1px solid rgba(255, 255, 255, 0.09);
-    backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
-    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.25);
-    transform: translateX(-50%); transition: transform 0.35s cubic-bezier(.2, .9, .2, 1), opacity 0.25s ease;
-  }
-  body.dock-away .app-dock, body.menu-open .app-dock, body.vl-watching .app-dock { transform: translate(-50%, 140%); opacity: 0; }
-  .app-dock-ind { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 5); border-radius: 18px; background: linear-gradient(135deg, #F5C518, #ffb703); box-shadow: 0 8px 20px -8px rgba(245, 197, 24, 0.8); opacity: 0; transition: transform 0.45s cubic-bezier(.3, 1.4, .4, 1), opacity 0.2s ease; }
-  .app-dock.has-active .app-dock-ind { opacity: 1; }
-  .app-dock > a, .app-dock > button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; padding: 0; border: 0; border-radius: 18px; background: none; color: #a3a3a0; font: 600 10.5px/1 var(--font-body); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 0.25s ease, transform 0.15s ease; }
-  .app-dock svg { width: 22px; height: 22px; }
-  .app-dock > a:active, .app-dock > button:active { transform: scale(0.92); }
-  .app-dock > a:focus-visible, .app-dock > button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .app-dock .is-on { color: #111111; }
-  .app-dock .is-pop svg { animation: dockPop 0.45s cubic-bezier(.3, 1.6, .4, 1); }
-  .app-dock-dot { position: absolute; top: 9px; left: calc(50% + 6px); width: 7px; height: 7px; border-radius: 50%; background: #ff3b5c; border: 1.5px solid #101012; box-shadow: 0 0 0 0 rgba(255, 59, 92, 0.6); animation: dockPulse 1.8s infinite; }
-  .app-dock .is-on .app-dock-dot { border-color: #F5C518; }
 
   /* "More" = bottom sheet (re-uses #mobile-menu and its open/close + focus logic) */
   .nav-mobile-menu.nm-sheet {
@@ -6000,7 +5977,7 @@ body.vl-page { background: #000000; }
   .evf-launcher { bottom: calc(10px + var(--dock-space, 0px)); }
   .event-sticky-cta { bottom: calc(var(--dock-space, 0px) - 4px); }
 }
-@media (prefers-reduced-motion: reduce) { .app-dock-ind, .nav-ind, .app-dock, .nm-sheet-grid a { transition: none !important; } .app-dock .is-pop svg, .app-dock-dot, .nav-pill .updates-dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-ind, .nm-sheet-grid a { transition: none !important; } .nav-pill .updates-dot { animation: none; } }
 
 
 /* ============================================================
@@ -6012,11 +5989,7 @@ body.vl-page { background: #000000; }
 
 @media (max-width: 880px) {
   /* the dock stays put; "More" opens a small card popup just above it */
-  body.menu-open .app-dock { transform: translateX(-50%); opacity: 1; z-index: 1003; }
   body.menu-open .nav-mobile-backdrop { background: rgba(0, 0, 0, 0.28); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: var(--accent); }
-  .app-dock [data-nav-dock="more"] svg { transition: transform 0.3s ease; }
-  .app-dock [data-nav-dock="more"][aria-expanded="true"] svg { transform: rotate(90deg); }
   .nav-mobile-menu.nm-sheet {
     top: auto; left: auto; height: auto; max-height: none; overflow: visible;
     right: max(12px, calc((100% - 520px) / 2));
@@ -6050,18 +6023,11 @@ body.vl-page { background: #000000; }
 body.ued-page:not(.vl-page) { background: #0b0b0d; }
 body.ued-page:not(.vl-page) .ued-bg { display: none; }
 
-/* App dock v2: smaller and fluid, shrinks on narrow phones */
+/* "More" popup: smaller and fluid */
 @media (max-width: 880px) {
-  body.has-dock { --dock-h: clamp(50px, 13.5vw, 56px); --dock-b: calc(10px + env(safe-area-inset-bottom, 0px)); --dock-space: calc(var(--dock-h) + 22px + env(safe-area-inset-bottom, 0px)); }
-  .app-dock { bottom: var(--dock-b); width: min(calc(100% - 28px), 400px); height: var(--dock-h); padding: 4px; border-radius: 20px; }
-  .app-dock-ind { top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 5); border-radius: 16px; }
-  .app-dock > a, .app-dock > button { gap: 2px; border-radius: 16px; font-size: clamp(9px, 2.5vw, 10px); letter-spacing: 0.1px; }
-  .app-dock svg { width: clamp(18px, 5vw, 20px); height: clamp(18px, 5vw, 20px); }
-  .app-dock-dot { top: clamp(6px, 1.8vw, 8px); width: 6px; height: 6px; }
   .nav-mobile-menu.nm-sheet { right: max(14px, calc((100% - 400px) / 2)); bottom: calc(var(--dock-b) + var(--dock-h) + 8px); width: min(300px, calc(100% - 28px)); }
   .nm-sheet .nm-sheet-grid a { min-height: 44px; }
 }
-@media (max-width: 360px) { .app-dock { width: calc(100% - 20px); } .app-dock > a, .app-dock > button { font-size: 9px; letter-spacing: 0; } .app-dock svg { width: 18px; height: 18px; } }
 
 /* Videos page on phones/tablets: no top bar at all (the dock handles navigation) */
 @media (max-width: 880px) {
@@ -6071,63 +6037,11 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
   .vl-page .vl-app.is-watching { padding-top: var(--vl-nav); }
 }
 
-/* App dock v3: a bit wider and taller so every button is an easy thumb tap */
+/* "More" popup: position */
 @media (max-width: 880px) {
-  body.has-dock { --dock-h: clamp(58px, 16vw, 64px); --dock-space: calc(var(--dock-h) + 22px + env(safe-area-inset-bottom, 0px)); }
-  .app-dock { width: min(calc(100% - 20px), 480px); padding: 5px; border-radius: 22px; }
-  .app-dock-ind { top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 5); border-radius: 17px; }
-  .app-dock > a, .app-dock > button { gap: 3px; font-size: clamp(10px, 2.8vw, 11.5px); font-weight: 600; letter-spacing: 0.1px; }
-  .app-dock svg { width: clamp(21px, 5.8vw, 23px); height: clamp(21px, 5.8vw, 23px); }
-  .app-dock-dot { top: clamp(8px, 2.2vw, 10px); width: 7px; height: 7px; }
   .nav-mobile-menu.nm-sheet { right: max(10px, calc((100% - 480px) / 2)); }
 }
-@media (max-width: 360px) { .app-dock { width: calc(100% - 16px); } .app-dock > a, .app-dock > button { font-size: 9.5px; } .app-dock svg { width: 20px; height: 20px; } }
 
-/* App dock v4: clearly a navigation bar — solid dark, gold rim, bright labels */
-@media (max-width: 880px) {
-  .app-dock {
-    background: #121214; border: 1.5px solid rgba(245, 197, 24, 0.55);
-    backdrop-filter: none; -webkit-backdrop-filter: none;
-    box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.75), 0 0 0 4px rgba(245, 197, 24, 0.08), 0 -2px 18px -6px rgba(245, 197, 24, 0.25);
-  }
-  .app-dock > a, .app-dock > button { color: rgba(255, 255, 255, 0.82); }
-  .app-dock > a:hover, .app-dock > button:hover { color: #ffffff; }
-  .app-dock > a:active, .app-dock > button:active { background: rgba(255, 255, 255, 0.08); }
-  .app-dock svg { stroke-width: 2.1; }
-  .app-dock .is-on { color: #111111; font-weight: 800; }
-  .app-dock-ind { background: linear-gradient(180deg, #ffd43b, #F5C518); box-shadow: 0 6px 16px -6px rgba(245, 197, 24, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
-  .app-dock-dot { border-color: #121214; }
-  .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: var(--accent); background: rgba(245, 197, 24, 0.12); }
-}
-
-/* App dock v5: a bright gold bar you can't miss; the active page is a black pill */
-@media (max-width: 880px) {
-  .app-dock {
-    background: linear-gradient(180deg, #ffd84a 0%, #F5C518 100%);
-    border: 1.5px solid rgba(0, 0, 0, 0.12);
-    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.55), 0 4px 14px -4px rgba(245, 197, 24, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-    animation: dockIn 0.6s cubic-bezier(.2, .9, .3, 1.2) 0.3s backwards;
-  }
-  body.vl-watching .app-dock, body.dock-away .app-dock { animation: none;
-  }
-  .app-dock::after {
-    content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none;
-    box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.9); opacity: 0;
-    animation: dockRing 1.4s ease-out 1s 2;
-  }
-  .app-dock > a, .app-dock > button { color: #1a1a1a; font-weight: 700; }
-  .app-dock > a:hover, .app-dock > button:hover { color: #000000; }
-  .app-dock > a:active, .app-dock > button:active { background: rgba(0, 0, 0, 0.08); }
-  .app-dock .is-on { color: #F5C518; font-weight: 800; }
-  .app-dock-ind { background: #111111; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
-  .app-dock-dot { background: #e0102f; border-color: #F5C518; }
-  .app-dock .is-on .app-dock-dot { border-color: #111111; }
-  .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: #111111; background: rgba(0, 0, 0, 0.1); }
-  .app-dock:focus-within > a:focus-visible, .app-dock > button:focus-visible { outline-color: #111111; }
-}
-@keyframes dockIn { from { transform: translate(-50%, 130%); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
-@keyframes dockRing { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.06, 1.25); } }
-@media (prefers-reduced-motion: reduce) { .app-dock, .app-dock::after { animation: none; } }
 
 /* ============================================================
    Desktop / medium-screen polish (881px and up)
@@ -6178,82 +6092,17 @@ body.ued-page:not(.vl-page) .ued-bg { display: none; }
   .nm-sheet.open .nm-sheet-grid a:nth-child(5) { transition-delay: 0.16s; }
 }
 
-/* App dock v6: emerald bar, white active pill, YouTube icon for Videos, soft springy taps */
-@media (max-width: 880px) {
-  .app-dock {
-    background: linear-gradient(180deg, #17a673 0%, #0c7a53 100%);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 26px;
-    box-shadow: 0 16px 34px -12px rgba(4, 58, 38, 0.65), 0 4px 12px -4px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  }
-  .app-dock::after { box-shadow: 0 0 0 3px rgba(23, 166, 115, 0.85); }
-  .app-dock > a, .app-dock > button {
-    color: rgba(255, 255, 255, 0.92); font-weight: 600; border-radius: 20px; touch-action: manipulation;
-    transition: color 0.25s ease, transform 0.35s cubic-bezier(.3, 1.6, .5, 1);
-  }
-  .app-dock > a:hover, .app-dock > button:hover { color: #ffffff; }
-  .app-dock > a:active, .app-dock > button:active { background: transparent; }
-  .app-dock .is-press { transform: scale(0.9); transition-duration: 0.12s; }
-  .app-dock .is-on { color: #0c7a53; font-weight: 800; }
-  .app-dock-ind { border-radius: 20px; background: #ffffff; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35); transition: transform 0.5s cubic-bezier(.25, 1.25, .45, 1), opacity 0.2s ease; }
-  .app-dock-dot { background: #ff3b30; border-color: #12925f; }
-  .app-dock .is-on .app-dock-dot { border-color: #ffffff; }
-  .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: #ffffff; background: rgba(255, 255, 255, 0.18); }
-  .app-dock > a:focus-visible, .app-dock > button:focus-visible { outline-color: #ffffff; }
-  /* icons */
-  .app-dock .ic-fill { opacity: 0; transition: opacity 0.25s ease; }
-  .app-dock .is-on .ic-fill { opacity: 1; }
-  .app-dock svg.ic-yt { width: clamp(25px, 7vw, 28px); height: auto; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
-  .app-dock .is-on svg.ic-yt { filter: none; }
-  .app-dock .ic-bell { transform-origin: 12px 3px; animation: bellRing 1s ease-in-out 1.4s 1; }
-  .app-dock .is-pop .ic-bell { animation: bellRing 0.8s ease-in-out; }
-  .app-dock .is-on svg { animation: iconPop 0.5s cubic-bezier(.3, 1.6, .5, 1) 0.15s 1; }
-}
-@keyframes bellRing { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 75% { transform: rotate(2deg); } }
-@keyframes iconPop { 0% { transform: scale(0.8); } 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .app-dock .ic-bell, .app-dock .is-on svg { animation: none; } }
 
 /* Videos page on laptops/desktops: focus mode — no top navbar, a small emerald dock at the bottom */
 @media (min-width: 881px) {
   body.vl-page #navbar { display: none; }
   body.vl-page { --vl-nav: 0px; padding-bottom: 92px; }
   body.vl-page .vl-app { padding-top: 14px; }
-  body.vl-page .app-dock {
-    position: fixed; z-index: 990; left: 50%; bottom: 18px; transform: translateX(-50%);
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 400px; height: 58px; padding: 5px;
-    border-radius: 24px; background: linear-gradient(180deg, #17a673 0%, #0c7a53 100%); border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    animation: dockIn 0.6s cubic-bezier(.2, .9, .3, 1.2) 0.3s backwards;
-  }
-  body.vl-page .app-dock [data-nav-dock="more"] { display: none; }
-  body.vl-page .app-dock-ind { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); border-radius: 19px; background: #ffffff; opacity: 0; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35); transition: transform 0.5s cubic-bezier(.25, 1.25, .45, 1), opacity 0.2s ease; }
-  body.vl-page .app-dock.has-active .app-dock-ind { opacity: 1; }
-  body.vl-page .app-dock > a { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 19px; color: rgba(255, 255, 255, 0.92); font: 600 11px/1 var(--font-body); text-decoration: none; transition: color 0.25s ease, transform 0.35s cubic-bezier(.3, 1.6, .5, 1); }
-  body.vl-page .app-dock > a:hover { color: #ffffff; transform: translateY(-1px); }
-  body.vl-page .app-dock > a:focus-visible { outline: 2px solid #ffffff; outline-offset: -2px; }
-  body.vl-page .app-dock .is-press { transform: scale(0.92); }
-  body.vl-page .app-dock .is-on { color: #0c7a53; font-weight: 800; }
-  body.vl-page .app-dock svg { width: 21px; height: 21px; }
-  body.vl-page .app-dock svg.ic-yt { width: 26px; height: auto; }
-  body.vl-page .app-dock .ic-fill { opacity: 0; }
-  body.vl-page .app-dock .is-on .ic-fill { opacity: 1; }
-  body.vl-page .app-dock-dot { position: absolute; top: 8px; left: calc(50% + 5px); width: 7px; height: 7px; border-radius: 50%; background: #ff3b30; border: 1.5px solid #12925f; }
-}
-
-/* App dock: a little slimmer (still a comfortable thumb target) */
-@media (max-width: 880px) {
-  body.has-dock { --dock-h: clamp(54px, 14.5vw, 58px); }
-  .app-dock { padding: 4px; }
-  .app-dock-ind { top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 5); }
-  .app-dock > a, .app-dock > button { gap: 2px; }
-  .app-dock svg { width: clamp(20px, 5.4vw, 22px); height: clamp(20px, 5.4vw, 22px); }
-  .app-dock svg.ic-yt { width: clamp(24px, 6.6vw, 26px); height: auto; margin-block: 2px; }
 }
 
 /* Videos page, desktop: no dock either — only a small logo beside the search bar to get back home */
 .vl-home { display: none; }
 @media (min-width: 881px) {
-  body.vl-page .app-dock { display: none; }
   body.vl-page { padding-bottom: 0; }
   .vl-home { display: inline-flex; align-items: center; gap: 6px; flex: none; margin-right: 18px; padding: 8px 4px; color: #ffffff; font: 800 17px/1 var(--font-display); letter-spacing: 0.4px; text-decoration: none; border-radius: 8px; transition: opacity 0.2s ease; }
   .vl-home .g { color: var(--accent); }
@@ -6423,24 +6272,6 @@ html.lenis, html.lenis body { height: auto; }
   #navbar.scrolled .nav-ind { background: #111111; }
   #navbar.scrolled .nav-pill > a.active, #navbar.scrolled .nav-pill > a.is-hot { color: var(--accent); }
   body.ued-page #navbar.scrolled .nav-pill > a.active, body.ued-page #navbar.scrolled .nav-pill > a.is-hot { color: var(--accent); }
-}
-
-/* =========================================================
-   PHONE DOCK — calm and simple: no glow, no bounces, no ringing
-   ========================================================= */
-@media (max-width: 880px) {
-  .app-dock {
-    animation: none;
-    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.35);
-    border-color: rgba(255, 255, 255, 0.14);
-  }
-  .app-dock::after { display: none; }
-  .app-dock-ind { box-shadow: none; transition: transform 0.3s ease, opacity 0.2s ease; }
-  .app-dock > a, .app-dock > button { transition: color 0.2s ease; }
-  .app-dock .is-press, .app-dock > a:active, .app-dock > button:active { transform: none; }
-  .app-dock .ic-bell, .app-dock .is-pop .ic-bell, .app-dock .is-on svg, .app-dock .is-pop svg { animation: none; }
-  .app-dock svg.ic-yt { filter: none; }
-  .app-dock-dot { animation: none; box-shadow: none; }
 }
 
 /* =========================================================
@@ -7227,50 +7058,6 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
 .bkb .bkb-panel::before { opacity: 0.22; }
 .bkb .bkb-copy, .bkb .bkb-actions, .bkb .bkb-stage { position: relative; z-index: 1; }
 
-/* =========================================================
-   PHONE DOCK v7 — ivory "paper" menu, crimson edge; the open page
-   gets a slim lamp bar on top with warm light falling on it.
-   ========================================================= */
-@media (max-width: 880px) {
-  .app-dock {
-    width: min(calc(100% - 28px), 330px); height: 64px; padding: 0 6px; border: 0; border-radius: 16px;
-    background: #fbf8f1; backdrop-filter: none; -webkit-backdrop-filter: none;
-    box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.55), inset 0 0 0 1px #e7dcc6, inset 0 0 0 4px #fbf8f1, inset 0 0 0 5px rgba(155, 28, 49, 0.35);
-  }
-  .app-dock::after { display: none; }
-  .app-dock > a, .app-dock > button {
-    color: #5b5348; font-weight: 700; font-size: 10.5px; border-radius: 12px; background: none;
-    transition: color 0.15s ease, transform 0.12s ease;
-  }
-  .app-dock > a:hover, .app-dock > button:hover { color: #2a1d05; }
-  .app-dock > a:active, .app-dock > button:active, .app-dock .is-press { transform: scale(0.94); background: none; }
-  .app-dock > a:focus-visible, .app-dock > button:focus-visible { outline: 2px solid #9b1c31; outline-offset: -3px; }
-  .app-dock .is-on { color: #9b1c31; font-weight: 800; }
-  .app-dock .is-on svg:not(.ic-yt) { filter: drop-shadow(0 0 5px rgba(255, 170, 80, 0.75)); }
-  .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: #9b1c31; background: rgba(155, 28, 49, 0.08); }
-  .app-dock-dot { background: #9b1c31; border-color: #fbf8f1; }
-  .app-dock .is-on .app-dock-dot { border-color: #fbf8f1; }
-
-  /* the lamp: a slim crimson bar on the top edge + a soft cone of warm light */
-  .app-dock-ind {
-    top: 0; bottom: 0; left: 6px; width: calc((100% - 12px) / 5);
-    border-radius: 0; background: none; box-shadow: none; pointer-events: none;
-    transition: transform 0.22s cubic-bezier(.3, .8, .3, 1), opacity 0.15s ease;
-  }
-  .app-dock-ind::before {
-    content: ""; position: absolute; top: 1px; left: 50%; width: 42px; height: 5px; margin-left: -21px; border-radius: 4px;
-    background: #9b1c31; box-shadow: 0 2px 0 0 #ffe3a8, 0 4px 12px 2px rgba(255, 180, 90, 0.85);
-  }
-  .app-dock-ind::after {
-    content: ""; position: absolute; top: 8px; left: 50%; width: 66px; height: 54px; margin-left: -33px;
-    background: linear-gradient(180deg, rgba(255, 196, 110, 0.75), rgba(255, 200, 120, 0.08));
-    clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
-    animation: lampBreath 3.2s ease-in-out infinite;
-  }
-}
-@media (max-width: 360px) { .app-dock { width: calc(100% - 20px); } .app-dock-ind::after { width: 58px; margin-left: -29px; } }
-@keyframes lampBreath { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
-@media (prefers-reduced-motion: reduce) { .app-dock-ind::after { animation: none; } .app-dock-ind { transition: none; } }
 
 /* =========================================================
    PHONE "MORE" POPUP v2 — same ivory paper + crimson as the dock,
@@ -7279,7 +7066,6 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
 @media (max-width: 880px) {
   body.menu-open { overflow: visible; }
   body.menu-open .nav-mobile-backdrop { background: rgba(0, 0, 0, 0.18); transition: opacity 0.18s ease, visibility 0.18s ease; }
-  .app-dock [data-nav-dock="more"] svg { transition: transform 0.18s ease; }
   .nav-mobile-menu.nm-sheet {
     padding: 9px; border: 0; border-radius: 16px;
     background: #fbf8f1; backdrop-filter: none; -webkit-backdrop-filter: none;
@@ -7307,7 +7093,7 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-mobile-menu.nm-sheet { transition: none; } }
 @media (max-width: 880px) {
-  .nav-mobile-menu.nm-sheet { width: min(calc(100% - 28px), 330px); right: calc((100% - min(calc(100% - 28px), 330px)) / 2); bottom: calc(var(--dock-b, 12px) + 64px + 8px); }
+  .nav-mobile-menu.nm-sheet { width: min(calc(100% - 28px), 330px); right: calc((100% - min(calc(100% - 28px), 330px)) / 2); bottom: calc(var(--dock-space, 80px) + 4px); }
 }
 @media (max-width: 360px) { .nav-mobile-menu.nm-sheet { width: calc(100% - 20px); right: 10px; } }
 
@@ -7326,39 +7112,6 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
   body.nav-away:not(.menu-open) #navbar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) { body.nav-away #navbar { transition: none; } }
-
-/* =========================================================
-   PHONE DOCK v8 — active tab = a tilted peach sticker with a small
-   crimson star (replaces the v7 lamp bar + light cone)
-   ========================================================= */
-@media (max-width: 880px) {
-  .app-dock-ind { top: 7px; bottom: 7px; }
-  .app-dock-ind::before, .app-dock-ind::after {
-    width: auto; height: auto; margin: 0; top: auto; left: auto; right: auto; bottom: auto;
-    box-shadow: none; background: none; clip-path: none; animation: none; border-radius: 0;
-  }
-  .app-dock-ind::before {
-    content: ""; position: absolute; top: 0; bottom: 0; left: 3px; right: 3px; border-radius: 12px;
-    background: #ffe1d3; box-shadow: 0 4px 0 #e9b8a3; transform: rotate(-4deg);
-  }
-  .app-dock-ind::after {
-    content: "\2726"; position: absolute; top: -4px; right: 6px; font-size: 13px; line-height: 1;
-    color: #9b1c31; transform: rotate(12deg);
-  }
-  .app-dock .is-on { color: #9b1c31; font-weight: 900; }
-  .app-dock .is-on svg:not(.ic-yt) { filter: none; }
-}
-@media (max-width: 360px) { .app-dock-ind::after { width: auto; margin: 0; } }
-
-/* PHONE DOCK v9 — active tab = tilted lavender sticker with an ink border (replaces peach + star) */
-@media (max-width: 880px) {
-  .app-dock-ind::before {
-    left: 3px; right: 5px; bottom: 3px; border-radius: 12px;
-    background: #e3d7ff; border: 2px solid #2a1d05; box-shadow: 3px 3px 0 #2a1d05; transform: rotate(4deg);
-  }
-  .app-dock-ind::after { content: none; }
-  .app-dock .is-on { color: #2a1d05; font-weight: 900; }
-}
 
 /* PHONE "MORE" POPUP v3 — lavender sticker style to match the dock */
 @media (max-width: 880px) {
@@ -7382,12 +7135,7 @@ div:has(> .bio-figure + .about-badge) { position: relative; }
   .nm-sheet .nm-sheet-grid a.nm-grow { background: #2a1d05; border-color: #2a1d05; color: #fbf8f1; box-shadow: 2px 2px 0 #9b8bd6; }
   .nm-sheet .nm-sheet-grid a.nm-grow:hover, .nm-sheet .nm-sheet-grid a.nm-grow:focus-visible { background: #3a2a0c; }
   .nm-sheet .nm-sheet-grid a.nm-grow small { background: #e3d7ff; color: #2a1d05; }
-  .app-dock [data-nav-dock="more"][aria-expanded="true"] { color: #2a1d05; background: none; }
 }
-/* Dock: colourful static 3D icons */
-.app-dock img.dock-3d { display: block; width: 26px; height: 26px; object-fit: contain; filter: none; pointer-events: none; }
-@media (max-width: 360px) { .app-dock img.dock-3d { width: 23px; height: 23px; } }
-
 /* ── HERO LABEL: three small transparent chips ── */
 .hero-label.hero-label-chips {
   display: inline-flex;
@@ -7566,14 +7314,6 @@ body.vl-page, .vl-page .vl-app { background: #0f0f0f !important; }
   .vl-page .vl-bar { background: rgba(15,15,15,.96) !important; box-shadow: 0 1px 0 rgba(255,255,255,.1) !important; }
 }
 
-/* ── Videos page (phones): YouTube-style dark dock + round button while a video plays ── */
-@media (max-width: 880px) {
-  body.vl-page .app-dock { background: #212121 !important; border: 0 !important; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(255, 255, 255, .08) !important; }
-  body.vl-page .app-dock > a, body.vl-page .app-dock > button { color: #aaaaaa !important; }
-  body.vl-page .app-dock .is-on { color: #ffffff !important; }
-  body.vl-page .app-dock-ind::before { background: #3f3f3f !important; border: 0 !important; box-shadow: none !important; transform: none !important; }
-}
-
 /* ── HOME "Meet Soban Attari": roles as a two-column checklist card, tighter spacing, clean highlight ── */
 html body #about .about-text h2 { margin-bottom: 18px !important; }
 html body #about .about-text .section-label { margin-bottom: 10px !important; }
@@ -7666,36 +7406,21 @@ html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-
   html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card::after { display: none !important; }
 }
 
-/* PHONE DOCK v10 — active tab = tilted pink gradient tile, white label (replaces lavender sticker) */
+/* PHONE "MORE" POPUP v5 — plain white cards with one gold button, to match the bar at the bottom */
 @media (max-width: 880px) {
-  .app-dock-ind::before {
-    left: 3px; right: 5px; bottom: 3px; border-radius: 12px; border: 0;
-    background: linear-gradient(135deg, #ffb199, #ff7a8a 55%, #c2185b);
-    box-shadow: 0 6px 14px -6px rgba(194, 24, 91, 0.6); transform: rotate(-5deg);
-  }
-  .app-dock-ind::after { content: none; }
-  .app-dock .is-on { color: #ffffff; font-weight: 900; }
-  .app-dock .is-on .app-dock-dot { border-color: #ffffff; }
-}
-
-/* PHONE "MORE" POPUP v4 — pink gradient to match the dock (replaces lavender sticker) */
-@media (max-width: 880px) {
-  .nav-mobile-menu.nm-sheet { background: #fffaf7; border: 1px solid #f6d3d9; box-shadow: 0 18px 40px -18px rgba(194, 24, 91, 0.45); }
-  .nm-sheet .nm-sheet-grid a, .nm-sheet.open .nm-sheet-grid a {
-    background: #ffffff; border: 1px solid #f3dfe2; color: #2a1d05; box-shadow: 0 4px 10px -8px rgba(194, 24, 91, 0.5);
-  }
-  .nm-sheet .nm-sheet-grid a:hover, .nm-sheet .nm-sheet-grid a:focus-visible { background: #fff0f2; border-color: #ffb3c0; }
-  .nm-sheet .nm-sheet-grid a:active { transform: scale(0.96); box-shadow: 0 2px 6px -4px rgba(194, 24, 91, 0.5); }
-  .nm-sheet .nm-sheet-grid a.active, .nm-sheet .nm-sheet-grid a.is-gold {
-    background: linear-gradient(135deg, #ffb199, #ff7a8a 55%, #c2185b); border-color: transparent; color: #ffffff;
-    box-shadow: 0 8px 16px -8px rgba(194, 24, 91, 0.65);
-  }
-  .nm-sheet .nm-sheet-grid a.is-gold { transform: rotate(-2deg); }
-  .nm-sheet .nm-sheet-grid a.active .nm-sheet-ico, .nm-sheet .nm-sheet-grid a.is-gold .nm-sheet-ico { color: #ffffff; }
-  .nm-sheet .nm-sheet-grid a.is-gold:hover, .nm-sheet .nm-sheet-grid a.is-gold:focus-visible { background: linear-gradient(135deg, #ffa286, #ff6779 55%, #ad1450); border-color: transparent; }
-  .nm-sheet .nm-sheet-grid a.is-gold:active { transform: rotate(-2deg) scale(0.96); }
-  .nm-sheet .nm-sheet-grid a.nm-grow { background: #2a1d05; border-color: #2a1d05; color: #fffaf7; box-shadow: 0 8px 16px -8px rgba(194, 24, 91, 0.7); }
-  .nm-sheet .nm-sheet-grid a.nm-grow small { background: linear-gradient(135deg, #ffb199, #ff7a8a 55%, #c2185b); color: #ffffff; }
+  .nav-mobile-menu.nm-sheet { background: #ffffff; border: 1px solid #e8e8e8; border-radius: 20px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.35); }
+  .nm-sheet .nm-sheet-grid a, .nm-sheet.open .nm-sheet-grid a { background: #f5f5f4; border: 1px solid transparent; border-radius: 13px; color: #1a1a1a; font-weight: 700; box-shadow: none; }
+  .nm-sheet .nm-sheet-grid a .nm-sheet-ico { color: #1a1a1a; }
+  .nm-sheet .nm-sheet-grid a:hover, .nm-sheet .nm-sheet-grid a:focus-visible { background: #ececea; border-color: #1a1a1a; }
+  .nm-sheet .nm-sheet-grid a:active { transform: scale(0.97); box-shadow: none; }
+  .nm-sheet .nm-sheet-grid a.active { background: #111111; border-color: transparent; color: #ffffff; }
+  .nm-sheet .nm-sheet-grid a.active .nm-sheet-ico { color: #ffffff; }
+  .nm-sheet .nm-sheet-grid a.is-gold { background: #F5C518; border-color: transparent; color: #111111; transform: none; }
+  .nm-sheet .nm-sheet-grid a.is-gold .nm-sheet-ico { color: #111111; }
+  .nm-sheet .nm-sheet-grid a.is-gold:hover, .nm-sheet .nm-sheet-grid a.is-gold:focus-visible { background: #e9b90f; border-color: #1a1a1a; }
+  .nm-sheet .nm-sheet-grid a.is-gold:active { transform: scale(0.97); }
+  .nm-sheet .nm-sheet-grid a.nm-grow { background: #111111; color: #ffffff; box-shadow: none; }
+  .nm-sheet .nm-sheet-grid a.nm-grow small { background: #F5C518; color: #111111; }
 }
 
 /* ── PROJECTS cards v2: no "View Details" row, glass box sits lower (less overlap), smaller card, pressable-button feel ── */
@@ -7793,7 +7518,6 @@ html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-
 @media (max-width: 860px) { .ovs-tour-poster { transform: rotate(-1deg); max-width: 360px; } }
 
 /* ── VIDEOS page: the complete menu bar on every view (the rest is at the end of this file) ── */
-body.vl-page .app-dock { transform: translate(-50%, 0) !important; opacity: 1 !important; }
 
 /* ── HOME "Meet Soban Attari" v6: photo frame in the Book popup gold; each role in its own dashed rectangle with its icon; original quote style (gold left bar); rectangular button ── */
 html body #about .about-image-wrap::before { background: linear-gradient(135deg, #F5C518, #ffcf3f) !important; }
@@ -8736,8 +8460,7 @@ html body .nm-sheet .nm-sheet-grid a.is-gold::before { background: linear-gradie
 
 /* ── Updates red dot: a soft glow that breathes (top bar on computers, bottom menu on phones) ── */
 html body .nav-pill .updates-dot { position: relative; animation: none; background: #ff2d4a; box-shadow: 0 0 6px 1px rgba(255, 45, 74, 0.6); }
-html body .app-dock-dot { background: #ff2d4a; box-shadow: 0 0 6px 1px rgba(255, 45, 74, 0.6); }
-html body .nav-pill .updates-dot::after, html body .app-dock-dot::after {
+html body .nav-pill .updates-dot::after, .sa-tab-dot::after {
   content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgba(255, 45, 74, 0.6) 0%, rgba(255, 45, 74, 0.22) 45%, rgba(255, 45, 74, 0) 70%);
   animation: dotGlow 1.9s ease-in-out infinite;
@@ -8745,7 +8468,7 @@ html body .nav-pill .updates-dot::after, html body .app-dock-dot::after {
 @keyframes dotGlow { 0%, 100% { opacity: 0.35; transform: scale(0.65); } 50% { opacity: 1; transform: scale(1.1); } }
 @media (prefers-reduced-motion: reduce) {
   html body .nav-links > a.nav-cta::before, html body .nm-sheet .nm-sheet-grid a.is-gold::before { display: none; }
-  html body .nav-pill .updates-dot::after, html body .app-dock-dot::after { animation: none; opacity: 0.7; transform: none; }
+  html body .nav-pill .updates-dot::after, .sa-tab-dot::after { animation: none; opacity: 0.7; transform: none; }
 }
 
 /* ── Event pages after the event is over (Dec 2026, main.js): a dark strip at the top says so and leads to the next event ── */
@@ -8808,10 +8531,6 @@ html body .event-header.is-ended .section-label { color: #9b1c1c; }
 .vl-view, .vl-watch { transition: opacity 0.2s ease; }
 .vl-searching .vl-view { opacity: 0.35; }
 .vl-searching .vl-bar { z-index: 60; }
-@media (max-width: 767px) {
-  /* the dock would sit on top of the popup */
-  body.vl-page.vl-searching .app-dock { transform: translate(-50%, 140%) !important; opacity: 0 !important; pointer-events: none !important; }
-}
 .vl-page .vl-phead-t bdi { overflow-wrap: anywhere; }
 .vl-page .vl-count a { color: #3ea6ff; text-decoration: none; }
 .vl-page .vl-count a:hover { text-decoration: underline; }
@@ -8886,12 +8605,6 @@ html body .event-header.is-ended .section-label { color: #9b1c1c; }
 
 /* ── VIDEOS page: smaller bottom bar, still with every page in it ── */
 @media (max-width: 880px) {
-  body.vl-page.has-dock { --dock-h: 46px; --dock-b: calc(8px + env(safe-area-inset-bottom, 0px)); --dock-space: calc(var(--dock-h) + 18px + env(safe-area-inset-bottom, 0px)); }
-  body.vl-page .app-dock { width: min(calc(100% - 72px), 300px); height: var(--dock-h); padding: 3px; border-radius: 16px; }
-  body.vl-page .app-dock-ind { top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 5); border-radius: 13px; }
-  body.vl-page .app-dock > a, body.vl-page .app-dock > button { gap: 1px; border-radius: 13px; font-size: 9.5px; font-weight: 600; }
-  body.vl-page .app-dock img.dock-3d { width: 19px; height: 19px; }
-  body.vl-page .app-dock-dot { top: 4px; left: calc(50% + 5px); width: 6px; height: 6px; }
 }
 
 /* ── VIDEOS page: one short line at the end instead of the long website footer ── */
@@ -9395,23 +9108,14 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
       bottom; phone on its side with a video open: the same bar upright beside the player; computers: the website's navbar on
       top. It never lies over YouTube's player: a reel, and the video of a phone on its side, leave it a strip of their own ── */
 @media (max-width: 880px) {
-  body.vl-page.has-dock.vl-watching { --dock-space: calc(var(--dock-h) + 22px + env(safe-area-inset-bottom, 0px)); }
-  body.vl-page.vl-watching.dock-away .app-dock { transform: translate(-50%, 140%) !important; opacity: 0 !important; pointer-events: none !important; }
   body.vl-page.vl-reels-open .vl-reels { bottom: var(--dock-space); box-shadow: 0 0 0 100vmax #000000; }
-  body.vl-page.vl-reels-open.menu-open .vl-reels { bottom: calc(var(--dock-b) + 202px); }
-  body.vl-page.vl-reels-open .app-dock { z-index: 10001; }
+  body.vl-page.vl-reels-open.menu-open .vl-reels { bottom: calc(var(--dock-space) + 130px); }
   body.vl-page.vl-reels-open.menu-open .nm-sheet { z-index: 10003; }
   body.vl-page.vl-reels-open.menu-open .nav-mobile-backdrop { z-index: 10002; }
 }
 @media (max-width: 880px) and (max-height: 540px) and (orientation: landscape) {
   body.vl-page { --vl-side: calc(76px + env(safe-area-inset-right, 0px)); }
   body.vl-page.has-dock.vl-watching, body.vl-page.has-dock.vl-reels-open { --dock-space: 0px; }
-  body.vl-page.vl-watching:not(.vl-searching) .app-dock, body.vl-page.vl-reels-open .app-dock {
-    left: auto; right: calc(8px + env(safe-area-inset-right, 0px)); top: 50%; bottom: auto; width: 60px; height: min(300px, 100dvh - 16px);
-    grid-template-columns: 1fr; grid-template-rows: repeat(5, minmax(0, 1fr)); transform: translate(0, -50%) !important;
-  }
-  body.vl-page.vl-watching:not(.vl-searching) .app-dock-ind, body.vl-page.vl-reels-open .app-dock-ind { display: none; }
-  body.vl-page.vl-watching:not(.vl-searching) .app-dock .is-on, body.vl-page.vl-reels-open .app-dock .is-on { background: #3f3f3f; }
   .vl-page .vl-app.is-watching .vp-wrap { padding-right: var(--vl-side); }
   .vl-page .vl-app.is-watching .vp { width: min(100vw - var(--vl-side) - env(safe-area-inset-left, 0px), 100vh * 16 / 9); width: min(100vw - var(--vl-side) - env(safe-area-inset-left, 0px), 100dvh * 16 / 9); }
   .vl-page .vl-app.is-watching .vl-winfo, .vl-page .vl-app.is-watching .vl-side, .vl-page .vl-app.is-watching .vp-next { margin-right: calc(var(--vl-side) + 8px); }
@@ -9480,3 +9184,84 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   body.ued-page:not(.vl-page) #navbar.scrolled .nav-pill > a:not(.active):not(.is-hot) { color: var(--text-heading); }
   body.ued-page:not(.vl-page) #navbar.scrolled .nav-pill.is-hover > a.active:not(.is-hot) { color: var(--text-heading); }
 }
+
+/* =========================================================
+   PHONE MENU BAR — fixed to the bottom edge like an app: plain one-colour
+   icons, and a raised round gold button for Updates in a notch in the middle.
+   --dock-h: the bar; --dock-r: how far the round button rises above it;
+   --dock-space: what everything that floats above the bar keeps clear of.
+   ========================================================= */
+.sa-tab { display: none; }
+@media (max-width: 880px) {
+  body.has-dock {
+    --dock-h: 60px; --dock-r: 22px; --dock-b: env(safe-area-inset-bottom, 0px); --tab-bg: #ffffff;
+    --tab-notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Cpath fill='%23ffffff' d='M0 0h11c10 0 13 5 16 11 6 13 18 22 33 22s27-9 33-22c3-6 6-11 16-11h11v200H0z'/%3E%3C/svg%3E");
+    --dock-space: calc(var(--dock-h) + var(--dock-r) + 4px + var(--dock-b)); padding-bottom: calc(var(--dock-h) + var(--dock-b));
+  }
+  .sa-tab {
+    position: fixed; z-index: 990; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: calc(var(--dock-h) + var(--dock-b)); padding: 0 max(4px, calc((100% - 520px) / 2)) var(--dock-b); transition: transform 0.3s ease, opacity 0.2s ease;
+  }
+  .sa-tab::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 18px 18px 0 0; filter: drop-shadow(0 -2px 8px rgba(0, 0, 0, 0.13));
+    background: var(--tab-notch) center top / 120px 200px no-repeat, linear-gradient(var(--tab-bg) 0 0) left / calc(50% - 59px) 100% no-repeat, linear-gradient(var(--tab-bg) 0 0) right / calc(50% - 59px) 100% no-repeat;
+  }
+  .sa-tab > a, .sa-tab > button {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 4px 0 0; border: 0; border-radius: 14px;
+    background: none; color: #5c5c5c; font: 500 10.5px/1.2 var(--font-body); text-decoration: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: color 0.2s ease;
+  }
+  .sa-tab svg { display: block; width: 21px; height: 21px; transition: transform 0.15s ease; }
+  .sa-tab > a:hover, .sa-tab > button:hover, .sa-tab > button[aria-expanded="true"] { color: #111111; }
+  .sa-tab .is-press svg, .sa-tab > a:active svg, .sa-tab > button:active svg { transform: scale(0.88); }
+  .sa-tab > a:focus-visible, .sa-tab > button:focus-visible { outline: 2px solid #111111; outline-offset: -4px; }
+  .sa-tab .is-on { color: #111111; font-weight: 700; }
+  .sa-tab .is-on .ti-f { fill: currentColor; }
+  .sa-tab .is-on .ti-d { stroke: var(--tab-bg); }
+
+  /* Updates: the round gold button in the notch */
+  .sa-tab .sa-tab-mid { justify-content: flex-end; padding-bottom: 8px; color: #111111; font-weight: 600; }
+  .sa-tab-btn {
+    position: absolute; left: 50%; top: calc(-1 * var(--dock-r)); width: 52px; height: 52px; margin-left: -26px; border-radius: 50%; display: grid; place-items: center;
+    background: #F5C518; color: #111111; box-shadow: 0 8px 18px -8px rgba(150, 110, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.45); transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+  .sa-tab-btn svg { width: 28px; height: 28px; }
+  .sa-tab .is-press .sa-tab-btn, .sa-tab > a:active .sa-tab-btn { transform: scale(0.94); }
+  .sa-tab .sa-tab-mid:hover .sa-tab-btn { background: #ffd233; }
+  .sa-tab .sa-tab-mid:focus-visible { outline: 0; }
+  .sa-tab .sa-tab-mid:focus-visible .sa-tab-btn { outline: 2px solid #111111; outline-offset: 2px; }
+  .sa-tab .sa-tab-mid.is-on { font-weight: 700; }
+  .sa-tab .sa-tab-mid.is-on .sa-tab-btn { background: #111111; color: #F5C518; box-shadow: inset 0 0 0 2px #F5C518, 0 8px 18px -8px rgba(0, 0, 0, 0.7); }
+  .sa-tab-dot { position: absolute; top: 3px; right: 3px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: #ff2d4a; border: 2px solid #ffffff; }
+
+  /* out of the way while typing; stays under the "More" popup */
+  body.dock-away .sa-tab { transform: translateY(calc(100% + 34px)); opacity: 0; pointer-events: none; }
+  body.menu-open .sa-tab { transform: none; opacity: 1; pointer-events: auto; z-index: 1003; }
+
+  /* Videos page: the same bar, dark and smaller */
+  body.vl-page.has-dock { --dock-h: 50px; --dock-r: 17px; --tab-bg: #212121; --tab-notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200'%3E%3Cpath fill='%23212121' d='M0 0h11c10 0 13 5 16 11 6 13 18 22 33 22s27-9 33-22c3-6 6-11 16-11h11v200H0z'/%3E%3C/svg%3E"); }
+  body.vl-page .sa-tab::before { filter: drop-shadow(0 -2px 8px rgba(0, 0, 0, 0.5)); border-radius: 14px 14px 0 0; background-position: center -5px, left, right; }
+  body.vl-page .sa-tab > a, body.vl-page .sa-tab > button { gap: 3px; padding-top: 2px; color: #aaaaaa; font-size: 9.5px; }
+  body.vl-page .sa-tab svg { width: 19px; height: 19px; }
+  body.vl-page .sa-tab .is-on, body.vl-page .sa-tab > a:hover, body.vl-page .sa-tab > button:hover, body.vl-page .sa-tab > button[aria-expanded="true"], body.vl-page .sa-tab .sa-tab-mid { color: #ffffff; }
+  body.vl-page .sa-tab .sa-tab-mid { padding-bottom: 5px; }
+  body.vl-page .sa-tab-btn { width: 42px; height: 42px; margin-left: -21px; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.8); }
+  body.vl-page .sa-tab-btn svg { width: 23px; height: 23px; }
+  body.vl-page .sa-tab-dot { top: 1px; right: 1px; width: 9px; height: 9px; border-color: #212121; }
+  body.vl-page .sa-tab > a:focus-visible, body.vl-page .sa-tab > button:focus-visible, body.vl-page .sa-tab .sa-tab-mid:focus-visible .sa-tab-btn { outline-color: #ffffff; }
+  body.vl-page.vl-reels-open .sa-tab { z-index: 10001; }
+}
+@media (max-width: 767px) { body.vl-page.vl-searching .sa-tab { transform: translateY(calc(100% + 34px)); opacity: 0; pointer-events: none; } }
+@media (max-width: 340px) { .sa-tab > a, .sa-tab > button { font-size: 9.5px; } }
+
+/* a phone on its side with a video open: the bar stands upright beside the player, without the notch */
+@media (max-width: 880px) and (max-height: 540px) and (orientation: landscape) {
+  body.vl-page.vl-watching:not(.vl-searching) .sa-tab, body.vl-page.vl-reels-open .sa-tab {
+    left: auto; right: calc(8px + env(safe-area-inset-right, 0px)); top: 50%; bottom: auto; width: 60px; height: min(300px, 100dvh - 16px); padding: 4px;
+    grid-template-columns: 1fr; grid-template-rows: repeat(5, minmax(0, 1fr)); border-radius: 16px; background: #212121; transform: translateY(-50%);
+  }
+  body.vl-page.vl-watching:not(.vl-searching) .sa-tab::before, body.vl-page.vl-reels-open .sa-tab::before { display: none; }
+  body.vl-page.vl-watching:not(.vl-searching) .sa-tab .sa-tab-mid, body.vl-page.vl-reels-open .sa-tab .sa-tab-mid { justify-content: center; padding: 0; }
+  body.vl-page.vl-watching:not(.vl-searching) .sa-tab-btn, body.vl-page.vl-reels-open .sa-tab-btn { position: relative; left: auto; top: auto; width: 32px; height: 32px; margin: 0; }
+  body.vl-page.vl-watching:not(.vl-searching) .sa-tab-btn svg, body.vl-page.vl-reels-open .sa-tab-btn svg { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .sa-tab, .sa-tab svg, .sa-tab-btn { transition: none; } }

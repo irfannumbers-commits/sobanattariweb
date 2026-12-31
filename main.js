@@ -720,24 +720,25 @@
         <span></span><span></span><span></span>
       </button>`;
 
-    /* ---- Phones/tablets: app-style dock at the bottom (Home, Updates, Videos,
-            Projects, More). "More" opens the bottom sheet (#mobile-menu). ---- */
-    // colourful 3D icons (Fluent Emoji, Microsoft, MIT License) — static, no motion
-    const dockImg = function (n) { return '<img class="dock-3d" src="/brand_assets/dock-' + n + '.webp" alt="" width="26" height="26" decoding="async" aria-hidden="true">'; };
-    const DOCK = [
-      { nav: 'home', label: 'Home', href: home, icon: dockImg('home') },
-      { nav: 'updates', label: 'Updates', href: updates, icon: dockImg('updates') },
-      { nav: 'videos', label: 'Videos', href: videos, icon: dockImg('videos') },
-      { nav: 'projects', label: 'Projects', href: projects, icon: dockImg('projects') },
-      { nav: 'more', label: 'More', icon: dockImg('more') }
+    /* ---- Phones/tablets: the menu bar at the bottom (Home, Videos, Updates, Projects, More).
+            Updates is the raised gold button in the middle. "More" opens the popup (#mobile-menu).
+            ti-f = the part that fills in on the open page, ti-d = the detail drawn on top of it ---- */
+    const tabLine = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    const TABS = [
+      { nav: 'home', label: 'Home', href: home, icon: tabLine('<path class="ti-f" d="M3.5 10.4 12 3.5l8.5 6.9V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path class="ti-d" d="M9.5 20.5v-5.7h5v5.7"/>') },
+      { nav: 'videos', label: 'Videos', href: videos, icon: tabLine('<rect class="ti-f" x="2.75" y="5" width="18.5" height="14" rx="3"/><path class="ti-d" d="M10.2 9.3v5.4l4.6-2.7z"/>') },
+      { nav: 'updates', label: 'Updates', href: updates, icon: '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><g transform="rotate(-14 12 12)"><path d="M4.2 5h15.6A2.2 2.2 0 0 1 22 7.2v2.3a2.5 2.5 0 0 0 0 5v2.3a2.2 2.2 0 0 1-2.2 2.2H4.2A2.2 2.2 0 0 1 2 16.8v-2.3a2.5 2.5 0 0 0 0-5V7.2A2.2 2.2 0 0 1 4.2 5zm7.8 2.9-1.25 2.7-2.95.35 2.18 2.02-.58 2.92L12 14.44l2.6 1.45-.58-2.92 2.18-2.02-2.95-.35z"/></g></svg>' },   // an event ticket
+      { nav: 'projects', label: 'Projects', href: projects, icon: tabLine('<path d="M7 20.5h10M10.5 20.5c5-2.6.9-6.5 2.9-10.3"/><path class="ti-f" d="M9.7 9.6c1.2.8 1.9 2.2 2.4 3.7-2 .4-3.6.4-4.9-.3-1.3-.7-2.4-2-3-4.3 2.8-.5 4.4.1 5.5.9z"/><path class="ti-f" d="M14.4 6.1a7 7 0 0 0-1.1 4.1c2-.1 3.4-.6 4.4-1.5 1-1 1.6-2.3 1.7-4.7-2.7.1-4.1 1-5 2.1z"/>') },
+      { nav: 'more', label: 'More', icon: tabLine('<g fill="currentColor"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></g>') }
     ];
     const dock = document.createElement('nav');
-    dock.className = 'app-dock';
+    dock.className = 'sa-tab';
     dock.setAttribute('aria-label', 'Quick menu');
-    dock.innerHTML = '<span class="app-dock-ind" aria-hidden="true"></span>' + DOCK.map(function (d, i) {
-      const inner = d.icon + '<span>' + d.label + '</span>' + (d.nav === 'updates' ? '<i class="app-dock-dot" aria-hidden="true"></i>' : '');
+    dock.innerHTML = TABS.map(function (d, i) {
+      const mid = d.nav === 'updates';
+      const inner = (mid ? '<span class="sa-tab-btn">' + d.icon + '<i class="sa-tab-dot" aria-hidden="true"></i></span>' : d.icon) + '<span>' + d.label + '</span>';
       return d.href
-        ? '<a href="' + d.href + '" data-dock="' + i + '" data-nav-dock="' + d.nav + '">' + inner + '</a>'
+        ? '<a href="' + d.href + '" data-dock="' + i + '" data-nav-dock="' + d.nav + '"' + (mid ? ' class="sa-tab-mid"' : '') + '>' + inner + '</a>'
         : '<button type="button" data-dock="' + i + '" data-nav-dock="more" aria-controls="mobile-menu" aria-expanded="false" aria-label="More pages">' + inner + '</button>';
     }).join('');
     document.body.appendChild(dock);
@@ -828,15 +829,12 @@
     }
 
     /* ---- Dock: highlight the current section (About/Books/Contact live under "More"),
-            slide the gold pill on tap, then open the page ---- */
+            then open the page ---- */
     (function setupDock() {
       const items = dock.querySelectorAll('[data-dock]');
-      const ind = dock.querySelector('.app-dock-ind');
       const key = ['home', 'updates', 'videos', 'projects'].indexOf(navKey) !== -1 ? navKey : (navKey ? 'more' : '');
       function moveTo(i) {
-        if (i < 0) { dock.classList.remove('has-active'); return; }
-        dock.classList.add('has-active');
-        ind.style.transform = 'translateX(' + (i * 100) + '%)';
+        if (i < 0) return;
         items.forEach(function (el, j) { el.classList.toggle('is-on', j === i); });
       }
       let cur = -1;
@@ -852,7 +850,6 @@
         if (i === cur && !inVideo && it.getAttribute('href').indexOf('#') === -1 && location.pathname === new URL(it.href).pathname) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
         e.preventDefault();
         moveTo(i);
-        it.classList.add('is-pop');
         try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) { /* ignore */ }
         location.href = it.href;   // open right away, no waiting
       });
@@ -867,7 +864,7 @@
       // keep the dock out of the way while typing (phone keyboard)
       document.addEventListener('focusin', function (e) { if (e.target.matches('input, textarea, select')) document.body.classList.add('dock-away'); });
       document.addEventListener('focusout', function () { document.body.classList.remove('dock-away'); });
-      window.addEventListener('pageshow', function () { moveTo(cur); items.forEach(function (el) { el.classList.remove('is-pop'); }); });
+      window.addEventListener('pageshow', function () { moveTo(cur); });
     })();
 
     /* ---- Desktop: gold pill slides under the hovered / current link ---- */
@@ -933,7 +930,7 @@
 
       function setPageInert(on) {
         Array.prototype.forEach.call(document.body.children, function (el) {
-          if (el === mobileMenu || el === backdrop || el.classList.contains('app-dock')) return;
+          if (el === mobileMenu || el === backdrop || el.classList.contains('sa-tab')) return;
           if (on) el.setAttribute('inert', '');
           else el.removeAttribute('inert');
         });
@@ -957,7 +954,7 @@
         mobileMenu.setAttribute('aria-hidden', 'false');
         if (hamburger) { hamburger.setAttribute('aria-expanded', 'true'); hamburger.setAttribute('aria-label', 'Close menu'); }
         document.body.classList.add('menu-open');
-        const moreBtn = document.querySelector('.app-dock [data-nav-dock="more"]');
+        const moreBtn = document.querySelector('.sa-tab [data-nav-dock="more"]');
         if (moreBtn) moreBtn.setAttribute('aria-expanded', 'true');
         setPageInert(true);
         document.addEventListener('keydown', trapTab, true);
@@ -972,7 +969,7 @@
         mobileMenu.setAttribute('aria-hidden', 'true');
         if (hamburger) { hamburger.setAttribute('aria-expanded', 'false'); hamburger.setAttribute('aria-label', 'Open menu'); }
         document.body.classList.remove('menu-open');
-        const moreBtn = document.querySelector('.app-dock [data-nav-dock="more"]');
+        const moreBtn = document.querySelector('.sa-tab [data-nav-dock="more"]');
         if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
         setPageInert(false);
         document.removeEventListener('keydown', trapTab, true);
@@ -998,7 +995,7 @@
       function outsideClose(e) {
         if (!mobileMenu.classList.contains('open') || !mobileMenu.classList.contains('nm-sheet')) return;
         const t = e.target;
-        if (mobileMenu.contains(t) || (t.closest && t.closest('[data-nav-dock="more"], .hamburger, .app-dock a'))) return;
+        if (mobileMenu.contains(t) || (t.closest && t.closest('[data-nav-dock="more"], .hamburger, .sa-tab a'))) return;
         if (e.type === 'click') { e.preventDefault(); e.stopPropagation(); } // the closing tap must not also open what sits underneath
         closeMenu();
       }
