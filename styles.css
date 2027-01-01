@@ -800,7 +800,7 @@ body.menu-open { overflow: hidden; }
     align-items: flex-end;
     min-height: 100svh;
     padding: 96px 0 max(36px, calc(env(safe-area-inset-bottom) + 24px));
-    background-image: url('brand_assets/hero-poster-mobile.jpg');
+    background-image: url('brand_assets/hero-poster-mobile-v2.jpg');
     background-size: cover;
     background-position: center;
   }
@@ -8078,7 +8078,7 @@ html.film #hero .hero-step { animation: none; opacity: 1; transform: none; }
       matches its first frame ── */
 @media (max-width: 768px) {
   html body #hero .hero-video.is-phone-cut { transform: none; object-position: 50% 28%; }
-  html body #hero:has(.hero-video.is-phone-cut) { background-image: url('brand_assets/hero-poster-mobile.jpg'); background-position: 50% 28%; }
+  html body #hero:has(.hero-video.is-phone-cut) { background-image: url('brand_assets/hero-poster-mobile-v2.jpg'); background-position: 50% 28%; }
 }
 
 /* ── Areas of Expertise on phones (Dec 2026): "Duotone" stacked cards. Each subject is a navy card with its own photo
