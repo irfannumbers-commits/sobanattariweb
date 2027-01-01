@@ -1045,94 +1045,21 @@
     })();
   }
 
-  /* ---- Booking: every "Book a Session" CTA (navbar, hero, mobile menu,
-         and any future one) opens a small popup with exactly two options.
-         The site collects no registration data itself — University/
-         Corporate hands straight off to its Google Form in a new tab;
-         One-to-One isn't open for booking yet, so it's shown but inert. ---- */
+  /* ---- Booking: every "Book a Session" CTA (navbar, hero, side menu, and any future one) opens the popup of the booking
+         form straight away: Soban Attari's picture, what can be booked, and the button to the Google Form in a new tab.
+         Its words, and the "One-to-One: Coming soon" line, are in LINK_POPUPS. The site collects no data itself. ---- */
   (function setupBooking() {
-    const OPTIONS = [
-      {
-        title: 'University / Corporate Session',
-        desc: 'Invite Soban Attari to speak at your campus, company, or organization.',
-        href: 'https://forms.gle/5jdV6iNP5XoudCB8A'
-      },
-      {
-        title: 'One-to-One Session',
-        desc: 'A personal online session with Soban Attari.',
-        soon: true
-      }
-    ];
-
-    let modal, lastFocused;
-
-    function build() {
-      modal = document.createElement('div');
-      modal.id = 'booking-modal';
-      modal.className = 'terms-modal-overlay';
-      modal.setAttribute('role', 'dialog');
-      modal.setAttribute('aria-modal', 'true');
-      modal.setAttribute('aria-labelledby', 'bk-title');
-      modal.setAttribute('aria-hidden', 'true');
-      modal.style.display = 'none';
-      modal.innerHTML = `
-        <div class="terms-modal-box channels-modal-box">
-          <button type="button" class="bk-close" aria-label="Close">&times;</button>
-          <div class="terms-modal-header">
-            <span class="terms-badge">Book</span>
-            <h2 id="bk-title">Book a Session</h2>
-          </div>
-          <div class="channels-list">
-            ${OPTIONS.map(function (o) {
-              if (o.soon) {
-                return `
-            <div class="channels-row is-disabled" aria-disabled="true">
-              <span class="channels-info"><b>${o.title}<span class="channels-soon-tag">Coming Soon</span></b><small>${o.desc}</small></span>
-            </div>`;
-              }
-              return `
-            <a class="channels-row" href="${o.href}" target="_blank" rel="noopener">
-              <span class="channels-info"><b>${o.title}</b><small>${o.desc}</small></span>
-              <span class="channels-arrow" aria-hidden="true">&rarr;</span>
-            </a>`;
-            }).join('')}
-          </div>
-        </div>`;
-      document.body.appendChild(modal);
-
-      modal.querySelector('.bk-close').addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.style.display === 'flex') closeModal();
-      });
-    }
-
-    function openModal() {
-      if (!modal) build();
-      lastFocused = document.activeElement;
-      modal.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-      modal.setAttribute('aria-hidden', 'false');
-      modal.querySelector('.bk-close').focus();
-    }
-    function closeModal() {
-      modal.style.display = 'none';
-      document.body.style.overflow = '';
-      modal.setAttribute('aria-hidden', 'true');
-      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-    }
-
-    /* delegated so every "Book a Session" CTA opens the popup — current or
-       added later, on any page. */
+    const FORM = 'https://forms.gle/5jdV6iNP5XoudCB8A';
+    /* delegated so every "Book a Session" CTA opens the popup: current or added later, on any page. */
     document.addEventListener('click', function (e) {
       const trigger = e.target.closest('a[href*="book-session"], .card-cta, [data-book-trigger]');
-      if (!trigger || (modal && modal.contains(trigger))) return;
+      if (!trigger) return;
       e.preventDefault();
-      openModal();
+      window.SA_LEAVE(FORM, trigger);
     });
 
     // A shared link to /#book-session opens the popup straight away
-    if (location.hash === '#book-session') openModal();
+    if (location.hash === '#book-session') setTimeout(function () { window.SA_LEAVE(FORM); }, 0);
   })();
 
   /* ---- Combined platform cards (homepage) — a single tile shows a
@@ -4180,11 +4107,12 @@ function ytLive() {
    place and poster come from UPDATES.events (optional there: `register` = the event's form, `ur` = its own Urdu line).
    Booking/payment links (Cal.com, Stripe) and Ctrl/Cmd-clicks are left alone. ── */
 // n: what it is · i: short detail (\n starts a new line) · ur: Urdu line · p: picture (none = the app's icon) ·
-// av: round channel picture · cta: button
+// av: round channel picture · cta: button · kinds: small tags under it · note: one more line · soon: what comes later
 const LINK_POPUPS = {
   // Links with their own words. `at` is how the address starts, without https:// and www.
   links: [
-    { at: 'forms.gle/5jdV6iNP5XoudCB8A', n: 'Invite Soban Attari', i: 'For your university, company or organization', ur: 'اپنے ادارے میں سیشن کے لیے فارم فل کریں۔', p: '/brand_assets/popup-university-session.webp' },
+    { at: 'forms.gle/5jdV6iNP5XoudCB8A', n: 'Invite Soban Attari', i: 'For your university, company or organization', ur: 'اپنے ادارے میں سیشن کروانے کے لیے فارم فل کریں۔', p: '/brand_assets/popup-university-session.webp', cta: 'Fill the form',
+      kinds: ['Seminar', 'Youth Talk', 'Bayan', 'Motivational Speech', 'Corporate Session'], note: 'Our team will then contact you.', soon: 'One-to-One Session' },
     { at: 'forms.gle/BZfUK8odhsSHiqoV8', n: 'Deeni Tulba Talks', i: 'Online session with Soban Attari', ur: 'سیشن میں شرکت کے لیے فارم فل کریں۔', p: '/brand_assets/deeni-tulba-talks-poster-v2.webp' },
     { at: 'docs.google.com/forms/d/e/1FAIpQLSfjGSWqk7OAE5QlgaxEwdH8t97kVZ-r6TQqhbsRsA3mMc57wQ', n: 'Start an FOS chapter', i: 'For your institute or community', ur: 'ایف او ایس چیپٹر کے لیے فارم فل کریں۔' },
     { at: 'whatsapp.com/channel/0029VaCXU29CxoB2JMf6Py1u', n: 'Soban Attari’s WhatsApp channel', i: 'Daily reminders, good content and event dates', ur: 'روزانہ ریمائنڈرز اور اچھی باتیں پائیں۔' },
@@ -4327,8 +4255,11 @@ const LINK_POPUPS = {
           '<div class="lv-pic" aria-hidden="true"></div>' +
           '<div><p class="lv-where" id="lv-where"></p><h2 class="lv-title" id="lv-title"></h2><p class="lv-text" id="lv-text"></p></div>' +
         '</div>' +
+        '<ul class="lv-kinds"></ul>' +
         '<p class="lv-ur" lang="ur" dir="rtl"></p>' +
         '<div class="lv-actions"><button type="button" class="lv-stay" data-lv-close>No</button><button type="button" class="lv-go"></button></div>' +
+        '<p class="lv-note"></p>' +
+        '<p class="lv-soon"></p>' +
       '</div>';
     document.body.appendChild(pop);
     pop.addEventListener('click', function (e) {
@@ -4344,7 +4275,7 @@ const LINK_POPUPS = {
       else (document.activeElement === $('.lv-go') ? $('.lv-stay') : $('.lv-go')).focus();
     }, true);
   }
-  function open(link, url) {
+  function open(link, url, from) {
     if (!pop) build();
     loadUrdu();
     const w = wordsFor(link, url);
@@ -4356,11 +4287,15 @@ const LINK_POPUPS = {
     $('.lv-where').innerHTML = (w.p || w.av ? svg(w.mark, 17) : '') + '<span>Opens ' + esc(w.name) + '</span>';
     $('.lv-title').innerHTML = esc(w.n).replace(' \u00b7 ', '<br>').replace(/\ufdfa/g, '<span class="lv-saw">&#xFDFA;</span>');
     $('.lv-text').innerHTML = esc(w.i).replace(/\n/g, '<br>');
+    const fill = function (sel, html) { $(sel).innerHTML = html; $(sel).hidden = !html; };
+    fill('.lv-kinds', (w.kinds || []).map(function (k) { return '<li>' + esc(k) + '</li>'; }).join(''));
+    fill('.lv-note', w.note ? esc(w.note) : '');
+    fill('.lv-soon', w.soon ? '<b>' + esc(w.soon) + '</b><span>Coming soon</span>' : '');
     $('.lv-ur').textContent = w.ur;
     $('.lv-go').textContent = w.cta;
     $('.lv-go').setAttribute('aria-label', w.cta + (blank ? ' (opens in a new tab)' : ''));
     pending = { href: link.href, blank: blank };
-    lastFocus = link;
+    lastFocus = from || link;
     pop.hidden = false;
     document.body.classList.add('lv-open');
     requestAnimationFrame(function () { pop.classList.add('is-in'); $('.lv-go').focus({ preventScroll: true }); });
@@ -4389,10 +4324,11 @@ const LINK_POPUPS = {
     e.preventDefault();
     open(link, url);
   });
-  // For scripts that would open another website themselves (share buttons without a share sheet): the same popup first
-  window.SA_LEAVE = function (link) {
+  // For scripts that would open another website themselves (share buttons without a share sheet, Book a Session): the same
+  // popup first. from: what was tapped, if it is not the link itself
+  window.SA_LEAVE = function (link, from) {
     if (typeof link === 'string') { const a = document.createElement('a'); a.href = link; a.target = '_blank'; link = a; }
-    open(link, new URL(link.href, location.href));
+    open(link, new URL(link.href, location.href), from);
   };
 
   // The venue maps on event pages: every link inside Google's map opens Google Maps straight away, so a tap on the map

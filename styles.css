@@ -421,10 +421,6 @@ p { font-family: var(--font-body); font-size: 16px; line-height: 1.75; color: va
     }
 }
 
-
-
-
-
 .nav-cta {
   background: var(--accent); color: #111111 !important; font-weight: 700; font-size: 12px;
   letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 22px; border-radius: 2px;
@@ -581,8 +577,6 @@ body.menu-open { overflow: hidden; }
 .nav-mobile-email:hover,
 .nav-mobile-email:focus-visible { color: var(--accent); outline: none; }
 .mobile-events-title { margin-top: 16px; }
-
-
 
 /* Dropdown — What We Offer */
 .nav-dropdown-wrapper { position: relative; }
@@ -2689,9 +2683,7 @@ a.session-card:hover .session-photo .sp-fg { transform: scale(1.03); }
   .hero-breadcrumb { font-size: 12px; margin-bottom: 16px; }
 }
 
-/* ── Booking modal: "Book a Session" popup — just two options, each an
-   external link (Google Form) or a disabled "Coming Soon" row. Reuses the
-   .terms-modal-* shell and the .channels-* list styling below. ── */
+/* ── Close button of the account pickers (YouTube / Instagram) ── */
 .bk-close {
   position: absolute; top: 14px; right: 14px; z-index: 4;
   width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
@@ -2703,8 +2695,7 @@ a.session-card:hover .session-photo .sp-fg { transform: scale(1.03); }
 .bk-close:hover { background: var(--text-dark); color: #ffffff; border-color: var(--text-dark); transform: rotate(90deg); }
 .bk-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* ── Channels-style list (YouTube/Instagram picker cards, and the booking
-   modal's two options) ── */
+/* ── Channels-style list (YouTube/Instagram picker cards) ── */
 .channels-modal-box { max-width: 480px; width: 100%; max-height: 90vh; position: relative; }
 .channels-list { display: flex; flex-direction: column; gap: 10px; padding: 22px 32px 32px; }
 .channels-row {
@@ -2722,23 +2713,8 @@ a.session-card:hover .session-photo .sp-fg { transform: scale(1.03); }
 .channels-row:hover .channels-arrow { color: var(--accent); transform: translateX(3px); }
 .channels-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Not-yet-available option (e.g. One-to-One Session) — same row, no link. The
-   "Coming Soon" tag sits inline next to the title instead of as a separate
-   right-hand column, so it can never get squeezed on narrow screens. */
-.channels-row.is-disabled { cursor: default; align-items: flex-start; }
-.channels-row.is-disabled:hover { border-color: var(--border-light); background: none; transform: none; }
-.channels-soon-tag {
-  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
-  padding: 3px 10px; border: 1px solid var(--border-light); border-radius: 100px;
-  background: var(--bg-off-white); color: var(--text-muted);
-  font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
-  white-space: nowrap;
-}
-.channels-soon-tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-
 @media (max-width: 400px) {
   .channels-info b { gap: 6px; }
-  .channels-soon-tag { padding: 3px 8px; font-size: 9.5px; }
 }
 
 /* =========================================================
@@ -7311,48 +7287,6 @@ html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-
 html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card.pc-done:active, html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card:active { transform: translateY(5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) !important; box-shadow: 0 1px 0 #e4d6b4, 0 6px 12px -10px rgba(120, 90, 0, 0.45) !important; transition-duration: .08s !important; }
 html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card > div:last-child { margin: 8px 8px 8px !important; }
 
-/* ── BOOK A SESSION popup: white + gold (gold-edged card, gold primary option, dashed "coming soon", 3D mic + video-call icons) ── */
-#booking-modal .channels-row { position: relative; }
-#booking-modal .channels-row::before { content: ""; flex: none; width: 44px; height: 44px; background: center/28px no-repeat url(/brand_assets/role-speaker.webp); }
-#booking-modal .channels-row.is-disabled::before { background-image: url(/brand_assets/role-coach.webp); }
-#booking-modal .channels-row { display: flex !important; align-items: center; gap: 12px; }
-#booking-modal .channels-info { flex: 1; min-width: 0; }
-#booking-modal .terms-modal-box { border-radius: 26px !important; border: 1.5px solid transparent !important; background: linear-gradient(#fff,#fff) padding-box, linear-gradient(135deg,#F5C518,#fff3c4 40%,#ece7d6 60%,#e0b20e) border-box !important; box-shadow: 0 30px 60px -24px rgba(160,120,0,.55) !important; animation: bs-pop .45s cubic-bezier(.2,1.3,.4,1); }
-@keyframes bs-pop { from { opacity: 0; transform: translateY(24px) scale(.94); } }
-#booking-modal .terms-modal-header { border: 0 !important; padding-bottom: 6px !important; }
-#booking-modal .terms-badge { border-radius: 999px !important; }
-#booking-modal .terms-modal-header h2 { font-size: 26px !important; }
-#booking-modal .channels-list { display: grid !important; gap: 10px !important; padding-top: 10px !important; }
-#booking-modal .channels-row { margin: 0 !important; padding: 14px !important; border-radius: 18px !important; }
-#booking-modal .channels-row:not(.is-disabled) { border: 0 !important; background: linear-gradient(135deg, #F5C518, #ffcf3f) !important; box-shadow: 0 12px 24px -14px rgba(180,130,0,.9) !important; }
-#booking-modal .channels-row:not(.is-disabled) small { color: #3a2a00 !important; }
-#booking-modal .channels-row::before { border-radius: 14px; background-color: rgba(255,255,255,.7); }
-#booking-modal .channels-row.is-disabled { border: 1px dashed #e0d3a6 !important; background: #fffdf5 !important; }
-#booking-modal .channels-row.is-disabled::before { background-color: #fbf3d0; }
-#booking-modal .channels-info b { font-size: 15.5px !important; color: #1a1a1a !important; }
-#booking-modal .channels-info small { font-size: 13px !important; line-height: 1.45 !important; }
-#booking-modal .channels-arrow { width: 34px; height: 34px; display: grid !important; place-items: center; border-radius: 50%; background: #1a1a1a; color: #F5C518 !important; flex: none; }
-#booking-modal .channels-row.is-disabled::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFD84D%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23D4A000%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%2240%22%20height%3D%2234%22%20rx%3D%229%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M46%2024l13-7v28l-13-7z%22%20fill%3D%22%23C99700%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2225%22%20r%3D%226.5%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M12.5%2042c1.6-6.2%206.2-9.5%2011.5-9.5S33.9%2035.8%2035.5%2042z%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2251%22%20r%3D%229%22%20fill%3D%22%231a1a1a%22/%3E%3Cpath%20d%3D%22M47%2051.2l2.8%202.8%205.2-5.6%22%20stroke%3D%22%23F5C518%22%20stroke-width%3D%222.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"); background-size: 30px; }
-#booking-modal .terms-modal-box { width: min(480px, calc(100% - 28px)) !important; max-width: none !important; max-height: calc(100dvh - 40px); overflow-y: auto; box-sizing: border-box; }
-@media (min-width: 900px) { #booking-modal .terms-modal-box { width: 520px !important; } }
-@media (max-width: 380px) {
-  #booking-modal .terms-modal-box { padding: 18px 14px 16px !important; }
-  #booking-modal .terms-modal-header h2 { font-size: 22px !important; }
-  #booking-modal .channels-row { padding: 12px !important; gap: 10px !important; }
-  #booking-modal .channels-row::before { width: 38px; height: 38px; background-size: 24px; }
-  #booking-modal .channels-info b { font-size: 14.5px !important; }
-  #booking-modal .channels-info small { font-size: 12.5px !important; }
-  #booking-modal .channels-arrow { width: 30px; height: 30px; }
-}
-@media (prefers-reduced-motion: reduce) { #booking-modal .terms-modal-box { animation: none; } }
-@media (max-width: 600px) {
-  #booking-modal .channels-list { padding: 8px 0 0 !important; margin: 0 !important; }
-  #booking-modal .terms-modal-box { padding: 20px 16px 16px !important; }
-  #booking-modal .terms-modal-header { padding: 0 0 4px !important; margin: 0 !important; }
-  #booking-modal .channels-row { gap: 10px !important; padding: 12px !important; }
-  #booking-modal .channels-row::before { width: 40px; height: 40px; background-size: 26px; }
-  #booking-modal .channels-arrow { width: 30px; height: 30px; }
-}
 /* v3: text box overlaps the photo a little; stacked "pages" behind each card + folded corner = there is a whole page behind it */
 html body.prj-page .event-type-grid.event-type-grid.event-type-grid { gap: 26px !important; }
 html body.prj-page .event-type-grid.event-type-grid.event-type-grid .event-type-card > div:last-child { margin: -18px 8px 8px !important; }
@@ -7745,6 +7679,13 @@ html body #hero .hero-subtext { color: rgba(255, 255, 255, 0.96) !important; fon
 .lv-card .lv-saw { font-family: 'Noto Naskh Arabic', serif; font-weight: 600; font-size: 1.05em; line-height: 1; letter-spacing: 0; }
 .lv-card .lv-text { margin: 5px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-body); }
 .lv-card .lv-ur { margin: 12px 0 0; font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Noto Naskh Arabic', serif; font-weight: 500; font-size: 15px; line-height: 2.1; text-align: center; text-wrap: balance; color: #1a1a1a; }
+.lv-kinds { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 13px -6px 0; padding: 0; list-style: none; }
+.lv-kinds li { padding: 6px 9px; border-radius: 999px; background: #eaf0fc; color: #1d4391; font: 600 12px/1 var(--font-body); white-space: nowrap; }
+.lv-card .lv-note { margin: 10px 0 0; font-size: 13px; line-height: 1.45; text-align: center; color: #5a6270; }
+.lv-card .lv-soon { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 13px -18px -16px; padding: 12px 18px; border-top: 1px solid var(--border-light); border-radius: 0 0 22px 22px; background: #f6f8fd; font-size: 14px; line-height: 1.2; color: #3b4560; }
+.lv-soon b { font-weight: 600; white-space: nowrap; }
+.lv-soon span { padding: 6px 10px; border-radius: 999px; background: #ffffff; box-shadow: 0 0 0 1px #d8e1f5; color: #1d4391; font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.lv-kinds[hidden], .lv-card .lv-note[hidden], .lv-card .lv-soon[hidden] { display: none; }
 .lv-actions { display: flex; flex-wrap: wrap-reverse; gap: 10px; margin-top: 10px; }
 .lv-go, .lv-stay { min-height: 48px; padding: 0 14px; border-radius: 13px; font-family: var(--font-body); font-size: 15.5px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: transform .15s ease, background-color .2s ease, border-color .2s ease; }
 .lv-go { flex: 1.5 1 max-content; border: 0; background: var(--accent); color: #111111; }
@@ -7753,6 +7694,17 @@ html body #hero .hero-subtext { color: rgba(255, 255, 255, 0.96) !important; fon
 .lv-stay:hover { background: #f6f6f6; border-color: #bdbdbd; }
 .lv-go:active, .lv-stay:active { transform: scale(0.97); }
 .lv-go:focus-visible, .lv-stay:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
+/* the booking popup says a little more: its Urdu line stays in one line, and on a phone on its side it is wide and low */
+.lv-kinds:not([hidden]) + .lv-ur { margin: 8px -8px 0; font-size: clamp(12px, 3.9vw, 14px); }
+@media (max-width: 300px) { .lv-card .lv-soon { gap: 6px; font-size: 12.5px; } .lv-soon b { white-space: normal; } .lv-row { grid-template-columns: 76px minmax(0, 1fr); } }
+@media (max-height: 480px) and (min-width: 560px) {
+  .lv-wrap { padding: 10px; }
+  .lv-card { width: min(540px, 100%); padding-top: 12px; }
+  .lv-card .lv-name { padding-bottom: 10px; }
+  .lv-row { grid-template-columns: 70px minmax(0, 1fr); margin-top: 10px; }
+  .lv-kinds { margin-top: 10px; }
+  .lv-card .lv-soon { margin-top: 10px; padding: 9px 18px; }
+}
 body.lv-open { overflow: hidden; }
 /* a tap on a venue map asks first as well (see leaveNotice in main.js) */
 .event-map-open { position: absolute; inset: 0 0 24px; z-index: 1; transition: background-color .2s ease; }
