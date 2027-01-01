@@ -231,7 +231,7 @@ main.js                 # THE ONLY script file — append here, never create new
 4. **"What We Offer" dropdown** — click-only toggle; hover does nothing; outside click closes; second click closes
 5. **Cal.com inline embed** — `#my-cal-inline` container and its `<script>` block must remain intact
 6. **Navbar scroll behavior** — transparent → white+blur after 80px (see Navbar Behavior above)
-7. **Hero video** — `brand_assets/VideoHero-v4.mp4`, 30 seconds (phones: `VideoHero-mobile-v5.mp4`, both also as `-av1` and `-hevc`), fullscreen background, autoplay muted loop playsinline. The posters (`hero-poster-v2.jpg`, `hero-poster-mobile-v2.jpg`) are the video's own first frame: change them together
+7. **Hero video** — `brand_assets/VideoHero-v5.mp4`, 30 seconds (phones: `VideoHero-mobile-v6.mp4`, both also as `-av1` and `-hevc`), fullscreen background, autoplay muted loop playsinline. The posters (`hero-poster-v2.jpg`, `hero-poster-mobile-v2.jpg`) are the video's own first frame: change them together. In this film Soban Attari is shown only moving; still pictures are only of audiences in halls (two halls on one screen)
 8. **Animated headline cycling** — 6 phrases fade in/out every 3s
 9. **Ticker/marquee strip** — CSS `@keyframes` only, no JS
 10. **Stats counter** — IntersectionObserver triggers count-up on scroll into view
