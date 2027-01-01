@@ -4111,8 +4111,8 @@ function ytLive() {
 const LINK_POPUPS = {
   // Links with their own words. `at` is how the address starts, without https:// and www.
   links: [
-    { at: 'forms.gle/5jdV6iNP5XoudCB8A', n: 'Invite Soban Attari', i: 'For your university, company or organization', ur: 'اپنے ادارے میں سیشن کروانے کے لیے فارم فل کریں۔', p: '/brand_assets/popup-university-session.webp', cta: 'Fill the form',
-      kinds: ['Seminar', 'Youth Talk', 'Bayan', 'Motivational Speech', 'Corporate Session'], note: 'Our team will then contact you.', soon: 'One-to-One Session' },
+    { at: 'forms.gle/5jdV6iNP5XoudCB8A', n: 'Invite Soban Attari', i: 'For your university, company or organization', ur: 'اپنے ادارے میں سیشن کروانے کے لیے فارم فل کریں۔', p: '/brand_assets/sessions/bahria-university-karachi-3-opt.webp', cta: 'Fill the form',
+      kinds: ['Seminar', 'Youth Talk', 'Bayan', 'Motivational Speech', 'Corporate Session'], note: 'Our team will then contact you.', soon: { n: 'One-to-One Session', i: 'Online video call, one\u00a0person\u00a0at\u00a0a\u00a0time' } },
     { at: 'forms.gle/BZfUK8odhsSHiqoV8', n: 'Deeni Tulba Talks', i: 'Online session with Soban Attari', ur: 'سیشن میں شرکت کے لیے فارم فل کریں۔', p: '/brand_assets/deeni-tulba-talks-poster-v2.webp' },
     { at: 'docs.google.com/forms/d/e/1FAIpQLSfjGSWqk7OAE5QlgaxEwdH8t97kVZ-r6TQqhbsRsA3mMc57wQ', n: 'Start an FOS chapter', i: 'For your institute or community', ur: 'ایف او ایس چیپٹر کے لیے فارم فل کریں۔' },
     { at: 'whatsapp.com/channel/0029VaCXU29CxoB2JMf6Py1u', n: 'Soban Attari’s WhatsApp channel', i: 'Daily reminders, good content and event dates', ur: 'روزانہ ریمائنڈرز اور اچھی باتیں پائیں۔' },
@@ -4288,9 +4288,11 @@ const LINK_POPUPS = {
     $('.lv-title').innerHTML = esc(w.n).replace(' \u00b7 ', '<br>').replace(/\ufdfa/g, '<span class="lv-saw">&#xFDFA;</span>');
     $('.lv-text').innerHTML = esc(w.i).replace(/\n/g, '<br>');
     const fill = function (sel, html) { $(sel).innerHTML = html; $(sel).hidden = !html; };
+    pop.classList.toggle('lv-book', !!w.kinds);
     fill('.lv-kinds', (w.kinds || []).map(function (k) { return '<li>' + esc(k) + '</li>'; }).join(''));
     fill('.lv-note', w.note ? esc(w.note) : '');
-    fill('.lv-soon', w.soon ? '<b>' + esc(w.soon) + '</b><span>Coming soon</span>' : '');
+    fill('.lv-soon', w.soon ? '<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#1d4391"/><rect x="9" y="14" width="18" height="16" rx="4.5" fill="#fff"/><path d="M29 20.2l5-3.3c.7-.4 1.5 0 1.5.8v8.6c0 .8-.8 1.2-1.5.8l-5-3.3z" fill="#fff"/><circle cx="14" cy="19" r="1.9" fill="#e5484d"/></svg>' +
+      '<span class="lv-soon-text"><b>' + esc(w.soon.n) + '</b> <small>' + esc(w.soon.i) + '</small></span> <span class="lv-soon-tag">Coming soon</span>' : '');
     $('.lv-ur').textContent = w.ur;
     $('.lv-go').textContent = w.cta;
     $('.lv-go').setAttribute('aria-label', w.cta + (blank ? ' (opens in a new tab)' : ''));

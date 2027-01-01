@@ -425,6 +425,32 @@ The user approved this design (Dec 2026). Do **not** redesign it; new events mus
 
 ---
 
+## Next Chat — Remind the User First
+
+The user asked (1 Jan 2027) to be reminded of this list at the start of the next chat. Show it in short Roman Urdu, ask which
+one to start with, and begin nothing before the answer. Remove a line once it is done. This file can be read by anyone on the
+website, so keep prices, plans and private details out of it: ask the user for those.
+
+1. **Projects page cards:** on the front of each card show the work itself (for example a Youth Talk going on), not only
+   Soban Attari's portrait. Same for the other projects.
+2. **Books:** how to show the two books together, on the site and in the opening book popup (ask the user for the details).
+3. **Contact page:** a clear heading above the form, saying that this is the place to get in touch.
+4. **Reviews section:** better, more personal reviews. Use the real words of real people (ask the user for them); never invent any.
+5. **Speed and testing:** show the user how to check the site himself the way professionals do: speed on different devices,
+   UI/UX, usability, full QA. Name the tools (PageSpeed Insights, WebPageTest, Lighthouse, BrowserStack, Microsoft Clarity,
+   WAVE, Search Console) with simple steps, then run a full test.
+6. **Opening book popup (the big one):** a better design.
+7. **All popups on phones:** sensible line breaks. "Rs 500" must stay together on one line in the book popup; look for other
+   breaks like it in every popup at 320–430px.
+8. **Project detail pages (Youth Talks and the others):** easier to read, more impactful.
+9. **Footer:** add the projects by name, each with its link.
+10. **Book on hover / press:** change the animation, make it still, or do it the way other book sellers do. Show options.
+11. **Navbar on laptops:** transparent. Show it first.
+12. **Code:** how to make the code better, starting with the home page.
+13. **Anything else worth fixing:** say what you noticed yourself (for example the year in the footer).
+
+---
+
 ## Removed Content — Kept for Later (may be restored)
 
 ### Home "Meet Soban Attari" pull-quote (removed Dec 2026, at the user's request)
