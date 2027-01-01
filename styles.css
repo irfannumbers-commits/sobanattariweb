@@ -9185,3 +9185,17 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
   .sd-foot { padding: 7px 12px 8px; } .sd-book { min-height: 40px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-mobile-menu.sd-menu, .nav-mobile-backdrop { transition: none; } }
+
+/* ── Home hero on computers and tablets (Jan 2027): the words stand low, each phrase on one line, so the face in the film stays
+      clear. Phones have their own rules above ── */
+@media (min-width: 769px) and (min-height: 521px) {
+  html body #hero { align-items: flex-end; padding-bottom: clamp(28px, 6vh, 64px); }
+  html body #hero .hero-content { max-width: none; padding-bottom: 0; }
+  html body #hero .hero-label { margin-bottom: 16px; }
+  html body #hero .hero-headline { min-height: 1.15em; margin-bottom: 14px; font-size: clamp(36px, 4.9vw, 92px); white-space: nowrap; }
+  html body #hero .hero-subtext { max-width: 780px; margin-bottom: 0; line-height: 1.6; }
+  html body #hero .hero-overlay { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, 0.5) 74%, rgba(0, 0, 0, 0.78) 100%) !important; }
+}
+
+/* ── Youth Talks page: its own photo at the top ── */
+.page-video-banner .pvb-photo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
