@@ -448,6 +448,10 @@ website, so keep prices, plans and private details out of it: ask the user for t
 11. **Navbar on laptops:** transparent. Show it first.
 12. **Code:** how to make the code better, starting with the home page.
 13. **Anything else worth fixing:** say what you noticed yourself (for example the year in the footer).
+14. **Website test report (1 Jan 2027):** the user wanted to read it later and be reminded. Its points: two buttons on Home's first
+    screen, the contact form, old dates on the coming-soon card pictures, a shorter booking form, readable yellow labels, numbers shown
+    once, the hero headline, a shorter Biography and Sessions page on phones, a Register button on the Updates cards (ask first), and a
+    new order for Home: hero, next event, best videos, expertise, about, universities, books, platforms, reviews and contact.
 
 ---
 

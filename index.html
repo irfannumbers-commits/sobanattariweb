@@ -1,12 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="hero-ed">
 <head>
 <!-- Google tag (gtag.js) -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  // gtag.js (~170 KB) is fetched after load so it never competes with first paint;
+  // For code that only counts visits: it runs after load, and never while the loading screen plays
+  window.SA_CALM = function (fn) {
+    window.addEventListener('load', function () {
+      if (document.documentElement.classList.contains('film') && !window.SA_OPEN_DONE) document.addEventListener('sa:opened', function () { setTimeout(fn, 600); }, { once: true });
+      else fn();
+    });
+  };
+  // gtag.js (~170 KB) is fetched then so it never competes with first paint;
   // the queued calls below are replayed once it arrives.
-  window.addEventListener('load', function () {
+  window.SA_CALM(function () {
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-C728R996GG';
@@ -20,27 +27,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
-    // Loading screen: shows every time the site is opened on Home (not when coming from another page of this site or
-    // with the Back button, not for a link to a section, not for reduced motion; ?intro always shows it). It is short (main.js: about 2.5s,
-    // at most about 3.5s) and the page stays still until it opens.
+    // Loading screen: shows every time the site is opened or refreshed on Home (not when coming from another page of this site or
+    // with the Back button, not for a link to a section, not for reduced motion; ?intro always shows it). It lasts about a second
+    // and a half. On a slow line it stays until the top of the page is really there, never longer.
     (function () {
+      // a slow line: 'late' (the hero video and the headline's fonts are not waited for), a very slow one or data saving: 'none' (no video)
+      var net = navigator.connection || {};
+      window.SA_NET = net.saveData || /2g/.test(net.effectiveType) ? 'none' : net.effectiveType === '3g' ? 'late' : '';
+      // the fonts of Home's first screen, asked for as soon as Google's list of them is here
+      window.SA_FONTS = function () {
+        if (window.SA_NET || !document.fonts || !document.fonts.load) return [];
+        return ['700 30px "Space Grotesk"', 'italic 700 30px "Playfair Display"', '500 14px Inter'].map(function (f) { return document.fonts.load(f).catch(function () {}); });
+      };
       try {
-        var force = /[?&]intro\b/.test(location.search), internal = false;
+        var force = /[?&]intro\b/.test(location.search), internal = false, how = '';
         try { internal = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
-        try { internal = internal || performance.getEntriesByType('navigation')[0].type === 'back_forward'; } catch (e) {}
+        try {
+          how = performance.getEntriesByType('navigation')[0].type;
+          internal = how === 'back_forward' || (internal && how !== 'reload');
+        } catch (e) {}
+        // the first picture of this page waits until the part named here is complete, so nothing half-made is ever seen
+        var waitFor = function (part) {
+          var l = document.createElement('link');
+          l.rel = 'expect';
+          l.href = part;
+          l.setAttribute('blocking', 'render');
+          document.head.appendChild(l);
+          return l;
+        };
         if (!force && (location.hash || internal || matchMedia('(prefers-reduced-motion: reduce)').matches)) {
           if ('scrollRestoration' in history) history.scrollRestoration = 'auto';   // Back returns to the same spot
           // no loading screen: the browser keeps the page one comes from on screen until Home's top is ready, so there is
           // never an empty screen in between (the stylesheets stand in the body, which alone would not wait for them)
-          var wait = document.createElement('link');
-          wait.rel = 'expect';
-          wait.href = '#hero';
-          wait.setAttribute('blocking', 'render');
-          document.head.appendChild(wait);
+          waitFor('#hero');
+          // and the long page below it is built an instant later (not with the Back button or a link to a section: those go further down)
+          if (!location.hash && how === 'navigate') document.documentElement.classList.add('film-hold');
+          var soon = document.createElement('link');   // main.js is asked for now (the last script of this page runs it)
+          soon.rel = 'preload';
+          soon.as = 'script';
+          soon.href = '/main.js';
+          document.head.appendChild(soon);
           return;
         }
         var root = document.documentElement;
         root.classList.add('film');
+        window.SA_FIRST = waitFor('#film-first');   // the name, the line and 0% come together, never an empty blue screen first (the script under the screen lets it go)
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         var keys = { ' ': 1, PageDown: 1, PageUp: 1, ArrowDown: 1, ArrowUp: 1, Home: 1, End: 1 };
         var hold = function (e) { if (e.type !== 'keydown' || keys[e.key]) { e.preventDefault(); e.stopPropagation(); } };
@@ -49,8 +80,8 @@
         window.SA_UNHOLD = function () {
           ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.removeEventListener(t, hold, opts); });
         };
-        // a safety net if main.js never runs (main.js clears it): open the page anyway
-        window.SA_SAFETY = setTimeout(function () { root.classList.add('film-go'); window.SA_UNHOLD(); }, 7000);
+        // if the page never comes at all, the screen steps aside (see filmGone below) and lets go of the keys
+        setTimeout(window.SA_UNHOLD, 30000);
       } catch (e) {}
     })();
   </script>
@@ -124,8 +155,8 @@
     <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        window.SA_CALM(function(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);});
     })(window, document, "clarity", "script", "zg9wbh7b33");
     </script>
 <style>
@@ -137,32 +168,18 @@
 :where(html.film) body { background: #17377a; }
 html.film .film-intro { --m: min(1vw, 0.8vh); display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; container-type: size; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; animation: filmGone 0.01s linear 30s forwards; }
 @keyframes filmGone { to { visibility: hidden; } }
-html.film.film-go .film-intro { pointer-events: none; }
-/* a small jolt as the name lands */
-.film-jolt { position: absolute; inset: 0; }
-.film-run .film-jolt { animation: filmJolt 0.34s linear 0.3s; }
-@keyframes filmJolt {
-  0%, 100% { transform: none; }
-  15% { transform: translate(calc(var(--m) * -0.9), calc(var(--m) * 0.5)); }
-  30% { transform: translate(calc(var(--m) * 0.8), calc(var(--m) * -0.6)); }
-  45% { transform: translate(calc(var(--m) * -0.6), calc(var(--m) * -0.3)); }
-  60% { transform: translate(calc(var(--m) * 0.4), calc(var(--m) * 0.4)); }
-  80% { transform: translate(calc(var(--m) * -0.2), 0); }
-}
-/* the blue screen (the phone menu's blue), a little larger than the screen so a jolt never shows its edge */
-.film-glass { position: absolute; inset: -3%; background: radial-gradient(90% 46% at 50% 48%, rgba(74, 126, 230, 0.42) 0%, rgba(74, 126, 230, 0) 100%), linear-gradient(180deg, #1d4391 0%, #17377a 52%, #122c66 100%); }
-.film-go .film-glass { animation: filmOut 0.5s ease 0.44s forwards; }
-@keyframes filmOut { from { opacity: 1; } to { opacity: 0; } }
-@keyframes filmSlam { 0% { opacity: 0; transform: scale(2.7); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-@keyframes filmPunch { from { opacity: 1; } to { opacity: 0; transform: scale(1.4); } }
-/* the name lands and stays until the page is ready. Then its two small lines fade and it moves to its own place in the top bar
-   (html.film-fly: main.js measures where that is), where the bar's own name takes over. Without main.js it flies out instead. */
+/* the long page below the first screen is built a moment later, once the first screen is seen or the end of the loading screen is running by
+   itself: building it takes a phone up to a second, and everything used to stand still for that long */
+html.film-hold #hero ~ :not(.sa-tab) { display: none !important; }
+/* the blue screen (the phone menu's blue) */
+.film-glass { position: absolute; inset: 0; background: radial-gradient(90% 46% at 50% 48%, rgba(74, 126, 230, 0.42) 0%, rgba(74, 126, 230, 0) 100%), linear-gradient(180deg, #1d4391 0%, #17377a 52%, #122c66 100%); }
+/* THE END is run by the script under the hero, as soon as the top of the page is there: every movement is handed to the browser at that
+   moment, all at once, so the end runs by itself, exactly on time, even while the phone is busy reading main.js. */
+/* the name is there from the first picture and settles very softly. At the end its two small lines fade and it glides to its own place
+   in the top bar, where the bar's own name takes over. (The long still rest of the animation is on purpose, see the script.) */
+.film-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: filmSettle 12s linear both; }
+@keyframes filmSettle { 0% { transform: scale(1.05); animation-timing-function: cubic-bezier(.2, .7, .2, 1); } 7%, 100% { transform: scale(1); } }
 .film-out { position: absolute; inset: 0; }
-.film-go:not(.film-fly) .film-out { animation: filmPunch 0.24s cubic-bezier(.4, 0, .7, 1) forwards; }
-.film-fly .film-out { animation: filmOut 0.11s linear 0.84s forwards; }
-.film-fly .film-label, .film-fly .film-roles { animation: filmOut 0.2s ease forwards; }
-.film-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
-.film-run .film-in { animation: filmSlam 0.4s cubic-bezier(.3, 0, .25, 1) forwards; }
 .film-label, .film-roles { font: 500 max(9px, calc(var(--m) * 2.15))/1 'SA Open', sans-serif; text-transform: uppercase; white-space: nowrap; }
 .film-label { margin-bottom: calc(var(--m) * 3.2); padding-left: 0.3em; letter-spacing: 0.3em; color: #b9cbf5; }
 .film-roles { margin-top: calc(var(--m) * 2.8); padding-left: 0.2em; letter-spacing: 0.2em; color: #dbe6ff; }
@@ -174,71 +191,82 @@ html.film.film-go .film-intro { pointer-events: none; }
 /* the loading, low on the screen. The number is a tall strip of 0% to 100% behind a window one line high: the strip slides by,
    exactly as the line fills (the small script under the loading screen moves both) */
 .film-load { position: absolute; left: 0; right: 0; bottom: 9%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.film-count { height: 1.3em; overflow: hidden; font: 700 clamp(38px, calc(var(--m) * 7.8), 66px)/1.3 'SA Open', sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-align: center; color: #ffffff; opacity: 0; }
-.film-run .film-count { animation: filmCountIn 0.25s ease forwards; }
-@keyframes filmCountIn { from { opacity: 0; } to { opacity: 1; } }
+.film-count { height: 1.3em; overflow: hidden; font: 700 clamp(38px, calc(var(--m) * 7.8), 66px)/1.3 'SA Open', sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-align: center; color: #ffffff; }
 .film-nums, .film-nums span { display: block; }
 .film-nums i { margin-left: 0.08em; font-size: 0.5em; font-style: normal; line-height: 1; color: #F5C518; }
 .film-track { position: relative; width: clamp(220px, calc(var(--m) * 62), 460px); max-width: 72vw; height: 7px; border-radius: 7px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
 .film-fill { position: absolute; inset: 0; border-radius: 7px; background: linear-gradient(90deg, #ffe27a, #f5c518); transform-origin: 0 50%; transform: scaleX(0); }
-.film-go .film-load { animation: filmOut 0.2s ease forwards; }
 </style>
 </head>
 <body>
 <!-- LOADING SCREEN (shown only when <html> has .film). It stands before the stylesheets, with its own small <style> in the head, so
-     it is on screen at once and everything else loads behind it. On a blue screen the name SOBAN ATTARI slams in with a small
-     jolt while the count under it runs from 0% to 100% over a bold line that fills. Then the name moves to its place in the top
-     bar and the blue melts into the page. -->
+     it is on screen at once and everything else loads behind it. On a blue screen stands the name SOBAN ATTARI while the count under
+     it runs from 0% to 100% over a bold line that fills. Then the name glides to its place in the top bar and the blue melts into
+     the page. -->
 <div class="film-intro" aria-hidden="true">
-  <div class="film-jolt">
-    <div class="film-glass"></div>
-    <div class="film-out"><div class="film-in">
-      <span class="film-label">Official Website</span>
-      <span class="film-name"><span class="film-w1"><b>SOBAN</b></span><span class="film-w2"><b>ATTARI</b></span></span>
-      <span class="film-roles">Motivational Speaker · Trainer · Educator</span>
-    </div></div>
-    <div class="film-load">
-      <span class="film-count"><span class="film-nums"><span>0<i>%</i></span></span></span>
-      <span class="film-track"><span class="film-fill"></span></span>
-    </div>
+  <div class="film-glass"></div>
+  <div class="film-out"><div class="film-in">
+    <span class="film-label">Official Website</span>
+    <span class="film-name"><span class="film-w1"><b>SOBAN</b></span><span class="film-w2"><b>ATTARI</b></span></span>
+    <span class="film-roles">Motivational Speaker · Trainer · Educator</span>
+  </div></div>
+  <div class="film-load">
+    <span class="film-count"><span class="film-nums"><span>0<i>%</i></span></span></span>
+    <span class="film-track"><span class="film-fill"></span></span>
   </div>
 </div>
 <script>
-  // The show starts with the first picture of the page. The line and the number are handed to the browser as ready-made
+  // The count starts with the first picture of the page. The line and the number are handed to the browser as ready-made
   // animations, so both keep moving, always together, even while it is busy reading styles.css and main.js.
   (function () {
     var root = document.documentElement;
     if (!root.classList.contains('film')) return;
-    var fill = document.querySelector('.film-fill'), nums = document.querySelector('.film-nums'), rows = '';
+    var fill = document.querySelector('.film-fill'), nums = document.querySelector('.film-nums'), rows = '', now = null;
     for (var n = 0; n <= 100; n++) rows += '<span>' + n + '<i>%</i></span>';
     nums.innerHTML = rows;
     var at = function (k) { return 'translateY(' + (-k * 100 / 101) + '%)'; };
-    // runs both from one part of the line to another (0 to 1) in ms; ease says how far they are at each moment
-    window.SA_RUN = function (from, to, ms, ease) {
-      var line = [], num = [], last = -1;
-      for (var i = 0; i <= 300; i++) {
-        var x = i / 300, v = from + (to - from) * ease(x), k = Math.floor(v * 100 + 0.01);
-        if (i % 5 === 0) line.push({ offset: x, transform: 'scaleX(' + v.toFixed(4) + ')' });
+    // runs both for ms; how(x) says how full the line is (0 to 1) at each moment x (0 to 1). Then both stand still for `rest` ms: an
+    // animation that is over can show an old picture for a moment if the phone is busy just then, one that is still running never does
+    var run = function (ms, how, rest) {
+      var line = [], num = [], last = -1, all = ms + rest;
+      for (var i = 0; i <= 240; i++) {
+        var x = i * i / 57600, v = how(x), k = Math.floor(v * 100 + 0.01);
+        if (i % 4 === 0) line.push({ offset: x * ms / all, transform: 'scaleX(' + v.toFixed(4) + ')' });
         if (k !== last) {   // the strip jumps from number to number, it does not roll
-          if (last >= 0) num.push({ offset: x, transform: at(last) });
-          num.push({ offset: x, transform: at(k) });
+          if (last >= 0) num.push({ offset: x * ms / all, transform: at(last) });
+          num.push({ offset: x * ms / all, transform: at(k) });
           last = k;
         }
       }
+      line.push({ offset: 1, transform: 'scaleX(' + how(1).toFixed(4) + ')' });
       num.push({ offset: 1, transform: at(last) });
-      fill.animate(line, { duration: ms, fill: 'both' });
-      nums.animate(num, { duration: ms, fill: 'both' });
+      var old = now, a = fill.animate(line, { duration: all, fill: 'both' }), b = nums.animate(num, { duration: all, fill: 'both' });
+      now = { a: a, b: b, ms: ms, how: how };
+      if (old) { old.a.cancel(); old.b.cancel(); }
     };
-    window.SA_T0 = performance.now();
-    root.classList.add('film-run');
-    // quick at first, then slower and slower, never quite full: main.js fills the rest when the page is ready
-    window.SA_RUN(0, 0.97, 7000, function (x) { return 1 - Math.exp(-5 * x); });
+    // While the page is on its way: quick at first, then slower and slower, but it never stands still. How long this page took
+    // to begin says how fast the line is, so on a slow one the count takes its time from the start.
+    var pace = Math.min(6000, Math.max(800, performance.now() * 1.5)), WAIT = 30000;
+    run(WAIT, function (x) { var t = x * WAIT; return t / (t + pace); }, 0);
+    window.SA_BEGUN = now.a.ready;   // it is moving on the screen
+    // the letters are in this page itself, but a phone needs an instant to read them: the first picture waits for that
+    var show = function () { if (window.SA_FIRST) { window.SA_FIRST.remove(); window.SA_FIRST = null; } };
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 20px "SA Open"'), document.fonts.load('500 20px "SA Open"')]).then(show, show); else show();
+    setTimeout(show, 400);
+    // The page is there: the count glides on from where it is, without a jump in its speed, to 100. At least `least` ms after
+    // the first picture, and never in less than `last`. Gives back the line's animation and how many ms it takes.
+    window.SA_FULL = function (least, last) {
+      var t = now.a.startTime === null ? 0 : performance.now() - now.a.startTime + 40, v0 = now.how(t / WAIT), ms = Math.max(last, least - t);
+      var p = Math.min(2.6, pace / ((t + pace) * (t + pace)) * ms / (1 - v0));
+      run(ms, function (x) { return v0 + (1 - v0) * (p * x * (1 - x) * (1 - x) + x * x * (3 - 2 * x) + 0.5 * x * x * (x - 1)); }, 6000);
+      return { a: now.a, ms: ms };
+    };
   })();
 </script>
 
 <!-- The two stylesheets stand here, not in the head, so that they load behind the loading screen (in the head they would keep
      the screen white). -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet" onload="SA_FONTS()" />
 <link rel="stylesheet" href="/styles.css" />
 <script>/* the page below waits here for the styles, so nothing shows undressed (Firefox) */</script>
 
@@ -283,34 +311,139 @@ html.film.film-go .film-intro { pointer-events: none; }
 <section id="hero" class="section-dark">
   <video class="hero-video" muted loop playsinline preload="none" data-poster-desktop="/brand_assets/hero-poster.jpg" data-src="/brand_assets/VideoHero.mp4" data-src-av1="/brand_assets/VideoHero-av1.mp4" data-src-hevc="/brand_assets/VideoHero-hevc.mp4" data-src-mobile="/brand_assets/VideoHero-mobile-v2.mp4" data-src-mobile-av1="/brand_assets/VideoHero-mobile-v2-av1.mp4" data-src-mobile-hevc="/brand_assets/VideoHero-mobile-v2-hevc.mp4" data-poster-mobile="/brand_assets/hero-poster-mobile.jpg" aria-hidden="true"></video>
   <script>
-    // The hero video starts downloading here, while the loading screen is still up, not when main.js gets to run. It waits
-    // on its first picture; main.js plays it the moment the page opens, from whatever has arrived, and the rest follows.
+    // The hero's picture stands from the first moment (it is the video's own first frame). The video downloads behind it and main.js
+    // starts it once the page is open. On a slow line the picture stays: the video comes after everything else, or not at all.
     (function () {
-      var v = document.querySelector('.hero-video'), d = v.dataset;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var v = document.querySelector('.hero-video'), d = v.dataset, phone = matchMedia('(max-width: 768px)').matches;
+      v.poster = phone ? d.posterMobile : d.posterDesktop;
+      if (window.SA_NET || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var can = function (codec) { return v.canPlayType('video/mp4; codecs="' + codec + '"') === 'probably'; };
       var kind = can('av01.0.05M.08') ? 'Av1' : can('hvc1.1.6.L93.B0') ? 'Hevc' : '';
       var s = document.createElement('source');
-      s.src = d[(matchMedia('(max-width: 768px)').matches ? 'srcMobile' : 'src') + kind];
+      s.src = d[(phone ? 'srcMobile' : 'src') + kind];
       s.type = 'video/mp4';
       v.appendChild(s);
       v.preload = 'auto';
       v.muted = true;
-      // playing it silently for an instant makes every browser (iPhone too) start downloading now
-      var p = v.play(), film = document.documentElement.classList.contains('film');
-      if (p && p.then) p.then(function () { if (film && !window.SA_GO) v.pause(); }, function () {});
+      if (document.documentElement.classList.contains('film')) v.load(); else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     })();
   </script>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <span class="hero-label hero-label-chips hero-step"><span>Speaker</span><span>Trainer</span><span>Educator</span></span>
-    <h1 class="hero-headline hero-step" aria-live="polite"><span class="hero-cycle-text visible" id="hero-cycle-text">Talks for Real Life.</span></h1>
+    <h1 class="hero-headline hero-step" aria-live="polite"><span class="hero-cycle-text visible" id="hero-cycle-text">Talks for Real <em>Life.</em></span></h1>
     <p class="hero-subtext hero-step"><span class="hero-sub-long">From a better breakfast to a calmer marriage, from raising kids to quieting an overthinking mind, Soban Attari talks about the everyday things that decide how life actually feels.</span><span class="hero-sub-short">Where millions found hope, peace and purpose.</span></p>
   </div>
   <a href="#about" class="hero-scroll-indicator" aria-label="Scroll to content">
     <span class="hero-scroll-text">Scroll</span><span class="hero-scroll-line" aria-hidden="true"></span>
   </a>
 </section>
+
+<script>
+  // THE END OF THE LOADING SCREEN. This script stands after the stylesheets, so it runs the moment they are here and the top of the
+  // page is complete. It waits only for the hero's picture and the headline's font, then plans the whole end at once: the line fills,
+  // the name glides to its place in the top bar and the blue melts away. The rest of the page, main.js, the video and the other pictures are not waited for.
+  // 'sa:go' = the page is showing; 'sa:opened' = the screen has gone (main.js starts the video and everything else then).
+  (function () {
+    var root = document.documentElement, intro = document.querySelector('.film-intro'), planned = false;
+    // the rest of the page, and main.js
+    var freed = false;
+    var free = function () {
+      if (freed) return;
+      freed = true;
+      root.classList.remove('film-hold');
+      window.SA_MAIN = window.SA_MAIN || true;
+      if (typeof window.SA_MAIN === 'function') window.SA_MAIN();
+    };
+    if (!root.classList.contains('film') || !window.SA_FULL || !intro) {
+      if (intro) intro.remove();
+      if (root.classList.contains('film-hold')) {   // as soon as the first screen has been drawn
+        requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(free, 0); }); });
+        setTimeout(free, 400);
+      }
+      return;
+    }
+    var SHOW = 900, LAST = 380, FLY = 520, HOLD = 60;   // ms: shortest show, shortest way to 100, the name's flight, 100% stands
+    root.classList.add('film-hold');
+    // one movement: still until `wait`, then from one state to the other in ms, then still again. The still parts belong to the
+    // animation (no delay, and no end in sight), so whatever the phone is busy with, an older picture can never come back
+    var moves = [];
+    var move = function (el, from, to, wait, ms, ease) {
+      var all = wait + ms + 6000, step = function (at, state, how) { var k = { offset: at / all, easing: how || 'linear' }; for (var p in state) k[p] = state[p]; return k; };
+      var a = el.animate([step(0, from), step(wait, from, ease), step(wait + ms, to), step(all, to)], { duration: all, fill: 'both' });
+      moves.push(a);
+      return a;
+    };
+    var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+    var SEEN = { opacity: 1 }, UNSEEN = { opacity: 0 };
+    var text = function (el) { var r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };   // the letters, not their box
+    var box = function (a, b) { var p = text(a), q = text(b); return { x: (p.left + q.right) / 2, y: (p.top + p.bottom) / 2, w: q.right - p.left }; };
+    // the name shrinks and moves until it lies exactly on the top bar's own name
+    function flight(t) {
+      var name = intro.querySelector('.film-name'), from = name.querySelectorAll('b'), soft = intro.querySelector('.film-in');
+      var a = box(from[0], from[1]), z = box(document.querySelector('#navbar .logo-line-1'), document.querySelector('#navbar .logo-line-2')), n = name.getBoundingClientRect();
+      if (!(a.w > 20 && z.w > 20)) return false;
+      // it may still be settling: where will it stand?
+      var s = Number((/matrix\(([^,]+)/.exec(getComputedStyle(soft).transform) || [0, 1])[1]) || 1, m = soft.getBoundingClientRect(), mx = m.left + m.width / 2, my = m.top + m.height / 2;
+      var X = function (v) { return mx + (v - mx) / s; }, Y = function (v) { return my + (v - my) / s; };
+      var k = z.w / (a.w / s), cx = X(n.left + n.width / 2), cy = Y(n.top + n.height / 2);
+      var dx = z.x - cx - (X(a.x) - cx) * k, dy = z.y - cy - (Y(a.y) - cy) * k;
+      move(name, { transform: 'translate(0px, 0px) scale(1)' }, { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + k + ')' }, t + 20, FLY, 'cubic-bezier(.5, 0, .15, 1)');
+      return true;
+    }
+    function plan() {
+      if (planned) return;
+      planned = true;
+      var full = window.SA_FULL(SHOW, LAST), t = full.ms + HOLD, fly = false;
+      try { fly = flight(t); } catch (e) {}
+      var UP = { opacity: 0, transform: 'translateY(16px)' }, HOME = { opacity: 1, transform: 'translateY(0px)' }, soft = 'cubic-bezier(.16, 1, .3, 1)';
+      // the blue screen
+      move(intro.querySelector('.film-load'), SEEN, UNSEEN, t, 140, 'ease');
+      each('.film-label, .film-roles', function (el) { move(el, SEEN, UNSEEN, t, 140, 'ease'); });
+      move(intro.querySelector('.film-out'), SEEN, UNSEEN, fly ? t + 540 : t, fly ? 100 : 200, 'linear');
+      move(intro.querySelector('.film-glass'), SEEN, UNSEEN, t + 70, 460, 'ease-in-out');
+      // the page behind it: its text rises a little (the headline never fades, it is the LCP text). The bar's own name is there as the
+      // loading screen's name lands on it, the rest of the bar follows
+      each('#hero .hero-step', function (el) { move(el, el.tagName === 'H1' ? { opacity: 1, transform: UP.transform } : UP, HOME, t + 200, 600, soft); });
+      move(document.getElementById('navbar'), UNSEEN, SEEN, fly ? t + 500 : t + 250, fly ? 100 : 350, 'linear');
+      if (fly) each('#navbar .nav-inner > :not(.site-logo)', function (el) { move(el, UNSEEN, SEEN, t + 540, 300, 'ease'); });
+      each('#hero .hero-scroll-indicator', function (el) { move(el, UNSEEN, SEEN, t + 300, 400, 'ease'); });
+      root.classList.add('film-go');
+
+      var went = false, gone = false;
+      var go = function () {
+        if (went) return;
+        went = true;
+        window.SA_GO = true;
+        window.SA_UNHOLD();
+        document.dispatchEvent(new Event('sa:go'));
+      };
+      var end = function () {
+        if (gone) return;
+        gone = true;
+        free();
+        go();
+        intro.remove();
+        moves.forEach(function (a) { a.cancel(); });   // everything stands in its own place now
+        window.SA_OPEN_DONE = true;
+        document.dispatchEvent(new Event('sa:opened'));
+      };
+      // the end is on its way: now the rest of the page. The times are counted from the moment the end really starts on the screen
+      var begun = function () { setTimeout(free, 30); setTimeout(go, t); setTimeout(end, t + 860); };
+      if (full.a.ready) full.a.ready.then(begun); else begun();
+      setTimeout(end, t + 3000);
+    }
+    var all = [window.SA_BEGUN], pic = new Image();
+    pic.src = document.querySelector('.hero-video').poster;
+    if (pic.decode) all.push(pic.decode().catch(function () {}));
+    all = all.concat(window.SA_FONTS());
+    // planned at the beginning of a frame, once the page behind has been laid out, so that it is on its way before anything else runs
+    var soon = function () { requestAnimationFrame(function () { requestAnimationFrame(plan); }); };
+    Promise.all(all).then(soon);
+    setTimeout(soon, 900);   // the styles are here: nothing else may hold the page up for long
+    setTimeout(plan, 3000);  // in a tab that is not being looked at no frames are drawn: the page opens there too
+  })();
+</script>
 
 <!-- PURPOSE BAR -->
 <div class="purpose-bar">
@@ -854,7 +987,7 @@ html.film.film-go .film-intro { pointer-events: none; }
     if (!el) return;
     let i = 0;
     const FADE_MS = 550, HOLD_MS = 2600;
-    // on Home's loading screen the first line holds until the screen has gone (main.js sends 'sa:opened')
+    // on Home's loading screen the first line holds until the screen has gone ('sa:opened')
     let cycling = false;
     const begin = () => {
       if (cycling) return;
@@ -866,7 +999,7 @@ html.film.film-go .film-intro { pointer-events: none; }
     };
     if (document.documentElement.classList.contains('film')) {
       document.addEventListener('sa:opened', begin, { once: true });
-      setTimeout(begin, 11000);
+      setTimeout(begin, 31000);
     } else begin();
   })();
 
@@ -913,6 +1046,12 @@ html.film.film-go .film-intro { pointer-events: none; }
 
 <!-- phone menu bar: here so it shows at once; main.js (TABS) refreshes it -->
 <nav class="sa-tab" aria-label="Quick menu"><a href="/" data-dock="0" data-nav-dock="home" aria-current="page" class="is-on"><span class="sa-tab-btn"><img src="/brand_assets/tab-home.webp" alt="" width="23" height="23" decoding="async"></span><span>Home</span></a><a href="/videos/" data-dock="1" data-nav-dock="videos"><span class="sa-tab-btn"><img src="/brand_assets/tab-videos.webp" alt="" width="23" height="23" decoding="async"></span><span>Videos</span></a><a href="/updates/" data-dock="2" data-nav-dock="updates"><span class="sa-tab-btn"><img src="/brand_assets/tab-updates-v3.webp" alt="" width="23" height="23" decoding="async"><i class="sa-tab-dot" aria-hidden="true"></i></span><span>Updates</span></a><a href="/activities/" data-dock="3" data-nav-dock="projects"><span class="sa-tab-btn"><img src="/brand_assets/tab-projects.webp" alt="" width="23" height="23" decoding="async"></span><span>Projects</span></a><button type="button" data-dock="4" data-nav-dock="more" aria-controls="mobile-menu" aria-expanded="false" aria-label="More pages"><span class="sa-tab-btn"><img src="/brand_assets/tab-more.webp" alt="" width="23" height="23" decoding="async"></span><span>More</span></button></nav>
-  <script src="/main.js"></script>
+  <script>
+    // main.js. With the loading screen it comes once the end of that is on its way (see the script under the hero), else at once
+    (function () {
+      var load = function () { var s = document.createElement('script'); s.src = '/main.js'; s.async = false; document.body.appendChild(s); };
+      if (document.documentElement.classList.contains('film-hold') && !window.SA_MAIN) window.SA_MAIN = load; else load();
+    })();
+  </script>
 </body>
 </html>

@@ -1458,8 +1458,8 @@
       return m ? d.srcMobile : d.src;
     }
 
-    // During Home's loading screen the video downloads behind it and waits on its first frame;
-    // it starts playing, from the beginning, the moment the screen opens (main.js sends 'sa:go').
+    // During Home's loading screen the video downloads behind it. It starts playing, from the beginning, once the screen has gone
+    // ('sa:opened'), so nothing heavy runs while the page opens; until then its first frame stands as the picture.
     const film = document.documentElement.classList.contains('film');
 
     videos.forEach(function (video) {
@@ -1500,7 +1500,7 @@
           video.preload = 'auto';
           video.load();
         }
-        if (!held) play(); else if (!early) warm();
+        if (!held) play();
         // turning a tablet or resizing across the phone size swaps to the other cut
         if (video.dataset.srcMobile && phone.addEventListener) phone.addEventListener('change', function () {
           const src = pickSource(video);
@@ -1512,31 +1512,35 @@
           if (!held) play();
         });
       }
-      // a muted play-then-pause makes every browser (iPhone too) start buffering now, not when it is shown
-      function warm() {
-        const stop = function () { if (held) { video.pause(); try { video.currentTime = 0; } catch (e) {} } };
-        const p = video.play();
-        if (p && p.then) p.then(stop, function () {}); else stop();
-      }
       function reveal() {
         if (!held) return;
         held = false;
+        if (waits) return;   // it starts by itself when its turn comes
         startOnce();
         // from the beginning; when it is there already, no jump, so nothing holds the first moment up
         if (video.currentTime > 0.5) try { video.currentTime = 0; } catch (e) {}
         play();
       }
+      // On a slow line the picture stays and the video comes after everything else; on a very slow one, or when the visitor
+      // saves data, it does not come at all (2 MB would hold the whole page up)
+      const line = navigator.connection || {};
+      const never = !!line.saveData || /2g/.test(line.effectiveType), waits = never || line.effectiveType === '3g';
       if (held) {
-        if (window.SA_GO) reveal(); else document.addEventListener('sa:go', reveal, { once: true });
-        setTimeout(reveal, 9500);
+        if (window.SA_OPEN_DONE) reveal(); else document.addEventListener('sa:opened', reveal, { once: true });
+        setTimeout(reveal, 31000);
       }
       // Let the headline fonts land first (they're small) so the video never
       // delays them on a slow line; capped so the video is never held back long.
       let started = false;
       function startOnce() { if (!started) { started = true; start(); } }
-      if (held) startOnce();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(startOnce);
-      setTimeout(startOnce, 1200);
+      if (waits) {
+        const later = function () { if (!never) setTimeout(startOnce, 1500); };
+        if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+      } else {
+        if (held) startOnce();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(startOnce);
+        setTimeout(startOnce, 1200);
+      }
 
       // pause while scrolled out of view — saves battery and data on phones
       if ('IntersectionObserver' in window) {
@@ -4386,77 +4390,25 @@ const HOME_BOOK = {
   io.observe(sec.querySelector('.hbk-book-wrap') || sec);
 })();
 
-// ---- Home: loading screen. The name SOBAN ATTARI slams in, the count under it runs from 0% to 100% while its line
-//      fills, and the page opens: about 2.5s in all. If the fonts, the hero video or the page are still on their way it waits a little for them, but it never
-//      takes more than about 3.5s. When the line is full, html.film-go sends the name to its place in the top bar
-//      and the blue screen melts into the page (CSS in index.html); the screen is then removed.
-//      'sa:go' tells the hero video to start; 'sa:opened' tells everything that waits for the page to be open. ----
-(function grandOpening() {
-  const root = document.documentElement;
-  const intro = document.querySelector('.film-intro');
-  if (!intro) return;
-  if (!root.classList.contains('film')) { intro.remove(); return; }
-  // main.js is running, so the head's safety net is not needed
-  clearTimeout(window.SA_SAFETY);
-  // The show has been running since the first picture: the small script under the loading screen in index.html moves the
-  // line and the number by itself. Here is only decided when the page is ready; then both run to 100 and it opens, after
-  // at least MIN_MS of the show, and at most MAX_MS (or MORE_MS from now, if this script came late).
-  const MIN_MS = 1700, MAX_MS = 2600, MORE_MS = 1200, FULL_MS = 420, born = performance.now(), t0 = window.SA_T0 || born;
-  const maxMs = Math.max(MAX_MS, born - t0 + MORE_MS);
-  // what the page waits for
-  const ready = { fonts: false, video: false, page: false };
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ready.fonts = true; });
-  else ready.fonts = true;
-  const video = document.querySelector('#hero .hero-video');
-  if (!video || !video.dataset.src || video.readyState >= 3) ready.video = true;
-  else video.addEventListener('canplay', function () { ready.video = true; }, { once: true });
-  if (document.readyState === 'complete') ready.page = true;
-  else window.addEventListener('load', function () { ready.page = true; }, { once: true });
-
-  let going = false, gone = false;
-  function wait() {
-    const t = performance.now() - t0;
-    if (!(ready.fonts && ready.video && ready.page && t >= MIN_MS - FULL_MS) && t < maxMs - FULL_MS) { setTimeout(wait, 40); return; }
-    const m = /matrix\(([^,]+)/.exec(getComputedStyle(intro.querySelector('.film-fill')).transform);
-    if (window.SA_RUN) window.SA_RUN(m ? Number(m[1]) : 0, 1, FULL_MS, function (x) { return x * (2 - x); });
-    setTimeout(go, FULL_MS + 160);   // 100% stays for a moment
-  }
-  // the name shrinks and moves until it lies exactly on the top bar's own name
-  function flyHome() {
-    const name = intro.querySelector('.film-name'), from = name && name.querySelectorAll('b');
-    const l1 = document.querySelector('#navbar .logo-line-1'), l2 = document.querySelector('#navbar .logo-line-2');
-    if (!name || !name.animate || from.length < 2 || !l1 || !l2) return;
-    const text = function (el) { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };   // the letters, not their box
-    const box = function (a, b) { const p = text(a), q = text(b); return { x: (p.left + q.right) / 2, y: (p.top + p.bottom) / 2, w: q.right - p.left }; };
-    const a = box(from[0], from[1]), z = box(l1, l2), n = name.getBoundingClientRect();
-    if (!(a.w > 20 && z.w > 20)) return;
-    const k = z.w / a.w, cx = n.left + n.width / 2, cy = n.top + n.height / 2;
-    const dx = z.x - cx - (a.x - cx) * k, dy = z.y - cy - (a.y - cy) * k;
-    name.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + k + ')' }],
-      { duration: 700, delay: 60, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'both' });
-    root.classList.add('film-fly');
-  }
-  function go() {
-    if (going) return;
-    going = true;
-    flyHome();
-    root.classList.add('film-go');
-    window.SA_GO = true;
-    document.dispatchEvent(new Event('sa:go'));
-    setTimeout(function () { if (window.SA_UNHOLD) window.SA_UNHOLD(); }, 450);
-    setTimeout(finish, 950);
-  }
-  function finish() {
-    if (gone) return;
-    gone = true;
-    intro.remove();
-    window.SA_OPEN_DONE = true;
-    document.dispatchEvent(new Event('sa:opened'));
-  }
-  // the head's safety net has already opened the page (main.js came very late): nothing to show any more
-  if (root.classList.contains('film-go')) { window.SA_GO = true; document.dispatchEvent(new Event('sa:go')); finish(); return; }
-  wait();
+// ---- Faster from page to page: a page of this site starts loading as the finger or the pointer comes to its link, not after the tap.
+//      The browser does it by itself (Chrome, Edge, Samsung); others ignore it. Nothing is counted as a visit until it is really opened. ----
+(function aheadOfTheTap() {
+  if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) return;
+  const rules = document.createElement('script');
+  rules.type = 'speculationrules';
+  rules.textContent = JSON.stringify({ prefetch: [{
+    where: { and: [
+      { href_matches: '/*' },
+      { not: { href_matches: ['/api/*', '/data/*', '/brand_assets/*', '/ig*', '/fb*', '/yt*', '/wa*', '/tiktok*', '/linkedin*'] } },
+      { not: { selector_matches: '[target="_blank"], [download]' } }
+    ] },
+    eagerness: 'moderate'
+  }] });
+  document.head.appendChild(rules);
 })();
+
+// (Home's loading screen is run by index.html itself: it opens as soon as the top of the page is there, without waiting for this file.
+//  It sends 'sa:go' when the page starts to show and 'sa:opened' when the screen has gone.)
 
 // (The phone-only stacked photo cards of Areas of Expertise were replaced in Dec 2026 by the collage cards: renderExpertise.)
 
