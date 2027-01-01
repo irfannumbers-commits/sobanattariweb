@@ -2044,27 +2044,28 @@
 
   // ---- The new book: who shows when ----
   // 1. The big popup (BOOK_ASK below) comes once a day (24 hours) on the pages in BOOK_ASK_PAGES.
-  // 2. The small card (BOOK_BUBBLE) comes by itself on every Home page load. On phones every visit gets to see it for its
-  //    full time at least once: a visitor who leaves before that sees it on the page they go to, whichever it is.
+  // 2. The small card (BOOK_BUBBLE) comes by itself once in a visit, on the first page where there is time for it (Home, and
+  //    on phones any page). Once it has been seen it does not come again, even if it was closed or the page was left early.
   // 3. In a visit in which the big popup was seen, the small card does not come by itself.
   const BOOK_ASK_KEY = 'sa-book-ask', DAY_MS = 864e5;
   const BOOK_ASK_PAGES = ['/', '/updates/', '/activities/', '/soban-attari-biography/'];
   const bookHere = location.pathname.replace(/index\.html$/, '');
-  const bookAskComes = BOOK_ASK_PAGES.indexOf(bookHere) >= 0 && (function () {
-    try { return !(Math.abs(Date.now() - Number(localStorage.getItem(BOOK_ASK_KEY))) < DAY_MS); } catch (e) { return true; }
-  })();
-  // One visit: the pages opened in this tab with less than half an hour in between. seen('asked'): the big popup was
-  // seen in it; seen('card'): the small card has had its full time.
+  function askedToday() {
+    try { return Math.abs(Date.now() - Number(localStorage.getItem(BOOK_ASK_KEY))) < DAY_MS; } catch (e) { return false; }
+  }
+  const bookAskComes = BOOK_ASK_PAGES.indexOf(bookHere) >= 0 && !askedToday();
+  // One visit: the pages opened with less than half an hour in between, in any tab. seen('asked'): the big popup was
+  // seen in it; seen('card'): the small card was.
   const bookVisit = (function () {
     const KEY = 'sa-book-visit', now = Date.now();
-    let v = null;
-    try { v = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { /* ignore */ }
-    if (!v || !(now - v.last < 18e5)) v = { start: now };
-    function save() { v.last = Date.now(); try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+    function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+    let v = read();
+    if (!(Math.abs(now - v.last) < 18e5)) v = { start: now };
+    function save() { v.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* ignore */ } }
     save();
     return {
-      seen: function (what) { return !!v[what]; },
-      mark: function (what) { v[what] = 1; save(); },
+      seen: function (what) { return !!(v[what] || read()[what]); },   // another tab may have shown it meanwhile
+      mark: function (what) { const t = read(); if (t.start === v.start) v = t; v[what] = 1; save(); },
       // the time already spent on earlier pages of the visit counts too; at least `least` on each new page
       wait: function (ms, least) { return v.start === now ? ms : Math.max(least, ms - (now - v.start)); }
     };
@@ -2095,7 +2096,7 @@
   (function bookBubble() {
     const isHome = bookHere === '/', phone = window.matchMedia('(max-width: 768px)').matches;
     // does it come by itself on this page?
-    const comes = !bookAskComes && !bookVisit.seen('asked') && (isHome || (phone && !bookVisit.seen('card') && bookHere !== BOOK_BUBBLE.details));
+    const comes = !bookAskComes && !bookVisit.seen('asked') && !bookVisit.seen('card') && (isHome || (phone && bookHere !== BOOK_BUBBLE.details));
     if (!isHome && !comes) return;
 
     const root = document.createElement('div');
@@ -2136,9 +2137,8 @@
       remaining = ms; startedAt = Date.now();
       timer.style.animation = 'none'; void timer.offsetWidth;
       timer.style.animation = 'bkbTimer ' + ms + 'ms linear forwards';
-      closeTimer = setTimeout(done, ms);
+      closeTimer = setTimeout(close, ms);
     }
-    function done() { if (itself) bookVisit.mark('card'); close(); }   // it has had its full time
     function open() {
       shownOnce = true;
       setAway(false);   // the top bar it hangs from stays as long as it is open
@@ -2167,11 +2167,12 @@
         (document.body.matches('.vl-watching') && window.matchMedia('(orientation: landscape) and (max-height: 480px)').matches);
     }
     function comeNow() {
-      if (shownOnce && !isHome) return;
+      if (shownOnce || bookVisit.seen('card') || bookVisit.seen('asked')) return;
       const at = document.activeElement;
       if (covered() || popupOpen() || (at && at.matches('input, textarea, select') && typing++ < 15)) { setTimeout(comeNow, 1000); return; }
       open();
       itself = true;
+      setTimeout(function () { if (!document.hidden) bookVisit.mark('card'); }, 800);   // seen: not again in this visit
       // time under something else, or in another tab, does not count
       let out = false;
       const watch = setInterval(function () {
@@ -2191,14 +2192,14 @@
       if (!root.classList.contains('is-open')) return;
       startedAt = Date.now();
       timer.style.animationPlayState = 'running';
-      closeTimer = setTimeout(done, remaining);
+      closeTimer = setTimeout(close, remaining);
     }
 
     fab.addEventListener('click', function () {
       if (!root.classList.contains('is-open')) open();
       else if (!(itself && phone)) close();   // phones: when it came by itself it has its full time first
     });
-    root.querySelector('.bkb-close').addEventListener('click', function () { close(); fab.focus({ preventScroll: true }); });
+    root.querySelector('.bkb-close').addEventListener('click', function () { bookVisit.mark('card'); close(); fab.focus({ preventScroll: true }); });
     // Anywhere on the card opens the book page; only Register goes to the form
     panel.addEventListener('click', function (e) {
       if (e.target.closest('.bkb-close')) return;
@@ -2268,6 +2269,7 @@
       return document.hidden || popupOpen() || !!(at && at.matches('input, textarea, select, iframe'));
     }
     function show() {
+      if (askedToday()) return;   // seen meanwhile, in another tab
       if (busy()) { setTimeout(show, 3000); return; }
       box = document.createElement('div');
       box.className = 'bka';
