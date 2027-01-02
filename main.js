@@ -4129,27 +4129,7 @@ function ytLive() {
         s.setAttribute('data-target', String(total)); s.setAttribute('data-display', text); s.textContent = text;
       }
     });
-    // combined audience = YouTube as shown (e.g. 1.3M) + the other platform cards, rounded down (it reads "N+")
-    const parse = function (s) { const m = /([\d.]+)\s*([KM]?)/.exec(s || ''); return m ? parseFloat(m[1]) * (m[2] === 'M' ? 1e6 : m[2] === 'K' ? 1e3 : 1) : 0; };
-    const cards = document.querySelectorAll('#social-platforms .social-card:not(.total):not(#yt-combined-card) .social-card-count');
-    if (!cards.length) return;
-    const all = Array.prototype.reduce.call(cards, function (a, el) { return a + parse(el.textContent); }, parse(text));
-    const down = Math.floor(all / 1e4) / 100;
-    const sumText = down.toFixed(2).replace(/\.?0+$/, '') + 'M+';
-    const sum = document.querySelector('#social-platforms .social-card.total .social-card-count');
-    if (sum) sum.textContent = sumText;
-    // the same total everywhere else on the page
-    const badge = document.querySelector('.badge-total');
-    if (badge) badge.textContent = sumText + ' Total Audience';
-    const aboutNum = document.querySelector('#about .about-badge .num');
-    if (aboutNum) aboutNum.textContent = sumText;
-    document.querySelectorAll('.stat-number').forEach(function (s) {
-      if (s.nextElementSibling && /Total Audience/.test(s.nextElementSibling.textContent)) {
-        // the home stats strip draws its gold "+" in CSS (data-plus), so it gets the number without it
-        const shown = s.hasAttribute('data-plus') ? sumText.replace(/\+$/, '') : sumText;
-        s.setAttribute('data-target', String(Math.floor(all / 1e4) * 1e4)); s.setAttribute('data-display', shown); s.textContent = shown;
-      }
-    });
+    // The total audience (3.76M+) is the user's own number, written in the pages: nothing here changes it
   });
 })();
 
