@@ -4500,7 +4500,15 @@ part(function homeDoors() {
     if (!tab) return;
     const li = tab.parentElement, n = items.indexOf(li);
     open(n);
-    if (!ev.detail) { const go = li.querySelector('.fd-cta'); setTimeout(function () { go.focus({ preventScroll: true }); }, 300); }   // opened with the keyboard: on to its button
+    if (!ev.detail) {   // opened with the keyboard: on to its button, as soon as that can be seen (later on a slow computer)
+      const go = li.querySelector('.fd-cta');
+      let tries = 20;
+      const on = setInterval(function () {
+        const at = document.activeElement;
+        if (at === tab || at === document.body) go.focus({ preventScroll: true });
+        if (document.activeElement === go || !--tries || !li.classList.contains('is-open')) clearInterval(on);
+      }, 150);
+    }
     // phones: the opened door is brought into view between the bars, if it is not
     const box = list.getBoundingClientRect(), tall = li.offsetHeight;
     if (box.height < tall + 40) return;

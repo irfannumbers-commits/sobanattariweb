@@ -248,8 +248,8 @@ run('home', async ({ browser: b, base: B, check: T }) => {
     if ((await p.locator('.fd').count()) > 1) {
       await p.locator('.fd-tab').nth(1).focus();
       await p.keyboard.press('Enter');
-      await p.waitForTimeout(900);
-      T(await p.evaluate(() => document.activeElement === document.querySelectorAll('.fd')[1].querySelector('.fd-cta')), 'doors: the keyboard goes on to the button');
+      const on = await p.waitForFunction(() => document.activeElement === document.querySelectorAll('.fd')[1].querySelector('.fd-cta'), null, { timeout: 4000 }).catch(() => 0);
+      T(on, 'doors: the keyboard goes on to the button');
     }
     await c.close();
   });
