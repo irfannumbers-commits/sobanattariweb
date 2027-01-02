@@ -124,6 +124,7 @@ part(function () {
   // once `end` passes. `soon` holds confirmed events with no date yet.
   // `open`: registration is open and there is no date to show.
   // `city` drives the city filter; online events also match "Online".
+  // `short` and `door` (both optional) are for Home's doors: the name on a closed door, and its two colours (a third one is the text colour on light doors).
   // All times are Pakistan time (+05:00).
   const UPDATES = {
     events: [
@@ -134,11 +135,11 @@ part(function () {
       { title: 'Rijal-ul-Fajr · Fajar Youth Movement', href: '/events/rijal-ul-fajr-orangi-dec-2026/', image: '/brand_assets/rijal-ul-fajr-orangi-card.webp', poster: '/brand_assets/rijal-ul-fajr-orangi-poster.webp', start: '2026-12-20T05:45:00+05:00', end: '2026-12-20T07:30:00+05:00', mode: 'Onsite', city: 'Karachi', place: 'Jamia Masjid Ghaus-ul-Azam, Orangi Town No. 5, Karachi', venue: 'Jamia Masjid Ghaus-ul-Azam, Orangi Town', note: 'Reach the masjid by 5:45 AM · Gifts & breakfast' },
       { title: 'Youth Talks Karachi · Saddar', href: '/events/youth-talks-karachi-saddar-dec-2026/', image: '/brand_assets/youth-talks-karachi-saddar-card.webp', poster: '/brand_assets/youth-talks-karachi-saddar-poster.webp', start: '2026-12-20T20:45:00+05:00', end: '2026-12-20T23:00:00+05:00', mode: 'Onsite', city: 'Karachi', place: 'Cutchi Memon Community Hall, Saddar, Karachi', venue: 'Cutchi Memon Community Hall, Saddar', maps: 'https://share.google/boK6meyZCG5Nkofct', note: 'By Cutchi Memon Students Federation, Saddar Ward' },
       { title: 'Youth Qirat Competition · Grand Final', href: '/events/youth-qirat-competition/', image: '/brand_assets/youth-qirat-competition-card-v2.webp', poster: '/brand_assets/youth-qirat-competition-poster.webp', start: '2026-12-27T10:00:00+05:00', end: '2026-12-27T15:00:00+05:00', mode: 'Onsite', city: 'Lahore', place: 'Auditorium, Jamia Masjid Sakina Siddique, Qaddafi Stadium, Lahore', venue: 'Jamia Masjid Sakina Siddique, Lahore', note: 'Only for males · Registration closed' },
-      { title: 'Grand Youth Talks · Karachi', href: '/events/grand-youth-talks-karachi-jan-2027/', image: '/brand_assets/grand-youth-talks-karachi-jan2027-card-v2.webp', poster: '/brand_assets/grand-youth-talks-karachi-jan2027-poster-v2.webp', start: '2027-01-07T20:45:00+05:00', end: '2027-01-07T23:00:00+05:00', showEnd: true, mode: 'Onsite', city: 'Karachi', place: 'Faysal Marquee, Main Shahrah-e-Faisal, Karachi', venue: 'Faysal Marquee, Karachi', maps: 'https://maps.app.goo.gl/Fyi6Z3yb4xkSVC9f8', note: 'Only for males · Free entry' },
-      { title: 'Khawateen Session · Part 6', href: '/events/khawateen-session-6-jan-2027/', image: '/brand_assets/khawateen-session-6-card.webp', poster: '/brand_assets/khawateen-session-6-poster.webp', start: '2027-01-08T21:00:00+05:00', end: '2027-01-08T23:00:00+05:00', mode: 'Online', register: 'https://forms.gle/ig3CTybRmLhkQSV8A', note: 'Only for females · Registration required', colour: ['#ffe4ef', '#fbc4dc'] },
+      { title: 'Grand Youth Talks · Karachi', href: '/events/grand-youth-talks-karachi-jan-2027/', image: '/brand_assets/grand-youth-talks-karachi-jan2027-card-v2.webp', poster: '/brand_assets/grand-youth-talks-karachi-jan2027-poster-v2.webp', start: '2027-01-07T20:45:00+05:00', end: '2027-01-07T23:00:00+05:00', showEnd: true, mode: 'Onsite', city: 'Karachi', place: 'Faysal Marquee, Main Shahrah-e-Faisal, Karachi', venue: 'Faysal Marquee, Karachi', maps: 'https://maps.app.goo.gl/Fyi6Z3yb4xkSVC9f8', note: 'Only for males · Free entry', short: 'Youth Talks', door: ['#5b2d91', '#1b0f3f'] },
+      { title: 'Khawateen Session · Part 6', href: '/events/khawateen-session-6-jan-2027/', image: '/brand_assets/khawateen-session-6-card.webp', poster: '/brand_assets/khawateen-session-6-poster.webp', start: '2027-01-08T21:00:00+05:00', end: '2027-01-08T23:00:00+05:00', mode: 'Online', register: 'https://forms.gle/ig3CTybRmLhkQSV8A', note: 'Only for females · Registration required', colour: ['#ffe4ef', '#fbc4dc'], short: 'Khawateen', door: ['#fbf6e3', '#e9e2bf', '#2c3b06'] },
     ],
     open: [
-      { title: 'Deeni Tulba Talks', href: '/events/deeni-tulba-session/', image: '/brand_assets/deeni-tulba-talks-card-v2.webp', poster: '/brand_assets/deeni-tulba-talks-poster-v2.webp', text: 'Online \u00b7 Special motivational session for Deeni Tulba', register: 'https://forms.gle/BZfUK8odhsSHiqoV8', cta: 'Register Now', colours: ['#e9b949', '#5a0c3d'] }
+      { title: 'Deeni Tulba Talks', href: '/events/deeni-tulba-session/', image: '/brand_assets/deeni-tulba-talks-card-v2.webp', poster: '/brand_assets/deeni-tulba-talks-poster-v2.webp', text: 'Online \u00b7 Special motivational session for Deeni Tulba', register: 'https://forms.gle/BZfUK8odhsSHiqoV8', cta: 'Register Now', colours: ['#e9b949', '#5a0c3d'], short: 'Deeni Tulba', door: ['#7c1552', '#35062a'] }
     ],
     soon: [
       { title: 'Youth Night Karachi', image: '/brand_assets/youth-night-karachi-card-v2.webp', city: 'Karachi' },
@@ -4428,25 +4429,94 @@ part(function aheadOfTheTap() {
 
 // (The phone-only stacked photo cards of Areas of Expertise were replaced in Dec 2026 by the collage cards: renderExpertise.)
 
-// ---- Home: up to three small cards of what is coming: the nearest dated events, then sessions open for registration ----
-part(function homeEvents() {
+// ---- Home: the doors (the user's choice, Jan 2027): the new book first, then up to three events, nearest first.
+// One door is open; a press opens another. The list keeps its size, so nothing below it moves. ----
+part(function homeDoors() {
   const sec = document.getElementById('home-next'), all = window.SITE_UPDATES;
   if (!sec || !all) return;
+  const COLOURS = [['#5b2d91', '#1b0f3f'], ['#1d4391', '#0c1f4a'], ['#7c1552', '#35062a'], ['#0b5b6b', '#062a36']];   // for events without their own `door`
+  const ARROW = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const salam = function (html) { return html.replace(/\ufdfa/g, '<span class="fd-pb">\ufdfa</span>'); };
+  const bits = function (text) { return text.split(' \u00b7 ').map(function (x, i, a) { return '<span class="fd-bit">' + salam(esc(x)) + (a[i + 1] ? '\u00a0\u00b7' : '') + '</span>'; }).join(' '); };   // a line breaks between its parts, not inside them
+  const light = function (hex) { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 150; };
+  const button = function (href, text) { return '<a class="fd-cta" href="' + esc(href) + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(text) + ' ' + ARROW + '</a>'; };
+
   const dated = all.events.filter(function (e) { return e.href && Date.parse(e.end) > Date.now(); }).sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); });
-  const list = dated.concat(all.open).slice(0, 3);
-  if (!list.length) return;
-  sec.innerHTML = '<div class="container"><div class="hn-head"><h2>Upcoming Events</h2><a href="/updates/">All Events <span aria-hidden="true">&rarr;</span></a></div><ul class="hn-list">' +
-    list.map(function (e) {
-      let when = 'Registration open', where = e.text || '';
-      if (e.start) {
-        const d = new Date(e.start), f = function (l, o) { return new Intl.DateTimeFormat(l, Object.assign({ timeZone: 'Asia/Karachi' }, o)).format(d); };
-        when = f('en-GB', { weekday: 'short' }) + ', ' + f('en-GB', { day: 'numeric', month: 'long' }) + ' \u00b7 ' + f('en-US', { hour: 'numeric', minute: '2-digit' });
-        where = e.mode === 'Online' ? 'Online' : (e.venue || e.place);
-      }
-      return '<li><a href="' + esc(e.href) + '"><img src="' + esc(e.poster || e.image) + '" alt="" width="240" height="300" loading="lazy" />' +
-        '<span class="hn-tx"><small>' + esc(when) + '</small><b>' + esc(e.title) + '</b><span>' + esc(where) + '</span>' + (e.note ? '<span class="hn-note">' + esc(e.note) + '</span>' : '') + '</span></a></li>';
-    }).join('') + '</ul></div>';
+  const events = dated.concat(all.open).slice(0, 3);
+  const free = COLOURS.filter(function (c) { return !events.some(function (e) { return e.door && e.door[0] === c[0]; }); });
+  const doors = events.map(function (e) {
+    const at = e.title.split(' \u00b7 '), place = e.mode === 'Online' ? 'Online' : (e.venue || e.place || ''), rest = at[1] && place.indexOf(at[1]) < 0 ? at[1] : '';
+    const d = { day: 'OPEN', month: 'NOW', when: 'Registration open', where: e.text || '', word: true };
+    if (e.start) {
+      const t = new Date(e.start), f = function (l, o) { return new Intl.DateTimeFormat(l, Object.assign({ timeZone: 'Asia/Karachi' }, o)).format(t); };
+      d.day = f('en-GB', { day: '2-digit' });
+      d.month = f('en-US', { month: 'short' }).toUpperCase();
+      d.when = f('en-GB', { weekday: 'short' }) + ', ' + f('en-GB', { day: 'numeric', month: 'long' }) + ' \u00b7 ' + f('en-US', { hour: 'numeric', minute: '2-digit' });
+      d.where = (place === 'Online' ? [place, rest] : [rest, place]).filter(Boolean).join(' \u00b7 ');
+      d.word = false;
+    }
+    return Object.assign(d, {
+      name: e.short || at[0], colours: e.door || free.shift() || COLOURS[0],
+      pic: '<a class="fd-pic" href="' + esc(e.href) + '" tabindex="-1" aria-hidden="true"><img class="fd-poster" src="' + esc(e.poster || e.image) + '" alt="" width="326" height="408" loading="lazy" /></a>',
+      title: '<h3 class="fd-t"><a href="' + esc(e.href) + '">' + esc(at[0]) + '</a></h3>',
+      text: bits(d.where) + (e.note ? '<br>' + bits(e.note) : ''),
+      cta: e.register ? button(e.register, e.cta || 'Register Now') : button(e.href, 'See Details')
+    });
+  });
+  const b = all.book;
+  if (b && b.register) {
+    const u = b.urdu.split(/ (?=\u0627\u0648\u0631 )/);   // two lines: the second starts with "aur"
+    doors.unshift({
+      day: 'NEW', month: 'BOOK', word: true, name: 'The New Book', colours: ['#0d5f3b', '#06301f'],
+      when: 'New book' + (b.price ? ' \u00b7 ' + b.price : ''),
+      pic: '<span class="fd-pic"><span class="fd-book"><i></i><i></i><img src="' + esc(b.cover) + '" alt="" width="262" height="393" loading="lazy" /></span></span>',
+      title: '<h3 class="fd-t fd-ur" lang="ur" dir="rtl">' + u.map(function (x) { return '<span>' + salam(esc(x)) + '</span>'; }).join(' ') + '</h3>',
+      text: salam(esc(b.title)) + '<br>' + bits(['By ' + b.author].concat(b.facts.slice().reverse()).join(' \u00b7 ')),
+      cta: button(b.register, 'Register to Purchase')
+    });
+  }
+  if (!doors.length) return;
+
+  sec.innerHTML = '<div class="container"><div class="fd-head"><h2>' + (b ? 'New &amp; Upcoming' : 'Upcoming Events') + '</h2><a href="/updates/">All Events ' + ARROW + '</a></div>' +
+    '<div class="fd-box"><ul class="fds" style="--n:' + doors.length + '">' + doors.map(function (d, i) {
+      return '<li class="fd' + (light(d.colours[0]) ? ' is-light' : '') + '" style="--i:' + i + ';--c1:' + d.colours[0] + ';--c2:' + d.colours[1] + (d.colours[2] ? ';--ink:' + d.colours[2] : '') + '">' +
+        '<button type="button" class="fd-tab" aria-controls="fd-' + i + '"><span class="fd-day' + (d.word ? ' is-word' : '') + '">' + esc(d.day) + ' <small>' + esc(d.month) + '</small></span>' +
+        '<span class="fd-name' + (d.name.length > 14 ? ' is-long' : '') + '">' + esc(d.name) + '</span><span class="fd-go">' + ARROW + '</span></button>' +
+        '<div class="fd-in" id="fd-' + i + '">' + d.pic + '<div class="fd-tx"><span class="fd-when">' + bits(d.when) + '</span>' + d.title + '<p>' + d.text + '</p></div>' + d.cta + '</div></li>';
+    }).join('') + '</ul></div></div>';
+
+  const list = sec.querySelector('.fds'), items = Array.from(list.children);
+  const open = function (n) {
+    items.forEach(function (li, i) {
+      li.classList.toggle('is-open', i === n);
+      li.classList.toggle('is-after', i > n);
+      li.querySelector('.fd-tab').setAttribute('aria-expanded', String(i === n));
+    });
+  };
+  open(0);
   sec.hidden = false;
+  list.addEventListener('click', function (ev) {
+    const tab = ev.target.closest('.fd-tab');
+    if (!tab) return;
+    const li = tab.parentElement, n = items.indexOf(li);
+    open(n);
+    if (!ev.detail) { const go = li.querySelector('.fd-cta'); setTimeout(function () { go.focus({ preventScroll: true }); }, 300); }   // opened with the keyboard: on to its button
+    // phones: the opened door is brought into view between the bars, if it is not
+    const box = list.getBoundingClientRect(), tall = li.offsetHeight;
+    if (box.height < tall + 40) return;
+    const top = box.top + n * (tab.offsetHeight + 10), low = top + tall - (innerHeight - 92);
+    const by = top < 76 ? top - 76 : low > 0 ? Math.min(low, top - 76) : 0;
+    if (by) scrollTo({ top: scrollY + by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  // The book's Urdu title in Nastaliq, only its letters (38 KB); on slow or data-saving connections the page's own Urdu font stays
+  const net = navigator.connection;
+  if (b && !(net && (net.saveData || /2g|3g/.test(net.effectiveType || '')))) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&text=' + encodeURIComponent(Array.from(new Set(b.urdu.match(/[\u0600-\u06ff]/g))).sort().join('') + ' ') + '&display=swap';
+    document.head.appendChild(css);
+  }
 });
 
 // ---- Project pages: the topics open on a tap on phones; on computers there is room, so all of them are open. ----

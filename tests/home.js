@@ -206,6 +206,53 @@ run('home', async ({ browser: b, base: B, check: T }) => {
       T(!p.E.length, nm + ' errors ' + p.E);
       await c.close();
     });
+  // the doors (the book and the events): one open at a time, its text above its button, everything inside the door
+  for (const [w, h] of [[280, 653], [320, 568], [390, 844], [430, 932], [768, 1024], [1024, 768], [1280, 800], [1920, 1080]])
+    J.push(async () => {
+      const [c, p] = await ctx(w, h);
+      await p.goto(B + '/');
+      await p.waitForFunction(() => document.querySelector('.fd.is-open') && !document.querySelector('.film-intro'), null, { timeout: 15000 });
+      await p.evaluate(() => (document.documentElement.style.scrollBehavior = 'auto'));
+      const many = await p.locator('.fd').count();
+      T(many >= 1 && many <= 4 && (await p.locator('.fd.is-open .fd-book').count()) === 1, 'doors ' + w + ': ' + many + ', the book first');
+      for (let i = 0; i < many; i++) {
+        if (i) {
+          await p.locator('.fd-tab').nth(i).evaluate((e) => e.scrollIntoView({ block: 'center' }));
+          await p.locator('.fd-tab').nth(i).click();
+        }
+        await p.waitForTimeout(1100);
+        const bad = await p.evaluate((i) => {
+          const li = document.querySelectorAll('.fd')[i], box = (s) => li.querySelector(s).getBoundingClientRect(), d = li.getBoundingClientRect(), cta = box('.fd-cta'), tx = box('.fd-tx');
+          return [
+            document.querySelectorAll('.fd.is-open').length !== 1 || !li.classList.contains('is-open') ? 'not the only open one' : '',
+            tx.bottom > cta.top + 1 || cta.bottom > d.bottom - 6 || tx.top < d.top + 6 ? 'text or button does not fit' : '',
+            tx.right > d.right - 5 || cta.right > d.right - 5 ? 'too wide' : '',
+            document.elementFromPoint(cta.left + cta.width / 2, cta.top + cta.height / 2)?.closest('.fd-cta') || cta.top > innerHeight - 60 ? '' : 'the button is covered',
+            document.documentElement.scrollWidth > innerWidth ? 'sideways' : '',
+          ].filter(Boolean).join(', ');
+        }, i);
+        T(!bad, 'door ' + i + ' at ' + w + ': ' + bad);
+      }
+      T(!p.E.length, 'doors errors ' + p.E);
+      await c.close();
+    });
+  J.push(async () => {   // with the keyboard, and the popup before the registration form
+    const [c, p] = await ctx(1280, 800);
+    await p.goto(B + '/');
+    await p.waitForFunction(() => document.querySelector('.fd.is-open') && !document.querySelector('.film-intro'), null, { timeout: 15000 });
+    await p.locator('.fd .fd-cta').first().click();
+    await p.waitForTimeout(700);
+    T(await p.evaluate(() => !!document.querySelector('.lv-wrap:not([hidden])')), 'doors: the popup before the book form');
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(500);
+    if ((await p.locator('.fd').count()) > 1) {
+      await p.locator('.fd-tab').nth(1).focus();
+      await p.keyboard.press('Enter');
+      await p.waitForTimeout(900);
+      T(await p.evaluate(() => document.activeElement === document.querySelectorAll('.fd')[1].querySelector('.fd-cta')), 'doors: the keyboard goes on to the button');
+    }
+    await c.close();
+  });
   for (const h of ['books', 'about', 'social-platforms'])
     J.push(async () => {
       const [c, p] = await ctx(390, 844);
