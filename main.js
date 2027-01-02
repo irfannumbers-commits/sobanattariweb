@@ -1,4 +1,13 @@
-(function () {
+// Every part of this file runs on its own: if one of them fails, the others still work, and the error is still printed in the console.
+function part(fn) {
+  try { fn(); } catch (e) { setTimeout(function () { throw e; }, 0); }
+}
+// Words that go into HTML
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+}
+
+part(function () {
   // Home's loading screen: run something a while after it has gone (on every other page or visit, a while after now)
   function afterOpening(fn, ms) {
     if (!document.documentElement.classList.contains('film') || window.SA_OPEN_DONE) { setTimeout(fn, ms); return; }
@@ -65,7 +74,7 @@
     { slug: 'ucp-gujrat', logo: 'UCP_logo-opt.webp', uni: 'UCP Gujrat · Gujrat', title: 'Youth Development Session' },
     { slug: 'arid-university-gujrat', mono: 'AU', uni: 'Arid University · Gujrat', title: 'Istiqbal-e-Ramadan Seminar' }
   ];
-  (function renderHomeRecaps() {
+  part(function renderHomeRecaps() {
     const rail = document.getElementById('home-recaps');
     if (!rail) return;
     // Cards: photo, the host's logo, name and topic; the row slides by itself (autoRail below)
@@ -80,7 +89,7 @@
         '<span class="recap-body">' + logo + '<span class="recap-uni">' + r.uni + '</span>' +
         '<span class="recap-title">' + r.title + '</span></span></a>';
     }).join('') + '</div>';
-  })();
+  });
 
   // ---- Home "Areas of Expertise": photo-collage cards (Dec 2026) ----
   // Computers: three photos on each card (brand_assets/xp-<k>-1/2/3.webp: one tall, two wide), a still grid of 4 x 2.
@@ -96,10 +105,9 @@
     { k: 'mind',        p: 1, at: '100% 20%', c: '#16306e', t: 'Psychology & the Mind',      s: 'Understand your mind, beat overthinking.' },
     { k: 'creation',    p: 3, at: '50% 50%',  c: '#5d4208', t: 'Wonders of Creation',        s: 'Signs of the Creator all around us.' }
   ];
-  (function renderExpertise() {
+  part(function renderExpertise() {
     const rail = document.getElementById('xp-rail');
     if (!rail) return;
-    const esc = function (x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     rail.innerHTML = '<div class="xp-grid">' + EXPERTISE.map(function (x, i) {
       const img = function (n, h) {
         return '<img' + (n === x.p ? ' class="xp-lead"' : '') + ' src="/brand_assets/xp-' + x.k + '-' + n + '.webp" alt="" width="400" height="' + h + '" loading="lazy" decoding="async" draggable="false" />';
@@ -109,7 +117,7 @@
         '<div class="xp-tx"><span class="xp-num" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<div class="xp-say"><h3>' + esc(x.t) + '</h3><p>' + esc(x.s) + '</p></div></div></div>';
     }).join('') + '</div>';
-  })();
+  });
 
   // ---- Updates page: every event lives here; the page builds itself ----
   // Dated events are sorted by start time, grouped by month, and drop off
@@ -148,10 +156,21 @@
       details: '/seerat-mustafa-modern-science/'
     }
   };
+  // A mistake in one entry (a wrong date, no title or no picture) hides that entry only, and its name is printed in the console
+  const usable = function (dated) {
+    return function (e) {
+      const ok = e.title && e.image && (!dated || Date.parse(e.start) < Date.parse(e.end));
+      if (!ok) console.error('UPDATES: this entry is not shown, check its dates, title and image: ' + (e.title || e.href || e.start));
+      return ok;
+    };
+  };
+  UPDATES.events = UPDATES.events.filter(usable(true));
+  UPDATES.open = UPDATES.open.filter(usable(false));
+  UPDATES.soon = UPDATES.soon.filter(usable(false));
   window.SITE_UPDATES = UPDATES;   // the link popup (leaveNotice, below) takes event and book details from here
 
   // ---- Events that are over: their cards go from every page, and their own page leads to the next event ----
-  (function removeEndedEvents() {
+  part(function removeEndedEvents() {
     const now = Date.now();
     const ends = Object.assign({}, EVENT_ENDS);
     UPDATES.events.forEach(function (e) { if (e.href) ends[e.href] = e.end; });
@@ -166,7 +185,6 @@
       .sort(function (a, c) { return Date.parse(a.start) - Date.parse(c.start); });
     const path = location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
     const onEventPage = path.indexOf('/events/') === 0 && path !== '/events/';
-    const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
     const when = function (e) {
       const d = new Date(e.start), tz = { timeZone: 'Asia/Karachi' };
       return new Intl.DateTimeFormat('en-GB', Object.assign({ weekday: 'short', day: 'numeric', month: 'short' }, tz)).format(d) +
@@ -291,9 +309,9 @@
     document.querySelectorAll('[data-upcoming-count]').forEach(function (el) {
       el.textContent = parts.join(' \u00b7 ') || 'No upcoming events';
     });
-  })();
+  });
 
-  (function updatesPage() {
+  part(function updatesPage() {
     const nextEl = document.getElementById('ue-next');
     if (!nextEl) return;
 
@@ -315,9 +333,6 @@
     // Calendar day in Pakistan as a UTC-midnight timestamp, for "in N days"
     const pkDay = function (ms) { return Date.parse(fYmd.format(new Date(ms)).split('/').reverse().join('-')); };
 
-    const esc = function (s) {
-      return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
-    };
     const ICON = {
       wa: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>',
       map: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
@@ -687,7 +702,7 @@
         if (Math.abs(off) > 60000) { skew = off; render(); tick(); }
       }).catch(function () {});
     }
-  })();
+  });
 
 
   // Small pulsing live-dot next to "Updates" in the desktop nav, on every page.
@@ -696,6 +711,7 @@
   const nav = document.getElementById('navbar');
   const mobileMenu = document.getElementById('mobile-menu');
 
+  part(function menus() {
   if (nav && mobileMenu) {
     const back = nav.querySelector('.pd-back');   // project and session pages: the Back button stays beside the logo
     nav.querySelector('.nav-inner').innerHTML = `
@@ -1044,11 +1060,12 @@
       });
     })();
   }
+  });
 
   /* ---- Booking: every "Book a Session" CTA (navbar, hero, side menu, and any future one) opens the popup of the booking
          form straight away: Soban Attari's picture, what can be booked, and the button to the Google Form in a new tab.
          Its words, and the "One-to-One: Coming soon" line, are in LINK_POPUPS. The site collects no data itself. ---- */
-  (function setupBooking() {
+  part(function setupBooking() {
     const FORM = 'https://forms.gle/5jdV6iNP5XoudCB8A';
     /* delegated so every "Book a Session" CTA opens the popup: current or added later, on any page. */
     document.addEventListener('click', function (e) {
@@ -1060,7 +1077,7 @@
 
     // A shared link to /#book-session opens the popup straight away
     if (location.hash === '#book-session') setTimeout(function () { window.SA_LEAVE(FORM); }, 0);
-  })();
+  });
 
   /* ---- Combined platform cards (homepage) — a single tile shows a
      platform's total audience; clicking it opens a popup listing each
@@ -1126,6 +1143,7 @@
     trigger.addEventListener('click', openModal);
   }
 
+  part(function youtubeCard() {
   const YT_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>';
   setupChannelsPopup({
     triggerId: 'yt-combined-card',
@@ -1143,7 +1161,9 @@
       { name: 'Soban Attari Speeches', count: '76.9K', tag: 'Short speeches', emoji: '🎤', href: 'https://www.youtube.com/@SobanAttariSpeeches26' }
     ])
   });
+  });
 
+  part(function instagramCard() {
   const IG_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28"><defs><radialGradient id="ig-grad-modal" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><path fill="url(#ig-grad-modal)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>';
   setupChannelsPopup({
     triggerId: 'ig-combined-card',
@@ -1159,12 +1179,14 @@
       { name: 'Youth Talk', count: '24.3K', tag: 'For the youth', emoji: '🌱', href: 'https://www.instagram.com/youthtalk.official/' }
     ]
   });
+  });
 
   // ---- YouTube click-to-load facades (videos page) ----
   // Swaps a thumbnail + play button for a real iframe only on click, so a
   // page with many embeds doesn't fire them all at once on load. Starting a
   // new video stops whichever one was already playing, so only one plays
   // at a time.
+  part(function videoCovers() {
   const ytFacades = document.querySelectorAll('.yt-facade');
   if (ytFacades.length) {
     const YT_PLAY_ICON = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
@@ -1268,10 +1290,12 @@
       facade.addEventListener('click', function () { playYtFacade(facade); });
     });
   }
+  });
 
   // ---- Books (Home, /books/ and the book's own page): the cover opens when the mouse or a finger comes on it, and
   //      closes again. They are Urdu books, so the back of the book is on the right and the cover opens from the left. ----
   const BOOK_PAGE = { ready: 'پیش لفظ', soon: 'جلد آ رہی ہے' };   // the words on the first page
+  part(function booksOpen() {
   document.querySelectorAll('.bkp-book').forEach(function bookOpen(book) {
     const img = book.querySelector('img');
     const page = document.createElement('span'), cover = document.createElement('span');
@@ -1297,12 +1321,14 @@
     }, { threshold: 0.9 });
     io.observe(book);
   });
+  });
 
   // ---- Home Books: coming-soon cards slide by themselves and can be swiped ----
   // Starts once the row is on screen and keeps going; it stops only while it
   // is held down, and carries on as soon as it is let go. The cards are copied once so the
   // row loops without a gap.
   // Used by Session recaps, Books, Courses and Reviews on the home page.
+  part(function rails() {
   document.querySelectorAll('.hbk-rail, .auto-rail').forEach(function autoRail(rail) {
     const track = rail.querySelector('.hbk-track, .auto-track');
     if (!track) return;
@@ -1365,6 +1391,7 @@
     rail.addEventListener('focusout', function () { if (!held && holdUntil - performance.now() > 1e8) hold(800); });
     requestAnimationFrame(step);
   });
+  });
 
   // (The floating "Email us" button was removed in Dec 2026, at the user's request: Contact lives in the More menu.)
 
@@ -1374,7 +1401,7 @@
   // (with event name + date/time) to the bottom of the screen, and hides it
   // whenever the real buttons or the footer are on screen. Built from the
   // page's own markup, so each event page needs no extra HTML.
-  (function setupEventStickyCta() {
+  part(function setupEventStickyCta() {
     const actions = document.querySelector('.event-hero-actions');
     const primary = actions && actions.querySelector('.btn');
     const title = document.querySelector('.event-header h1');
@@ -1422,7 +1449,7 @@
       sync();
     });
     watch.forEach(function (el) { io.observe(el); });
-  })();
+  });
 
   // ---- Hero video: starts quietly over its first-frame poster ----
   // The poster is the video's first frame, so playback begins without a
@@ -1431,7 +1458,7 @@
   // Firefox), HEVC (~2.1 MB, Safari/iPhone), else the H.264 file (~4.3 MB).
   // All are faststart, so playback begins while the rest downloads.
   // Only skipped for people who turned on "reduce motion" in their OS.
-  (function heroVideo() {
+  part(function heroVideo() {
     const videos = document.querySelectorAll('video[data-src]');
     if (!videos.length) return;
     // Phones get their own vertical cut of the hero video (framed shot by shot on the speaker and the crowd)
@@ -1549,13 +1576,13 @@
         }).observe(host);
       }
     });
-  })();
+  });
 
   // ---- Image loading: shimmer skeleton, then a soft fade-in ----
   // Images that aren't loaded yet get a shimmering placeholder in their box
   // (tinted for light or dark cards) instead of a flat empty block. Images
   // already in the cache skip all of this, so nothing flickers on revisit.
-  (function imageSkeletons() {
+  part(function imageSkeletons() {
     function isDark(el) {
       while (el && el !== document.documentElement) {
         const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
@@ -1602,7 +1629,7 @@
       const sk = addSkeleton(el);
       probe.onload = probe.onerror = function () { done(sk); };
     });
-  })();
+  });
   // ---- Home page: floating event cards ----
   // Each event below floats as its own ticket-shaped card on the home page,
   // SHOW_DELAY_MS after the page opens, stacked at the bottom-left (desktop)
@@ -1696,7 +1723,7 @@
   ];
   const SHOW_DELAY_MS = 2000;
 
-  (function setupFloatingEvents() {
+  part(function setupFloatingEvents() {
     const path = location.pathname;
     if (path !== '/' && path !== '/index.html') return;
 
@@ -1759,9 +1786,6 @@
       if (diff <= 0) return 'Today';
       if (diff === 1) return 'Tomorrow';
       return 'In ' + diff + ' days';
-    }
-    function esc(s) {
-      return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
     }
     function link(a, cls) {
       const ext = a.external ? ' target="_blank" rel="noopener"' : '';
@@ -1968,7 +1992,7 @@
       showCards(eligible);
     }
     if (preview) setTimeout(whenReady, 600); else afterOpening(whenReady, SHOW_DELAY_MS);   // after Home's loading screen
-  })();
+  });
 
 
   // ---- The new book: who shows when ----
@@ -2022,7 +2046,7 @@
     showAfterMs: 0,       // the button is there as soon as the page opens
     openAfterMs: 5000    // the card opens by itself this long after the page opens
   };
-  (function bookBubble() {
+  part(function bookBubble() {
     const isHome = bookHere === '/', phone = window.matchMedia('(max-width: 768px)').matches;
     // does it come by itself on this page?
     const comes = !bookAskComes && !bookVisit.seen('asked') && !bookVisit.seen('card') && (isHome || (phone && bookHere !== BOOK_BUBBLE.details));
@@ -2171,7 +2195,7 @@
       }
     }
     setTimeout(start, BOOK_BUBBLE.showAfterMs);
-  })();
+  });
 
 
   // ---- Book popup: a while after the page opens it presents the new book ----
@@ -2186,7 +2210,7 @@
     later: 'Maybe later',
     books: [{ urdu: 'سیرت النبی ﷺ<br>اور جدید سائنس', facts: '<b>Rs.&nbsp;500</b> · 154&nbsp;pages · Urdu', cover: BOOK_BUBBLE.cover, register: BOOK_BUBBLE.register }]
   };
-  (function bookAsk() {
+  part(function bookAsk() {
     if (!bookAskComes) return;
     let box = null, last = null;
 
@@ -2251,7 +2275,7 @@
       setTimeout(function () { old.remove(); }, 320);
     }
     afterOpening(show, bookVisit.wait(BOOK_ASK.afterMs, 2500));
-  })();
+  });
 
 
   // (The "Grow With Soban" corner pill was taken off for now in Dec 2026, at the user's request; its place is still to be decided.)
@@ -2260,7 +2284,7 @@
   // Each tile opens its app in a new tab. Tapping gives a ripple and a short
   // "Opening…" on the button; nothing is stored or counted. "Share with
   // friends" uses the phone's share sheet, or WhatsApp where that isn't there.
-  (function growTiles() {
+  part(function growTiles() {
     const grid = document.querySelector('.gw-grid');
     if (!grid) return;
     try { localStorage.removeItem('gws-followed'); } catch (e) { /* ignore */ }
@@ -2334,11 +2358,11 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(caption).then(done, function () {});
       else { const ta = document.createElement('textarea'); ta.value = caption; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ } ta.remove(); }
     });
-  })();
+  });
 
   // ---- Home page: small notifications (none active) ----
   const HOME_NOTES = [];
-  (function homeNotes() {
+  part(function homeNotes() {
     const path = location.pathname;
     if (path !== '/' && path !== '/index.html') return;
     const KEY = 'home-notes-closed';
@@ -2350,7 +2374,6 @@
     });
     if (!notes.length) return;
 
-    const esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     const wrap = document.createElement('aside');
     wrap.className = 'hn';
     wrap.setAttribute('aria-label', 'Announcements');
@@ -2420,9 +2443,9 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { wrap.classList.add('is-in'); }); });
       foldTimer = setTimeout(fold, 10600);   // 10s after the second one appears
     }, 2000);
-  })();
+  });
 
-})();
+});
 // ---------- Video search: words that mean the same ----------
 // One line = one meaning, in Urdu, Roman Urdu and English. A search for any of them finds all of them.
 // "_" joins the words of a phrase. Spelling differences (shadi / shaadi) need no entry: those are matched by sound.
@@ -2704,7 +2727,7 @@ function videoSearch() {
 // The list lives in /data/videos.json and is fetched only on this page, so the
 // rest of the site never downloads it. Thumbnails load lazily and the YouTube
 // player loads only when a video is opened.
-(function videoLibrary() {
+part(function videoLibrary() {
   const app = document.getElementById('vl-app');
   if (!app) return;
 
@@ -2785,7 +2808,6 @@ function videoSearch() {
 
   let ALL = [], BY_ID = {}, PLAYLISTS = [], PL_BY_ID = {}, REELS = [];
 
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function norm(s) { return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); }
   function fmtViews(n) { if (!n) return ''; if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M views'; if (n >= 1e3) return Math.round(n / 1e3) + 'K views'; return n + ' views'; }
   function ago(d) {
@@ -3785,13 +3807,13 @@ function videoSearch() {
   loaded.catch(function () {
     els.view.innerHTML = '<div class="container"><p class="vl-empty">Videos could not load. Please check your internet and refresh the page.</p></div>';
   });
-})();
+});
 
 // ---- Smooth scroll (the "Editorial" feel) ----
 // Desktop mouse/trackpad only: the page glides to a stop instead of jumping.
 // Phones keep their own native scrolling, and people who ask for reduced motion
 // get the normal scroll. Lenis is loaded after the page, so it never slows the first paint.
-(function () {
+part(function () {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (reduce || !fine || document.body.classList.contains('vl-page')) return;
@@ -3840,14 +3862,14 @@ function videoSearch() {
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
-})();
+});
 
 // ---- Editorial scroll animations ----
 // As each part comes into view: heading words rise up one by one, the big quote
 // lights up word by word, photos are uncovered by a sliding panel and settle from
 // a slight zoom. Only transform/opacity move; IntersectionObserver starts each one.
 // Off for reduced motion, the Videos page and the locked Updates design.
-(function () {
+part(function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const b = document.body;
   if (b.classList.contains('vl-page') || document.querySelector('.ued-page')) return;
@@ -3925,12 +3947,12 @@ function videoSearch() {
 
   // 5. Stats: numbers rise up one after another, then their labels.
   document.querySelectorAll('.stats-grid').forEach(function (g) { g.classList.add('ed-stats'); });
-})();
+});
 
 // ---- Hero headline: Editorial style ----
 // The last word of each cycling phrase is set in gold italic serif (Playfair, already loaded)
 // ("Faith That Guides." → "Faith That <em>Guides.</em>"). The phrases and timing stay as they are.
-(function () {
+part(function () {
   const el = document.getElementById('hero-cycle-text');
   if (!el) return;
   document.documentElement.classList.add('hero-ed');
@@ -3946,13 +3968,13 @@ function videoSearch() {
   }
   dress();
   new MutationObserver(dress).observe(el, { childList: true });
-})();
+});
 
 /* ==========================================================================
    CONTACT FORM (Home and /contact/) — the visitor's own email app opens with the message ready, and they press Send there.
    If no app opens (many computers have none), the same place thanks them and offers Gmail or a copy of the message.
    ========================================================================== */
-(function setupContactPage() {
+part(function setupContactPage() {
   const form = document.getElementById('cnt-form');
   if (!form) return;
   const TO = 'team@sobanattari.com';
@@ -4020,11 +4042,11 @@ function videoSearch() {
       ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
   }
-})();
+});
 
 /* Biography on phones: each part shows its beginning, and "Read more" opens the rest (computers show everything).
    The list of institutions does the same. */
-(function bioReadMore() {
+part(function bioReadMore() {
   const main = document.querySelectorAll('.bio-page .prose, .bio-page .list-check');
   if (!main.length || !window.matchMedia('(max-width: 768px)').matches) return;
   main.forEach(function (box, n) {
@@ -4044,7 +4066,7 @@ function videoSearch() {
     set(false);
     box.after(b);
   });
-})();
+});
 
 /* Footer: every project by name, with its link, and the year of today */
 const FOOTER_PROJECTS = [
@@ -4053,7 +4075,7 @@ const FOOTER_PROJECTS = [
   ['Deeni Students and AI', '/programs/deeni-tulba-and-ai/'], ['Workers Convention', '/programs/workers-convention/'],
   ['Blood Donation', '/activities/blood-camp/'], ['Plantation Drive', '/activities/plantation/'], ['Flood Relief', '/activities/flood-relief/']
 ];
-(function footerProjects() {
+part(function footerProjects() {
   const end = document.querySelector('#footer.ft .ft-end');
   if (!end) return;
   const nav = document.createElement('nav');
@@ -4065,10 +4087,10 @@ const FOOTER_PROJECTS = [
   end.before(nav);
   const line = end.querySelector('p'), year = new Date().getFullYear();
   if (line && year > 2027) line.firstChild.textContent = line.firstChild.textContent.replace(/\d{4}/, year);
-})();
+});
 
 // Projects page and Books page: cards rise in as they scroll into view (the books themselves open: bookOpen, above).
-(function () {
+part(function () {
   if (!document.body.classList.contains('prj-page')) return;
   const cards = Array.prototype.slice.call(document.querySelectorAll('.pj-card, .bks-card'));
   if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -4084,7 +4106,7 @@ const FOOTER_PROJECTS = [
     });
   }, { threshold: 0.12 });
   cards.forEach(function (c) { io.observe(c); });
-})();
+});
 
 
 // ---- Live YouTube numbers ----
@@ -4104,7 +4126,7 @@ function ytLive() {
   ytLive.p = Promise.race([get, slow]);
   return ytLive.p;
 }
-(function homeYouTubeNumbers() {
+part(function homeYouTubeNumbers() {
   const card = document.getElementById('yt-combined-card');
   if (!card) return;
   ytLive().then(function (live) {
@@ -4151,7 +4173,7 @@ function ytLive() {
       }
     });
   });
-})();
+});
 
 /* ── Leaving the site: a small popup in the middle of the screen before any link that opens another website. It says
    SOBAN ATTARI, shows a picture of the very thing that was tapped (event poster, book cover, app icon), what it is, one
@@ -4206,7 +4228,7 @@ const LINK_POPUPS = {
   // Any website not listed above
   other: { mark: 'web', cta: 'Open website', i: 'This link opens another website', ur: 'یہ لنک ایک دوسری ویب سائٹ کھولے گا۔' }
 };
-(function leaveNotice() {
+part(function leaveNotice() {
   const OWN = /(^|\.)sobanattari\.com$|^localhost$|^127\.0\.0\.1$/;
   const SKIP = /(^|\.)(cal\.com|stripe\.com)$|^mail\.google\.com$/;   // Gmail: the contact form, which has already said what happens
   // Simple brand marks drawn in SVG (24×24)
@@ -4224,7 +4246,6 @@ const LINK_POPUPS = {
   };
   let pop = null, lastFocus = null, pending = null, urduReady = false;
   const svg = function (m, size) { return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">' + MARK[m] + '</svg>'; };
-  const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   // Words that belong together stay on one line: "Rs. 500", "9:00 PM", "7 January", "in English", "& Modern"
   const keep = function (html) {
     return html.replace(/\b(Rs\.?|in|on|of|for|to|a|the|an) (?=\S)/gi, '$1\u00a0').replace(/(&amp;|\d) (?=[A-Za-z])/g, '$1\u00a0').replace(/ (?=\ufdfa|\u00b7)/g, '\u00a0');
@@ -4403,11 +4424,11 @@ const LINK_POPUPS = {
     map.tabIndex = -1;
     map.after(a);
   });
-})();
+});
 
 // ---- Faster from page to page: a page of this site starts loading as the finger or the pointer comes to its link, not after the tap.
 //      The browser does it by itself (Chrome, Edge, Samsung); others ignore it. Nothing is counted as a visit until it is really opened. ----
-(function aheadOfTheTap() {
+part(function aheadOfTheTap() {
   if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) return;
   const rules = document.createElement('script');
   rules.type = 'speculationrules';
@@ -4420,7 +4441,7 @@ const LINK_POPUPS = {
     eagerness: 'moderate'
   }] });
   document.head.appendChild(rules);
-})();
+});
 
 // (Home's loading screen is run by index.html itself: it opens as soon as the top of the page is there, without waiting for this file.
 //  It sends 'sa:go' when the page starts to show and 'sa:opened' when the screen has gone.)
@@ -4428,10 +4449,9 @@ const LINK_POPUPS = {
 // (The phone-only stacked photo cards of Areas of Expertise were replaced in Dec 2026 by the collage cards: renderExpertise.)
 
 // ---- Home: up to three small cards of what is coming: the nearest dated events, then sessions open for registration ----
-(function homeEvents() {
+part(function homeEvents() {
   const sec = document.getElementById('home-next'), all = window.SITE_UPDATES;
   if (!sec || !all) return;
-  const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   const dated = all.events.filter(function (e) { return e.href && Date.parse(e.end) > Date.now(); }).sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); });
   const list = dated.concat(all.open).slice(0, 3);
   if (!list.length) return;
@@ -4447,17 +4467,17 @@ const LINK_POPUPS = {
         '<span class="hn-tx"><small>' + esc(when) + '</small><b>' + esc(e.title) + '</b><span>' + esc(where) + '</span>' + (e.note ? '<span class="hn-note">' + esc(e.note) + '</span>' : '') + '</span></a></li>';
     }).join('') + '</ul></div>';
   sec.hidden = false;
-})();
+});
 
 // ---- Project pages: the topics open on a tap on phones; on computers there is room, so all of them are open. ----
-(function projectTopics() {
+part(function projectTopics() {
   const all = document.querySelectorAll('.pj-topics details');
   if (!all.length) return;
   const wide = window.matchMedia('(min-width: 769px)');
   function fit() { all.forEach(function (d) { d.open = wide.matches; d.firstElementChild.tabIndex = wide.matches ? -1 : 0; }); }
   fit();
   wide.addEventListener('change', fit);
-})();
+});
 
 // ---- Project pages: the program's upcoming events, in the same cards as the Updates page. They come from UPDATES.events,
 //      so a new event shows here by itself and a past one goes; with none left, the whole section steps aside.
@@ -4467,7 +4487,7 @@ const PROGRAM_EVENTS = {   // which events belong to a program (matched with the
   '/programs/female-session/': /khawateen|females?/i,
   '/programs/deeni-tulba-and-ai/': /deeni tulba/i
 };
-(function programEvents() {
+part(function programEvents() {
   const match = PROGRAM_EVENTS[location.pathname.replace(/index\.html$/, '')];
   const old = document.querySelector('.pd-page .event-teasers');
   if (!match || !old || !window.SITE_UPDATES) return;
@@ -4480,7 +4500,6 @@ const PROGRAM_EVENTS = {   // which events belong to a program (matched with the
     if (go) { go.href = '/updates/'; go.textContent = 'See Coming Events'; }
     return;
   }
-  const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   const f = function (e, o) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Asia/Karachi' }, o)).format(new Date(e.start)); };
   const day = function (t) { return Math.floor((t + 5 * 36e5) / 864e5); };   // days in Pakistan time
   const box = document.createElement('ol');
@@ -4506,4 +4525,4 @@ const PROGRAM_EVENTS = {   // which events belong to a program (matched with the
         (e.mode === 'Online' ? '' : '<a href="' + esc(e.maps || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place)) + '" target="_blank" rel="noopener">Directions</a>'));
   }).join('');
   old.replaceWith(box);
-})();
+});

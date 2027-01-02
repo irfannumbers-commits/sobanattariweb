@@ -30,6 +30,12 @@ function duration(iso) {
 }
 
 module.exports = async function handler(req, res) {
+  // One address only: a made-up "?x=1" would miss the saved copy and use up the day's units
+  if ((req.url || '').indexOf('?') !== -1) {
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.setHeader('Location', '/api/youtube');
+    return res.status(308).end();
+  }
   const key = process.env.YOUTUBE_API_KEY;
   if (!key) {
     res.setHeader('Cache-Control', 'no-store');

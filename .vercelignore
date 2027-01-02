@@ -1,0 +1,7 @@
+# Working files: they stay in the repository, they are not part of the website
+CLAUDE.md
+serve.mjs
+screenshot.mjs
+tests
+tools
+.github

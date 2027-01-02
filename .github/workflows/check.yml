@@ -1,0 +1,27 @@
+# After every push: is the website still whole? (events, links, every page on five screen sizes, booking, popups, contact form)
+# A red cross on GitHub, and an e-mail to the owner, mean that something broke.
+name: Website check
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Quick check
+        run: node tests/check.js
+      - name: Browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: All tests
+        run: node tests/run.js
