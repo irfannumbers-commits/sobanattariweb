@@ -49,15 +49,17 @@ run('faults', async ({ browser, base, check }) => {
     for (const name of Object.keys(FAULTS)) {
       jobs.push(async () => {
         const f = FAULTS[name], p = await open(path, f);
-        if (!f.context) {   // down the page once, so that everything has come in
-          await p.evaluate(async () => {
-            document.documentElement.style.scrollBehavior = 'auto';
-            for (let y = 0; y < Math.min(document.documentElement.scrollHeight, 16000); y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 35)); }
-          });
-          await p.waitForTimeout(900);
-        }
+        const down = () => p.evaluate(async () => {   // down the page, so that everything comes in
+          document.documentElement.style.scrollBehavior = 'auto';
+          for (let y = 0; y < Math.min(document.documentElement.scrollHeight, 16000); y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 35)); }
+        });
+        if (!f.context) { await down(); await p.waitForTimeout(900); }
         let r = await p.evaluate(readable);
-        for (let i = 0; i < 8 && r.hidden >= 60; i++) { await p.waitForTimeout(700); r = await p.evaluate(readable); }   // a slow computer needs longer to fade things in
+        for (let i = 0; i < 8 && r.hidden >= 60; i++) {   // on a slow computer the page is still growing during the first scroll, and fading in takes longer
+          if (i && !f.context) await down();
+          await p.waitForTimeout(700);
+          r = await p.evaluate(readable);
+        }
         const n = path + ' (' + name + '): ';
         check(r.menu, n + 'no menu');
         check(f.context || !r.loading, n + 'the loading screen stays');
