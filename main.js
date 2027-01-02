@@ -383,12 +383,15 @@
         '\nDetails: ' + SITE + (e.href || '/updates/');
     }
     function waLink(e) { return 'https://wa.me/?text=' + encodeURIComponent(shareText(e)); }
+    function registerHtml(link, words, title) {   // one full line, above Details / Share / Directions
+      return link ? '<a class="ue-rg" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(words) + '<span class="evf-sr">: ' + esc(title) + ' (opens in a new tab)</span></a>' : '';
+    }
     function actionsHtml(e) {
       const out = [];
       if (e.href) out.push('<a class="ue-act ue-act-main" href="' + esc(e.href) + '">Details<span class="evf-sr">: ' + esc(e.title) + '</span></a>');
       out.push('<a class="ue-act ue-share" data-share="' + ALL.indexOf(e.src) + '" href="' + esc(waLink(e)) + '" target="_blank" rel="noopener">' + ICON.wa + 'Share<span class="evf-sr"> on WhatsApp (opens in a new tab)</span></a>');
       if (e.mode !== 'Online') out.push('<a class="ue-act" href="' + (e.src && e.src.maps ? esc(e.src.maps) : 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(e.place)) + '" target="_blank" rel="noopener">' + ICON.map + 'Directions<span class="evf-sr"> (opens Google Maps)</span></a>');
-      return '<div class="ue-acts">' + out.join('') + '</div>';
+      return registerHtml(e.src && e.src.register, 'Register Now', e.title) + '<div class="ue-acts">' + out.join('') + '</div>';
     }
     const titleHtml = function (e, tagName, cls) {
       return '<' + tagName + ' class="' + cls + '">' + (e.href ? '<a href="' + esc(e.href) + '">' + esc(e.title) + '</a>' : esc(e.title)) + '</' + tagName + '>';
@@ -544,8 +547,7 @@
             '<p class="ued-stub"><small>Registration open</small></p>' +
             '<div class="ued-ticket-body">' + titleHtml(e, 'h4', 'ued-ev-title') +
               '<p class="ued-ev-meta">' + esc(e.text) + '</p>' +
-              '<div class="ue-acts"><a class="ue-act ue-act-main" href="' + esc(e.register) + '" target="_blank" rel="noopener">' + esc(e.cta) + '<span class="evf-sr"> (opens in a new tab)</span></a>' +
-                '<a class="ue-act" href="' + esc(e.href) + '">Details<span class="evf-sr">: ' + esc(e.title) + '</span></a></div>' +
+              registerHtml(e.register, e.cta, e.title) + '<div class="ue-acts"><a class="ue-act ue-act-main" href="' + esc(e.href) + '">Details<span class="evf-sr">: ' + esc(e.title) + '</span></a></div>' +
             '</div>' +
           '</div>' +
         '</li>';
@@ -1267,35 +1269,33 @@
     });
   }
 
-  // ---- Book page: the 3D book leans toward the finger or cursor ----
-  document.querySelectorAll('.bkp-book').forEach(function bookTilt(book) {
+  // ---- Books (Home, /books/ and the book's own page): the cover opens when the mouse or a finger comes on it, and
+  //      closes again. They are Urdu books, so the back of the book is on the right and the cover opens from the left. ----
+  const BOOK_PAGE = { ready: 'پیش لفظ', soon: 'جلد آ رہی ہے' };   // the words on the first page
+  document.querySelectorAll('.bkp-book').forEach(function bookOpen(book) {
+    const img = book.querySelector('img');
+    const page = document.createElement('span'), cover = document.createElement('span');
+    page.className = 'bk-page'; page.setAttribute('aria-hidden', 'true'); page.lang = 'ur'; page.dir = 'rtl';
+    page.innerHTML = '<b>' + (/seerat/.test(img.src) ? BOOK_PAGE.ready : BOOK_PAGE.soon) + '</b>' + '<i></i>'.repeat(7);
+    cover.className = 'bk-cover';
+    img.before(page, cover);
+    cover.append(img);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const REST = { ry: -26, rx: 4 };
-    let frame = 0, last = null;
-    function apply() {
-      frame = 0;
-      if (!last) return;
-      const r = book.getBoundingClientRect();
-      const x = Math.min(Math.max((last.x - r.left) / r.width, 0), 1);
-      const y = Math.min(Math.max((last.y - r.top) / r.height, 0), 1);
-      book.style.setProperty('--ry', (REST.ry + 10 + (x - 0.5) * 34).toFixed(1) + 'deg');
-      book.style.setProperty('--rx', (REST.rx - (y - 0.5) * 20).toFixed(1) + 'deg');
-      book.style.setProperty('--gx', (x * 100).toFixed(0) + '%');
-      book.style.setProperty('--gy', (y * 100).toFixed(0) + '%');
-    }
-    function move(e) {
-      last = { x: e.clientX, y: e.clientY };
-      book.classList.add('is-tilting');
-      if (!frame) frame = requestAnimationFrame(apply);
-    }
-    function reset() {
-      last = null;
-      book.classList.remove('is-tilting');
-      ['--ry', '--rx', '--gx', '--gy'].forEach(function (k) { book.style.removeProperty(k); });
-    }
-    book.addEventListener('pointerdown', move);
-    book.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.buttons) move(e); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { book.addEventListener(t, reset); });
+    let timer = 0;
+    function open(ms) { clearTimeout(timer); book.classList.add('is-open'); if (ms) timer = setTimeout(close, ms); }
+    function close() { clearTimeout(timer); book.classList.remove('is-open'); }
+    book.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(); });
+    book.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') close(); });
+    book.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') open(2600); });
+    book.addEventListener('pointercancel', close);   // the finger was only scrolling the page
+    // Home: it opens once by itself as it comes into view
+    if (!book.closest('.shf')) return;
+    const io = new IntersectionObserver(function (en) {
+      if (!en[en.length - 1].isIntersecting) return;
+      io.disconnect();
+      setTimeout(open, 500, 1700);
+    }, { threshold: 0.9 });
+    io.observe(book);
   });
 
   // ---- Home Books: coming-soon cards slide by themselves and can be swiped ----
@@ -2161,7 +2161,7 @@
       if (comes) afterOpening(comeNow, bookVisit.wait(BOOK_BUBBLE.openAfterMs, 1500));
       // The button shows at the top of the page and hides once "Meet Soban
       // Attari" comes up; it comes back when the visitor scrolls up again.
-      const about = isHome && document.getElementById('about');
+      const about = isHome && document.getElementById('what-we-offer');
       if (about && 'IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
           const e = entries[entries.length - 1];
@@ -2175,22 +2175,20 @@
 
 
   // ---- Book popup: a while after the page opens it presents the new book ----
-  // Phones: a sheet at the bottom, over a light veil. Computers: a card in the bottom-left corner, the page stays usable.
-  // It stays until the visitor answers ("Close", "Maybe Later" or "Register to Purchase", which opens the form straight
-  // away) and comes once a day.
+  // Phones: a sheet at the bottom. Computers: a card in the middle. Both stand over a light veil.
+  // It stays until the visitor answers (the round button, "Maybe later" or "Register to Purchase", which opens the form
+  // straight away) and comes once a day. Every book in the list gets its own card; two stand side by side.
   const BOOK_ASK = {
     afterMs: 8000,     // this long after the visit's first page (or Home's loading screen) opens
-    urdu: 'سیرت النبی ﷺ<br>اور جدید سائنس',
+    title: 'New book',
     by: 'By Soban Attari',
-    facts: '<b>Rs.&nbsp;500</b> · 154&nbsp;pages · Urdu',
-    ask: 'Get Your Copy',
     yes: 'Register to Purchase',
-    later: 'Maybe Later'
+    later: 'Maybe later',
+    books: [{ urdu: 'سیرت النبی ﷺ<br>اور جدید سائنس', facts: '<b>Rs.&nbsp;500</b> · 154&nbsp;pages · Urdu', cover: BOOK_BUBBLE.cover, register: BOOK_BUBBLE.register }]
   };
   (function bookAsk() {
     if (!bookAskComes) return;
     let box = null, last = null;
-    const phone = window.matchMedia('(max-width: 768px)');
 
     // Not while something else is open, or while the visitor is writing in a form
     function busy() {
@@ -2204,14 +2202,16 @@
       box.className = 'bka';
       box.innerHTML =
         '<div class="bka-veil"></div>' +
-        '<section class="bka-card" role="dialog" aria-labelledby="bka-ask" tabindex="-1">' +
-          '<div class="bka-head"><span class="bka-new">New book</span><button type="button" class="bka-close" data-bka-later>Close' +
-            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
-          '<div class="bka-row"><span class="bka-book"><img src="' + BOOK_BUBBLE.cover + '" alt="Cover of the book" width="600" height="900" /></span>' +
-            '<div><p class="bka-ur" lang="ur" dir="rtl">' + BOOK_ASK.urdu + '</p><p>' + BOOK_ASK.by + '</p><p>' + BOOK_ASK.facts + '</p></div></div>' +
-          '<h2 id="bka-ask">' + BOOK_ASK.ask + '</h2>' +
-          '<div class="bka-acts"><button type="button" data-bka-later>' + BOOK_ASK.later + '</button>' +
-            '<a href="' + BOOK_BUBBLE.register + '" target="_blank" rel="noopener">' + BOOK_ASK.yes + '<span class="evf-sr"> (opens the form in a new tab)</span></a></div>' +
+        '<section class="bka-card" role="dialog" aria-modal="true" aria-labelledby="bka-ask" tabindex="-1">' +
+          '<button type="button" class="bka-close" data-bka-later aria-label="Close">' +
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+          '<h2 id="bka-ask">' + BOOK_ASK.title + '</h2><p class="bka-by">' + BOOK_ASK.by + '</p>' +
+          '<div class="bka-books">' + BOOK_ASK.books.map(function (b) {
+            return '<article class="bka-book"><img src="' + b.cover + '" alt="Cover of the book" width="600" height="900" />' +
+              '<div><p class="bka-ur" lang="ur" dir="rtl">' + b.urdu + '</p><p class="bka-facts">' + b.facts + '</p>' +
+              '<a href="' + b.register + '" target="_blank" rel="noopener">' + BOOK_ASK.yes + '<span class="evf-sr"> (opens the form in a new tab)</span></a></div></article>';
+          }).join('') + '</div>' +
+          '<button type="button" class="bka-later" data-bka-later>' + BOOK_ASK.later + '</button>' +
         '</section>';
       document.body.appendChild(box);
       last = document.activeElement;
@@ -2220,10 +2220,10 @@
         if (e.target.closest('[data-bka-later], a')) close();
       });
       document.addEventListener('keydown', keys, true);
-      if (phone.matches) { box.querySelector('.bka-card').setAttribute('aria-modal', 'true'); document.documentElement.classList.add('bka-hold'); }
+      document.documentElement.classList.add('bka-hold');
       box.getBoundingClientRect();
       box.classList.add('is-in');
-      if (phone.matches) box.querySelector('.bka-card').focus({ preventScroll: true });
+      box.querySelector('.bka-card').focus({ preventScroll: true });
       setTimeout(seen, 1500);
     }
     // seen today, whether it is answered or the page is simply left
@@ -2234,7 +2234,7 @@
     function keys(e) {
       if (!box) return;
       if (e.key === 'Escape' && !document.body.matches('.menu-open, .lv-open')) { e.stopPropagation(); close(); }
-      if (e.key !== 'Tab' || !phone.matches) return;
+      if (e.key !== 'Tab') return;
       const all = box.querySelectorAll('button, a'), at = document.activeElement;
       if (e.shiftKey ? at === all[0] || !box.contains(at) || at.matches('.bka-card') : at === all[all.length - 1] || !box.contains(at)) {
         e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus();
@@ -3949,12 +3949,13 @@ function videoSearch() {
 })();
 
 /* ==========================================================================
-   CONTACT FORM (Home and /contact/) — /api/contact sends the message to the team by itself. If that is not set up or
-   does not answer, the visitor's email app opens with the message ready.
+   CONTACT FORM (Home and /contact/) — the visitor's own email app opens with the message ready, and they press Send there.
+   If no app opens (many computers have none), the same place thanks them and offers Gmail or a copy of the message.
    ========================================================================== */
 (function setupContactPage() {
   const form = document.getElementById('cnt-form');
   if (!form) return;
+  const TO = 'team@sobanattari.com';
   const err = document.getElementById('cnt-error');
   const ok = document.getElementById('cnt-ok');
   // Same fake-number rules as the booking form: 7–15 digits, not all the
@@ -3982,39 +3983,42 @@ function videoSearch() {
     const p = phoneProblem(phone);
     if (p) return fail(f.phone, p);
     if (!msg) return fail(f.message, 'Please write your message.');
-    err.hidden = true; ok.hidden = true;
-    send({ email: email, phone: phone, message: msg, page: location.pathname, website: trap.value });
+    err.hidden = true;
+    send('Website message from ' + email, msg + '\n\n---\nEmail: ' + email + '\nPhone: ' + (phone || '-'));
   });
 
-  // A field people never see; only robots fill it in (api/contact.js drops those messages)
-  const trap = document.createElement('input');
-  trap.className = 'cnt-trap'; trap.name = 'website'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.setAttribute('aria-hidden', 'true');
-  form.appendChild(trap);
+  let check = 0;
+  function send(subject, body) {
+    const q = encodeURIComponent, mail = 'mailto:' + TO + '?subject=' + q(subject) + '&body=' + q(body);
+    // When an email app opens, this page loses the focus. If that has not happened after a moment, no app opened.
+    let left = false;
+    const gone = function () { left = true; };
+    clearTimeout(check);
+    window.addEventListener('blur', gone, { once: true });
+    document.addEventListener('visibilitychange', gone, { once: true });
+    show('Opening your email app\u2026', 'Your message is ready there. Please press <b>Send</b>.', false);
+    window.location.href = mail;
+    check = setTimeout(function () {
+      window.removeEventListener('blur', gone);
+      document.removeEventListener('visibilitychange', gone);
+      if (left) show('Thank you!', 'Please press <b>Send</b> in your email app, and your message will reach the team.', true, 'Email app did not open?');
+      else show('Thank you!', 'Your email app did not open, so your message is not sent yet. Please send it in one of these ways:', true);
+    }, 2200);
 
-  const button = form.querySelector('.cnt-submit'), label = button.innerHTML;
-  function say(html) { ok.innerHTML = html; ok.hidden = false; }
-  function send(data) {
-    if (button.disabled) return;
-    button.disabled = true; button.textContent = 'Sending\u2026';
-    const late = new AbortController(), timer = setTimeout(function () { late.abort(); }, 12000);
-    fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: late.signal })
-      .then(function (r) { return r.status; }, function () { return 0; })
-      .then(function (status) {
-        clearTimeout(timer);
-        button.disabled = false; button.innerHTML = label;
-        if (status === 200) {
-          form.reset();
-          say('<b>Thank you! Your message has been sent.</b> The team will reply to your email.');
-        } else if (status === 429) {
-          fail(form.elements.message, 'You have already sent a few messages. Please try again in an hour.');
-        } else {
-          const mail = 'mailto:team@sobanattari.com?subject=' + encodeURIComponent('Website message from ' + data.email) +
-            '&body=' + encodeURIComponent(data.message + '\n\n---\nEmail: ' + data.email + '\nPhone: ' + (data.phone || '-'));
-          say('<b>One more step:</b> your email app opens with this message ready. Please press send there. <a>Open it again</a>');
-          ok.querySelector('a').href = mail;
-          window.location.href = mail;
-        }
+    function show(title, text, ways, ask) {
+      ok.hidden = false;
+      ok.innerHTML = '<b class="cnt-ok-t">' + title + '</b><span>' + text + '</span>' + (ways ? (ask ? '<span class="cnt-ask">' + ask + '</span>' : '') +
+        '<span class="cnt-ways"><a target="_blank" rel="noopener" data-direct>Send with Gmail</a><button type="button">Copy Message</button></span>' : '');
+      if (!ways) return;
+      ok.querySelector('a').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + TO + '&su=' + q(subject) + '&body=' + q(body);
+      const copy = ok.querySelector('button');
+      copy.addEventListener('click', function () {
+        const done = function () { copy.textContent = 'Copied. Send it to ' + TO; };
+        const byHand = function () { copy.textContent = 'Please write to ' + TO; };
+        if (navigator.clipboard) navigator.clipboard.writeText(body).then(done, byHand); else byHand();
       });
+      ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
   }
 })();
 
@@ -4063,12 +4067,10 @@ const FOOTER_PROJECTS = [
   if (line && year > 2027) line.firstChild.textContent = line.firstChild.textContent.replace(/\d{4}/, year);
 })();
 
-// Projects page: cards rise in as they scroll into view, then tilt in 3D
-// toward the finger or mouse with a soft glare (styles in styles.css).
-// Books page (same look): its cards only rise in; the books themselves turn (bookTilt, above).
+// Projects page and Books page: cards rise in as they scroll into view (the books themselves open: bookOpen, above).
 (function () {
   if (!document.body.classList.contains('prj-page')) return;
-  const cards = Array.prototype.slice.call(document.querySelectorAll('.event-type-grid .event-type-card, .bks-card'));
+  const cards = Array.prototype.slice.call(document.querySelectorAll('.pj-card, .bks-card'));
   if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cols = window.innerWidth < 760 ? 1 : window.innerWidth < 1100 ? 2 : 3;
   cards.forEach(function (c, i) { c.style.setProperty('--i', i % cols); c.classList.add('pc-anim'); });
@@ -4082,33 +4084,6 @@ const FOOTER_PROJECTS = [
     });
   }, { threshold: 0.12 });
   cards.forEach(function (c) { io.observe(c); });
-  cards.forEach(function (c) {
-    if (c.classList.contains('bks-card')) return;
-    let raf = 0;
-    function move(ev) {
-      const r = c.getBoundingClientRect();
-      const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(function () {
-        c.style.setProperty('--ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
-        c.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg');
-        c.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-        c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-        c.style.setProperty('--sh', '1');
-      });
-    }
-    function reset() {
-      cancelAnimationFrame(raf);
-      c.style.setProperty('--rx', '0deg');
-      c.style.setProperty('--ry', '0deg');
-      c.style.setProperty('--sh', '0');
-    }
-    c.addEventListener('pointermove', move);
-    c.addEventListener('pointerdown', move);
-    c.addEventListener('pointerleave', reset);
-    c.addEventListener('pointerup', reset);
-    c.addEventListener('pointercancel', reset);
-  });
 })();
 
 
@@ -4233,7 +4208,7 @@ const LINK_POPUPS = {
 };
 (function leaveNotice() {
   const OWN = /(^|\.)sobanattari\.com$|^localhost$|^127\.0\.0\.1$/;
-  const SKIP = /(^|\.)(cal\.com|stripe\.com)$/;
+  const SKIP = /(^|\.)(cal\.com|stripe\.com)$|^mail\.google\.com$/;   // Gmail: the contact form, which has already said what happens
   // Simple brand marks drawn in SVG (24×24)
   const MARK = {
     form: '<rect x="5" y="2.5" width="14" height="19" rx="2.2" fill="#7248b9"/><circle cx="9" cy="9" r="1.2" fill="#fff"/><rect x="11" y="8.2" width="5" height="1.6" rx=".8" fill="#fff"/><circle cx="9" cy="12.5" r="1.2" fill="#fff"/><rect x="11" y="11.7" width="5" height="1.6" rx=".8" fill="#fff"/><circle cx="9" cy="16" r="1.2" fill="#fff"/><rect x="11" y="15.2" width="5" height="1.6" rx=".8" fill="#fff"/>',
@@ -4430,43 +4405,6 @@ const LINK_POPUPS = {
   });
 })();
 
-// ---- Home Books: the details under the title, and a light entrance: the book turns gently into place the moment it
-//      comes into view. The cover is not a link: only the Details button opens the book's page. ----
-const HOME_BOOK = {
-  by: 'by Soban Attari',
-  line: 'The beautiful life of our Prophet <span class="bkp-saw" lang="ar">&#xFDFA;</span>, read side by side with today&rsquo;s research.',
-  topics: [
-    { t: 'Sleep', i: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>' },
-    { t: 'Health', i: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>' },
-    { t: 'Connection', i: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>' },
-    { t: 'Leadership', i: '<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>' },
-    { t: 'Society', i: '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.6 3.8 6 3.8 9.5s-1.3 6.9-3.8 9.5c-2.5-2.6-3.8-6-3.8-9.5s1.3-6.9 3.8-9.5z"/>' }
-  ],
-  facts: ['New book', '154 pages', 'Simple Urdu']
-};
-(function booksCinema() {
-  const sec = document.getElementById('books');
-  if (!sec) return;
-  // the details under the Urdu title
-  const actions = sec.querySelector('.hbk-actions');
-  if (actions && !sec.querySelector('.hbk-lede')) {
-    actions.insertAdjacentHTML('beforebegin',
-      '<p class="hbk-by">' + HOME_BOOK.by + '</p><p class="hbk-lede">' + HOME_BOOK.line + '</p>' +
-      '<ul class="hbk-topics" aria-label="Topics inside">' + HOME_BOOK.topics.map(function (x) {
-        return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.i + '</svg><span>' + x.t + '</span></li>';
-      }).join('') + '</ul>' +
-      '<p class="hbk-facts">' + HOME_BOOK.facts.join(' &middot; ') + '</p>');
-  }
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  sec.classList.add('bk-cine');
-  // starts as soon as the top of the book comes up into the screen
-  const io = new IntersectionObserver(function (entries) {
-    if (!entries[entries.length - 1].isIntersecting) return;
-    sec.classList.add('bk-lit'); io.disconnect();
-  }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
-  io.observe(sec.querySelector('.hbk-book-wrap') || sec);
-})();
-
 // ---- Faster from page to page: a page of this site starts loading as the finger or the pointer comes to its link, not after the tap.
 //      The browser does it by itself (Chrome, Edge, Samsung); others ignore it. Nothing is counted as a visit until it is really opened. ----
 (function aheadOfTheTap() {
@@ -4489,6 +4427,38 @@ const HOME_BOOK = {
 
 // (The phone-only stacked photo cards of Areas of Expertise were replaced in Dec 2026 by the collage cards: renderExpertise.)
 
+// ---- Home: up to three small cards of what is coming: the nearest dated events, then sessions open for registration ----
+(function homeEvents() {
+  const sec = document.getElementById('home-next'), all = window.SITE_UPDATES;
+  if (!sec || !all) return;
+  const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  const dated = all.events.filter(function (e) { return e.href && Date.parse(e.end) > Date.now(); }).sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); });
+  const list = dated.concat(all.open).slice(0, 3);
+  if (!list.length) return;
+  sec.innerHTML = '<div class="container"><div class="hn-head"><h2>Upcoming Events</h2><a href="/updates/">All Events <span aria-hidden="true">&rarr;</span></a></div><ul class="hn-list">' +
+    list.map(function (e) {
+      let when = 'Registration open', where = e.text || '';
+      if (e.start) {
+        const d = new Date(e.start), f = function (l, o) { return new Intl.DateTimeFormat(l, Object.assign({ timeZone: 'Asia/Karachi' }, o)).format(d); };
+        when = f('en-GB', { weekday: 'short' }) + ', ' + f('en-GB', { day: 'numeric', month: 'long' }) + ' \u00b7 ' + f('en-US', { hour: 'numeric', minute: '2-digit' });
+        where = e.mode === 'Online' ? 'Online' : (e.venue || e.place);
+      }
+      return '<li><a href="' + esc(e.href) + '"><img src="' + esc(e.poster || e.image) + '" alt="" width="240" height="300" loading="lazy" />' +
+        '<span class="hn-tx"><small>' + esc(when) + '</small><b>' + esc(e.title) + '</b><span>' + esc(where) + '</span>' + (e.note ? '<span class="hn-note">' + esc(e.note) + '</span>' : '') + '</span></a></li>';
+    }).join('') + '</ul></div>';
+  sec.hidden = false;
+})();
+
+// ---- Project pages: the topics open on a tap on phones; on computers there is room, so all of them are open. ----
+(function projectTopics() {
+  const all = document.querySelectorAll('.pj-topics details');
+  if (!all.length) return;
+  const wide = window.matchMedia('(min-width: 769px)');
+  function fit() { all.forEach(function (d) { d.open = wide.matches; d.firstElementChild.tabIndex = wide.matches ? -1 : 0; }); }
+  fit();
+  wide.addEventListener('change', fit);
+})();
+
 // ---- Project pages: the program's upcoming events, in the same cards as the Updates page. They come from UPDATES.events,
 //      so a new event shows here by itself and a past one goes; with none left, the whole section steps aside.
 //      Sessions with open registration and no date (UPDATES.open) come last. ----
@@ -4504,7 +4474,12 @@ const PROGRAM_EVENTS = {   // which events belong to a program (matched with the
   const list = window.SITE_UPDATES.events.filter(function (e) { return match.test(e.title) && Date.parse(e.end) > Date.now(); })
     .sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); })
     .concat(window.SITE_UPDATES.open.filter(function (e) { return match.test(e.title); }));
-  if (!list.length) { old.closest('section').hidden = true; return; }
+  if (!list.length) {
+    old.closest('section').hidden = true;
+    const go = document.querySelector('.pj-go[href="#upcoming"]');
+    if (go) { go.href = '/updates/'; go.textContent = 'See Coming Events'; }
+    return;
+  }
   const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   const f = function (e, o) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Asia/Karachi' }, o)).format(new Date(e.start)); };
   const day = function (t) { return Math.floor((t + 5 * 36e5) / 864e5); };   // days in Pakistan time

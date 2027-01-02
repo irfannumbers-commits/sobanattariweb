@@ -203,10 +203,11 @@ main.js                 # THE ONLY script file — append here, never create new
 
 ## Navbar Behavior
 
-- **On load:** transparent background, logo "SOBAN" in white, nav links in `rgba(255,255,255,0.85)`
-- **After 80px scroll:** background → `rgba(255,255,255,0.96)` + `backdrop-filter: blur(20px)` + `box-shadow: 0 1px 0 var(--border-light)`
-- **After scroll, logo "SOBAN"** flips to `var(--text-heading)` (dark); "ATTARI" stays gold always
-- **After scroll, nav links** flip to `var(--text-body)` (dark)
+- **Computers (from 881px), every page except `/videos/`:** one floating glass pill (12px from the top, blur, round ends). The user chose it in Jan 2027
+  - **On load over a dark top:** see-through dark glass, logo "SOBAN" and links white
+  - **After 80px scroll, and on light pages from the start:** see-through white glass, logo "SOBAN" and links dark (`#1a1a1a`)
+- **Phones:** a slim strip at the top and the blue menu bar at the bottom
+- "ATTARI" stays gold always
 - **"Book a Session" CTA** stays gold (`var(--accent)`) with black text at all times
 - Nav scroll class added via JS: `navbar.classList.toggle('scrolled', window.scrollY > 80)`
 
@@ -218,7 +219,7 @@ main.js                 # THE ONLY script file — append here, never create new
 |---|---|
 | **Cal.com** | Username `sobanattari` — inline embed in `#my-cal-inline` div — do not touch the script |
 | **Stripe** | `.pay-now-btn` href placeholder — do not remove the element |
-| **Contact form** | `/api/contact` emails the message to the team (Resend; key in Vercel as `RESEND_API_KEY`, never in the code). Without the key the visitor's email app opens instead |
+| **Contact form** | No server: the visitor's own email app opens with the message ready (`mailto:`). If no app opens, the same place says thank you, explains that the message is not sent yet, and offers Gmail or a copy of the message. Never say "sent": the website cannot know it |
 | **Google Fonts** | Inter + Syne in `<head>` — do not duplicate or remove |
 | **IntersectionObserver** | Already wired — add `animate-on-scroll` class to new sections |
 
@@ -231,11 +232,11 @@ main.js                 # THE ONLY script file — append here, never create new
 3. **Payment section** — card vs bank transfer toggle; receipt upload required; file size ≤ 5MB
 4. **"What We Offer" dropdown** — click-only toggle; hover does nothing; outside click closes; second click closes
 5. **Cal.com inline embed** — `#my-cal-inline` container and its `<script>` block must remain intact
-6. **Navbar scroll behavior** — transparent → white+blur after 80px (see Navbar Behavior above)
+6. **Navbar scroll behavior** — dark glass → white glass after 80px (see Navbar Behavior above)
 7. **Hero video** — `brand_assets/VideoHero-v7.mp4`, about 39 seconds (phones: `VideoHero-mobile-v8.mp4`, 34 seconds; both also as `-av1` and `-hevc`), fullscreen background, autoplay muted loop playsinline. The posters (`hero-poster.jpg`, `hero-poster-mobile.jpg`) are the video's own first frame: change them together. It keeps the flow of the first film (`VideoHero.mp4`): same order, straight cuts, real speed. Soban Attari is shown only moving; still pictures are only of audiences in halls: one hall on a screen on computers, two on a screen on phones (the two Karachi halls fill the phone screen)
-8. **Animated headline cycling** — 6 phrases fade in/out every 3s
+8. **Animated headline cycling** — 6 phrases fade in/out every 3s. The user's words (Jan 2027): "Numbers That Speak." … "Clarity in Every Question.", the long paragraph "Soban Attari is a Pakistani speaker and educator…" on computers, and "Where millions found hope, peace and purpose." on phones. No buttons on the film
 9. **Ticker/marquee strip** — CSS `@keyframes` only, no JS
-10. **Stats counter** — IntersectionObserver triggers count-up on scroll into view
+10. **Books open** — the cover of every `.bkp-book` opens from the left (Urdu book) on hover or press, and once by itself on Home (`bookOpen` in `main.js`). (The stats counter went with Home's "By the Numbers", see Removed Content)
 11. **Institutions dual marquee** — two rows scrolling in opposite directions
 12. **Mobile hamburger** — full-screen dark overlay, closes on link click or outside tap
 
@@ -320,7 +321,7 @@ main.js                 # THE ONLY script file — append here, never create new
 - [ ] Navbar transparent on load → white+blur on scroll
 - [ ] Hero video plays fullscreen, headline cycles, entrance animation fires
 - [ ] Ticker scrolls CSS-only in gold
-- [ ] Stats count up on scroll into view
+- [ ] Book covers open on hover / press; Home shows up to three coming events
 - [ ] Card hover: lift + gold border
 - [ ] Terms modal fires on "Book a Session" click; checkbox gates accept; sessionStorage prevents repeat
 - [ ] Cal.com embed renders in `#my-cal-inline`
@@ -406,7 +407,7 @@ The user approved this design (Dec 2026). Do **not** redesign it; new events mus
 - **Desktop:** the landscape card on the left and the ticket on the right.
 - A short **date strip** under the image, e.g. "SUN 20 DEC".
 - Small text below: title 17px, meta 13px, note, and an "in N days" pill.
-- Actions: Details (black button), Share (WhatsApp), Directions (onsite only).
+- Actions: Details, Share (WhatsApp), Directions (onsite only). An event with a `register` link also gets a full-width gold **Register Now** above them (the user's choice, Jan 2027).
 - Pastel `colour` events get `.is-light`, which uses dark pink text.
 - The whole card is clickable through `data-href`.
 
@@ -426,22 +427,25 @@ The user approved this design (Dec 2026). Do **not** redesign it; new events mus
 
 ---
 
+## Designs the User Chose (Jan 2027) — keep them
+
+- **Home, top to bottom:** film, purpose bar, ticker, platform numbers, **Upcoming Events** (up to three small cards, filled from
+  `UPDATES`), Areas of Expertise, Meet Soban Attari, universities and session highlights, books, platforms, reviews and contact form.
+- **Home books:** the book stands on a wooden shelf (`.shf`), one `<li>` a book; its page opens only from "Details".
+- **Book popup** (`BOOK_ASK` in `main.js`): one card a book in its list, "Maybe later" under it.
+- **Projects page:** navy cards with three photos of the work (`.pj-card`).
+- **Project pages:** a big photo with the name and one line, a strip of three facts, one gold button, topics that open on a tap
+  (`<details>`, all open on computers), then photos and the next events.
+
 ## Waiting for the User's Choice
 
-The user asked (Jan 2027) to do everything on the old reminder list, and to see 2–3 options wherever their permission or content is
-needed. Options were shown for the points below. Build only the one the user picks, then remove its line. This file can be read by
-anyone on the website, so keep prices, plans and private details out of it: ask the user for those.
+Build only what the user picks, then remove its line. This file can be read by anyone on the website, so keep prices, plans and
+private details out of it: ask the user for those.
 
-1. **Projects page cards** that show the work itself, not only Soban Attari's portrait.
-2. **Project detail pages:** easier to read, more impactful.
-3. **Opening book popup:** a better design.
-4. **Two books together**, on the site and in the popup (ask for the second book's name, cover and price).
-5. **Book on hover / press:** still, a light lift, or opening.
-6. **Navbar on laptops:** transparent.
-7. **Home:** two buttons on the first screen and a new order of sections, with the numbers shown once.
-8. **Booking form** on the website itself, shorter than the Google Form.
-9. **Register button** on the Updates cards (design locked: only with a clear yes).
-10. **Reviews:** real words of real people (ask the user for them); never invent any.
+1. **Booking form** on the website itself, shorter than the Google Form (options were shown).
+2. **Reviews:** real words of real people (ask the user for them); never invent any (options were shown).
+3. **Photos** of Youth Seminar, Youth Night and Workers Convention: the pages use photos of his other sessions until the user sends them.
+4. **Books:** ask the user for news before changing this part.
 
 ---
 
@@ -460,3 +464,7 @@ It sat in `index.html` → `#about .about-text`, right after the second paragrap
 Its styles were left in `styles.css`, so no CSS is needed to bring it back. The last look (black rounded
 card, gold opening quote mark, light italic text) comes from the rules starting
 `html body #about .about-text .about-pullquote` in the "Meet Soban Attari" block.
+
+### Home "By the Numbers", big quote and Online Courses (removed Jan 2027, the user chose the shorter Home)
+The sections `#stats`, `#quote-strip` and `#courses`, the script of the counting numbers and their styles are in commit `0f7ce5f`
+(`index.html`, `styles.css`). The courses still have their own page, `/courses/`.
