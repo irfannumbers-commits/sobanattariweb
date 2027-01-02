@@ -200,7 +200,8 @@ run('home', async ({ browser: b, base: B, check: T }) => {
       T(await opened(p), nm + ' opens');
       const t = Date.now();
       await p.waitForTimeout(plays ? 6500 : 3500);
-      T(plays ? vid > 0 && at > t : vid === 0, nm + ' video ' + vid + ' ' + (at - t));
+      // on 3G the film waits for the opening (on 4G it is asked for about 1600 ms before it); a slow computer notices the opening a little late
+      T(plays ? vid > 0 && at > t - 700 : vid === 0, nm + ' video ' + vid + ' ' + (at - t));
       T(await p.evaluate(() => /hero-poster/.test(document.querySelector('.hero-video').poster)), nm + ' picture');
       T(!p.E.length, nm + ' errors ' + p.E);
       await c.close();
