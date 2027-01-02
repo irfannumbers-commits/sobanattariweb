@@ -191,8 +191,19 @@ brand_assets/           # READ ONLY — never delete or rename files
   IMG_*.JPG / DSC_*.JPG
 styles.css              # THE ONLY stylesheet — append here, never create new CSS files
 main.js                 # THE ONLY script file — append here, never create new JS files
+tools/parts/            # menu, footer, phone menu bar, small page script: once, for every page
+tools/sync.js           # writes those parts into all pages
+tests/                  # the tests (not part of the website, see .vercelignore)
 ```
 
+- **Menu or footer:** change `tools/parts/`, then run `node tools/sync.js`. Never edit between `<!-- shared:… -->` and
+  `<!-- /shared:… -->` in a page. A new page gets the same markers (copy an existing page). The menu that visitors see is built
+  from `TABS` and the lists beside it in `main.js`; `tools/parts/menu.html` is what shows if `main.js` does not arrive
+- **main.js:** every part runs inside `part(function name() { … });`, so that an error in one never stops the others.
+  Use the one shared `esc()` for text that goes into HTML. A wrong entry in `UPDATES` hides only itself (its name is in the console)
+- **Before every push:** `node tests/check.js` (one second: event dates, pictures, links, shared parts, rules of this file).
+  After bigger changes: `node tests/run.js` (two minutes, with a browser). GitHub runs all of them after every push
+  (`.github/workflows/check.yml`); a red cross there does not stop the website from going live, so look at it
 - **One `styles.css`** — never create additional CSS files
 - **One `main.js`** — never create additional JS files
 - **Never leave inline `style=""` color/font attributes on HTML elements** — they override the stylesheet

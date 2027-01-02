@@ -1,0 +1,31 @@
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="/" class="site-logo" aria-label="Soban Attari Home">
+      <span class="logo-mark"><span class="logo-line-1">SOBAN</span><span class="logo-line-2">ATTARI</span></span>
+    </a>
+    {{if back}}<a href="{{back}}" class="pd-back"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>{{text}}</span></a>{{/if}}
+    <div class="nav-links" id="nav-links">
+      <a href="/">Home</a>
+      <a href="/soban-attari-biography/">About</a>
+      <a href="/updates/">Updates</a>
+      <a href="/activities/">Projects</a>
+      <a href="/videos/">Videos</a>
+      <a href="/books/">Books</a>
+      <a href="/contact/">Contact</a>
+      <a href="/#book-session" class="nav-cta">Book a Session</a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMenu()" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile-backdrop" id="mobile-menu-backdrop" onclick="closeMenu()" aria-hidden="true"></div>
+<div class="nav-mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="nav-mobile-header"><span class="nav-mobile-title">Menu</span><button class="nav-mobile-close" type="button" onclick="closeMenu()" aria-label="Close menu">&times;</button></div>
+  <a href="/" onclick="closeMenu()">Home</a>
+  <a href="/soban-attari-biography/" onclick="closeMenu()">About</a>
+  <a href="/updates/" onclick="closeMenu()">Updates</a>
+  <a href="/activities/" onclick="closeMenu()">Projects</a>
+  <a href="/videos/" onclick="closeMenu()">Videos</a>
+  <a href="/books/" onclick="closeMenu()">Books</a>
+  <a href="/contact/" onclick="closeMenu()">Contact</a>
+  <a href="/#book-session" onclick="closeMenu()">Book a Session</a>
+</div>

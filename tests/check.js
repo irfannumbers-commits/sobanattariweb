@@ -4,7 +4,8 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), cp = requi
 const ROOT = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const files = cp.execFileSync('git', ['-C', ROOT, 'ls-files', '-co', '--exclude-standard'], { encoding: 'utf8' }).trim().split('\n').filter((f) => fs.existsSync(path.join(ROOT, f)));
-const html = files.filter((f) => f.endsWith('.html'));
+const html = files.filter((f) => f.endsWith('.html') && !f.startsWith('tools/'));
+const { sync } = require('../tools/sync');
 const problems = [];
 const check = (good, what) => { if (!good) problems.push(what); };
 const there = (url) => {   // is there a file (or a redirect) for this address of the website?
@@ -70,6 +71,7 @@ for (const f of html) {
   const all = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   check(new Set(all).size === all.length, f + ': the same id twice: ' + all.filter((x, i) => all.indexOf(x) !== i));
   for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch (e) { check(false, f + ': the data for Google (JSON-LD) cannot be read: ' + e.message); } }
+  check(sync(h) === h, f + ': the menu or footer is not the one in tools/parts (run: node tools/sync.js)');
   ids[f] = h;
 }
 const map = [...read('sitemap.xml').matchAll(/<loc>https:\/\/www\.sobanattari\.com([^<]*)</g)].map((m) => m[1] || '/');

@@ -38,6 +38,7 @@
 </head>
 <body>
 
+<!-- shared:menu -->
 <nav id="navbar">
   <div class="nav-inner">
     <a href="/" class="site-logo" aria-label="Soban Attari Home">
@@ -46,27 +47,29 @@
     <div class="nav-links" id="nav-links">
       <a href="/">Home</a>
       <a href="/soban-attari-biography/">About</a>
-      <a href="/updates/"><span class="updates-shine"></span>Updates</a>
+      <a href="/updates/">Updates</a>
       <a href="/activities/">Projects</a>
       <a href="/videos/">Videos</a>
+      <a href="/books/">Books</a>
       <a href="/contact/">Contact</a>
       <a href="/#book-session" class="nav-cta">Book a Session</a>
     </div>
     <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMenu()" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
-
 <div class="nav-mobile-backdrop" id="mobile-menu-backdrop" onclick="closeMenu()" aria-hidden="true"></div>
 <div class="nav-mobile-menu" id="mobile-menu" aria-hidden="true">
   <div class="nav-mobile-header"><span class="nav-mobile-title">Menu</span><button class="nav-mobile-close" type="button" onclick="closeMenu()" aria-label="Close menu">&times;</button></div>
   <a href="/" onclick="closeMenu()">Home</a>
   <a href="/soban-attari-biography/" onclick="closeMenu()">About</a>
-  <a href="/updates/" onclick="closeMenu()"><span class="updates-shine"></span>Updates</a>
+  <a href="/updates/" onclick="closeMenu()">Updates</a>
   <a href="/activities/" onclick="closeMenu()">Projects</a>
   <a href="/videos/" onclick="closeMenu()">Videos</a>
+  <a href="/books/" onclick="closeMenu()">Books</a>
   <a href="/contact/" onclick="closeMenu()">Contact</a>
   <a href="/#book-session" onclick="closeMenu()">Book a Session</a>
 </div>
+<!-- /shared:menu -->
 
 <!-- NOT FOUND -->
 <section class="section-dark not-found-section">
@@ -90,7 +93,7 @@
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- shared:footer -->
 <footer id="footer" class="ft">
   <div class="container">
     <div class="ft-top">
@@ -121,59 +124,46 @@
     </div>
   </div>
 </footer>
+<!-- /shared:footer -->
 
+<!-- shared:script navbar="top" -->
 <script>
-  // Mobile menu toggle
+  // The side menu, the navbar after scrolling, and the parts that rise in: here, so that they work even if main.js is late
   function toggleMenu() {
-    const menu = document.getElementById('mobile-menu');
-    const backdrop = document.getElementById('mobile-menu-backdrop');
-    const button = document.getElementById('nav-hamburger');
-    const isOpen = menu.classList.toggle('open');
-    backdrop.classList.toggle('open', isOpen);
-    menu.setAttribute('aria-hidden', String(!isOpen));
-    button.setAttribute('aria-expanded', String(isOpen));
-    button.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-    document.body.classList.toggle('menu-open', isOpen);
-    if (isOpen) menu.querySelector('.nav-mobile-close').focus();
+    const open = document.getElementById('mobile-menu').classList.contains('open');
+    if (open) { closeMenu(); return; }
+    document.getElementById('mobile-menu').classList.add('open');
+    document.getElementById('mobile-menu-backdrop').classList.add('open');
+    document.getElementById('mobile-menu').setAttribute('aria-hidden', 'false');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-open');
+    document.querySelector('.nav-mobile-close').focus();
   }
   function closeMenu() {
-    const menu = document.getElementById('mobile-menu');
-    const backdrop = document.getElementById('mobile-menu-backdrop');
-    const button = document.getElementById('nav-hamburger');
-    menu.classList.remove('open');
-    backdrop.classList.remove('open');
-    menu.setAttribute('aria-hidden', 'true');
-    button.setAttribute('aria-expanded', 'false');
-    button.setAttribute('aria-label', 'Open menu');
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('mobile-menu-backdrop').classList.remove('open');
+    document.getElementById('mobile-menu').setAttribute('aria-hidden', 'true');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'false');
     document.body.classList.remove('menu-open');
   }
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
-  });
-
-  // Navbar: transparent on load → white + blur after 80px scroll
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
   (function () {
     const nav = document.getElementById('navbar');
-    if (!nav) return;
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 80);
+    const onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 80); };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   })();
-
-  // Scroll reveal — .animate-on-scroll → add .in-view
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        revealObs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.animate-on-scroll').forEach(el => revealObs.observe(el));
+  const revealObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in-view'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.animate-on-scroll').forEach(function (el) { revealObs.observe(el); });
 </script>
+<!-- /shared:script -->
 
+<!-- shared:bar -->
 <!-- phone menu bar: here so it shows at once; main.js (TABS) refreshes it -->
 <nav class="sa-tab" aria-label="Quick menu"><a href="/" data-dock="0" data-nav-dock="home"><span class="sa-tab-btn"><img src="/brand_assets/tab-home.webp" alt="" width="23" height="23" decoding="async"></span><span>Home</span></a><a href="/videos/" data-dock="1" data-nav-dock="videos"><span class="sa-tab-btn"><img src="/brand_assets/tab-videos.webp" alt="" width="23" height="23" decoding="async"></span><span>Videos</span></a><a href="/updates/" data-dock="2" data-nav-dock="updates"><span class="sa-tab-btn"><img src="/brand_assets/tab-updates-v3.webp" alt="" width="23" height="23" decoding="async"><i class="sa-tab-dot" aria-hidden="true"></i></span><span>Updates</span></a><a href="/activities/" data-dock="3" data-nav-dock="projects"><span class="sa-tab-btn"><img src="/brand_assets/tab-projects.webp" alt="" width="23" height="23" decoding="async"></span><span>Projects</span></a><button type="button" data-dock="4" data-nav-dock="more" aria-controls="mobile-menu" aria-expanded="false" aria-label="More pages"><span class="sa-tab-btn"><img src="/brand_assets/tab-more.webp" alt="" width="23" height="23" decoding="async"></span><span>More</span></button></nav>
+<!-- /shared:bar -->
 <script src="/main.js"></script>
 </body>
 </html>

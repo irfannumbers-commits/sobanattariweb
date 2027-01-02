@@ -1,0 +1,31 @@
+<script>
+  // The side menu, the navbar after scrolling, and the parts that rise in: here, so that they work even if main.js is late
+  function toggleMenu() {
+    const open = document.getElementById('mobile-menu').classList.contains('open');
+    if (open) { closeMenu(); return; }
+    document.getElementById('mobile-menu').classList.add('open');
+    document.getElementById('mobile-menu-backdrop').classList.add('open');
+    document.getElementById('mobile-menu').setAttribute('aria-hidden', 'false');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-open');
+    document.querySelector('.nav-mobile-close').focus();
+  }
+  function closeMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('mobile-menu-backdrop').classList.remove('open');
+    document.getElementById('mobile-menu').setAttribute('aria-hidden', 'true');
+    document.getElementById('nav-hamburger').setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  {{if navbar=light}}document.getElementById('navbar').classList.add('scrolled');{{/if}}{{if navbar=top}}(function () {
+    const nav = document.getElementById('navbar');
+    const onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 80); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();{{/if}}
+  const revealObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in-view'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.animate-on-scroll').forEach(function (el) { revealObs.observe(el); });
+</script>
