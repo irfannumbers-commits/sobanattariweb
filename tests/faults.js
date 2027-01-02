@@ -25,7 +25,7 @@ function readable() {
   };
   while (walk.nextNode()) {
     const e = walk.currentNode.parentElement, text = walk.currentNode.data.trim();
-    if (!text || e.closest('script, style, noscript, template, [aria-hidden="true"], #navbar, #hero-cycle-text') || !e.getClientRects().length) continue;
+    if (!text || e.closest('script, style, noscript, template, [aria-hidden="true"], #navbar, #hero-cycle-text, .fd:not(.is-open) .fd-in, .fd.is-open .fd-tab') || !e.getClientRects().length) continue;
     if (opacity(e) > 0.15) shown += text.length; else hidden += text.length;
   }
   return { shown, hidden, menu: !!document.querySelector('#navbar a'), loading: !!document.querySelector('.film-intro') };
@@ -77,7 +77,7 @@ run('faults', async ({ browser, base, check }) => {
     const wrong = js.replace(coming[0][0], "start: '2027-13-45T21:00:00+05:00', end: '" + coming[0][2] + "'");
     for (const path of ['/updates/', '/']) {
       jobs.push(async () => {
-        const count = () => [document.querySelectorAll('.ued-ev').length + document.querySelectorAll('.hn-list li').length, document.querySelectorAll('#mobile-menu a').length];
+        const count = () => [document.querySelectorAll('.ued-ev').length + document.querySelectorAll('.fds .fd').length, document.querySelectorAll('#mobile-menu a').length];
         const good = await open(path, {}), bad = await open(path, { route: [/\/main\.js/, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: wrong })] });
         const a = await good.evaluate(count), b = await bad.evaluate(count);
         check(b[0] >= a[0] - 2 && b[0] > 0, path + ' (wrong date in one event): cards ' + a[0] + ' -> ' + b[0]);

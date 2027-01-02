@@ -332,7 +332,7 @@ tests/                  # the tests (not part of the website, see .vercelignore)
 - [ ] Navbar transparent on load → white+blur on scroll
 - [ ] Hero video plays fullscreen, headline cycles, entrance animation fires
 - [ ] Ticker scrolls CSS-only in gold
-- [ ] Book covers open on hover / press; Home shows up to three coming events
+- [ ] Book covers open on hover / press; Home's four doors open one at a time, the book first
 - [ ] Card hover: lift + gold border
 - [ ] Terms modal fires on "Book a Session" click; checkbox gates accept; sessionStorage prevents repeat
 - [ ] Cal.com embed renders in `#my-cal-inline`
@@ -370,6 +370,7 @@ Add an object to `UPDATES.events` in `main.js`, sorted by date:
   start: 'YYYY-MM-DDTHH:MM:00+05:00', end: '…', mode: 'Onsite'|'Online', city, place, venue,
   maps: '<maps link from QR, optional>', note: 'Only for males · Free entry',
   register: '<registration form link, if there is one>',
+  short: 'Youth Talks', door: ['#5b2d91', '#1b0f3f'], /* optional, Home's door: a short name (up to 14 letters) and two colours from the poster, dark enough for white text; a light door takes a third colour for its text */
   colour: ['#ffe4ef', '#fbc4dc'] /* optional, light pastel cards (e.g. Khawateen pink) */ }
 ```
 - Events with no date yet go in `UPDATES.soon`.
@@ -440,8 +441,8 @@ The user approved this design (Dec 2026). Do **not** redesign it; new events mus
 
 ## Designs the User Chose (Jan 2027) — keep them
 
-- **Home, top to bottom:** film, purpose bar, ticker, platform numbers, **Upcoming Events** (up to three small cards, filled from
-  `UPDATES`), Areas of Expertise, Meet Soban Attari, universities and session highlights, books, platforms, reviews and contact form.
+- **Home, top to bottom:** film, purpose bar, ticker, platform numbers, **New & Upcoming** (four doors: the new book first, then up
+  to three events, filled from `UPDATES` by `homeDoors` in `main.js`; one door is open, a press opens another), Areas of Expertise, Meet Soban Attari, universities and session highlights, books, platforms, reviews and contact form.
 - **Home books:** the book stands on a wooden shelf (`.shf`), one `<li>` a book; its page opens only from "Details".
 - **Book popup** (`BOOK_ASK` in `main.js`): one card a book in its list, "Maybe later" under it.
 - **Projects page:** one picture a card (`.event-type-card`), as before Jan 2027. The user did not like the navy cards with three
