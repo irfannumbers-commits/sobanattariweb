@@ -4092,7 +4092,7 @@ part(function footerProjects() {
 // Projects page and Books page: cards rise in as they scroll into view (the books themselves open: bookOpen, above).
 part(function () {
   if (!document.body.classList.contains('prj-page')) return;
-  const cards = Array.prototype.slice.call(document.querySelectorAll('.pj-card, .bks-card'));
+  const cards = Array.prototype.slice.call(document.querySelectorAll('.event-type-grid .event-type-card, .pj-card, .bks-card'));
   if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cols = window.innerWidth < 760 ? 1 : window.innerWidth < 1100 ? 2 : 3;
   cards.forEach(function (c, i) { c.style.setProperty('--i', i % cols); c.classList.add('pc-anim'); });

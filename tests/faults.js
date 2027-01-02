@@ -56,7 +56,9 @@ run('faults', async ({ browser, base, check }) => {
           });
           await p.waitForTimeout(900);
         }
-        const r = await p.evaluate(readable), n = path + ' (' + name + '): ';
+        let r = await p.evaluate(readable);
+        for (let i = 0; i < 8 && r.hidden >= 60; i++) { await p.waitForTimeout(700); r = await p.evaluate(readable); }   // a slow computer needs longer to fade things in
+        const n = path + ' (' + name + '): ';
         check(r.menu, n + 'no menu');
         check(f.context || !r.loading, n + 'the loading screen stays');
         check(r.shown > (f.less || path === '/videos/' ? 150 : 850), n + 'only ' + r.shown + ' letters to read');

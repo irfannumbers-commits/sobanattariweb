@@ -444,7 +444,8 @@ The user approved this design (Dec 2026). Do **not** redesign it; new events mus
   `UPDATES`), Areas of Expertise, Meet Soban Attari, universities and session highlights, books, platforms, reviews and contact form.
 - **Home books:** the book stands on a wooden shelf (`.shf`), one `<li>` a book; its page opens only from "Details".
 - **Book popup** (`BOOK_ASK` in `main.js`): one card a book in its list, "Maybe later" under it.
-- **Projects page:** navy cards with three photos of the work (`.pj-card`).
+- **Projects page:** one picture a card (`.event-type-card`), as before Jan 2027. The user did not like the navy cards with three
+  photos on the live website (see below).
 - **Project pages:** a big photo with the name and one line, a strip of three facts, one gold button, topics that open on a tap
   (`<details>`, all open on computers), then photos and the next events.
 
@@ -457,6 +458,9 @@ private details out of it: ask the user for those.
 2. **Reviews:** real words of real people (ask the user for them); never invent any (options were shown).
 3. **Photos** of Youth Seminar, Youth Night and Workers Convention: the pages use photos of his other sessions until the user sends them.
 4. **Books:** ask the user for news before changing this part.
+5. **Projects page, new cards:** the navy cards with three photos (`.pj-card`) are only on the dev branch, in `activities/index.html`,
+   until the user has improved and approved them. Their styles are in `styles.css` on both branches. When other work of the dev
+   branch goes to `main`, keep main's own file: `git checkout origin/main -- activities/index.html`.
 
 ---
 
