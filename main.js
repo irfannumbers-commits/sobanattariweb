@@ -133,9 +133,9 @@
       { title: 'Deeni Tulba Talks', href: '/events/deeni-tulba-session/', image: '/brand_assets/deeni-tulba-talks-card-v2.webp', poster: '/brand_assets/deeni-tulba-talks-poster-v2.webp', text: 'Online \u00b7 Special motivational session for Deeni Tulba', register: 'https://forms.gle/BZfUK8odhsSHiqoV8', cta: 'Register Now', colours: ['#e9b949', '#5a0c3d'] }
     ],
     soon: [
-      { title: 'Youth Night Karachi', image: '/brand_assets/youth-night-karachi-card.webp', city: 'Karachi' },
-      { title: 'Youth Night Lahore', image: '/brand_assets/youth-night-lahore-card.webp', city: 'Lahore' },
-      { title: 'Lyari Youth Talks', image: '/brand_assets/lyari-youth-talks-card.webp', city: 'Karachi' }
+      { title: 'Youth Night Karachi', image: '/brand_assets/youth-night-karachi-card-v2.webp', city: 'Karachi' },
+      { title: 'Youth Night Lahore', image: '/brand_assets/youth-night-lahore-card-v2.webp', city: 'Lahore' },
+      { title: 'Lyari Youth Talks', image: '/brand_assets/lyari-youth-talks-card-v2.webp', city: 'Karachi' }
     ],
     book: {
       title: 'Seerat-un-Nabi ﷺ & Modern Science',
@@ -2017,7 +2017,7 @@
     cover: '/brand_assets/seerat-e-mustafa-book-title-opt.webp',
     title: 'Seerat & Modern Science',
     urdu: '<span class="bkb-ur1">سیرت مصطفیٰ ﷺ</span> <span class="bkb-ur2">اور جدید سائنس</span>',
-    text: 'Get your copy today. <b class="bkb-price">Rs. 500</b>',
+    text: 'Get your copy today. <b class="bkb-price">Rs.&nbsp;500</b>',
     register: 'https://forms.gle/jwZgS352GqtLy6Gr8',
     details: '/seerat-mustafa-modern-science/',
     stayMs: 5000,        // how long it stays open each time
@@ -2184,7 +2184,7 @@
     afterMs: 8000,     // this long after the visit's first page (or Home's loading screen) opens
     urdu: 'سیرت النبی ﷺ<br>اور جدید سائنس',
     by: 'By Soban Attari',
-    facts: '<b>Rs. 500</b> · 154 pages · Urdu',
+    facts: '<b>Rs.&nbsp;500</b> · 154&nbsp;pages · Urdu',
     ask: 'Get Your Copy',
     yes: 'Register to Purchase',
     later: 'Maybe Later'
@@ -3951,7 +3951,8 @@ function videoSearch() {
 })();
 
 /* ==========================================================================
-   CONTACT PAGE — request form opens the visitor's email app, pre-filled
+   CONTACT FORM (Home and /contact/) — /api/contact sends the message to the team by itself. If that is not set up or
+   does not answer, the visitor's email app opens with the message ready.
    ========================================================================== */
 (function setupContactPage() {
   const form = document.getElementById('cnt-form');
@@ -3983,11 +3984,85 @@ function videoSearch() {
     const p = phoneProblem(phone);
     if (p) return fail(f.phone, p);
     if (!msg) return fail(f.message, 'Please write your message.');
-    err.hidden = true;
-    const body = msg + '\n\n---\nEmail: ' + email + '\nPhone: ' + (phone || '-');
-    ok.hidden = false;
-    window.location.href = 'mailto:team@sobanattari.com?subject=' + encodeURIComponent('Website message from ' + email) + '&body=' + encodeURIComponent(body);
+    err.hidden = true; ok.hidden = true;
+    send({ email: email, phone: phone, message: msg, page: location.pathname, website: trap.value });
   });
+
+  // A field people never see; only robots fill it in (api/contact.js drops those messages)
+  const trap = document.createElement('input');
+  trap.className = 'cnt-trap'; trap.name = 'website'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.setAttribute('aria-hidden', 'true');
+  form.appendChild(trap);
+
+  const button = form.querySelector('.cnt-submit'), label = button.innerHTML;
+  function say(html) { ok.innerHTML = html; ok.hidden = false; }
+  function send(data) {
+    if (button.disabled) return;
+    button.disabled = true; button.textContent = 'Sending\u2026';
+    const late = new AbortController(), timer = setTimeout(function () { late.abort(); }, 12000);
+    fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: late.signal })
+      .then(function (r) { return r.status; }, function () { return 0; })
+      .then(function (status) {
+        clearTimeout(timer);
+        button.disabled = false; button.innerHTML = label;
+        if (status === 200) {
+          form.reset();
+          say('<b>Thank you! Your message has been sent.</b> The team will reply to your email.');
+        } else if (status === 429) {
+          fail(form.elements.message, 'You have already sent a few messages. Please try again in an hour.');
+        } else {
+          const mail = 'mailto:team@sobanattari.com?subject=' + encodeURIComponent('Website message from ' + data.email) +
+            '&body=' + encodeURIComponent(data.message + '\n\n---\nEmail: ' + data.email + '\nPhone: ' + (data.phone || '-'));
+          say('<b>One more step:</b> your email app opens with this message ready. Please press send there. <a>Open it again</a>');
+          ok.querySelector('a').href = mail;
+          window.location.href = mail;
+        }
+      });
+  }
+})();
+
+/* Biography on phones: each part shows its beginning, and "Read more" opens the rest (computers show everything).
+   The list of institutions does the same. */
+(function bioReadMore() {
+  const main = document.querySelectorAll('.bio-page .prose, .bio-page .list-check');
+  if (!main.length || !window.matchMedia('(max-width: 768px)').matches) return;
+  main.forEach(function (box, n) {
+    const list = box.matches('.list-check');
+    if (!list && box.textContent.trim().length < 420) return;
+    const words = list ? ['Show all ' + box.querySelectorAll('li').length + ' institutions', 'Show fewer'] : ['Read more', 'Show less'];
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bio-toggle';
+    box.id = box.id || 'bio-part-' + n;
+    b.setAttribute('aria-controls', box.id);
+    function set(open) { box.classList.toggle('is-short', !open); b.setAttribute('aria-expanded', String(open)); b.textContent = words[open ? 1 : 0]; }
+    b.addEventListener('click', function () {
+      const open = box.classList.contains('is-short');
+      set(open);
+      if (!open) box.closest('section').scrollIntoView({ block: 'start' });
+    });
+    set(false);
+    box.after(b);
+  });
+})();
+
+/* Footer: every project by name, with its link, and the year of today */
+const FOOTER_PROJECTS = [
+  ['Youth Talks', '/programs/youth-talks/'], ['Khawateen Session', '/programs/female-session/'], ['Youth Seminar', '/programs/youth-seminar/'],
+  ['Youth Night', '/programs/youth-night/'], ['FOS', '/programs/fos/'], ['Overseas Youth Talks', '/programs/overseas-session/'],
+  ['Deeni Students and AI', '/programs/deeni-tulba-and-ai/'], ['Workers Convention', '/programs/workers-convention/'],
+  ['Blood Donation', '/activities/blood-camp/'], ['Plantation Drive', '/activities/plantation/'], ['Flood Relief', '/activities/flood-relief/']
+];
+(function footerProjects() {
+  const end = document.querySelector('#footer.ft .ft-end');
+  if (!end) return;
+  const nav = document.createElement('nav');
+  nav.className = 'ft-projects';
+  nav.setAttribute('aria-label', 'Projects');
+  nav.innerHTML = '<b>Projects</b>' + FOOTER_PROJECTS.map(function (p) {
+    return '<a href="' + p[1] + '"' + (location.pathname === p[1] ? ' aria-current="page"' : '') + '>' + p[0] + '</a>';
+  }).join('');
+  end.before(nav);
+  const line = end.querySelector('p'), year = new Date().getFullYear();
+  if (line && year > 2027) line.firstChild.textContent = line.firstChild.textContent.replace(/\d{4}/, year);
 })();
 
 // Projects page: cards rise in as they scroll into view, then tilt in 3D
@@ -4177,6 +4252,10 @@ const LINK_POPUPS = {
   let pop = null, lastFocus = null, pending = null, urduReady = false;
   const svg = function (m, size) { return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">' + MARK[m] + '</svg>'; };
   const esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  // Words that belong together stay on one line: "Rs. 500", "9:00 PM", "7 January", "in English", "& Modern"
+  const keep = function (html) {
+    return html.replace(/\b(Rs\.?|in|on|of|for|to|a|the|an) (?=\S)/gi, '$1\u00a0').replace(/(&amp;|\d) (?=[A-Za-z])/g, '$1\u00a0').replace(/ (?=\ufdfa|\u00b7)/g, '\u00a0');
+  };
   const $ = function (sel) { return pop.querySelector(sel); };
 
   // The event a link belongs to: the card it sits in, the event page it is on, or the event's own form / map link
@@ -4289,8 +4368,8 @@ const LINK_POPUPS = {
     pic.classList.toggle('is-av', !!w.av && !w.p);
     pic.innerHTML = w.p ? '<img src="' + esc(w.p) + '" alt="" width="92" height="115" />' : w.av ? '<img src="' + esc(w.av) + '" alt="" width="92" height="92" />' : svg(w.mark, 48);
     $('.lv-where').innerHTML = (w.p || w.av ? svg(w.mark, 17) : '') + '<span>Opens ' + esc(w.name) + '</span>';
-    $('.lv-title').innerHTML = esc(w.n).replace(' \u00b7 ', '<br>').replace(/\ufdfa/g, '<span class="lv-saw">&#xFDFA;</span>');
-    $('.lv-text').innerHTML = esc(w.i).replace(/\n/g, '<br>');
+    $('.lv-title').innerHTML = keep(esc(w.n).replace(' \u00b7 ', '<br>')).replace(/\ufdfa/g, '<span class="lv-saw">&#xFDFA;</span>');
+    $('.lv-text').innerHTML = keep(esc(w.i)).replace(/\n/g, '<br>');
     const fill = function (sel, html) { $(sel).innerHTML = html; $(sel).hidden = !html; };
     pop.classList.toggle('lv-book', !!w.kinds);
     fill('.lv-kinds', (w.kinds || []).map(function (k) { return '<li>' + esc(k) + '</li>'; }).join(''));

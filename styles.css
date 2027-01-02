@@ -9199,3 +9199,95 @@ html body.pd-page { --edge: #ece6d6; background: #fdfaf2; }
 
 /* ── Youth Talks page: its own photo at the top ── */
 .page-video-banner .pvb-photo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+
+/* ── Contact form (Home and /contact/, Jan 2027): a clear heading right above it, and it sends by itself ── */
+.cnt-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+#cnt-form { position: relative; }
+.cnt-home-head { margin-bottom: 20px; text-align: center; }
+.cnt-home-head h2 { margin: 0 0 8px; color: var(--text-dark); font-size: clamp(28px, 3.4vw, 42px); }
+.cnt-home-head p { margin: 0 auto; max-width: 460px; color: var(--text-body); font-size: 16px; line-height: 1.55; text-wrap: balance; }
+.cnt-submit:disabled { cursor: progress; opacity: .7; }
+.cnt-ok { line-height: 1.5; font-weight: 500; }
+.cnt-ok a { color: var(--accent-text); font-weight: 600; text-decoration: underline; white-space: nowrap; }
+.cnt-main + .cnt-details { padding-top: 0; padding-bottom: var(--space-2xl); }
+.cnt-main:has(+ .cnt-details) { padding-bottom: var(--space-xl); }
+@media (max-width: 860px) {
+  .cnt-main { padding-top: 28px; }
+  .cnt-main:has(+ .cnt-details) { padding-bottom: 28px; }
+  .cnt-main + .cnt-details { padding-bottom: var(--space-xl); }
+  .cnt-head h2 { margin: 8px 0; }
+  .cnt-head p { font-size: 16px; line-height: 1.55; }
+  .cnt-info { margin-top: 28px; }
+}
+
+/* ── Footer: the projects by name ── */
+.ft-projects { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; margin-top: 18px; padding-top: 12px; border-top: 1px solid #262626; }
+.ft-projects b { color: #F5C518; font: 600 14px/1.4 var(--font-body); }
+#footer .ft-projects a { padding: 6px 0; color: #b9b9b9; font: 400 14px/1.4 var(--font-body); text-decoration: none; transition: color .2s ease; }
+#footer .ft-projects a:hover, #footer .ft-projects a:active, #footer .ft-projects a[aria-current] { color: #F5C518; }
+.ft-projects + .ft-end { margin-top: 12px; }
+@media (max-width: 860px) {
+  .ft-projects { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-between; width: 100%; max-width: 430px; margin: 14px auto 0; gap: 0 14px; }
+  .ft-projects b { grid-column: 1 / -1; padding: 2px 0 4px; }
+  #footer .ft-projects a { padding: 7px 0; min-height: 36px; }
+}
+
+/* ── Small gold labels on light backgrounds: a deeper gold that can be read (bright gold stays on dark ones) ── */
+html body section:not(.section-dark):not(.page-header):not(.sec-dark) .section-label,
+html body :is(#stats, #about, #what-we-offer, #social-platforms, #institutions, #books, #testimonials) .section-label { color: #7d5f00 !important; font-size: 12px; opacity: 1 !important; }
+html body #books .hbk-next, html body #testimonials .tst-sponsor-kicker { color: #7d5f00; }
+html body #testimonials .cnt-home-form .cnt-note a, html body #testimonials .cnt-home-more a, html body #testimonials .cnt-home-more span { color: #735700; }
+.sc-logo.is-mono { color: #7d5f00; }
+
+@media (max-width: 860px) {
+  /* Contact page on phones: a short top, so the form comes up at once */
+  .page-header:has(.cnt-lede) .cnt-lede { display: none; }
+  html body .page-header:has(.cnt-lede) { padding-top: 92px; padding-bottom: 24px; min-height: 0; }
+}
+
+/* ── Popup "before a link leaves the site": even lines, nothing left alone on a line; more room for the words on 320px phones ── */
+.lv-card .lv-title, .lv-card .lv-text { text-wrap: balance; }
+.lv-card .lv-where { white-space: nowrap; }
+@media (max-width: 345px) {
+  .lv-wrap { padding: 12px; }
+  .lv-card { padding: 16px 14px; }
+  .lv-card .lv-row { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; }
+  .lv-card .lv-soon { margin-left: -14px; margin-right: -14px; }
+}
+
+/* ── Phones: a shorter Biography (each part opens with "Read more") and a shorter Sessions list (rows, like on the session pages) ── */
+.bio-toggle { display: none; }
+@media (max-width: 768px) {
+  .bio-page .prose.is-short p:not(:first-child) { display: none; }
+  .bio-page .prose.is-short p:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; margin-bottom: 0; }
+  .bio-page .list-check.is-short ul + ul, .bio-page .list-check.is-short li:nth-child(n + 7) { display: none; }
+  .bio-page .list-check { margin-bottom: 0 !important; }
+  .bio-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; color: #7d5f00; font: 700 16px/1 var(--font-body); cursor: pointer; }
+  .bio-toggle::after { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .bio-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .bio-toggle:hover, .bio-toggle:active { color: #111111; }
+  .bio-toggle:focus-visible { outline: 2px solid #7d5f00; outline-offset: 4px; border-radius: 4px; }
+  html body.bio-page section:not(.section-dark) { padding-top: 34px; padding-bottom: 34px; }
+  .bio-page .section-header { margin-bottom: 14px; }
+  .bio-page .prose { margin-top: 12px !important; }
+  .bio-page .uni-logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+  .bio-page .uni-logo-card { padding: 10px 4px; min-height: 0; }
+  .bio-page .uni-logo-card img { max-width: 44px; height: 44px; margin: 0 auto 6px; object-fit: contain; }
+  .bio-page .uni-logo-card .name { font-size: 11px; line-height: 1.25; letter-spacing: 0; }
+
+  .ss-page .session-grid { gap: 12px; }
+  .ss-page .session-card { display: grid; grid-template-columns: 118px minmax(0, 1fr); min-height: 0; border-radius: 14px; }
+  .ss-page .session-card .session-logo { width: 118px; height: 100%; min-height: 112px; aspect-ratio: auto; }
+  .ss-page .session-card .session-body { padding: 12px 14px; }
+  .ss-page .session-card .sc-logo, .ss-page .session-card p, .ss-page .session-card .read-more { display: none; }
+  .ss-page .session-card .uni-badge { margin: 0 0 4px; font-size: 11.5px; letter-spacing: .3px; line-height: 1.35; }
+  .ss-page .session-card .session-year { margin: 0 0 3px; font-size: 12px; }
+  .ss-page .session-card h3 { margin: 0; font-size: 15px; line-height: 1.35; }
+}
+@media (max-width: 768px) {
+  .bio-page .facts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px !important; }
+  .bio-page .fact-card { padding: 12px 2px; }
+  .bio-page .fact-card .num { font-size: 19px; line-height: 1.15; }
+  .bio-page .fact-card .lbl { font-size: 11px; letter-spacing: 0; line-height: 1.3; }
+}
+@media (max-width: 860px) { #footer .ft-projects a { padding: 5px 0; min-height: 32px; } }
