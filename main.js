@@ -303,7 +303,6 @@
     const fmt = function (opts) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: TZ }, opts)); };
     const fWeekday = fmt({ weekday: 'short' });
     const fWeekdayLong = fmt({ weekday: 'long' });
-    const fYear = fmt({ year: 'numeric' });
     const fMonthYear = fmt({ month: 'long', year: 'numeric' });
     const fDayMonth = fmt({ day: 'numeric', month: 'long' });
     const fTime = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true });
@@ -689,9 +688,7 @@
   })();
 
 
-  // Small pulsing live-dot next to "Updates" — desktop nav, every page,
-  // same treatment as the home page (the old hand-drawn circle is retired).
-  const updatesScribble = '';
+  // Small pulsing live-dot next to "Updates" in the desktop nav, on every page.
   const updatesDot = `<span class="updates-dot" aria-hidden="true"></span>`;
 
   const nav = document.getElementById('navbar');
@@ -885,7 +882,8 @@
         clearTimeout(typeT);
         if (vv) typeT = setTimeout(function () { away(typing(document.activeElement) && keyboardOpen()); }, 1000);
       });
-      document.addEventListener('focusout', function () { clearTimeout(typeT); away(false); });
+      // It comes back a moment later: otherwise it slides over the Send button while the button is being pressed.
+      document.addEventListener('focusout', function () { clearTimeout(typeT); typeT = setTimeout(function () { away(false); }, 350); });
       if (vv) {
         let up = keyboardOpen();
         vv.addEventListener('resize', function () { const o = keyboardOpen(); if (o !== up) { up = o; away(o && typing(document.activeElement)); } });
